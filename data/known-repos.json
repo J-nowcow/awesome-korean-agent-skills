@@ -6969,7 +6969,17 @@
           "category": "collections"
         }
       ]
+    },
+    {
+      "url": "https://github.com/LeeYudok/skills",
+      "last_scanned": "2026-11-28T22:23:36.656Z",
+      "skills": [
+        {
+          "name": "skills",
+          "category": "collections"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-11-27T02:02:29.256Z"
+  "last_updated": "2026-11-28T22:23:36.656Z"
 }
