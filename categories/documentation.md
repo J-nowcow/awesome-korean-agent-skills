@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **23개 항목** · 자동 갱신: 2026-11-29
+> 📦 **22개 항목** · 자동 갱신: 2026-11-29
 <!-- CAT_STATS:END -->
 > 기술 문서 생성, 한국어 문서 작성, 코드맵
 
@@ -13,7 +13,6 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | writer | CC | README·API·아키텍처 문서·코드 주석 | 영+한 | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/agents/writer.md) |
-| document-builder | CC | 계층적 CLAUDE.md 및 agent-docs 생성 | 한국어 | [claude-integration](https://github.com/m16khb/claude-integration/blob/main/plugins/documentation-generation/agents/document-builder.md) |
 
 ## 🔧 Skills
 
