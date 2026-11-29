@@ -6979,7 +6979,17 @@
           "category": "content-media"
         }
       ]
+    },
+    {
+      "url": "https://github.com/kangCCCC/agent-village",
+      "last_scanned": "2026-11-29T22:29:08.285Z",
+      "skills": [
+        {
+          "name": "agent-village",
+          "category": "multi-agent"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-11-29T00:15:03.386Z"
+  "last_updated": "2026-11-29T22:29:08.285Z"
 }
