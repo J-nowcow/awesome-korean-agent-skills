@@ -230,7 +230,7 @@ pie showData
 <td>⭐ <b>weekly-picks</b><br/><sub>이 주의 스킬</sub></td>
 </tr>
 <tr align="center">
-<td><b>4</b> run · <b>+3</b> 스킬</td>
+<td><b>5</b> run · <b>+4</b> 스킬</td>
 <td><b>7</b> run · <b>-18</b> dead link</td>
 <td><b>12</b> run</td>
 <td><b>1</b> run</td>
@@ -247,7 +247,7 @@ pie showData
 | 2026-11-26 | · | **1** | **2** | · |
 | 2026-11-27 | **1** | **1** | **2** | · |
 | 2026-11-28 | **1** | **1** | **2** | · |
-| 2026-11-29 | · | · | · | · |
+| 2026-11-29 | **1** | · | · | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
