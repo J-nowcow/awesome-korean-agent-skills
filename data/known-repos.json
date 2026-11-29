@@ -6979,7 +6979,17 @@
           "category": "collections"
         }
       ]
+    },
+    {
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "last_scanned": "2026-11-29T00:15:03.386Z",
+      "skills": [
+        {
+          "name": "autoclip",
+          "category": "content-media"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-11-28T22:23:36.656Z"
+  "last_updated": "2026-11-29T00:15:03.386Z"
 }
