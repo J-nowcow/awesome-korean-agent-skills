@@ -439,6 +439,31 @@
           "type": "📦"
         }
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "items": [
+        {
+          "name": "Codex_King",
+          "repo": "lsszz2100/Codex_King",
+          "category": "guides",
+          "type": "🤖",
+          "tools": "OC"
+        },
+        {
+          "name": "learn-coding-agent",
+          "repo": "sanbuphy/learn-coding-agent",
+          "category": "research-web",
+          "type": "🤖",
+          "tools": "CC"
+        },
+        {
+          "name": "vibe-rules",
+          "repo": "FutureExcited/vibe-rules",
+          "category": "utilities",
+          "type": "📦"
+        }
+      ]
     }
   ]
 }
