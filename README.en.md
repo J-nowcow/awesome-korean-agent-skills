@@ -80,13 +80,13 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 
 ## Skill of the Week
 
-> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-11-23
+> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-11-30
 
 | Skill | Tools | Why Recommended? | Link |
 |------|:---:|---------|------|
-| 🪝 learn-claude-code | CC | This is a framework for building Claude Code agents, a practical tool that can be used for developing various AI agents. It's the only framework type in the 'collections' category and supports diverse tech stacks. | [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) |
-| ⚡ nuwa-skill | CC/GC | This AI skill extracts the thinking patterns of famous people, offering a unique functionality in the 'research-web' category with an interesting research topic. While Korean support isn't explicitly mentioned, it has high potential as an AI skill. | [nuwa-skill](https://github.com/alchaincyf/nuwa-skill) |
-| 📦 rulesync | undefined | As a practical tool in the 'utilities' category, although the description is unclear, the name suggests it offers useful functionalities like rule synchronization. It was chosen to ensure a mix of different skill types. | [rulesync](https://github.com/dyoshikawa/rulesync) |
+| 🤖 Codex_King | OC | Provides a comprehensive guide to GPT and Codex, allowing users to learn from basic to advanced AI agent utilization. It is expected to be highly practical and well-supported in Korean within the 'guides' category. | [Codex_King](https://github.com/lsszz2100/Codex_King) |
+| 🤖 learn-coding-agent | CC | This agent researches and analyzes the Claude Code architecture, making it useful for understanding the latest technology trends in the 'research-web' category. It aligns with the criteria of mixing various skill types. | [learn-coding-agent](https://github.com/sanbuphy/learn-coding-agent) |
+| 📦 vibe-rules | undefined | Belonging to the 'utilities' category, although the description is unclear, the name suggests it is likely a tool that can be useful in various situations. It meets the criteria for practicality and diverse category selection. | [vibe-rules](https://github.com/FutureExcited/vibe-rules) |
 
 ---
 

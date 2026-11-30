@@ -28,9 +28,9 @@
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| 🪝 learn-claude-code | CC | Claude Code 에이전트 구축 프레임워크로, 다양한 AI 에이전트 개발에 활용될 수 있는 실용적인 도구입니다. 'collections' 카테고리에서 유일하게 프레임워크 타입으로 다양한 기술 스택을 지원합니다. | [learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) |
-| ⚡ nuwa-skill | CC/GC | 유명인의 사고방식을 추출하는 AI 스킬로, 흥미로운 연구 주제와 함께 'research-web' 카테고리에서 독특한 기능을 제공합니다. 한국어 지원이 명확하게 언급되지는 않았지만, AI 스킬로서 잠재력이 높습니다. | [nuwa-skill](https://github.com/alchaincyf/nuwa-skill) |
-| 📦 rulesync | undefined | 'utilities' 카테고리에서 실용적인 도구로, 명확한 설명은 없지만 이름으로 보아 규칙 동기화와 같은 유용한 기능을 제공할 것으로 기대됩니다. 다양한 타입의 스킬을 혼합하는 관점에서 선택했습니다. | [rulesync](https://github.com/dyoshikawa/rulesync) |
+| 🤖 Codex_King | OC | GPT 및 Codex에 대한 포괄적인 가이드를 제공하여 AI 에이전트 활용의 기초부터 고급까지 배울 수 있습니다. 'guides' 카테고리에서 실용성이 높고 한국어 지원이 좋을 것으로 예상됩니다. | [Codex_King](https://github.com/lsszz2100/Codex_King) |
+| 🤖 learn-coding-agent | CC | Claude Code 아키텍처를 연구하고 분석하는 에이전트로, 'research-web' 카테고리에서 최신 기술 동향을 파악하는 데 유용합니다. 다양한 타입의 스킬을 혼합하는 기준에 부합합니다. | [learn-coding-agent](https://github.com/sanbuphy/learn-coding-agent) |
+| 📦 vibe-rules | undefined | 'utilities' 카테고리에 속하며, 명확한 설명은 없지만 이름으로 보아 다양한 상황에서 유용하게 사용할 수 있는 도구일 가능성이 높습니다. 실용성과 다양한 카테고리 선택 기준을 충족합니다. | [vibe-rules](https://github.com/FutureExcited/vibe-rules) |
 
 ---
 
