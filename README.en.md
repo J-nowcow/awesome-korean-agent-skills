@@ -94,7 +94,7 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 
 | Category | Description | Items |
 |----------|------|:-------:|
-| [Code Review](categories/code-review.md) | Code quality, security, maintainability review | 26+ |
+| [Code Review](categories/code-review.md) | Code quality, security, maintainability review | 22+ |
 | [Testing & TDD](categories/testing.md) | Test-driven development, E2E, coverage | 11+ |
 | [Security Audit](categories/security.md) | OWASP, AWS Well-Architected, secret detection | 8+ |
 | [Project Initialization](categories/project-init.md) | Framework scaffolding, spec & plan setup | 22+ |
