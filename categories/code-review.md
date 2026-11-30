@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **25개 항목** · 자동 갱신: 2026-11-29
+> 📦 **26개 항목** · 자동 갱신: 2026-11-30
 <!-- CAT_STATS:END -->
 > 코드 품질, 보안, 유지보수성을 검토하는 스킬과 에이전트
 
@@ -53,3 +53,5 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | stop-that-shit | CC | AI 코딩 에이전트의 작업 범위 이탈 방지 | 영+한 | [stop-that-shit](https://github.com/lennney/stop-that-shit) |
+
+| gpt-with-taste | CC | GPT 코딩 능력 향상 및 다양한 도구 통합 | 영+한 | [gpt-with-taste](https://github.com/NB-Corp/gpt-with-taste) |
