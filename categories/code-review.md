@@ -12,6 +12,7 @@
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
+| soloknuckle | CC | 커밋·푸시 전 비밀정보 스캔, 위험 명령 차단, 변이 테스트·불안정 테스트 검사 | 영 | [soloknuckle](https://github.com/z99wE/soloknuckle) |
 | critic | CC | 작업 계획·코드 최종 품질 게이트, 승인/거부 판정 | 영+한 | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/agents/critic.md) |
 | code-reviewer | CC | 품질+보안 종합 리뷰, 모든 코드 변경에 필수 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/blob/main/agents/code-reviewer.md) |
 | Python/Go/Rust/Java/Kotlin/C++/TS Reviewer (7종) | CC | 언어별 관용 패턴·보안 전문 리뷰 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/tree/main/agents) — python-reviewer.md, go-reviewer.md, rust-reviewer.md, java-reviewer.md, kotlin-reviewer.md, cpp-reviewer.md, typescript-reviewer.md |
