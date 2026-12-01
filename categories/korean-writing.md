@@ -27,6 +27,7 @@
 | turkish-anti-ai-skill |  | AI가 생성한 한국어 문장을 자연스럽게 교정 | 한국어 | [turkish-anti-ai-skill](https://github.com/yucezerey/turkish-anti-ai-skill) |
 | jobstack | CC | 한국 취업 통합 엑셀러레이터 | 한국어 | [jobstack](https://github.com/thesun4sky/jobstack) |
 | suno-lyrics-skill | CC | Suno 작사를 위한 Claude 에이전트 스킬 | 한국어 | [suno-lyrics-skill](https://github.com/previtlab/suno-lyrics-skill) |
+| humanpen-skill | CC | 크레딧 기반 클라우드 서비스로 문서 재작성, 번역, 요약 및 인용 형식 변환을 수행하는 스킬 | 다국어 | [humanpen-skill](https://github.com/humanpen/humanpen-skill) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
