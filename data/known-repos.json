@@ -7034,7 +7034,22 @@
           "category": "web-frontend"
         }
       ]
+    },
+    {
+      "url": "https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation",
+      "last_scanned": "2026-12-02T13:35:32.418Z",
+      "skills": [
+        {
+          "name": "The-Complete-FAANG-Preparation",
+          "category": "guides"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/MobinX/awesome-mcp-list",
+      "last_scanned": "2026-12-02T13:36:06.141Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-11-30T12:53:37.092Z"
+  "last_updated": "2026-12-02T13:36:06.141Z"
 }
