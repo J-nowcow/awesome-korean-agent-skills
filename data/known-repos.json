@@ -7049,7 +7049,17 @@
       "url": "https://github.com/MobinX/awesome-mcp-list",
       "last_scanned": "2026-12-02T13:36:06.141Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/Krocean/PPHTML-BD",
+      "last_scanned": "2026-12-02T14:19:27.719Z",
+      "skills": [
+        {
+          "name": "PPHTML-BD",
+          "category": "office-docs"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-02T13:36:06.141Z"
+  "last_updated": "2026-12-02T14:19:27.719Z"
 }

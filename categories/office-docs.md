@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **13개 항목** · 자동 갱신: 2026-12-02
+> 📦 **14개 항목** · 자동 갱신: 2026-12-02
 <!-- CAT_STATS:END -->
 > Word, Excel, PPT, PDF, HWP 처리
 
@@ -31,6 +31,7 @@
 | hwpx-skill | CC/OC | HWPX 문서 생성 및 편집 AI 스킬 | 한국어 | [hwpx-skill](https://github.com/jkf87/hwpx-skill) |
 
 
+| PPHTML-BD | CC/GC | PPT 슬라이드에 웹 페이지를 삽입하는 AI 스킬 | 다국어(KO) | [PPHTML-BD](https://github.com/Krocean/PPHTML-BD) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
