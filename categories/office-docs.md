@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **14개 항목** · 자동 갱신: 2026-12-02
+> 📦 **15개 항목** · 자동 갱신: 2026-12-02
 <!-- CAT_STATS:END -->
 > Word, Excel, PPT, PDF, HWP 처리
 
@@ -39,3 +39,5 @@
 | kitviet | CC/GC | 20개 직업별 AI 에이전트 스킬 컬렉션 | 영+한 | [kitviet](https://github.com/mochistudio-vn/kitviet) |
 
 | teacher_doc | CC/OC | 교사용 HWP 문서 초안 생성 및 검증 | 한국어 | [teacher_doc](https://github.com/raphysicst-create/teacher_doc) |
+
+| MonkeyAI |  | 기업용 AI 기반 업무 자동화 워크스테이션 | 영+한 | [MonkeyAI](https://github.com/chaitin/MonkeyAI) |

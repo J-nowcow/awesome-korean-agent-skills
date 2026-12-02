@@ -7059,7 +7059,17 @@
           "category": "office-docs"
         }
       ]
+    },
+    {
+      "url": "https://github.com/chaitin/MonkeyAI",
+      "last_scanned": "2026-12-02T15:28:32.554Z",
+      "skills": [
+        {
+          "name": "MonkeyAI",
+          "category": "office-docs"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-02T14:19:27.719Z"
+  "last_updated": "2026-12-02T15:28:32.554Z"
 }
