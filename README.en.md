@@ -98,7 +98,7 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 | [Testing & TDD](categories/testing.md) | Test-driven development, E2E, coverage | 11+ |
 | [Security Audit](categories/security.md) | OWASP, AWS Well-Architected, secret detection | 8+ |
 | [Project Initialization](categories/project-init.md) | Framework scaffolding, spec & plan setup | 22+ |
-| [Debugging & Build Errors](categories/debugging.md) | Root cause analysis, language-specific build resolvers | 10+ |
+| [Debugging & Build Errors](categories/debugging.md) | Root cause analysis, language-specific build resolvers | 11+ |
 | [Documentation](categories/documentation.md) | Technical doc generation, Korean docs, code maps | 22+ |
 | [Git & Workflow](categories/git-workflow.md) | Commits, PRs, worktrees, branching strategies | 27+ |
 | [Refactoring & Code Cleanup](categories/refactoring.md) | Dead code removal, tech debt, simplification | 5+ |
