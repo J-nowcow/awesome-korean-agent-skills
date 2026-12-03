@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **4개 항목** · 자동 갱신: 2026-12-03
+> 📦 **5개 항목** · 자동 갱신: 2026-12-03
 <!-- CAT_STATS:END -->
 > 프로파일링, 캐싱, 번들 크기, AWS 성능
 
@@ -23,3 +23,5 @@
 | rtk | CC/GC | LLM 토큰 소모를 줄이는 CLI 프록시 | 다국어(KO) | [rtk](https://github.com/rtk-ai/rtk) |
 
 | web-quality-skills | CC/CX | 웹 품질 최적화를 위한 에이전트 스킬 모음 | 영+한 | [web-quality-skills](https://github.com/addyosmani/web-quality-skills) |
+
+| marketing-engineering-skills | CC | 마케팅 광고 및 SEO 분석 스킬 모음 | 영+한 | [marketing-engineering-skills](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills) |

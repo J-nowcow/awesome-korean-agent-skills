@@ -106,7 +106,7 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 | [AI & Prompt Engineering](categories/ai-prompt.md) | Prompt optimization, cross-model collaboration, self-learning | 9+ |
 | [Web Frontend](categories/web-frontend.md) | React, Next.js, Tailwind, UI/UX | 21+ |
 | [Backend](categories/backend.md) | NestJS, FastAPI, API design, DB | 8+ |
-| [Performance Optimization](categories/performance.md) | Profiling, caching, bundle size | 4+ |
+| [Performance Optimization](categories/performance.md) | Profiling, caching, bundle size | 5+ |
 | [Game Development](categories/game-dev.md) | Unity, Blender, C# | 11+ |
 | [DevOps & Deployment](categories/devops.md) | CI/CD, releases, monitoring, session management | 17+ |
 
@@ -120,7 +120,7 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 | [Writing & Korean Language](categories/korean-writing.md) | AI style transfer, spell checking, technical docs | 13+ |
 | [Media](categories/media.md) | YouTube subtitles, image processing | 2+ |
 | [Office & Documents](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 15+ |
-| [Research & Web](categories/research-web.md) | Web search, scraping, Markdown conversion | 33+ |
+| [Research & Web](categories/research-web.md) | Web search, scraping, Markdown conversion | 34+ |
 
 ## Comprehensive Repos
 

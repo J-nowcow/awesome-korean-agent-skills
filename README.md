@@ -50,7 +50,7 @@
 | [AI & 프롬프트 엔지니어링](categories/ai-prompt.md) | 프롬프트 최적화, 모델 간 협업, 자기 학습 | 9+ |
 | [웹 프론트엔드](categories/web-frontend.md) | React, Next.js, Tailwind, UI/UX | 21+ |
 | [백엔드](categories/backend.md) | NestJS, FastAPI, API 설계, DB | 8+ |
-| [성능 최적화](categories/performance.md) | 프로파일링, 캐싱, 번들 크기 | 4+ |
+| [성능 최적화](categories/performance.md) | 프로파일링, 캐싱, 번들 크기 | 5+ |
 | [게임 개발](categories/game-dev.md) | Unity, Blender, C# | 11+ |
 | [DevOps & 배포](categories/devops.md) | CI/CD, 릴리즈, 모니터링, 세션 관리 | 17+ |
 
@@ -63,7 +63,7 @@
 | [콘텐츠 & 미디어](categories/content-media.md) | 카드뉴스, 이미지 생성, 유튜브 자막 | 34+ |
 | [글쓰기 & 한국어](categories/korean-writing.md) | AI 문체 변환, 맞춤법 교정, 기술 문서 | 13+ |
 | [오피스 & 문서](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 15+ |
-| [리서치 & 웹](categories/research-web.md) | 웹 검색, 스크래핑, 마크다운 변환 | 33+ |
+| [리서치 & 웹](categories/research-web.md) | 웹 검색, 스크래핑, 마크다운 변환 | 34+ |
 
 ## 종합 레포
 
@@ -165,8 +165,8 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>491+</h2></td>
-<td><h2>1039</h2></td>
+<td><h2>493+</h2></td>
+<td><h2>1042</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -178,9 +178,9 @@ pie showData
     title 카테고리별 스킬 수
     "종합 스킬 컬렉션" : 64
     "멀티에이전트" : 49
+    "리서치 & 웹" : 34
     "콘텐츠 & 미디어" : 34
     "유틸리티 도구" : 33
-    "리서치 & 웹" : 33
     "Git & 워크플로우" : 27
     "프로젝트 초기화" : 22
     "가이드 & 튜토리얼" : 22
@@ -193,7 +193,7 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 389
+    "CC" : 391
     "GC" : 126
     "CX" : 61
     "CP" : 26
@@ -232,7 +232,7 @@ pie showData
 <tr align="center">
 <td><b>9</b> run · <b>+11</b> 스킬</td>
 <td><b>7</b> run · <b>-21</b> dead link</td>
-<td><b>14</b> run</td>
+<td><b>15</b> run</td>
 <td><b>1</b> run</td>
 </tr>
 </table>
@@ -247,7 +247,7 @@ pie showData
 | 2026-11-30 | **1** | **1** | **2** | **1** |
 | 2026-12-01 | · | **1** | **1** | · |
 | 2026-12-02 | **3** | · | **3** | · |
-| 2026-12-03 | · | **1** | · | · |
+| 2026-12-03 | · | **1** | **1** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
