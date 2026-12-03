@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **49개 항목** · 자동 갱신: 2026-12-03
+> 📦 **50개 항목** · 자동 갱신: 2026-12-03
 <!-- CAT_STATS:END -->
 > 여러 AI 에이전트를 병렬·순차로 조율하는 자동화
 
@@ -66,6 +66,7 @@
 | marketing-team | CC | 100가지 마케팅 스킬을 갖춘 AI 팀 | 한국어 | [marketing-team](https://github.com/steveaimkt/marketing-team) |
 | Codewhale |  | 터미널용 오픈소스 코딩 에이전트 | 다국어(KO) | [Codewhale](https://github.com/codewhale-hq/Codewhale) |
 | agent-village | CC | 클로드 세션들이 사는 RPG 마을 | 한국어 | [agent-village](https://github.com/kangCCCC/agent-village) |
+| RPA-MES |  | AI 기반 RPA 자동화 플랫폼 | 한국어 | [RPA-MES](https://github.com/piglove06/RPA-MES) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

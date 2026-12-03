@@ -7094,7 +7094,17 @@
       "url": "https://github.com/bradtraversy/coding-with-ai-course-resources",
       "last_scanned": "2026-12-03T17:52:37.202Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/piglove06/RPA-MES",
+      "last_scanned": "2026-12-03T18:38:44.492Z",
+      "skills": [
+        {
+          "name": "RPA-MES",
+          "category": "multi-agent"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-03T17:52:37.203Z"
+  "last_updated": "2026-12-03T18:38:44.492Z"
 }
