@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **33개 항목** · 자동 갱신: 2026-12-03
+> 📦 **34개 항목** · 자동 갱신: 2026-12-03
 <!-- CAT_STATS:END -->
 > 웹 검색, 스크래핑, 마크다운 변환
 
@@ -36,6 +36,7 @@
 | reserch-skills | CC | 교육학·사회과학 연구용 Claude Code 스킬 모음 | 한국어 | [reserch-skills](https://github.com/goldring-creator/reserch-skills) |
 | apify-mcp-server | CC/GC | AI 에이전트용 웹 스크래핑 및 자동화 도구 | 영+한 | [apify-mcp-server](https://github.com/apify/apify-mcp-server) |
 | easy-stock | CC/GC | A주 AI 투자 리서치 워크스테이션 | 영+한 | [easy-stock](https://github.com/jundizhou/easy-stock) |
+| open-seo-mcp-claude-skills | CC | Claude를 위한 SEO 감사 및 키워드 리서치 스킬 | 영+한 | [open-seo-mcp-claude-skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

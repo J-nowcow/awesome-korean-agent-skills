@@ -7069,7 +7069,32 @@
           "category": "office-docs"
         }
       ]
+    },
+    {
+      "url": "https://github.com/Ryze-AI-Adgent/marketing-engineering-skills",
+      "last_scanned": "2026-12-03T17:51:29.797Z",
+      "skills": [
+        {
+          "name": "marketing-engineering-skills",
+          "category": "performance"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "last_scanned": "2026-12-03T17:52:03.526Z",
+      "skills": [
+        {
+          "name": "open-seo-mcp-claude-skills",
+          "category": "research-web"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/bradtraversy/coding-with-ai-course-resources",
+      "last_scanned": "2026-12-03T17:52:37.202Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-02T15:28:32.554Z"
+  "last_updated": "2026-12-03T17:52:37.203Z"
 }
