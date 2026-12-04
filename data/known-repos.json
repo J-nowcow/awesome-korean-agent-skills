@@ -7104,7 +7104,17 @@
           "category": "multi-agent"
         }
       ]
+    },
+    {
+      "url": "https://github.com/WhiteTowerAI/ohmygame",
+      "last_scanned": "2026-12-04T23:39:52.056Z",
+      "skills": [
+        {
+          "name": "ohmygame",
+          "category": "game-dev"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-03T18:38:44.492Z"
+  "last_updated": "2026-12-04T23:39:52.056Z"
 }
