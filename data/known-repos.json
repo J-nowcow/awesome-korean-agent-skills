@@ -7114,7 +7114,32 @@
           "category": "game-dev"
         }
       ]
+    },
+    {
+      "url": "https://github.com/AvalancheTurkey/Claude-BugHunter-Lite",
+      "last_scanned": "2026-12-05T01:34:45.435Z",
+      "skills": [
+        {
+          "name": "Claude-BugHunter-Lite",
+          "category": "security"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/asuojun/claude-vision-skill",
+      "last_scanned": "2026-12-05T01:35:18.998Z",
+      "skills": [
+        {
+          "name": "claude-vision-skill",
+          "category": "utilities"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/jaw9c/awesome-remote-mcp-servers",
+      "last_scanned": "2026-12-05T01:35:52.794Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-04T23:39:52.056Z"
+  "last_updated": "2026-12-05T01:35:52.794Z"
 }
