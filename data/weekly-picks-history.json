@@ -464,6 +464,32 @@
           "type": "📦"
         }
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "items": [
+        {
+          "name": "Korea Agent Map",
+          "repo": "https://koreaagentmap.com",
+          "category": "guides",
+          "type": "📦",
+          "tools": "한국 서비스별 AI 에이전트 할 일 가이드·활용 현황과 한국 MCP·에이전트 스킬 일간 순위 (웹사이트)"
+        },
+        {
+          "name": "reverse-engineer-anything",
+          "repo": "morluto/rea",
+          "category": "security",
+          "type": "🔧",
+          "tools": "CX"
+        },
+        {
+          "name": "Claude-BugHunter",
+          "repo": "elementalsouls/Claude-BugHunter",
+          "category": "security",
+          "type": "🔧",
+          "tools": "CC"
+        }
+      ]
     }
   ]
 }

@@ -80,13 +80,13 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 
 ## Skill of the Week
 
-> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-11-30
+> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-12-07
 
 | Skill | Tools | Why Recommended? | Link |
 |------|:---:|---------|------|
-| 🤖 Codex_King | OC | Provides a comprehensive guide to GPT and Codex, allowing users to learn from basic to advanced AI agent utilization. It is expected to be highly practical and well-supported in Korean within the 'guides' category. | [Codex_King](https://github.com/lsszz2100/Codex_King) |
-| 🤖 learn-coding-agent | CC | This agent researches and analyzes the Claude Code architecture, making it useful for understanding the latest technology trends in the 'research-web' category. It aligns with the criteria of mixing various skill types. | [learn-coding-agent](https://github.com/sanbuphy/learn-coding-agent) |
-| 📦 vibe-rules | undefined | Belonging to the 'utilities' category, although the description is unclear, the name suggests it is likely a tool that can be useful in various situations. It meets the criteria for practicality and diverse category selection. | [vibe-rules](https://github.com/FutureExcited/vibe-rules) |
+| 📦 Korea Agent Map | 한국 서비스별 AI 에이전트 할 일 가이드·활용 현황과 한국 MCP·에이전트 스킬 일간 순위 (웹사이트) | This is a useful guide for understanding the status of AI agent utilization by Korean services, offering high practicality with daily rankings of various agent skills. Good Korean support enhances accessibility. | [Korea Agent Map](https://koreaagentmap.com) |
+| 🔧 reverse-engineer-anything | CX | This is a practical skill that helps analyze and infer application functionalities. With Korean guidance provided, it is useful for Korean users and enables in-depth analysis in the security domain. | [REA](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
+| 🔧 Claude-BugHunter | CC | This is a Claude code skill bundle for bug hunting and red teaming, offering practical assistance to security professionals. It's a practical skill supporting various security-related tasks. | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
 
 ---
 
