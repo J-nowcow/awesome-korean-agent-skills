@@ -28,9 +28,9 @@
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| 🤖 Codex_King | OC | GPT 및 Codex에 대한 포괄적인 가이드를 제공하여 AI 에이전트 활용의 기초부터 고급까지 배울 수 있습니다. 'guides' 카테고리에서 실용성이 높고 한국어 지원이 좋을 것으로 예상됩니다. | [Codex_King](https://github.com/lsszz2100/Codex_King) |
-| 🤖 learn-coding-agent | CC | Claude Code 아키텍처를 연구하고 분석하는 에이전트로, 'research-web' 카테고리에서 최신 기술 동향을 파악하는 데 유용합니다. 다양한 타입의 스킬을 혼합하는 기준에 부합합니다. | [learn-coding-agent](https://github.com/sanbuphy/learn-coding-agent) |
-| 📦 vibe-rules | undefined | 'utilities' 카테고리에 속하며, 명확한 설명은 없지만 이름으로 보아 다양한 상황에서 유용하게 사용할 수 있는 도구일 가능성이 높습니다. 실용성과 다양한 카테고리 선택 기준을 충족합니다. | [vibe-rules](https://github.com/FutureExcited/vibe-rules) |
+| 📦 Korea Agent Map | 한국 서비스별 AI 에이전트 할 일 가이드·활용 현황과 한국 MCP·에이전트 스킬 일간 순위 (웹사이트) | 한국 서비스별 AI 에이전트 활용 현황을 파악할 수 있는 유용한 가이드이며, 다양한 에이전트 스킬 순위를 제공하여 실용성이 높습니다. 한국어 지원이 잘 되어 있어 접근성이 좋습니다. | [Korea Agent Map](https://koreaagentmap.com) |
+| 🔧 reverse-engineer-anything | CX | 앱의 기능을 분석하고 추론하는 데 도움을 주는 실용적인 스킬입니다. 한국어 안내가 제공되어 한국 사용자에게 유용하며, 보안 분야의 깊이 있는 분석을 가능하게 합니다. | [REA](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
+| 🔧 Claude-BugHunter | CC | 버그 헌팅 및 레드팀 작업을 위한 Claude 코드 스킬 번들로, 보안 전문가에게 실질적인 도움을 줄 수 있습니다. 다양한 보안 관련 작업을 지원하는 실용적인 스킬입니다. | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
 
 ---
 
