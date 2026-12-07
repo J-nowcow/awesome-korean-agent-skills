@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **15개 항목** · 자동 갱신: 2026-12-06
+> 📦 **15개 항목** · 자동 갱신: 2026-12-07
 <!-- CAT_STATS:END -->
 > Word, Excel, PPT, PDF, HWP 처리
 
