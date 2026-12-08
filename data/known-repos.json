@@ -7154,7 +7154,17 @@
       "url": "https://github.com/TensorBlock/awesome-mcp-servers",
       "last_scanned": "2026-12-08T05:34:06.928Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/concrete-sangminlee/paperfactory",
+      "last_scanned": "2026-12-08T06:21:49.114Z",
+      "skills": [
+        {
+          "name": "paperfactory",
+          "category": "research-web"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-08T05:34:06.928Z"
+  "last_updated": "2026-12-08T06:21:49.114Z"
 }
