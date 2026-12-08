@@ -7139,7 +7139,22 @@
       "url": "https://github.com/jaw9c/awesome-remote-mcp-servers",
       "last_scanned": "2026-12-05T01:35:52.794Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/RinDig/icm-architect",
+      "last_scanned": "2026-12-08T05:33:32.709Z",
+      "skills": [
+        {
+          "name": "icm-architect",
+          "category": "project-init"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/TensorBlock/awesome-mcp-servers",
+      "last_scanned": "2026-12-08T05:34:06.928Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-05T01:35:52.794Z"
+  "last_updated": "2026-12-08T05:34:06.928Z"
 }

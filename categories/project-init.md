@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **22개 항목** · 자동 갱신: 2026-12-07
+> 📦 **23개 항목** · 자동 갱신: 2026-12-08
 <!-- CAT_STATS:END -->
 > 프레임워크별 프로젝트 생성, 명세·계획 수립
 
@@ -19,6 +19,7 @@
 | prisma | CC/GC | AI 에이전트 친화적인 차세대 ORM | 영+한 | [prisma](https://github.com/prisma/prisma) |
 | orm | CC/GC | AI 에이전트 친화적인 차세대 ORM | 영+한 | [orm](https://github.com/prisma/orm) |
 | agno | CC | 자율 개선 에이전트 플랫폼 구축 | 영+한 | [agno](https://github.com/agno-agi/agno) |
+| icm-architect | CC/GC | 프로세스를 ICM 워크스페이스로 설계/재구성 | 영+한 | [icm-architect](https://github.com/RinDig/icm-architect) |
 ## 🔧 Skills
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
