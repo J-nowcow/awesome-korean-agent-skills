@@ -24,7 +24,7 @@
 
 ## 이 주의 스킬
 
-> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-07
+> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-08
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
@@ -41,7 +41,7 @@
 | [코드 리뷰](categories/code-review.md) | 코드 품질, 보안, 유지보수성 검토 | 22+ |
 | [테스트 & TDD](categories/testing.md) | 테스트 주도 개발, E2E, 커버리지 | 11+ |
 | [보안 감사](categories/security.md) | OWASP, AWS Well-Architected, 시크릿 탐지 | 10+ |
-| [프로젝트 초기화](categories/project-init.md) | 프레임워크별 스캐폴딩, 명세·계획 수립 | 22+ |
+| [프로젝트 초기화](categories/project-init.md) | 프레임워크별 스캐폴딩, 명세·계획 수립 | 23+ |
 | [디버깅 & 빌드 에러](categories/debugging.md) | 루트 원인 분석, 언어별 빌드 리졸버 | 11+ |
 | [문서화](categories/documentation.md) | 기술 문서 생성, 한국어 문서, 코드맵 | 22+ |
 | [Git & 워크플로우](categories/git-workflow.md) | 커밋, PR, 워크트리, 브랜칭 전략 | 27+ |
@@ -156,7 +156,7 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 
 ## 📊 통계 한눈에
 
-<sub>마지막 갱신: 2026-12-07 · 자동 생성 · 데이터는 [categories/](categories/) 표에서 직접 카운트</sub>
+<sub>마지막 갱신: 2026-12-08 · 자동 생성 · 데이터는 [categories/](categories/) 표에서 직접 카운트</sub>
 
 <table>
 <tr align="center">
@@ -165,8 +165,8 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>497+</h2></td>
-<td><h2>1047</h2></td>
+<td><h2>498+</h2></td>
+<td><h2>1049</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -182,7 +182,7 @@ pie showData
     "리서치 & 웹" : 34
     "콘텐츠 & 미디어" : 34
     "Git & 워크플로우" : 27
-    "프로젝트 초기화" : 22
+    "프로젝트 초기화" : 23
     "가이드 & 튜토리얼" : 22
     "문서화" : 22
     "코드 리뷰" : 22
@@ -193,8 +193,8 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 393
-    "GC" : 126
+    "CC" : 394
+    "GC" : 127
     "CX" : 61
     "CP" : 26
     "OC" : 61
@@ -220,7 +220,7 @@ pie showData
 
 ## 🤖 최근 자동화 활동
 
-<sub>지난 7일 (since 2026-11-30T00:00:00Z UTC) · 자동 생성 · 마지막 갱신 2026-12-07</sub>
+<sub>지난 7일 (since 2026-12-01T00:00:00Z UTC) · 자동 생성 · 마지막 갱신 2026-12-08</sub>
 
 <table>
 <tr align="center">
@@ -230,10 +230,10 @@ pie showData
 <td>⭐ <b>weekly-picks</b><br/><sub>이 주의 스킬</sub></td>
 </tr>
 <tr align="center">
-<td><b>8</b> run · <b>+13</b> 스킬</td>
-<td><b>7</b> run · <b>-4</b> dead link</td>
-<td><b>14</b> run</td>
-<td><b>2</b> run</td>
+<td><b>7</b> run · <b>+9</b> 스킬</td>
+<td><b>6</b> run · <b>-0</b> dead link</td>
+<td><b>13</b> run</td>
+<td><b>1</b> run</td>
 </tr>
 </table>
 
@@ -241,13 +241,13 @@ pie showData
 
 | 날짜 | 🔍 신규 | 🔗 정리 | 📊 동기화 | ⭐ 추천 |
 |------|:---:|:---:|:---:|:---:|
-| 2026-12-01 | · | **1** | **1** | · |
 | 2026-12-02 | **3** | · | **3** | · |
 | 2026-12-03 | **2** | **1** | **2** | · |
 | 2026-12-04 | **1** | **1** | **1** | · |
 | 2026-12-05 | **1** | **1** | **2** | · |
 | 2026-12-06 | · | **1** | **2** | · |
-| 2026-12-07 | · | **1** | **1** | **1** |
+| 2026-12-07 | · | **1** | **2** | **1** |
+| 2026-12-08 | · | · | · | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
