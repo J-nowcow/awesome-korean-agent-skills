@@ -46,6 +46,7 @@
 | open-computer-use | GC/OC | 오픈소스 컴퓨터 사용 서비스, AI 에이전트용 | 영+한 | [open-computer-use](https://github.com/iFurySt/open-computer-use) |
 | obsidian-skills | CC/GC | Obsidian CLI 및 오픈 포맷 에이전트 스킬 | 영+한 | [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) |
 | parism | CC/GC | AI 에이전트용 쉘 출력 파서 | 영+한 | [parism](https://github.com/JinHo-von-Choi/parism) |
+| imba-agent | CC/GC/CX/CP/OC | AI 에이전트용 선불 가상 Visa/Mastercard, 150개국 eSIM, 기프트카드 및 KYT 스크리닝 API/MCP 스킬 (암호화폐 출금 없음) | 영 | [agent-mcp](https://github.com/IMBAwallet/agent-mcp) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
