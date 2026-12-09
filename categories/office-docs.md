@@ -30,6 +30,8 @@
 
 | hwpx-skill | CC/OC | HWPX 문서 생성 및 편집 AI 스킬 | 한국어 | [hwpx-skill](https://github.com/jkf87/hwpx-skill) |
 
+| bogoseo | CC/CX/CR | 결재 보고서(개조식) 작성·리뷰·맞춤법 점검 후 HWPX/DOCX로 저장 | 한국어 | [bogoseo](https://github.com/RionHwang0/bogoseo) |
+
 
 | PPHTML-BD | CC/GC | PPT 슬라이드에 웹 페이지를 삽입하는 AI 스킬 | 다국어(KO) | [PPHTML-BD](https://github.com/Krocean/PPHTML-BD) |
 ## 🤖 Agents
