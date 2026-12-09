@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>항목별 평가 기록 · Awesome Korean Agent Skills</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 46rem; margin: auto; padding: 1rem; font: 1rem/1.55 system-ui, sans-serif; }
+    a { text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+    form:not([hidden]), .pages:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem 1rem; }
+    label { display: grid; gap: .2rem; max-width: 100%; }
+    input, select, button { font: inherit; padding: .4rem; min-height: 2.75rem; max-width: 100%; }
+    ol { padding-inline-start: 1.5rem; overflow-wrap: anywhere; }
+    li { border-top: 1px solid GrayText; padding-block: .75rem; }
+    li p { margin: .35rem 0; }
+  </style>
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+<main>
+  <p><a href="../#practice">할 일 고르기</a> · <a href="method.html">평가 방법</a></p>
+  <h1>항목별 평가 기록</h1>
+  <p>이름이나 종류를 검색해 결과와 원문을 확인할 수 있습니다. 실행을 보류한 항목에도 사유와 확인한 출처를 남겼습니다.</p>
+  <form id="catalog-form" hidden>
+    <label for="catalog-search">이름, 종류, 카테고리 <input id="catalog-search" name="search" type="search"></label>
+    <label for="catalog-status">평가 결과
+      <select id="catalog-status" name="status">
+        <option value="">전체</option>
+        <option value="useful">기준 충족</option>
+        <option value="limited">일부 기준 충족</option>
+        <option value="failed">기준 미충족</option>
+        <option value="blocked">실행 보류</option>
+        <option value="queued">실습 대기</option>
+      </select>
+    </label>
+    <button type="submit">검색</button>
+  </form>
+  <p id="catalog-count" role="status">항목별 데이터는 아래 링크에서 열 수 있습니다.</p>
+  <ol id="catalog-rows"></ol>
+  <nav class="pages" aria-label="목록 페이지" hidden>
+    <button id="catalog-prev" type="button">이전 페이지</button>
+    <button id="catalog-next" type="button">다음 페이지</button>
+  </nav>
+  <p><a href="inventory.json">등록 목록 데이터</a> · <a href="sources.json">원문 기록</a> · <a href="results.json">실습 기록 데이터</a> · <a href="retired.json">제외 이력</a></p>
+</main>
+</body>
+</html>

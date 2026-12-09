@@ -5,12 +5,15 @@ const coverage = document.querySelector("#practice-coverage");
 const goalControl = form.elements.goal;
 const toolControl = form.elements.agent;
 const koreanControl = form.elements.korean;
-const tools = { CC: "Claude Code", CX: "Codex", GC: "Gemini CLI", CR: "Cursor", OC: "OpenCode" };
+const tools = {
+  CC: "Claude Code", CX: "Codex", GC: "Gemini CLI", CR: "Cursor",
+  OC: "OpenCode", CP: "GitHub Copilot", WS: "Windsurf",
+};
 const levels = ["영향 적음", "전달과 편의", "재작업 방지", "큰 오류 방지"];
 const statuses = {
   useful: "텍스트 실습 기준 충족",
   failed: "실습 기준 미충족",
-  limited: "일부 기능 실습",
+  limited: "일부 기준 충족",
 };
 const needs = {
   baseline: "이 과제는 기본 모델도 충족",
@@ -71,8 +74,9 @@ function setUp([goals, cases, results, inventory]) {
   const initialGoal = new URLSearchParams(location.search).get("goal");
   if (testedGoals.some(goal => goal.id === initialGoal)) goalControl.value = initialGoal;
   const counts = inventory.counts;
-  const native = results.records.filter(record => record.executionKind?.startsWith("native_")).length;
-  coverage.textContent = `등록 ${inventory.rows.length}개 · 기준 충족 ${counts.useful || 0}개 · 일부 실습 ${counts.limited || 0}개 · 기준 미충족 ${counts.failed || 0}개 · 실행 보류 ${counts.blocked || 0}개 · 대기 ${counts.queued || 0}개. 실제 도구로 재현한 과제 ${native}건.`;
+  const native = inventory.rows.filter(row => row.executionKind?.startsWith("native_")).length;
+  const textOnly = inventory.rows.filter(row => row.executionKind === "text_agent").length;
+  coverage.textContent = `등록 ${inventory.rows.length}개 · 기준 충족 ${counts.useful || 0}개 · 일부 기준 충족 ${counts.limited || 0}개 · 기준 미충족 ${counts.failed || 0}개 · 실행 보류 ${counts.blocked || 0}개 · 대기 ${counts.queued || 0}개. 이 중 실제 도구로 재현 ${native}개, 텍스트로만 실습 ${textOnly}개.`;
   coverage.hidden = false;
   Object.entries(tools).forEach(([code, name]) => { append(toolControl, "option", name).value = code; });
   form.hidden = false;
@@ -171,10 +175,20 @@ function setUp([goals, cases, results, inventory]) {
   goalControl.addEventListener("change", () => {
     const url = new URL(location.href);
     url.searchParams.set("goal", goalControl.value);
+    if (url.hash.startsWith("#case-")) url.hash = "practice";
     history.replaceState(null, "", url);
   });
   form.addEventListener("change", render);
   render();
+  if (location.hash.startsWith("#case-")) {
+    const card = document.getElementById(location.hash.slice(1));
+    if (card) {
+      const group = card.closest(".other-practice");
+      if (group) group.open = true;
+      card.tabIndex = -1;
+      card.focus();
+    }
+  }
 }
 
 Promise.all(["goals", "cases", "results", "inventory"].map(async name => {
