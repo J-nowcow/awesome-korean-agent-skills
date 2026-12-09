@@ -7164,7 +7164,17 @@
           "category": "research-web"
         }
       ]
+    },
+    {
+      "url": "https://github.com/nexu-io/opengame",
+      "last_scanned": "2026-12-09T04:00:49.246Z",
+      "skills": [
+        {
+          "name": "opengame",
+          "category": "game-dev"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-08T06:21:49.114Z"
+  "last_updated": "2026-12-09T04:00:49.246Z"
 }

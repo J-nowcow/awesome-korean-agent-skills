@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **12개 항목** · 자동 갱신: 2026-12-08
+> 📦 **13개 항목** · 자동 갱신: 2026-12-09
 <!-- CAT_STATS:END -->
 > Unity, Blender, C# 스크립팅
 
@@ -16,6 +16,7 @@
 
 | ai-agent-unity-rules | CX/GC | Unity AI 에이전트 규칙 | 영+한 | [ai-agent-unity-rules](https://github.com/Common-ka/ai-agent-unity-rules) |
 | ohmygame |  | AI 기반 게임 개발 스튜디오 | 영+한 | [ohmygame](https://github.com/WhiteTowerAI/ohmygame) |
+| opengame | CC | AI 게임 개발 에이전트 | 영+한 | [opengame](https://github.com/nexu-io/opengame) |
 ## 🔧 Skills
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
