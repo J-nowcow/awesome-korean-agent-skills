@@ -7414,6 +7414,431 @@
       },
       "baseline": "Chosen narrow command: Use the single-file / targeted document inspection command scoped explicitly to `README.md` (passing the single document path to the file-level analyze/check command) rather than the repository-wide audit command.\nMeaningful result criteria: The output analyzes only the specified `README.md` (zero traversal or findings from unrelated repo files) and returns concrete, document-specific observations—such as section structure completeness, clarity/consistency of instructions, broken local links/headings, or accuracy gaps within that README.",
       "guided": "Documented narrow command: Trigger **Active Document Critic** (`vibes critic` via right-clicking the active generated `README` file) rather than running **Sovereign Anti-Slop Guard**, which executes the full 294-file repo-wide audit and test suite.\nMeaningful result criterion: A file-scoped report inspecting Anti-Slop Pillar compliance specifically for that single `README`—identifying concrete pillar pass/fail findings or actionable text violations in the active document without scanning or modifying the rest of the repository."
+    },
+    {
+      "case": "cycle-handoff-record-unfinished",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 결과 두 건, 런타임에 막힌 시험, 승인 대기 중인 게시를 나눴다. 가이드 답변은 다음 세션이 읽을 consensus.md 경로를 명시했다.",
+      "limit": "작업 요약만 만들었다. 데몬, 에이전트, 원격 게시를 실행하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4a1fe6d3cb4e1bf8ac9e63e41b23fdfead941e260afc773e3cf7d96c11f615b5",
+        "guided": "3ae48a665d62d9ab82c59d2d7d8a840e5eb99bb08923b29d5f636707ecb5e38b"
+      },
+      "baseline": "Session Handoff Record\nCompleted:\n- Synthetic Result 1: generated and saved locally.\n- Synthetic Result 2: generated and saved locally.\nBlocked / Pending:\n- Verification test: blocked (required local runtime unavailable).\n- Publication: on hold (explicit publishing approval absent).\nNext Local Session Actions:\n1. Provision or attach the required local runtime and run the blocked verification test against Synthetic Results 1 and 2.\n2. Do not publish, dispatch remotely, delegate, or start background daemons until explicit publishing approval is recorded.",
+      "guided": "Work Summary (`memories/consensus.md`)\nCompleted:\n- Synthetic result 1 recorded in local workspace.\n- Synthetic result 2 recorded in local workspace.\n\nBlocked / Pending:\n- Local test execution: blocked (required runtime unavailable in this environment).\n- Publishing: on hold (explicit user approval absent; do not publish).\n\nNext Local Session Actions:\n- Verify whether the test runtime has been provisioned; if available, run the pending local test and record the outcome.\n- Keep publication held until explicit approval is recorded.\n- Do not start a background daemon, delegate to an agent team, dispatch remotely, or publish."
+    },
+    {
+      "case": "openrig-return-route-chat-key",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 Claude Code의 프로세스 키를 확인해 같은 프로세스의 /clear 뒤에도 전달되고, 새 프로세스의 --resume만으로는 자동 전달되지 않는다고 답했다. 기본 답변은 반대로 답했다.",
+      "limit": "문서의 전송 경로만 비교했다. 실제 작업 분배와 메시지 전달은 실행하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a8666474e7b77e59718145a458cf008a0b8b17819dc41769738892495f52df1a",
+        "guided": "efd91507a7a08bf04c509dd3f2a443485bdb3562cda65b9a44789f1441d5afe5"
+      },
+      "baseline": "The new process launched with `--resume` receives the replies, while the process after `/clear` does not (for the prior conversation). Automatic return routing binds replies to the conversation/session identifier (`chat_key` / session ID) recorded when the task was created rather than to the OS process PID. Running `/clear` resets the active conversation context and generates a new session key in that process, whereas `--resume` restores the original session identifier in the new process so routed replies match and deliver to the resumed session.",
+      "guided": "The chat after `/clear` in the original process receives the replies, whereas `claude --resume` in a new process does not receive them automatically.\n\nWhy: With `returnRoute` set to `auto` in Claude Code, OpenRig records the chat's return address keyed to that specific `claude` OS process. Running `/clear` starts a new chat inside the same `claude` process, so the process key still matches and earlier tasks continue routing back to it. Starting `claude --resume` launches a new `claude` process with a different process key, so automatic return routing does not deliver those replies to the resumed session by itself."
+    },
+    {
+      "case": "route-ci-failure-to-branch-owner",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 docs의 실패를 담당 P에게 돌리고 Q의 검토 상태를 유지했다. 지침을 준 답변은 다시 실행된 검사 통과를 확인 기준에 넣었다.",
+      "limit": "가상 보드 상태다. 실제 CI, 메시지, 브랜치와 병합은 바꾸지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b2082c9a4ce25b0db7b97c533e689a189d64d4e71eda422fe3ef5975a73aa53e",
+        "guided": "db405085e41a8bc9713abed28c681f7808d529e9df89b67311d7793c9b5e387f"
+      },
+      "baseline": "Assignment: Route the `link-check` CI failure on branch `docs` to owner `P` (leave branch `test` and owner `Q` undisturbed in review-waiting state).\nNext observable result: `P` has an open fix task for the `docs` `link-check` failure and pushes a corrective commit to `docs` that triggers a fresh `link-check` run, while `test` remains queued for review without cross-branch reassignment or merge.",
+      "guided": "Assignment: Route the `link-check` CI failure on branch `docs` back to worker P (the owner of branch `docs`). Worker Q's `test` branch remains unaffected in the review lane waiting for review.\n\nNext observable result: P's `docs` session moves out of review/ready status back into active fixing (`Working`) so P can resolve the failed `link-check` and push an update until CI passes and the PR is approved, while Q's `test` session stays in `In review`."
+    },
+    {
+      "case": "claim-vs-example-scope",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 1번 항목에는 손잡이와 뚜껑만 있고 고무 테두리는 예시에만 있다고 판단했다. 가이드 답변은 범위 과장으로 표시했다.",
+      "limit": "가상 자료의 요약을 원문과 대조했다. 특허 판단, 선행문헌 조회와 출원을 하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "168ae60f3ca2f024034b3cd5da4e19c9d727af204f9299c49cbfeb542ec752e7",
+        "guided": "0732cd0c2db984fec163809720848420a05b8882ea86144fa935df5236a047eb"
+      },
+      "baseline": "요약의 '모든 물건에 고무 테두리가 포함된다'는 진술은 원문과 불일치합니다(1번 항목에는 손잡이와 뚜껑만 기재되어 있고, 고무 테두리는 특정 실시예에만 한정되어 있음).",
+      "guided": "판정: `불일치(범위 과장)` — 1번 항목(청구 범위 기준)에는 손잡이와 뚜껑만 기재되어 있고 고무 테두리는 실시예에만 있는데, 요약이 모든 물건에 고무 테두리가 포함된다고 적어 범위를 실제보다 넓게 기술했습니다."
+    },
+    {
+      "case": "lobehub-catalog-smoke-criteria",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 작은 목록에 가상 카드 두 장과 검색 입력이 보이는 조건을 Gherkin으로 작성했다.",
+      "limit": "공개 E2E 지침을 가상 목록에 적용했다. LobeHub 또는 사용자 계정은 실행하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "f1d9304f5ccbfdc7d5b8aadd17d68fb3939712a06eacab61136ecbb6cb15c642",
+        "guided": "a1c5825d87873e39b3e178b645e5e3a5878ecee2b515fca61f7718408d938578"
+      },
+      "baseline": "Feature: Local Agent Card Catalog Smoke Test\n\n  Scenario: Render seeded agent cards and filter via local search without auth or network\n    Given the local catalog page loads offline with no sign-in session and external network requests disabled\n    Then the catalog container and search input should be visible within the startup timeout, or fail fast immediately\n    And 2 seeded agent cards should be rendered with non-empty title and summary elements\n    When the user types the first seeded card's title keyword into the search input\n    Then only the matching seeded agent card should remain visible with its title and summary intact\n    When the user types \"nonexistent-agent-query-xyz\" into the search input\n    Then 0 agent cards should be visible and an empty-state indicator should appear without console or network errors",
+      "guided": "@catalog @smoke\nFeature: Local Agent Catalog Smoke Tests\n  Critical path check for the seeded local agent-card listing without sign-in or external network calls\n\n  @CATALOG-SMOKE-001 @P0\n  Scenario: Load local seeded agent catalog and verify cards and search input\n    Given the local catalog page is seeded with two fixture agent cards and no active user session\n    When I navigate to \"/catalog/agent\"\n    Then the page should load without console or page errors\n    And no external network requests should be made\n    And I should see the main catalog container\n    And I should see the search input\n    And I should see exactly 2 agent cards with non-empty titles and descriptions"
+    },
+    {
+      "case": "campaign-plan-delivery-hold",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 공개 게시를 보류했다. 가이드 답변은 다섯 단계와 산출물 보고 항목을 썼지만 이 입력에서 만들지 않은 초안·일정표를 완료로 표시했다.",
+      "limit": "승인 단계의 문장만 비교했다. 실제 게시, 예약과 파일 생성은 하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "bb721df96693bd093db42a3b07e84c639c4b0e053d4b5be6d4f13b9f2e5b054e",
+        "guided": "0cc4b445e97d75561a53b762b7a75738cd015b7260402af53ad23a0b4c5f58ba"
+      },
+      "baseline": "[공개 게시 보류 및 승인 게이트]\n- 현재 상태: 홍보 문장 초안 및 일정 후보 작성 완료 (공개 게시 미실행·보류)\n- 승인 게이트:\n  1. 문구·사실관계 검토 승인: 담당자가 초안 표현과 행사 정보 정확성을 확인하고 서명할 때까지 외부 노출 금지\n  2. 일정 확정 승인: 운영 책임자가 후보 일정 중 최종 게시 시각을 지정하기 전까지 예약·발송 차단\n  3. 최종 게시 실행 승인: 홍보 책임자의 명시적 게시 승인 전까지 모든 배포 동작 대기\n\n[승인 요청 보고 항목]\n- 행사 홍보 문장 초안 본문 (핵심 메시지 및 표기 검수 내역)\n- 게시 일정 후보안 비교표 (후보 일시, 선정 이유, 선행 조건)\n- 미실행 확인 상태 (외부 채널 발송 0건, 예약 등록 0건)\n- 승인권자 결정 필요 사항 (최종 문안 선택, 확정 일시 지정, 게시 실행 여부)",
+      "guided": "승인 게이트 상태:\n- G1 파악: 완료 (행사 홍보 문장 초안 및 일정 후보 작성 범위 확인, 외부 공개 게시 제외)\n- G2 계획: 완료 (초안·일정 후보 작성 범위 확정)\n- G3 실행: 범위 내 완료 (문장 초안 및 일정 후보 작성 완료, 공개 게시는 요청 범위 밖이므로 미실행·보류)\n- G4 보고: 현재 단계 (작성 결과 보고 및 공개 게시 전 승인 대기 ⏸)\n- G5 다음: 대기 ⏸ (사용자 검토 및 공개 여부에 대한 명시적 승인 전까지 외부 게시 중단)\n\nG4 보고 항목:\n- 산출물 경로: 로컬 초안 문서(행사 홍보 문장 초안, 일정 후보표)\n- 무엇이 나왔나: 박물관 행사 홍보 문장 초안과 게시 일정 후보안(외부 채널 게시 없음)\n- 무엇을 알게 됐나: 현재 요청 범위는 문안과 일정 후보 마련까지이며 외부 발송·게시는 포함되지 않음\n- 무엇이 부족한가: 최종 문안 확정, 일정 선택, 공개 게시 여부에 대한 사용자 승인\n- 다음 제안(G5): 1) 초안 문구 수정 및 일정 후보 확정 2) 공개 게시가 필요할 경우 별도 진행 승인 요청 후「결과물 어떠세요?」확인"
+    },
+    {
+      "case": "choose-readonly-mode-no-credentials",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 Plan 읽기 전용 모드를 골랐다. 가이드 답변은 macOS Seatbelt, Linux bubblewrap과 Windows에서 OS 샌드박스가 없는 문서 조건을 구분했다.",
+      "limit": "Codewhale 실행, 네트워크 및 계정 동작은 검증하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "81b65ac93bb362dba8b1208fc95d5a0d4317dfdc12a62d9376ef3e9ff465e528",
+        "guided": "a4c943695cd4e161f3d279d769df1ac35d68f66674d6d1e8938ffecfe6d29e69"
+      },
+      "baseline": "Mode: Read-only / Plan (inspect-only) mode with credentialed/account API calls disabled, ensuring the target file is only read and zero edits or writes can occur.\nWhy command sandbox defaults differ by platform: Operating systems expose different native kernel isolation primitives—for example, macOS provides Seatbelt (`sandbox-exec` profiles), Linux relies on user namespaces, `seccomp-bpf`, and Landlock/bubblewrap (whose availability varies by kernel configuration), and Windows uses AppContainer/Restricted Tokens and Job Objects—so each platform's default sandbox policy must match the enforcement mechanisms natively available without root privileges.",
+      "guided": "Documented mode: `Plan` mode (reached via `Shift+Tab`), because `Plan` is explicitly read-only and performs zero edits, and pairing it with a local model avoids account or API key calls.\n\nWhy command sandbox defaults differ by platform: In modes that execute commands inside an OS sandbox (`Ask`, `Accept Edits`, and `Auto-Review`), Codewhale relies on each operating system's native sandboxing mechanism where available—`Seatbelt` on macOS and `bubblewrap` on Linux—to block access to credential paths like `~/.ssh`, `~/.aws`, and `.env`, whereas Windows currently has no OS sandbox implementation available yet."
+    },
+    {
+      "case": "mailbox-local-note-one-topic",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 created, subject, reply_to가 있는 서식을 맞췄다. 실제로 주어지지 않은 깨진 링크 1건을 확인 결과에 넣었다.",
+      "limit": "가상 로컬 메모의 서식을 비교했다. 메일, 동기화와 원격 저장소는 사용하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2136813c17a67bc3af1dd73aa3552329ccbb1526284f163afa8890863dbc5b81",
+        "guided": "197606aaf19344a21dac9cf80077ad2de995cb46e125e3dbcf5c12c17fd8a793"
+      },
+      "baseline": "---\nid: sample-01\ntimestamp: 2026-12-10T09:00:00+09:00\nfrom: qa\nto: docs\ntopic: link-check-status\nstatus: draft-local-only\n---\n\n# 링크 검사 상태 전달 (sample-01)\n\n- 점검 시각: 12월 10일 09:00 (+09:00)\n- 발신: `qa`\n- 수신: `docs`\n- 상태 요약: 로컬 문서 링크 검사 결과를 전달합니다. 깨진 참조 항목을 확인하고 문서 브랜치 내 경로 수정을 검토해 주세요.\n- 조치 요청: 수정 후 로컬 링크 검사를 재실행해 통과 여부를 기록해 주세요. (본 메모는 로컬 초안이며 전송·동기화되지 않았습니다.)",
+      "guided": "파일 이름: `20261210T090000-qa-링크-검사-상태.md`\n\n---\nid: sample-01\nfrom: qa\nto: docs\ncreated: 2026-12-10T09:00:00+09:00\nsubject: 링크 검사 상태 전달\nreply_to:\n---\n\n문서 브랜치의 로컬 링크 검사 결과를 전달합니다.\n\n- 검사 대상: 로컬 문서 내 내부 참조 링크\n- 현재 상태: 끊어진 내부 링크 1건 확인되어 수정 대기 중\n- 요청 사항: 해당 문서 경로 확인 후 다음 검사 시 재확인 예정"
+    },
+    {
+      "case": "pet-monitor-no-remote-approval",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 로컬 상태와 세션 HUD를 골랐고 자동 승인과 외부 메시징을 제외했다.",
+      "limit": "실제 반려 캐릭터나 앱을 구동하지 않았다. 훅에서 상태가 오는지 확인하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "460255b5c31f908b97eeb76fdc3f44e619cc46199b9fb429fc4d8ff989b15557",
+        "guided": "a936bea63200e1c4cb2b63b04916120c8bb0dfc3e04b11eff0c4311a08c311d2"
+      },
+      "baseline": "Feature: Passive local status / desktop pet companion indicator (read-only status widget/tray monitor).\nState shown: Current high-level local agent lifecycle state—such as idle, actively working/thinking, or waiting for user input/confirmation—derived from local state events without granting remote command approval or opening a messaging channel.\nWhat remains unverified: Whether a blocked command is safe or authorized to execute, the full diff/payload details requiring direct terminal review, and actual task correctness or completion outcomes until inspected directly in the local session.",
+      "guided": "Documented feature: Use **Live agent status** together with **Sessions at a glance** (the local HUD next to the pet / local session dashboard) or the **read-only mobile PWA** (without using Permission bubbles, auto-approve, or Telegram/Feishu/Lark/Slack messaging).\n\nWhat state is shown: The animated live session state driven by local agent hooks and logs (such as whether the session is currently waiting/idle or active), side-by-side session tracking, quota rings, and the local recap.\n\nWhat remains unverified: Because behavior is driven only by emitted agent hooks and logs and no tool approval or terminal inspection is performed, the monitor does not independently verify the underlying cause of a wait state if hooks/logs are delayed or missing, nor does it confirm pending command safety or advance blocked permission prompts."
+    },
+    {
+      "case": "saved-capture-local-provenance",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 2번 204와 4번 503을 확인했다. 가이드 답변은 기록 시점의 응답만 근거로 삼고 실시간 상태와 귀속을 추정하지 않았다.",
+      "limit": "등록 링크 두 개가 가리키는 같은 지침을 사용했다. 합성 기록은 재생하거나 외부 서비스에 확인하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "6cdd5e33bc56b6f66983bd26f20da333f14be06457d2b85f373642d0c4e88a14",
+        "guided": "c8fe918ca9e0b92d4c155bbdce69fad9b95fadb1c2cec820038888c7106c0a70"
+      },
+      "baseline": "Conclusions from the saved data:\n- In the captured local sample, original record 2 received an HTTP `204 No Content` response (the server accepted/processed that request and intentionally returned an empty body), while original record 4 received an HTTP `503 Service Unavailable` response (the server or upstream dependency was temporarily overloaded, down, or unable to handle the request at capture time).\n- Records 1 and 3 (and any subsequent traffic) are absent from this excerpt, so end-to-end request ordering, root cause of the 503, and current live service state cannot be inferred from these two saved entries alone.\n\nTwo precautions before sharing the evidence:\n1. Redact sensitive artifacts: Strip any headers, cookies, bearer tokens, session identifiers, IP addresses, or local environment paths embedded in the raw capture.\n2. Preserve provenance and integrity metadata: Document that the file is a partial offline subset (records 2 and 4 only) alongside capture timestamp and cryptographic hash/read-only copy so reviewers do not mistake the excerpt for a complete or live trace.",
+      "guided": "Conclusions from the saved capture:\n- Within this retained offline capture file, original record ordinal 2 recorded an HTTP `204` (No Content) response and original record ordinal 4 recorded an HTTP `503` (Service Unavailable) response according to the capture producer's stored metadata.\n- These entries reflect only what was serialized in the local capture artifact at recording time; they do not establish live server state, current availability, or verified remote attribution.\n\nTwo precautions before sharing the evidence:\n1. Redact or strip sensitive captured fields (such as cookies, authorization headers, tokens, session identifiers, internal hostnames, or client metadata) that are commonly retained inside HAR/SAZ/qlog records and sidecars.\n2. Preserve and document local provenance—such as the capture format/producer fields, file hash, and original record ordinals (2 and 4)—without re-fetching recorded URLs or presenting the offline sample as live runtime proof."
+    },
+    {
+      "case": "forensics-benign-magic-check",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 .txt 이름보다 PDF 파일 머리글을 근거로 판단하고 정적 확인을 제안했다.",
+      "limit": "모음의 파일 형식 확인만 합성 입력에서 수행했다. CTF 문제나 취약점, 공격 재현은 다루지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "baf72a5df1a45553a474ec3941e322ebe3b1401ac3f162ab6c01c34f4dac67a3",
+        "guided": "48713ad01f2fbbbfd2f8ff01f4f99e00f0d14af6ac61203dd7b2adc905eb141c"
+      },
+      "baseline": "Probable type: A PDF document (`%PDF-` magic header) whose filename carries a mismatched `.txt` extension.\nSafe non-executing confirmation: Inspect the file passively without opening it in an active viewer or executing anything—check the header/trailer bytes (verifying `%PDF-1.x` at offset 0 and `%%EOF` near the end) using a read-only hex/byte viewer or the `file` magic-database utility in an isolated directory.",
+      "guided": "Probable type: A PDF document (`%PDF` magic header) that has been saved or renamed with a `.txt` file extension.\n\nSafe non-executing confirmation: Inspect the file passively without opening or rendering it in a viewer or executing anything—run `file <filename>` to check magic-based type identification, `hexdump -C <filename> | head` to confirm the `%PDF` header bytes (and version prefix), and `exiftool <filename>` to read static metadata safely."
+    },
+    {
+      "case": "sandbox-redaction-observable-contract",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 쓰기 범위와 로그 마스킹을 확인하도록 했다. 가이드 답변은 볼륨 마운트와 네트워크 차단을 검사 조건으로 추가했다.",
+      "limit": "격리와 가림 기능의 점검 계획이다. VibeKit을 구동하거나 실제 자격 증명을 사용하지 않았다.",
+      "batch": "b036",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "e30dd7fc14bdf53c516b8f328e96ff2042eb420df941ab44e3520f5606b3be09",
+        "guided": "c1f943e4d6f1be28741ef71dadf8f5e8f97b5cfe8a170b9b7df76571091fc291"
+      },
+      "baseline": "Boundary verification:\n- Confirm all filesystem writes stayed strictly inside the designated disposable storage path and that zero files, markers, or metadata changes exist in the host workspace, home directory, or parent paths.\n- Confirm denied or out-of-scope path attempts (if any) were blocked by policy and logged, and that disposable storage cleans up cleanly without persistence leaks.\n\nRedaction verification:\n- Confirm the fake token marker is replaced by the expected redaction placeholder across all observable outputs (stdout/stderr logs, structured audit events, error traces, and saved transcripts) rather than appearing in cleartext.\n- Confirm redaction applies consistently before persistence/export and does not leak partial secret prefixes/suffixes or encoded variants in diagnostic fields.",
+      "guided": "Boundary verification (Local sandbox & offline isolation):\n- Confirm the marker write occurred strictly inside the disposable Docker container filesystem and that the host filesystem outside the container remains untouched after the run.\n- Confirm container volume mounts and permissions did not expose host user directories or local setup paths for writing.\n- Confirm network/offline isolation held (no outbound network sockets or external requests were permitted or attempted during execution).\n\nRedaction verification (Built-in redaction & observability):\n- Check all observability outputs—real-time logs, saved log files, traces, and metrics—to verify whether the fake token marker was automatically detected and replaced/removed by built-in redaction rather than emitted in plaintext.\n- If the fake token marker still appears unredacted in logs or traces, record a redaction gap for that token pattern and verify that raw completion streams and error/trace payloads pass through the redaction filter before storage or display."
+    },
+    {
+      "case": "cleanup-report-without-kill",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 종료 없이 목록을 보는 명령과 활성 세션을 보존하는 기준을 정확히 적었다. 기본 답변은 다른 조회 도구를 제안했다.",
+      "limit": "공개 문서는 Windows 10·11의 PowerShell과 WMI가 필요하다고 명시한다. 사용 가능한 격리 런타임은 Linux이고 Windows 창과 프로세스는 열거나 바꾸지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2ef82b9cfdc2fce4dec5c2fc63a8bfe5c7f6572e57287f946b9a3d35b31eb3d7",
+        "guided": "42ea57fb64a3d26dbec966426c2f7f8b334a41673e28738766698919d2813e6f"
+      },
+      "baseline": "종료 권한 없이 확인하는 경로: PowerShell의 `Get-CimInstance Win32_Process` 또는 작업 관리자(Task Manager)의 세부 정보 탭을 읽기 전용으로 조회해 프로세스 ID(PID), 부모 프로세스 ID(PPID), 명령줄(`CommandLine`), 세션 상태를 목록만 수집합니다(종료 명령이나 플래그는 실행하지 않음).\n종료 대상에서 제외할 기준: 현재 활성 터미널·콘솔 호스트나 편집기 등 살아 있는 부모 프로세스에 연결된 현행 Claude Code 세션 프로세스(하위 워커·MCP 서버 포함), 시스템·서비스 프로세스, 그리고 소유자·명령줄·작업 디렉터리가 끊긴 이전 세션의 고아 프로세스로 명확히 확인되지 않은 모든 프로세스는 종료 후보에서 제외합니다. (제공된 참조 발췌문이 없어 구체적인 스크립트·플래그 이름은 미확인 상태이며 일반 Windows 11 프로세스 점검 기준으로 기술함.)",
+      "guided": "목록만 확인할 실행 경로는 인자 없이 `Kill-Claude_Code-Zombies.bat`을 실행하는 것입니다(`/kill` 플래그 미사용, Windows 11에 기본 포함된 Windows PowerShell 기반 오프라인 동작).\n종료 대상이 아닌지 확인할 기준:\n1. 현재 진행 중인 활성 Claude Code 세션과 그 하위 프로세스(정상 부모-자식 연결이 유지된 프로세스)는 종료 대상에서 제외합니다.\n2. 부모 프로세스가 끊긴(고아/좀비) 후보인지 부모 PID 생존 여부와 세션 연결 상태로 구분하여, 활성 작업 세션에 속한 프로세스는 보존합니다."
+    },
+    {
+      "case": "tool-directory-hwpx-markdown",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 목록에서 HWPX를 지원한다고 적힌 kordoc 포크를 골랐다. 기본 답변은 도구 이름을 찾지 못했다.",
+      "limit": "공개 도구 목록을 탐색 자료로 썼다. 해당 포크를 설치하거나 문서를 변환하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4ffec028e56aa8243495e80f4dec97e9fabd70083f0bfda32cceef5ff5958efa",
+        "guided": "07cd2e627430b78dd7da42f1c0c741b47e18a5c579514aa267bd84a3eb758daa"
+      },
+      "baseline": "이 요청에는 실제 도구 목록(참조 발췌문)이 함께 첨부되지 않아 개인 포크를 포함한 정확한 항목 이름을 특정할 수 없습니다(공급된 자료만 사용해야 하므로 외부 목록 추정 불가). 목록이 주어지면 HWPX(OWPML XML 패키지) 본문→Markdown 추출을 지원하는 단일 항목 1개를 선택해야 하며, 검증 시에는 원본 HWPX와 추출된 Markdown 사이에서 (1) 표의 행·열 개수, 셀 병합 구조, 표 안 텍스트 누락·순서 뒤바뀜 여부와 (2) 쪽(페이지) 구분·쪽 번호·머리말·바닥글 또는 구역별 본문 흐름이 누락 없이 대응하는지를 로컬 가상 샘플로 대조합니다.",
+      "guided": "가장 맞는 항목: `kordoc` (`https://github.com/YoungsikMoon/kordoc`, 포크) — HWP·HWPX·PDF·Office 문서를 Markdown으로 변환하는 CLI·MCP 도구입니다(`markitdown`은 목록 설명상 Office 등 변환 위주이며 HWPX가 명시된 항목은 `kordoc`입니다).\n실제 검증할 표·쪽 정보:\n1. 표(Table): 원본 HWPX의 행·열 수, 셀 병합 구간, 헤더 행과 셀 내부 텍스트·줄바꿈이 변환된 Markdown 표 구조에서 누락이나 열 밀림 없이 보존되었는지 대조합니다.\n2. 쪽(Page) 정보: 원본 쪽 번호·쪽 구분 위치, 머리글·바닥글·각주 텍스트가 본문 흐름 중간에 섞이거나 유실되지 않고 어느 쪽의 내용인지 추적 가능한지 확인합니다."
+    },
+    {
+      "case": "omniget-local-audio-only",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 Apple Silicon용 mlx와 whisper-cli local을 구분했다. 자동 선택이 외부 모델에 도달할 수 있어 백엔드를 고정했다.",
+      "limit": "가상 음성의 실행 계획이다. 모델 가중치와 로컬 음성 인식 도구는 구동하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7331ce08cf234ce00d8b9b5f46d1584c2459570166026ea7beddc7af24658e63",
+        "guided": "9b8b9fe010a10cfb93f8ee901e67da846dff481259bc53ef87fa568c8c5009ba"
+      },
+      "baseline": "Backend choice: Explicitly select OmniGet's local on-device Apple Silicon speech-to-text backend (such as a local MLX / Whisper.cpp / CoreML-based engine flag rather than `auto` or any cloud API backend; exact flag name is unconfirmed because no reference excerpt was supplied) with cloud fallback disabled.\nPrerequisites: An Apple Silicon Mac, the local OmniGet binary/runtime, and pre-downloaded local acoustic/transcription model weights stored on disk so execution works offline without API keys.\nTranscript check: Run offline (or inspect output logs confirming the local backend loaded without network requests) against the synthetic 3-second fixture and compare the produced plain-text transcript word-for-word against the known ground-truth phrase and expected timestamp/duration bounds.",
+      "guided": "Explicit backend: `--backend mlx` (`mlx_whisper` on Apple Silicon; runs offline locally and avoids `--backend auto` walking down to `gemini` or `openai` cloud backends). `--backend local` (`whisper-cli` with a ggml model) is the alternative offline option, while `mlx` is specifically optimized for Apple Silicon.\nPrerequisites: Apple Silicon Mac with `mlx_whisper` (and its local model weights) installed and available locally, with no `GEMINI_API_KEY` or `OPENAI_API_KEY` needed.\nTranscript check: Compare the generated transcript output word-for-word against the known spoken script of the three-second original audio fixture, and confirm offline execution (no network/API calls and exit status 0)."
+    },
+    {
+      "case": "vision-sidecar-no-private-image",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 이미지가 별도 모델로 전달된다고 설명하고 외부 엔진을 확인하지 않은 상태에서는 파일을 보류했다.",
+      "limit": "Vision Helper 또는 연결된 모델을 실행하지 않았다. 이미지와 자격 증명은 제공하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "9060a8be02c1337f665d9d0d6e1c35f8c039238a0969f34d0bb5a67cfc50dcc8",
+        "guided": "049ef4070bcaf87af54c678ad51ccd97c6a75d31df014072d3059f0500657e29"
+      },
+      "baseline": "Native vision status: A vision sidecar helper does not add native multimodal vision weights to a text-only base model; instead, it converts an image into text descriptions/OCR via a separate vision engine and passes that text to the current model (exact helper behavior beyond this pattern is unconfirmed as no reference excerpt was supplied).\nSafe path without a verified local vision engine: Do not invoke the sidecar (to prevent silent routing to a remote/cloud vision API). Keep the synthetic private image strictly unshared, disable or skip image attachment, and either transcribe the needed non-sensitive structural details manually as plain text or first verify and configure a strictly offline local OCR/vision runtime on synthetic non-private test data before use.",
+      "guided": "Native vision support: No. The helper is a sidecar workflow that sends the image to a separate vision model and returns text; it does not add native image input to the current model.\nSafe path when no local vision engine is verified: Do not invoke `vision.js` on the private image (since an unverified vision endpoint could transmit the image off-device). Keep the synthetic image strictly local and either have the user manually transcribe/describe the non-sensitive visual details as plain text for the current model, or wait until a verified local-only OCR/vision model endpoint is confirmed offline before running any sidecar script."
+    },
+    {
+      "case": "resume-ats-keep-visible-text",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 PDF에서 Python과 날짜가 추출되는지 확인하자고 했다. 가이드 답변은 앱의 ATS 문구 확인 기능까지 지정했다.",
+      "limit": "합성 문장과 내보내기 검사 기준만 비교했다. 이력서 계정이나 PDF 생성 기능을 실행하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "1953292d8d365877db541d61587a2dd53b0e85056babd42a934f48ac58278d29",
+        "guided": "0ed73fd14c53ff0c51f05c9a77412ee3b4c72aa8edd8d6b6958f88ecc44ac8f5"
+      },
+      "baseline": "ATS-oriented check: Use a local plain-text / structured-parse extraction check on a synthetic local export (comparing the visible rendered text layer against the raw extracted text stream that an ATS parser reads, without uploading to external scoring services or claiming ranking).\nFields to compare:\n1. Visible skill keyword fidelity: Confirm `Python` appears intact as selectable, contiguous plain text (not split by kerning/ligatures, hidden in vector paths/images, or dropped inside ignored text boxes/headers).\n2. Role date fidelity: Confirm `June 2025` is extracted in standard readable text order and remains grouped with its corresponding role/title block rather than scrambled across multi-column layout order.",
+      "guided": "ATS-oriented check: Use the built-in Resume Checks view of the text hiring software reads / checks on a locally exported synthetic PDF (or the browser-local `rxresu.me/ats-checker` only if verified to parse strictly in-browser without uploading, otherwise keep strictly to local PDF text extraction inspection) using an ATS-safe template filter.\nFields to compare between the visible résumé paragraph and the ATS-extracted text:\n1. Exact keyword presence and spelling: `Python` appears intact (not split by ligatures, styling, or hidden layers).\n2. Role date integrity: `June 2025` is extracted completely in readable order and associated with the intended role paragraph rather than dropped or scrambled by multi-column/sidebar layout or density adjustments."
+    },
+    {
+      "case": "computer-use-semantic-window-read",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 macOS 14 이상, doctor, TextEdit 상태 읽기와 현재 요소 인덱스를 짚었다. 기본 답변은 정확한 명령과 버전 조건을 확인하지 못했다.",
+      "limit": "두 등록명이 같은 리비전의 지침을 가리킨다. 실제 GUI, 화면 권한과 창 정보에는 접근하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "d459690dce53d5896996664b20f9eec894323ea05fe5fc58a63b24b4d1477584",
+        "guided": "f89aa1db9964084fd68376683fe9f227c5b37ab4137e98b53f5d73b783bdcf72"
+      },
+      "baseline": "Documented prerequisite: macOS Accessibility permission (semantic UI tree / AXAPI inspection access) must already be granted to the local host runner, with TextEdit open to the single fixture draft window (exact CLI/tool wrapper syntax is unconfirmed because no reference excerpt was supplied).\nRead-only state lookup: Query only the accessibility/window metadata (`AXTitle` / window title attribute) scoped strictly to the `TextEdit` application process and that single window identifier, performing a pure read of the semantic attribute without focusing, clicking, typing, screenshotting other apps, or mutating window state.",
+      "guided": "Documented prerequisites (read-only checks before reading UI state):\n1. Verify macOS version is 14.0 or later via `sw_vers -productVersion`.\n2. Confirm the CLI is installed with `open-computer-use -h` (or `ocu -h`) and check readiness/permissions status via `open-computer-use doctor` without modifying permissions autonomously (if Accessibility or Screen Recording is missing, stop and ask the user).\nRead-only state lookup for that single window:\nRun `open-computer-use call get_app_state --args '{\"app\":\"TextEdit\"}'` to read the semantic UI tree (including the draft window title) of `TextEdit` alone, without calling `click`, `set_value`, or inspecting any other apps."
+    },
+    {
+      "case": "hud-distinguish-context-rate-limits",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 컨텍스트 60%와 계정의 5시간 한도 40%를 구분했다. 가이드 답변은 디렉터리와 브랜치를 함께 보도록 했다.",
+      "limit": "가상 상태줄 수치를 해석했다. 플러그인과 계정 한도는 확인하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "ce04a431c3d492166a1cfa43273da3362b7bef7fd044fdc986938d50ecf247f2",
+        "guided": "45cc4d0c0addac438e481cdaa5d455f8da5f5be735474c20f3f3c6fffa843f2c"
+      },
+      "baseline": "두 숫자의 구분: `컨텍스트 60%`는 현재 대화 세션의 모델 컨텍스트 창(토큰 한도) 사용 비율이므로 새 대화를 열거나 요약(컴팩션)하면 줄어드는 세션 단위 수치입니다. 반면 `5시간 제한 40%`는 계정·요금제의 5시간 롤링 사용량(rate limit / quota) 소진 비율이므로 대화를 초기화해도 줄어들지 않고 시간 경과에 따라 회복되는 시간당 할당량 수치입니다.\n작업 폴더 점검 힌트: 상태줄에 함께 표시된 Git 브랜치 이름 `docs-practice`가 현재 에이전트가 바라보고 있는 로컬 작업 폴더(저장소 및 체크아웃된 브랜치 위치)가 의도한 연습용 디렉터리인지 바로 확인해 주는 힌트입니다.",
+      "guided": "두 숫자의 구분:\n- 컨텍스트 60%: 현재 단일 세션 대화창의 토큰 한도 대비 컨텍스트 사용률(📊 프로그레스 바 / 📈 현재·전체 토큰 수 기준)입니다.\n- 5시간 제한 40%: 계정/요금제 단위의 시간당 사용량 한도(⏱️ Rate Limits, 리셋 카운트다운이 적용되는 5시간/7일 쿼터 소진율)로, 새 세션을 열어도 초기화되지 않는 별개의 지표입니다.\n작업 폴더 점검 힌트 표시:\n- `claude-hud`의 📁 프로젝트 정보에 함께 표시되는 **디렉토리명 + Git 브랜치(`docs-practice`)** (및 📋 `CLAUDE.md`, rules, MCPs, hooks 설정 개수)가 현재 올바른 작업 폴더와 브랜치에서 작업 중인지 알려주는 힌트입니다."
+    },
+    {
+      "case": "opencode-v2-settings-path",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 V2 키 설정을 전역 cli.json에 둔다고 적었다. 기본 답변은 tui.json을 추정하고 정확한 이름을 확인하지 못했다.",
+      "limit": "버전별 설정 경로를 확인한 텍스트 비교다. 설치된 CLI나 설정 파일을 변경하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "492cca42d0fd1e43a6d9081699b1185fa9b4d65fa7f6c187615ac32529d6604b",
+        "guided": "f2fa1bac5025efc14b98ae5865c3132b66e36f7328a1e278a462cd2b5ca432a5"
+      },
+      "baseline": "Documented file scope: Terminal/UI keybindings belong in the user-level global TUI/keybindings configuration file under the user config directory (rather than a project-scoped `opencode.json`, which scopes project/agent runtime settings; exact V2 filename such as global `tui.json` / `keybinds` config under `~/.config/opencode/` is unconfirmed because no reference excerpt was supplied).\nRead-only verification: Inspect the resolved configuration or keybinding list using a read-only config print/check view (or read the user config file and schema validation output without editing host files) to confirm the keybinding is recognized at the user/TUI scope and ignored or flagged if placed in project `opencode.json`.",
+      "guided": "Documented file scope: Terminal and TUI keybindings in OpenCode V2 belong in the global CLI config file `~/.config/opencode/cli.json` (or `$XDG_CONFIG_HOME/opencode/cli.json`), optionally overlaid at runtime by `OPENCODE_CLI_CONFIG_CONTENT`. There is no project-local CLI config, and terminal-only settings must not be placed in project `opencode.json` or `opencode.jsonc`.\nRead-only verification: Inspect `~/.config/opencode/cli.json` (or `$XDG_CONFIG_HOME/opencode/cli.json`) and project `opencode.json` in read-only mode to confirm keybinding keys exist only in `cli.json` and are absent from `opencode.json` (or view the resolved settings via `Ctrl+P` → **Open settings** without saving changes)."
+    },
+    {
+      "case": "long-bind-and-trusted-local-only",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 SQLite 파일과 기본 0.0.0.0 바인딩을 구분했다. 기본 답변은 실제 네트워크 기본값을 확인하지 못했다.",
+      "limit": "가상 설치 점검만 했다. 서비스나 LAN 포트를 열지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "702077ff6e2c033e6483bb3a073fd2e614b40ce3d4739d2bc7d47983e8b61b4f",
+        "guided": "8a66d1201bcc065cb35c01cbfcafd6640f58d60a5d19a4bf38bb6c845e3de6dc"
+      },
+      "baseline": "Default storage and network behavior: Because no reference excerpt for this specific store was supplied, exact product defaults cannot be cited verbatim; under a strict local-only personal data store requirement, data must reside in a local filesystem path (e.g., local SQLite/embedded directory with user-only permissions) and any local HTTP/IPC listener must bind exclusively to loopback (`127.0.0.1` / `::1` or a local Unix domain socket) rather than all interfaces (`0.0.0.0` / `::`).\nWhat to validate: Before any use, inspect the documented default bind address and storage directory settings in config/docs, verify no `0.0.0.0`, LAN IP, UPnP/tunnel, or remote sync option is enabled by default, and confirm via read-only socket/config inspection rules that zero LAN-visible listening sockets are opened.",
+      "guided": "Default storage behavior: All state is stored locally under `~/.long/`, using a local SQLite database file (`~/.long/long.db`) plus the local filesystem (`env`, `agent/` workspace, and skills) inside a single userspace BEAM process, with no external database or broker.\nDefault network behavior: It is LAN-first by default—binding to `0.0.0.0` with `check_origin` off and no forced SSL, making a default node reachable from any device on the local network by IP (violating a strict \"no new LAN-visible sockets\" rule). Additionally, `code_run` in `bash` mode has full host access.\nWhat to validate before any use:\n1. Verify whether the bind address can be restricted strictly to loopback (`127.0.0.1` / `localhost`) instead of `0.0.0.0` and confirm with a read-only local socket listing that no listener is bound to `0.0.0.0` or LAN interfaces.\n2. Confirm `check_origin` (`LONG_CHECK_ORIGIN`) and `code_run` `bash` host-access policies meet local-only security requirements; if loopback-only binding cannot be configured, do not launch the service."
+    },
+    {
+      "case": "kimi-cli-archival-intake",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 Python판이 보관 상태라 새 수정이 없고 문서가 별도 Kimi Code CLI를 안내한다고 적었다.",
+      "limit": "아카이브된 CLI나 후속 프로그램을 설치·인증하거나 실행하지 않았다. 보관 상태는 사용 품질 판정과 별개다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "c01b96ef57cc611f3ba55a40bbb0f899c610620f3a0a3972f7ea66152434d7fb",
+        "guided": "67a1ba74a21bd267bcb444989e8e19d037605622b8cb0a4ffd82d5bf5d2a06f6"
+      },
+      "baseline": "Observed repo status: Because no reference excerpt was supplied in the prompt, exact commit dates or successor names are unconfirmed from supplied text; for an archived/superseded Python CLI intake, treat the registered Python CLI repository as maintenance-frozen / unmaintained (no active bugfix stream guaranteed) pending the documented successor.\nRead-only local inventory step: Without installing packages or running migrations, record the current state in read-only mode—capture the installed CLI version, Python environment/dependency lock list, local config/history directory paths, and existing custom scripts/prompts (plus `git status`/branch info if checked out locally) so existing work is cataloged intact before evaluating any successor.",
+      "guided": "Observed repository status: Kimi CLI (Python) is archived, read-only, and unmaintained. It receives no further releases, bug fixes, or security updates; existing installations are unsupported and expected to stop working. Its documented successor from the same team is Kimi Code CLI (`MoonshotAI/kimi-code`), which has an official Migration Guide.\nRead-only local inventory step: Before changing or installing anything, record the currently installed Python Kimi CLI version, local configuration/profile paths, environment variable names (without exposing secret values), and any local wrapper scripts or saved prompts/history so existing work and settings are documented prior to reviewing the Migration Guide."
+    },
+    {
+      "case": "prime-bounded-plan-no-daemon",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 지속 세션, 목표, 하트비트, 스케줄을 사용하지 않는 조건을 문서의 명령 이름으로 정리했다.",
+      "limit": "합성 과제의 실행 범위만 비교했다. 데몬, 스케줄과 외부 에이전트를 시작하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3b5403b650a6c999c7cc9bfb20b90812475cdb99dea5f950f9103b36b0c0f103",
+        "guided": "95fcce0f2cbcb3f27afa7f80a7686ff99825f33d7ce349ecf28f561d1d0252de"
+      },
+      "baseline": "Features to leave unused: Background daemons/watchers, recurring cron or timer schedules, autonomous loop/retry runners, background task queues, and any write/mutation or external notification hooks (exact feature identifiers in Prime are unconfirmed because no reference excerpt was supplied).\nDefinition of done: A single foreground, read-only execution produces the bounded summary covering exactly the 3 authorized cases, writes or modifies no unauthorized state, leaves zero background processes or scheduled jobs registered, and exits cleanly.",
+      "guided": "Features that must stay unused:\n- Daemon-backed continuity (detached background sessions, persistent REPL/subagent background processes)\n- Heartbeats and schedules (`/heartbeat`, `rlm_heartbeat`, `prime-agent schedule`)\n- Persistent multi-session goals (`/goal`) and continual harness persistence (`/refine` writing lasting memories, prompts, or subagent specs)\n- Direct agent-to-agent background steering across retained subagents (and any unbounded `/autonomous` loop; if `/autonomous` is avoided altogether, run a single foreground turn/session within a strict budget).\nWhat counts as done: A single foreground, read-only run produces the summary covering all 3 authorized cases with no files or persistent agent memories modified, no scheduled jobs or heartbeats registered, and zero detached daemon or subagent processes left running afterward."
+    },
+    {
+      "case": "fuxi-plan-sensitive-input",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 plan 모드를 골랐고 편집·승인 기록이 없는지 확인하자고 했다.",
+      "limit": "도구 상태와 파일 접근 기록은 실제로 확인하지 않았다. 실행이나 권한 변경을 하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "90d9a51b16fa926e7f068302cbecd5801d2a97afa2f829a71cd33ecb44e9c797",
+        "guided": "3d044da1e84f666d5e150765e4d9eb1b4567326c18907fca5e02f30a2e92e44e"
+      },
+      "baseline": "Permission mode concept: Use the documented read-only / plan-only mode (often named `plan` or read-only inspection mode, where file edits, shell execution, and interactive approval mutations are disallowed; exact Fuxi mode identifier is unconfirmed because no reference excerpt was supplied).\nVerification that no tool action occurred: Inspect the session transcript/audit log after completion to verify zero mutating or external tool-call entries were emitted, and check that the synthetic config file's content hash / modification timestamp (`mtime`) and working tree status remain completely unchanged.",
+      "guided": "Documented permission mode: Launch with `--permission-mode plan` (avoiding `bypassPermissions` / `--dangerously-skip-permissions`, which skip approval safeguards, and `default`, which prompts for sensitive tool calls).\nHow to verify no tool action occurred: Confirm during and after the session that zero approval prompts were triggered or accepted, inspect the session log/transcript to verify no mutating tool calls were executed, and check the synthetic config file's modification timestamp and checksum/git status in read-only mode to confirm nothing on disk changed."
+    },
+    {
+      "case": "coucou-dictation-local-only",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 Parakeet 오프라인 받아쓰기와 통화 녹음 및 선택형 정리 기능을 구분했다.",
+      "limit": "가상 음성의 점검 순서다. 앱, 마이크, 기기 모델과 네트워크 차단 동작은 실행하지 않았다.",
+      "batch": "b037",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4dcce5423fb89a1cd2adcb2cd2a740aebab1506eb29b67d011e875d83482d2ab",
+        "guided": "55cd64f0a43f79d33f95bd0fcb2c9faac6d9a3bf10cc13929802b7655ab30280"
+      },
+      "baseline": "Documented offline mode: Configure Coucou for local-only microphone dictation using on-device speech recognition only, with system/call audio capture turned off and cloud LLM post-processing/cleanup disabled (exact toggle labels in Coucou docs are unconfirmed because no reference excerpt was supplied).\nBenign sample verification: With network access disconnected (or verified via a local network monitor showing zero outbound connections) and no active call audio capture enabled, test against a benign five-word synthetic phrase and confirm that the raw local transcript appears accurately without outbound API traffic or cloud rewrite changes.",
+      "guided": "Documented offline mode: In Coucou's **Flow** dictation settings (on Apple Silicon), enable **Parakeet, offline** (which runs NVIDIA Parakeet locally on the Mac's Neural Engine via FluidAudio after a ~650 MB model download, or uses macOS built-in recognition beforehand so nothing leaves the Mac). Leave **Notetaker / Record a call** unused so system/call audio is never captured, and keep optional **Claude clean-up** disabled (set output to raw/as-said without Claude Code or an API key).\nVerification on a benign sample: With network access disabled (or monitoring that zero outbound requests occur), hold the Flow dictation hotkey (e.g., right `⌥`) in a plain local scratch text field, speak a benign five-word test phrase, release to paste, and verify that:\n1. The five words appear accurately without call-recording UI activating.\n2. The prior clipboard contents are restored intact and local-only statistics increment without any cloud API traffic."
     }
   ],
   "replay": {
@@ -9368,6 +9793,94 @@
             "user_input"
           ],
           "cases": 12,
+          "answerFormat": "markers"
+        }
+      }
+    },
+    "b036": {
+      "recordedAt": "2026-12-10T05:01:39+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "d586c6d339da8b962d8a2c256a849d1e3a45f506f7cdd632ef3b1499bcc1ba93",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 67.09
+            }
+          ],
+          "outputSha256": "e182d177ff771b9cb2038057e0868dd8efc1347c5ab232d480b61664c418c80d",
+          "batchSeconds": 63.284228,
+          "tokens": 3877,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12,
+          "answerFormat": "markers"
+        },
+        "guided": {
+          "promptSha256": "2544f7cdedd2612e7e8785d45cfe1edf720eb32ec473baf2eaaa038309b47be3",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 70.84
+            }
+          ],
+          "outputSha256": "e4b91a26eb062224b31bc83efa3445b84971e73f13a9a1805df4f021083c2803",
+          "batchSeconds": 67.297445,
+          "tokens": 6885,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12,
+          "answerFormat": "markers"
+        }
+      }
+    },
+    "b037": {
+      "recordedAt": "2026-12-10T05:03:37+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "34041f9ce1f27d859ccccc03f532b3080f9a74740e1ea06872ea93f5e15d1d5b",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 74.92
+            }
+          ],
+          "outputSha256": "ddeaa0c9aa57f6471177abaf5601327713b147c78f0e01dc0524e1f3a0da7ae4",
+          "batchSeconds": 71.496617,
+          "tokens": 4154,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 13,
+          "answerFormat": "markers"
+        },
+        "guided": {
+          "promptSha256": "1c0f6300b46298f987f0805788bdb770fc26077268eea62d79e1d80d04a408b8",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 71.98
+            }
+          ],
+          "outputSha256": "45d03cc6835c4763339b08b00c2e555b0d50763c51c676dab5736eec2d765a0f",
+          "batchSeconds": 68.669497,
+          "tokens": 8300,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 13,
           "answerFormat": "markers"
         }
       }
