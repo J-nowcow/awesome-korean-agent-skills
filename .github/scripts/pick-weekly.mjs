@@ -212,12 +212,12 @@ function evaluatedCandidates(skills) {
     const observation = outcomes.get(row.evidence);
     if (row.status !== 'useful' || observation?.status !== 'useful') continue;
     for (const url of row.registeredUrls) {
-      passed.set(key(row.category, row.name, url), observation.finding);
+      passed.set(key(row.category, row.name, url), observation);
     }
   }
   return skills.flatMap(skill => {
-    const finding = passed.get(key(skill.category, skill.name, skill.repoUrl));
-    return finding ? [{ ...skill, finding }] : [];
+    const observation = passed.get(key(skill.category, skill.name, skill.repoUrl));
+    return observation ? [{ ...skill, finding: observation.finding, koreanSource: observation.koreanSource }] : [];
   });
 }
 
@@ -230,7 +230,7 @@ async function callAnthropic(candidates) {
   const candidateList = candidates
     .map((s, i) => JSON.stringify({
       index: i, name: s.name, category: s.category, type: s.type, tools: s.tools,
-      repo: s.repoId, observed: s.finding,
+      repo: s.repoId, declaredLanguage: s.language, koreanInstructionsObserved: s.koreanSource, observed: s.finding,
     }))
     .join('\n');
 
