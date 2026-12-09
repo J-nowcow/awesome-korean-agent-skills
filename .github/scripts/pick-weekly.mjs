@@ -101,17 +101,6 @@ function parseTableRow(line) {
 }
 
 /**
- * Determines the column layout from the header row.
- * Standard: 이름 | 도구 | 설명 | 언어 | 레포
- * Frameworks: 레포 | Stars | 도구 | 규모 | 언어
- */
-function detectLayout(headerCells) {
-  const h = headerCells.map(c => c.toLowerCase());
-  if (h[0].includes('레포') || h[0].includes('repo')) return 'frameworks';
-  return 'standard';
-}
-
-/**
  * Extract a repo shortname and full URL from a markdown link cell like:
  *   [repo-name](https://github.com/org/repo/blob/main/...)
  * Returns { repoName, repoUrl, repoId } where repoId is "org/repo".
@@ -134,55 +123,39 @@ function extractSkillsFromFile(filePath) {
 
   const skills = [];
   let currentType = '';
-  let headerCells = null;
-  let layout = 'standard';
-  let inTable = false;
+  let header = [];
 
   for (const line of lines) {
-    // Section header → update type emoji
-    const sectionMatch = line.match(/^## ([\S]+)\s+(.*)/);
+    const sectionMatch = line.match(/^## (\S+)\s/);
     if (sectionMatch) {
-      // e.g. "## 🤖 Agents" or "## 🔧 Skills"
-      currentType = sectionMatch[1]; // emoji part
-      headerCells = null;
-      inTable = false;
+      currentType = sectionMatch[1];
+      header = [];
       continue;
     }
 
-    // If we haven't found a section header yet, check for top-level table
-    // (frameworks.md has a single top-level table with no section header)
     const cells = parseTableRow(line);
-    if (!cells) {
-      if (line.trim() === '') inTable = false;
+    if (!cells) continue;
+    if (cells[0] === '이름' || cells[0] === '레포') {
+      header = cells;
       continue;
     }
+    if (!header.length || cells.length !== header.length) continue;
 
-    if (!headerCells) {
-      // This is a header row
-      headerCells = cells;
-      layout = detectLayout(cells);
-      inTable = true;
-      continue;
-    }
+    const value = column => cells[header.indexOf(column)] || '';
+    const { repoName, repoUrl, repoId } = parseRepoCell(value('레포'));
+    if (!repoUrl) continue;
 
-    if (!inTable) continue;
-
-    // Data row
-    if (layout === 'standard') {
-      // 이름 | 도구 | 설명 | 언어 | 레포
-      const [name, tools, description, language, repoCell] = cells;
-      if (!name || !repoCell) continue;
-      const { repoName, repoUrl, repoId } = parseRepoCell(repoCell);
-      skills.push({ name, tools, description, language, repoName, repoUrl, repoId, type: currentType || '🔧', category });
-    } else {
-      // frameworks layout: 레포 | Stars | 도구 | 규모 | 언어
-      const [repoCell, stars, tools, scale, language] = cells;
-      if (!repoCell) continue;
-      const { repoName, repoUrl, repoId } = parseRepoCell(repoCell);
-      const name = repoName;
-      const description = scale ? `${scale} — ${language}` : language || '';
-      skills.push({ name, tools, description, language: language || '', repoName, repoUrl, repoId, type: '📦', category });
-    }
+    skills.push({
+      name: value('이름') || repoName,
+      tools: value('도구'),
+      description: value('설명') || value('규모'),
+      language: value('언어'),
+      repoName,
+      repoUrl,
+      repoId,
+      type: value('이름') ? currentType || '🔧' : '📦',
+      category,
+    });
   }
 
   return skills;
@@ -292,7 +265,7 @@ function updateReadme(picks, dateStr) {
   // Build new table rows
   const rows = picks.map(({ skill, reason }) => {
     const { type, name, tools, repoName, repoUrl } = skill;
-    return `| ${type} ${name} | ${tools} | ${reason} | [${repoName}](${repoUrl}) |`;
+    return `| ${type} ${name} | ${tools || '—'} | ${reason} | [${repoName}](${repoUrl}) |`;
   });
 
   // Replace data rows: find the table header + separator, then replace the next 3 lines
@@ -329,7 +302,7 @@ function updateReadmeEn(picks, dateStr) {
   // Build new table rows with English reasons
   const rows = picks.map(({ skill, reasonEn }) => {
     const { type, name, tools, repoName, repoUrl } = skill;
-    return `| ${type} ${name} | ${tools} | ${reasonEn} | [${repoName}](${repoUrl}) |`;
+    return `| ${type} ${name} | ${tools || '—'} | ${reasonEn} | [${repoName}](${repoUrl}) |`;
   });
 
   // Replace data rows

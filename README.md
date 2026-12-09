@@ -1,34 +1,24 @@
-<p align="center">
-  <img src="docs/mascot.svg" width="200" alt="Awesome Korean Agent Skills Mascot"/>
-</p>
-
 # Awesome Korean Agent Skills
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![CC0](https://img.shields.io/badge/license-CC0-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](contributing.md)
-[![🤖 Agent-Maintained](https://img.shields.io/badge/maintained_by-AI_Agent-blueviolet)](docs/how-it-works.md)
+<img align="right" src="docs/mascot.webp" width="168" height="168" alt="색인 카드를 든 로봇"/>
 
-> 한국어 AI 코딩 에이전트 스킬 · 에이전트 · 룰 · 훅을 **기능별**로 모은 큐레이션
+한국어를 지원하는 AI 코딩 에이전트 스킬, 에이전트, 룰, 훅을 기능별로 모았습니다.
 
-> 🤖 **이 레포는 100% AI 에이전트가 자동으로 운영합니다.**
-> 스킬 발견 · 분류 · 추가 · 링크 검증 · 주간 추천까지 모두 자동화되어 있습니다.
-> 사람은 감독만 합니다. [어떻게 돌아가는지 보기 →](docs/how-it-works.md)
+[개발 스킬](#개발-스킬) · [일상과 업무](#일상--업무-스킬) · [종합 레포](#종합-레포)
 
-[English](README.en.md)
+[English](README.en.md) · [웹에서 둘러보기](https://j-nowcow.github.io/awesome-korean-agent-skills/) · [기여하기](contributing.md)
 
-여러 레포에 흩어진 한국어 스킬을 **같은 기능끼리** 모아서 한눈에 비교할 수 있습니다.
-"코드 리뷰 자동화하고 싶다" → 해당 카테고리로 가서 도구와 출처를 보고 골라 쓰세요.
+GitHub Actions가 스킬 탐색, 링크 검사, 주간 추천을 자동으로 처리합니다. [운영 방식](docs/how-it-works.md) · [CC0 라이선스](LICENSE) · [Awesome](https://awesome.re)
 
 ---
 
 ## 이 주의 스킬
 
-> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-09
+> 매주 한국어 지원, 유지보수 현황, 실용성을 기준으로 자동 선정합니다. 최근 업데이트: 2026-12-07
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| 📦 Korea Agent Map | 한국 서비스별 AI 에이전트 할 일 가이드·활용 현황과 한국 MCP·에이전트 스킬 일간 순위 (웹사이트) | 한국 서비스별 AI 에이전트 활용 현황을 파악할 수 있는 유용한 가이드이며, 다양한 에이전트 스킬 순위를 제공하여 실용성이 높습니다. 한국어 지원이 잘 되어 있어 접근성이 좋습니다. | [Korea Agent Map](https://koreaagentmap.com) |
+| 📦 Korea Agent Map | — | 한국 서비스별 AI 에이전트 활용 현황을 파악할 수 있는 유용한 가이드이며, 다양한 에이전트 스킬 순위를 제공하여 실용성이 높습니다. 한국어 지원이 잘 되어 있어 접근성이 좋습니다. | [Korea Agent Map](https://koreaagentmap.com) |
 | 🔧 reverse-engineer-anything | CX | 앱의 기능을 분석하고 추론하는 데 도움을 주는 실용적인 스킬입니다. 한국어 안내가 제공되어 한국 사용자에게 유용하며, 보안 분야의 깊이 있는 분석을 가능하게 합니다. | [REA](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
 | 🔧 Claude-BugHunter | CC | 버그 헌팅 및 레드팀 작업을 위한 Claude 코드 스킬 번들로, 보안 전문가에게 실질적인 도움을 줄 수 있습니다. 다양한 보안 관련 작업을 지원하는 실용적인 스킬입니다. | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
 
@@ -41,7 +31,7 @@
 | [코드 리뷰](categories/code-review.md) | 코드 품질, 보안, 유지보수성 검토 | 22+ |
 | [테스트 & TDD](categories/testing.md) | 테스트 주도 개발, E2E, 커버리지 | 11+ |
 | [보안 감사](categories/security.md) | OWASP, AWS Well-Architected, 시크릿 탐지 | 10+ |
-| [프로젝트 초기화](categories/project-init.md) | 프레임워크별 스캐폴딩, 명세·계획 수립 | 23+ |
+| [프로젝트 초기화](categories/project-init.md) | 프레임워크별 스캐폴딩, 명세·계획 수립 | 24+ |
 | [디버깅 & 빌드 에러](categories/debugging.md) | 루트 원인 분석, 언어별 빌드 리졸버 | 11+ |
 | [문서화](categories/documentation.md) | 기술 문서 생성, 한국어 문서, 코드맵 | 22+ |
 | [Git & 워크플로우](categories/git-workflow.md) | 커밋, PR, 워크트리, 브랜칭 전략 | 27+ |
@@ -62,7 +52,7 @@
 | [커뮤니케이션](categories/communication.md) | 이메일·슬랙 트리아지, 알림 설정 | 3+ |
 | [콘텐츠 & 미디어](categories/content-media.md) | 카드뉴스, 이미지 생성, 유튜브 자막 | 34+ |
 | [글쓰기 & 한국어](categories/korean-writing.md) | AI 문체 변환, 맞춤법 교정, 기술 문서 | 13+ |
-| [오피스 & 문서](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 15+ |
+| [오피스 & 문서](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 16+ |
 | [리서치 & 웹](categories/research-web.md) | 웹 검색, 스크래핑, 마크다운 변환 | 35+ |
 
 ## 종합 레포
@@ -165,7 +155,7 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>500+</h2></td>
+<td><h2>503+</h2></td>
 <td><h2>1051</h2></td>
 <td><h2>25</h2></td>
 </tr>
@@ -178,11 +168,11 @@ pie showData
     title 카테고리별 스킬 수
     "종합 스킬 컬렉션" : 64
     "멀티에이전트" : 50
+    "유틸리티 도구" : 35
     "리서치 & 웹" : 35
-    "유틸리티 도구" : 34
     "콘텐츠 & 미디어" : 34
     "Git & 워크플로우" : 27
-    "프로젝트 초기화" : 23
+    "프로젝트 초기화" : 24
     "가이드 & 튜토리얼" : 22
     "문서화" : 22
     "코드 리뷰" : 22
@@ -193,13 +183,13 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 396
-    "GC" : 127
-    "CX" : 61
+    "CC" : 409
+    "GC" : 129
+    "CX" : 64
     "CP" : 26
-    "OC" : 61
-    "CR" : 8
-    "WS" : 10
+    "OC" : 63
+    "CR" : 10
+    "WS" : 11
 ```
 
 ### 언어 분포
@@ -207,9 +197,9 @@ pie showData
 ```mermaid
 pie showData
     title 한국어 호환성
-    "한국어" : 5
-    "영+한" : 6
-    "다국어(KO)" : 3
+    "한국어" : 99
+    "영+한" : 349
+    "다국어(KO)" : 48
 ```
 
 <!-- STATS:END -->
@@ -271,10 +261,10 @@ pie showData
 
 | 워크플로우 | 주기 | 역할 |
 |---|---|---|
-| skill-scout | 주 1회 | 신규 스킬 발견 · 분류 · 추가 |
+| skill-scout | 매일 및 매주 | 신규 스킬 발견 · 분류 · 추가 |
 | link-checker | 매일 | 죽은 링크 감지 · 제거 |
 | weekly-picks | 주 1회 | "이 주의 스킬" 로테이션 |
-| sync-counts | 매일 | 항목 수 · 날짜 동기화 |
+| sync-counts | 매일 | 항목 수와 통계 갱신 |
 
 자세한 동작 원리는 [여기](docs/how-it-works.md)에서 확인하세요.
 

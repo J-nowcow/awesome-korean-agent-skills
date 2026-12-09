@@ -7,6 +7,9 @@ on:
       - "README.md"
       - "README.en.md"
       - "data/**"
+      - "docs/index.html"
+      - ".github/scripts/catalog-rows.awk"
+      - ".github/workflows/ci.yml"
 
 jobs:
   validate:
@@ -21,38 +24,23 @@ jobs:
 
       # ── 1. Table format check ────────────────────────────────────────────────
       - name: Table format check
+        run: awk -f .github/scripts/catalog-rows.awk categories/*.md > /dev/null
+
+      - name: Catalog navigation check
         run: |
-          set -euo pipefail
-          errors=0
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
 
-          for file in categories/*.md; do
-            while IFS= read -r line; do
-              # Skip non-table lines
-              [[ "$line" != \|* ]] && continue
-
-              # Skip header rows (contain column-name keywords)
-              if echo "$line" | grep -qE '이름|레포|Stars|도구|설명|언어|규모|유형|출처'; then
-                continue
-              fi
-
-              # Skip separator rows (only dashes, colons, pipes, spaces)
-              if echo "$line" | grep -qE '^\|[-: |]+\|$'; then
-                continue
-              fi
-
-              # Count pipe-delimited columns (number of | - 1)
-              col_count=$(echo "$line" | tr -cd '|' | wc -c)
-              # col_count = number of pipes; columns = pipes - 1
-              actual_cols=$(( col_count - 1 ))
-
-              if (( actual_cols < 2 )); then
-                echo "::error file=$file::Table row has only $actual_cols column(s) (need 2+): $line"
-                errors=1
-              fi
-            done < "$file"
-          done
-
-          exit $errors
+          expected = {p.name for p in Path("categories").glob("*.md")}
+          for path in ("README.md", "README.en.md", "docs/index.html"):
+              linked = set(re.findall(r"categories/([a-z0-9-]+\.md)", Path(path).read_text()))
+              if linked != expected:
+                  raise SystemExit(
+                      f"{path}: missing {sorted(expected - linked)}, "
+                      f"unknown {sorted(linked - expected)}"
+                  )
+          PY
 
       # ── 2. Duplicate URL check ───────────────────────────────────────────────
       - name: Duplicate URL check

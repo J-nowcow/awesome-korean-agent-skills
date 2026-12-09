@@ -50,51 +50,39 @@ label_of() {
   esac
 }
 
-# ── 헬퍼: 한 파일의 데이터 행 카운트 ───────────────────────────────────────
-count_rows() {
-  local file="$1"
-  [[ -f "$file" ]] || { echo 0; return; }
-  grep "^|" "$file" 2>/dev/null \
-    | grep -v "^|[-: |]*|$" \
-    | grep -vE "^\| *(이름|레포|Name|Repo|스킬|카테고리|Category|Icon|Source|Label|아이콘|출처|도구|Tool|Skill)[[:space:]]*\|" \
-    | wc -l \
-    | tr -d ' '
-}
-
 # ── 1. 모든 카테고리 행 한 파일에 합치기 + 카테고리별 카운트 산출 ──────────
 TMP_ROWS="$(mktemp)"
 CATS_FILE="$(mktemp)"
+trap 'rm -f "$STATS_TMP" "$TMP_ROWS" "$CATS_FILE"' EXIT
 total_skills=0
 n_categories=0
 
 for file in "$CATEGORIES_DIR"/*.md; do
   [[ -f "$file" ]] || continue
   name="$(basename "$file" .md)"
-  n="$(count_rows "$file")"
+  rows="$(awk -f "$ROOT/.github/scripts/catalog-rows.awk" "$file")"
+  n="$(printf '%s' "$rows" | awk 'END {print NR}')"
+  [[ -z "$rows" ]] || printf '%s\n' "$rows" >> "$TMP_ROWS"
   echo "${n} ${name}" >> "$CATS_FILE"
   total_skills=$((total_skills + n))
   n_categories=$((n_categories + 1))
 
-  grep "^|" "$file" 2>/dev/null \
-    | grep -v "^|[-: |]*|$" \
-    | grep -vE "^\| *(이름|레포|Name|Repo|스킬|카테고리|Category|Icon|Source|Label|아이콘|출처|도구|Tool|Skill)[[:space:]]*\|" \
-    >> "$TMP_ROWS" || true
 done
 
-# ── 2. 도구 분포 (도구 컬럼 = 3번째 컬럼: |name|tools|...) ──────────────────
+# ── 2. Tool distribution ────────────────────────────────────────────────────
 count_tool() {
   local tool="$1"
   awk -F'|' -v t="$tool" '{
-    gsub(/ /, "", $3)
-    split($3, arr, /\//)
-    for (i in arr) if (arr[i] == t) { c++ ; next }
+    gsub(/ /, "", $1)
+    split($1, arr, /\//)
+    for (i in arr) if (arr[i] == t) { c++; next }
   } END { print c+0 }' "$TMP_ROWS"
 }
 
-# ── 3. 언어 분포 ───────────────────────────────────────────────────────────
-KO_PURE="$(awk -F'|' '$6 ~ /^[[:space:]]*한국어[[:space:]]*$/ {print}' "$TMP_ROWS" 2>/dev/null | wc -l | tr -d ' ')"
-KO_PLUS_EN="$(awk -F'|' '$6 ~ /영\+한/ {print}' "$TMP_ROWS" 2>/dev/null | wc -l | tr -d ' ')"
-KO_MULTI="$(awk -F'|' '$6 ~ /다국어\(KO\)/ {print}' "$TMP_ROWS" 2>/dev/null | wc -l | tr -d ' ')"
+# ── 3. Language distribution ────────────────────────────────────────────────
+KO_PURE="$(awk -F'|' '$2 == "한국어" {n++} END {print n+0}' "$TMP_ROWS")"
+KO_PLUS_EN="$(awk -F'|' '$2 == "영+한" {n++} END {print n+0}' "$TMP_ROWS")"
+KO_MULTI="$(awk -F'|' '$2 == "다국어(KO)" {n++} END {print n+0}' "$TMP_ROWS")"
 
 # ── 4. 등록 레포 수 ────────────────────────────────────────────────────────
 known_count=0
@@ -193,7 +181,6 @@ else
   echo "[generate-stats] STATS 마커 파일 끝 추가"
 fi
 
-rm -f "$STATS_TMP" "$TMP_ROWS" "$CATS_FILE"
 
 # ── 7. 카테고리별 mini-stats 박스 자동 갱신 ───────────────────────────────
 # 각 categories/*.md 상단에 <!-- CAT_STATS:START/END --> 마커 영역을 만들거나 교체.
@@ -236,7 +223,7 @@ inject_cat_stats() {
 # 각 카테고리 파일에 mini-stats 적용
 for file in "$CATEGORIES_DIR"/*.md; do
   [[ -f "$file" ]] || continue
-  total="$(count_rows "$file")"
+  total="$(awk -v name="$(basename "$file" .md)" '$2 == name {print $1}' "$CATS_FILE")"
   [[ "$total" -gt 0 ]] || continue
   inject_cat_stats "$file" "$total"
 done
