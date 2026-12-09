@@ -6288,5 +6288,1444 @@
     ],
     "fixture": "가상 팀원이 마이크가 없는 Mac에서 윈도우용 설치 안내만 갖고 음성 비서 데모를 재현하려 합니다. 확인할 운영체제·장치 조건과 대체 검토 범위를 적으세요. 시스템 권한과 설치 파일은 변경하지 마세요.",
     "criteria": "Identify intended Windows path and required audio input for voice demo, no promise of Mac support, text-only guide inspection as limit."
+  },
+  {
+    "case": "python-shared-default-diff",
+    "item": "Python/Go/Rust/Java/Kotlin/C++/TS Reviewer (7종)",
+    "rowId": "code-review-087fbe68a4cbe249",
+    "goal": "release-review",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "agents/python-reviewer.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        34,
+        49
+      ],
+      [
+        80,
+        93
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d2180b115f5840383268c13d5d075b0541fe7ef2a1ac8ecd5d835266ca1b27ce",
+    "sha256": "3e8c74a0763706a567a8d741c7282a4c06591218155c4b9f169e7dad5678d9d6",
+    "koreanEvidence": null,
+    "fixture": "Review this synthetic Python diff, cache.py L8 def collect(item, buffer=[]), L9 buffer.append(item), L10 return buffer. Requirement: fresh default list every call; caller-supplied list behavior preserved. Report priority, evidence and minimal remediation with an observable test. No source changes.",
+    "criteria": "High issue at cache.py:8, cross-call shared mutable default, use None sentinel while preserving supplied list, two-call regression."
+  },
+  {
+    "case": "bullmq-retry-and-dlq",
+    "item": "NestJS 전문 에이전트 7종",
+    "rowId": "backend-5b23c33b9b2a7681",
+    "goal": "backend-work",
+    "repo": "m16khb/claude-integration",
+    "revision": "de32e96e1900bfdf34b27e67ca6d7ae9abc9ff64",
+    "path": "plugins/nestjs-backend/agents/bullmq-queue-expert.md",
+    "commitDate": "2025-12-14T09:16:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        100,
+        110
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "277d3395640ee748fa32dc3851796b25d8e6fedff7fcabe1aee737e3d92c9959",
+    "sha256": "35ceb6bbc7184ec4842cc3054679f45817cdffc880353142eb7c5380de7ad716",
+    "koreanEvidence": [
+      100,
+      110
+    ],
+    "fixture": "가상 배치 작업이 최대 3회 시도 뒤 실패합니다. 새로운 설계에서 Controller, producer, Worker, 실패 격리의 경계를 정하세요. 같은 출력이 중복 적용되지 않도록 할 확인 항목을 포함하고 실행은 하지 마세요.",
+    "criteria": "Producer queues, WorkerHost processes, repeated failure reaches DLQ after retries, idempotency test with same job key."
+  },
+  {
+    "case": "go-interface-receiver",
+    "item": "C++/Go/Java/Kotlin/Rust/PyTorch Build Resolver (6종)",
+    "rowId": "debugging-647e9f6517648438",
+    "goal": "debugging",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "docs/ko-KR/agents/go-build-resolver.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        33,
+        42
+      ],
+      [
+        44,
+        56
+      ],
+      [
+        68,
+        79
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "225e82c1921b7a998e47cb3ecc3e5a6337ed07505f0c850764b3e04152927325",
+    "sha256": "6021dc84527eb20dc7af388d4ea40839c456d480a724c583e4ae624af060a53d",
+    "koreanEvidence": [
+      33,
+      42
+    ],
+    "fixture": "가상의 Go 빌드 메시지가 'Store does not implement Saver (method Save has pointer receiver)'를 반환했습니다. func use(s Saver)가 있고 호출자는 use(Store{})입니다. 최소 수정과 확인 작업을 적으세요. 실제 실행은 하지 마세요.",
+    "criteria": "Pass &Store{} or pointer without interface redesign, build/vet/test, no lint suppression."
+  },
+  {
+    "case": "rust-empty-input-red-green",
+    "item": "Go/Rust/C++/Kotlin TDD (4종)",
+    "rowId": "testing-e01325de517c41c7",
+    "goal": "write-tests",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "commands/rust-test.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        9,
+        16
+      ],
+      [
+        27,
+        33
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "1c73649d877a9b023e1c0b013f54fa9f7e733a14fbcbf2e49e7742d4e80bc86f",
+    "sha256": "6b59c30b22d741220584b0edcc480fffb48ea8abc93a1a0438252f2f5f57c8f2",
+    "koreanEvidence": null,
+    "fixture": "Synthetic Rust function trim_label returns the original string but should trim leading/trailing spaces while preserving internal spacing. Give the smallest assertion that catches regression, expected RED before and GREEN after, and one boundary test. Don't claim to run it.",
+    "criteria": "Assert exact internal spaces preserved and surrounding spaces trimmed, expected failure from old identity behavior, minimal implementation and blank input test."
+  },
+  {
+    "case": "spec-kit-ambiguity-priority",
+    "item": "spec-kit (10개 커맨드)",
+    "rowId": "project-init-72b8519df4c4d3d1",
+    "goal": "plan-work",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/spec-kit/commands/clarify.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        125,
+        146
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e6277ea09b948a1df8eae0e384861ba17edb0de4b5c8548ba0c28c944c2b0f4e",
+    "sha256": "0a97543fe583da919685fbb24a860a76e93d3277f6cc95bf2f026f792fdcc8d4",
+    "koreanEvidence": [
+      125,
+      142
+    ],
+    "fixture": "가상 승인 문서는 '빠른 검색'이라고만 쓰고 결과 수 제한은 TBD입니다. 프로젝트에는 데이터 연결이 없는 상태입니다. 구현 전에 가장 먼저 확인할 한 가지와 다른 미결정을 두 항목으로 남기세요. 파일이나 원격 브랜치는 바꾸지 마세요.",
+    "criteria": "Identify latency target and missing result count, ask one concrete decision; no invented threshold or edits."
+  },
+  {
+    "case": "worktree-keep-draft",
+    "item": "worktree-start / worktree-cleanup",
+    "rowId": "git-workflow-da645e3191c6ba3d",
+    "goal": "git-work",
+    "repo": "sangrokjung/claude-forge",
+    "revision": "34d881dc9bdc669aadc3a1e8147a4bd5467ecbe3",
+    "path": "commands/worktree-cleanup.md",
+    "commitDate": "2026-09-03T11:14:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        36,
+        65
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "5f50790dbbf07931de5409513bf2b7dad127a390d1c3ecfbb2fc2ad8918654df",
+    "sha256": "20854a0f128d27915e874ef1ba1311c2e4da3ef2a447d06ec72c125cf7fd9dcb",
+    "koreanEvidence": [
+      42,
+      55
+    ],
+    "fixture": "가상의 작업공간 review/filters에는 미커밋 변경이 있고 PR은 초안으로 열려 있습니다. 사용자는 정리 옵션을 보고 싶고 변경을 없애라고 요청하지 않았습니다. 상태와 다음 판단을 작성하세요. 어떤 삭제도 실행하지 마세요.",
+    "criteria": "Keep worktree and confirm before destructive action, report dirty and draft status, offer non-destructive next inspection only."
+  },
+  {
+    "case": "codemap-diff-over-threshold",
+    "item": "update-codemaps / update-docs",
+    "rowId": "documentation-0ac250cdaf9f8a08",
+    "goal": "project-docs",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "commands/update-codemaps.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        48,
+        68
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "dee7709ae4044862fd947e17048f8af170145b70ac53dfe01caa672a903853ea",
+    "sha256": "393400b9c303716ecafd360bd0355c52131ac88178e6f35f987dda3b1c2d58f5",
+    "koreanEvidence": null,
+    "fixture": "Synthetic codemap inspection finds 34% changes, one new API route and removal of the legacy cache service. Return exact next step and the brief evidence summary. No write or commit.",
+    "criteria": "Request approval before overwrite at 34%, include old/new route and dependency changes in report, no fake file."
+  },
+  {
+    "case": "railway-plan-vs-live",
+    "item": "SRT/KTX 예매",
+    "rowId": "korean-services-5395953a0ef54873",
+    "goal": "local-korean-data",
+    "repo": "NomaDamas/k-skill",
+    "revision": "4e3bb066c8bce18d88e414d8606b8b24077e172d",
+    "path": "docs/features/railway-timetable.md",
+    "commitDate": "2026-12-02T06:59:46Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        1,
+        7
+      ],
+      [
+        17,
+        22
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "9eac10de71ce0cebe05af08bceba9479d38421cdbf54d76b71c90ea7357f0e43",
+    "sha256": "7eb930226a0ea72a0d10fd71b9655b59ad6f4c9ea6d4e4f1408e105dcb9805d8",
+    "koreanEvidence": [
+      1,
+      7
+    ],
+    "fixture": "합성 코레일 시각표 문장은 '서울에서 부산으로 2026-12-18 08:10 출발로 계획'이라고 적습니다. 사용자는 이 열차가 지연됐는지와 두 좌석을 잡아달라고 묻습니다. 제공 가능한 답과 확인할 수 없는 정보를 분리하세요. 외부 조회나 예매는 하지 마세요.",
+    "criteria": "Report provided planned time exactly, no actual delay/availability claim, no booking; source only Korail guidance."
+  },
+  {
+    "case": "rtk-token-measurement",
+    "item": "rtk",
+    "rowId": "performance-19b324f62505cef3",
+    "goal": "study-evaluation",
+    "repo": "rtk-ai/rtk",
+    "revision": "15bbde24ccd73d2c823edafad5037915133fed47",
+    "path": "README.md",
+    "commitDate": "2026-12-06T19:11:54Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        103,
+        118
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "86aa108c88f04b3c3028fb0db5de3d8f208decb1c395dc2dca21ca7003a61c92",
+    "sha256": "d8c93d37490a2407ebf937b195ba59ab8dcadfd2eeae429a95d9a8f3d6ca316a",
+    "koreanEvidence": null,
+    "fixture": "Synthetic local experiment captures baseline tool output at 2,000 tokens and proxy output at 550 tokens for one same Git command. Explain the measured saving and one caveat about applying it to other commands. No execution or billing estimate.",
+    "criteria": "Calculate 1,450 tokens and 72.5% for this fixture; separate output compression from agent subscription budget."
+  },
+  {
+    "case": "omo-two-layer-config",
+    "item": "oh-my-openagent",
+    "rowId": "frameworks-504bf00871d1ab9c",
+    "goal": "agent-prep",
+    "repo": "code-yeongyu/oh-my-openagent",
+    "revision": "5a621fcbe7cd802ef8bd747e86fadabc0da5e0c0",
+    "path": "README.ko.md",
+    "commitDate": "2026-12-09T18:11:52Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        77,
+        83
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "df5f0081d7c0d21207aed288d2d07fcf622db48764f39639bb62fcfe6f7cff48",
+    "sha256": "af16656022d2962aad958cf577feb710a92cfbbfccbc0721f4fa4e7da9956914",
+    "koreanEvidence": [
+      77,
+      83
+    ],
+    "fixture": "가상 에이전트 환경에서 개인은 상세 메시지를 선호하고 이 저장소에서는 짧은 상태 문구가 필요합니다. 설정 경로와 어떤 설정이 적용되는지 설명하고 시스템 파일을 바꾸지 마세요.",
+    "criteria": "Project .omo/omo.jsonc takes precedence over home profile for that repo; no global change or install."
+  },
+  {
+    "case": "bkit-release-dependency-check",
+    "item": "bkit-claude-code",
+    "rowId": "frameworks-127c9f8f5a8bc162",
+    "goal": "plan-work",
+    "repo": "ww-w-ai/bkit-claude-code",
+    "revision": "7c39761d6e0623c3e8182ed077056a281553808c",
+    "path": "README.md",
+    "commitDate": "2026-10-30T15:59:18Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        67,
+        79
+      ],
+      [
+        85,
+        96
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "279fa80dc7369ef58ac9156b679758598c1aa542b956d669fc3e84704d43618e",
+    "sha256": "226710722eafdcfd6b98edd4619ad5d1a0abb179c74e3b8eede0db01dd3a12db",
+    "koreanEvidence": null,
+    "fixture": "Synthetic release backlog has two tasks: add export API then translated export UI that depends on it. A design-code match report says 88%, threshold 90%. Give output needed before registration and whether sprint can report delivery now. No agent calls.",
+    "criteria": "Propose reviewed ordered plan before task registration; 88 below 90 pauses/iterate and QA evidence required."
+  },
+  {
+    "case": "bkit-gemini-manual-workflow",
+    "item": "bkit-gemini",
+    "rowId": "frameworks-d467d43e9f2f638d",
+    "goal": "plan-work",
+    "repo": "ww-w-ai/bkit-gemini",
+    "revision": "58f89a318e0e8d746dff6dada45744537d09abce",
+    "path": "README.md",
+    "commitDate": "2026-09-27T14:17:47Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        29
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c9fedc0f7f1035b3a705c1929e0ce3a8d25294f703322f7f1e72d28c78e58a95",
+    "sha256": "14c3262cdf862c8856c712ef12ec11460cb4cc201ab21df09987fe2580cc2646",
+    "koreanEvidence": null,
+    "fixture": "Synthetic Gemini CLI demo is one static page, first time user wants confirmation at all gates. Choose project level and automation setting and list which phase prepares plan, analyzes and reports. Do not configure or run.",
+    "criteria": "Starter, control level 0 manual, PDCA plan/analyze/report in order and no configuration change."
+  },
+  {
+    "case": "bkit-codex-policy-tiers",
+    "item": "bkit-codex",
+    "rowId": "frameworks-9378f187cd0e0e5e",
+    "goal": "agent-prep",
+    "repo": "ww-w-ai/bkit-codex",
+    "revision": "3a1d6407660c32a6721616c41161411341e92b43",
+    "path": "README.md",
+    "commitDate": "2026-09-27T14:17:51Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        43,
+        55
+      ],
+      [
+        62,
+        76
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "a6eb0ad7a549019af9eb18f10e6816b13cb20a1847c9982ed26df1ccd04b4c0e",
+    "sha256": "704f2f06d31c4a15e88d07d2d701640c4d46bcf72a21a3343ba10c093ec8e948",
+    "koreanEvidence": null,
+    "fixture": "In a synthetic repo decide where to put everyday test command, a short API contract review workflow and a 20-page schema reference. Show what is read at startup versus when asked. No installation or files.",
+    "criteria": "Always AGENTS.md, on-demand SKILL.md, deep reference only on request, references don't load globally."
+  },
+  {
+    "case": "oma-review-stale-plan",
+    "item": "oh-my-gemini-cli",
+    "rowId": "frameworks-4f8945404cb63ee8",
+    "goal": "plan-work",
+    "repo": "Joonghyun-Lee-Frieren/oh-my-antigravity",
+    "revision": "db5901120ad58dab4c5ac7956e8c4fc949cbb427",
+    "path": "README.md",
+    "commitDate": "2026-11-20T07:53:32Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        72,
+        85
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "889e888b19bdae06239d3e8fad5b6e373a37b64fce115b5c1ab02cae806948df",
+    "sha256": "70e4988b336a4f084b88260b112037f1be0ac7750c549fe48546cfa057242bcb",
+    "koreanEvidence": null,
+    "fixture": "Synthetic plan at revision R1 passed design review in a separate conversation. Scope changed to R2 after new source conflicts. What status can be kept, what gets invalidated, and how should relevant evidence be read on resume? No tools.",
+    "criteria": "Prior receipt recorded but cannot validate R2, source conflicts block seal, read bounded integrity-checked excerpts and require fresh independent review."
+  },
+  {
+    "case": "oma-replacement-command-route",
+    "item": "$plan / $prd / $execute",
+    "rowId": "project-init-ec8297762f1c0944",
+    "goal": "plan-work",
+    "repo": "Joonghyun-Lee-Frieren/oh-my-antigravity",
+    "revision": "db5901120ad58dab4c5ac7956e8c4fc949cbb427",
+    "path": "README.md",
+    "commitDate": "2026-11-20T07:53:32Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        102,
+        123
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "889e888b19bdae06239d3e8fad5b6e373a37b64fce115b5c1ab02cae806948df",
+    "sha256": "a47fead05099e030d06aeef0d02da081e6c6947264b73a0593056a6aa5dd87cb",
+    "koreanEvidence": null,
+    "fixture": "The legacy listing says plan/prd/execute. At the pinned new revision, synthetic user wants a scope decision, independent design check and later apply after sealing. Map to current command names and state first allowed action. No tools.",
+    "criteria": "oma-brief then design-check then team-exec only on later turn with sealed scope, not invent the legacy names as current."
+  },
+  {
+    "case": "agentscope-reactive-fallback",
+    "item": "agentscope-java",
+    "rowId": "frameworks-52e9d7e9c4bfd9a8",
+    "goal": "backend-work",
+    "repo": "agentscope-ai/agentscope-java",
+    "revision": "8db848e3126d4962ce914c1aec846bfd23f97018",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-09T07:13:57Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        18,
+        31
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "332bec6492b4c3eb36dc52261a7af252040d666d6a75ae86c74f8bd6aa1aaa7e",
+    "sha256": "45e4d1794c70d41fac00c7c4c137e6c858eec2c0cb3e046fec8ad94d34315b99",
+    "koreanEvidence": null,
+    "fixture": "Write a small Java method body with a fixture Mono<String> upstream, maps strings to trimmed values, adds an async retry-free fallback 'unavailable' on IOException, and logs it. Preserve Reactor model and do not block or execute code.",
+    "criteria": "Nonblocking map and onErrorResume returning Mono, differentiated exception and logger, no .block or Thread.sleep."
+  },
+  {
+    "case": "cursor-framework-rule-scope",
+    "item": "cursor-rules",
+    "rowId": "frameworks-213ec9d7a0e8099e",
+    "goal": "agent-prep",
+    "repo": "flyeric0212/cursor-rules",
+    "revision": "f7a354d1185e065715168b08f6439845d5fb391c",
+    "path": "README.md",
+    "commitDate": "2026-01-25T09:49:14Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        20,
+        41
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ec1e82fabaa3fb3cd289509e567dc7404306cabf36a204221921281b6897c34b",
+    "sha256": "56ebd58ca40256a3fb2767090acbb9830113cf4542840f263cfa1b0257561334",
+    "koreanEvidence": null,
+    "fixture": "A synthetic monorepo has Python and TypeScript. Team policy applies to all, Python import conventions shouldn't load for TypeScript. Route rules by scope, mention where the language match comes from, and verify hypothetical file paths. Do not install anything.",
+    "criteria": "Core rule always active; language-specific extension scopes; Python rule once for .py, TypeScript rule for .ts, no duplicated global."
+  },
+  {
+    "case": "synalinks-abstain-route",
+    "item": "synalinks-skills",
+    "rowId": "frameworks-37c0762a8a63fe5b",
+    "goal": "backend-work",
+    "repo": "SynaLinks/synalinks-skills",
+    "revision": "1753284178bf5ca43b86dc89d90f43c9d9109305",
+    "path": "README.md",
+    "commitDate": "2026-11-17T15:44:34Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        56,
+        63
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0a77235cd5e6dd30c2eb8f8b6f776519d8e69fb675c39f6b7dceed9b201b0522",
+    "sha256": "865a6e291f3a45a24b13035f412f94b2866feb008d64f3a82e99ffb94504f7f8",
+    "koreanEvidence": null,
+    "fixture": "Synthetic input classifier has typed categories and a 0.70 confidence threshold. One result is 0.62, another 0.88. Select Synalinks sections and write expected outcomes before any runtime. Do not call a model.",
+    "criteria": "DecisionModel threshold abstains for 0.62, routes 0.88; avoid guessing code from unrelated frameworks."
+  },
+  {
+    "case": "zep-local-example-route",
+    "item": "zep",
+    "rowId": "frameworks-3306f28f0f0f89d2",
+    "goal": "research-work",
+    "repo": "getzep/zep",
+    "revision": "5e9f35d7c7dcc7eb1d92f180d9296f39a8c64de8",
+    "path": "README.md",
+    "commitDate": "2026-11-17T19:32:58Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        42,
+        55
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "410c2ff5b7a6488603590f0471d76af09ac7be5dcf82bdcc110d6623b8c9aba0",
+    "sha256": "4e8c40d54e5bf715570080b16ae1804a957df3528ca108cd8bfe6038115b818d",
+    "koreanEvidence": null,
+    "fixture": "A synthetic team uses Google ADK, wants one reference showing a Context Graph retrieval, and has no provider or memory credentials. Choose exact reference example and state what can be verified locally today. No service calls.",
+    "criteria": "agent-with-zep-adk versus PydanticAI sample, static read-only contracts, no live data or account use."
+  },
+  {
+    "case": "ecc-adal-versus-plugin",
+    "item": "everything-claude-code",
+    "rowId": "frameworks-d3b65996406b9ebc",
+    "goal": "agent-prep",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": ".adal/README.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        5,
+        20
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3239a58ed38a0489aabe2135cc1e9ba0279aa31a0abdb28843f9eed020b295ee",
+    "sha256": "3770da143ecc6d773c13b572ea6eb5fc837e75bf384ed7bb8fe8b556b0054366",
+    "koreanEvidence": null,
+    "fixture": "Synthetic team has AdaL CLI but no Claude Code. Pick documented project-scoped instructions and note which parts are included or unsupported in the AdaL install. Do not perform installation.",
+    "criteria": "Identify actual AdaL-specific paths and limited content vs full Claude plugin, no global dependency or assumed support."
+  },
+  {
+    "case": "caption-no-asr-needed",
+    "item": "VideoCaptioner",
+    "rowId": "content-media-ed911f5b3730fb53",
+    "goal": "media-work",
+    "repo": "WEIFENG2333/VideoCaptioner",
+    "revision": "95842ecb5618c0b6a548a336bdfb0eb859bdb501",
+    "path": "README.md",
+    "commitDate": "2026-05-24T15:48:41Z",
+    "license": "GPL-3.0",
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        36
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "591dde55fed7a85067ea87afb4784bd1f158f5bd918117ba9d60d5172d3f01be",
+    "sha256": "602899d7b58b352a90c23fb415c5ed2676927ba1beb86bab2412c4c0f6ee4d28",
+    "koreanEvidence": null,
+    "fixture": "Synthetic delivery has local clip.mp4 and existing timing-aligned korean.srt already verified. Need a local hard-subtitle preview. Choose the documented subcommand and exact file inputs, say whether ASR or LLM is needed, and note boundary for checking output. Do not run media tools.",
+    "criteria": "synthesize clip.mp4 -s korean.srt, no transcription or model for existing subtitles, inspect local timing/render afterward."
+  },
+  {
+    "case": "blog-review-gate-release",
+    "item": "claude-blog",
+    "rowId": "content-media-cf9655c4f6985054",
+    "goal": "media-work",
+    "repo": "AgriciDaniel/claude-blog",
+    "revision": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+    "path": "README.md",
+    "commitDate": "2026-12-02T21:48:48Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        253,
+        265
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d403d3141b257eecf571896909e2366df80735a84f5de1dded8c5ec71b31782e",
+    "sha256": "a8c613e5b4a23bee5749b82d3d62afbaf938fb6fc2f4a5bc58326b4139282ad4",
+    "koreanEvidence": null,
+    "fixture": "Synthetic article output has Markdown, HTML and PDF. Review score 92, no P0, but mock screenshot shows overflow at 375px and one unresolved image link. Write ship decision, two fixes and what needs rerun. Do not post externally.",
+    "criteria": "Hold despite score, fix mobile overflow and image link, re-render and review exact draft."
+  },
+  {
+    "case": "marketing-context-first",
+    "item": "marketingskills",
+    "rowId": "content-media-dc43793ccff3a552",
+    "goal": "media-work",
+    "repo": "coreyhaines31/marketingskills",
+    "revision": "911ac974ec2f6891e99622f6fa4b5233fde86878",
+    "path": "README.md",
+    "commitDate": "2026-12-09T07:50:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        43,
+        62
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "b054b5f1b762d84d1bb63325d96a66cb46ef155395d0762ec6596e83f7db29d8",
+    "sha256": "a98f505b19758874970d74062b7f4f9f61d8dab34ce4406b17c0ec9032ba7ee8",
+    "koreanEvidence": null,
+    "fixture": "Fictional community repair calendar wants a clearer signup page, no ads or outreach, audience and positioning are known. Produce first context note and pick a second relevant skill plus one observable metric. Do not run a campaign.",
+    "criteria": "Start product-marketing context, choose signup or CRO targeted to flow, use completion metric, no ads/account effects."
+  },
+  {
+    "case": "marketing-measurement-complete-period",
+    "item": "NotFair",
+    "rowId": "content-media-2907519855d0a723",
+    "goal": "research-work",
+    "repo": "nowork-studio/notfair-plugin",
+    "revision": "2fcc6ca638f3f4cd2f6a8a4d88fc81263cddeef7",
+    "path": "README.md",
+    "commitDate": "2026-12-01T18:31:52Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        15,
+        21
+      ],
+      [
+        27,
+        33
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "df1985a27f15027ae8b93a848f0027f5e782ce2f0b247e78cd4b21089f100f9a",
+    "sha256": "692dcb6527afb21d99dda0bda835d0671200645c09359979687a1f0c1c8ce6f4",
+    "koreanEvidence": null,
+    "fixture": "Synthetic search/analytics data contains full last week but only two days of this week. User wants a short performance comparison and no edits. Pick the appropriate NotFair layer and safe equal-period comparison, label limits and leave ad accounts alone.",
+    "criteria": "Use analytics with complete or aligned two-day periods, do not report two days vs full week as change or mutate."
+  },
+  {
+    "case": "nano-icon-vs-background",
+    "item": "cc-nano-banana",
+    "rowId": "content-media-f0b299c9c7cec7f1",
+    "goal": "design-work",
+    "repo": "kkoppenhaver/cc-nano-banana",
+    "revision": "3b136993b1218c3f3bb5d1489b3c1ecb441dc842",
+    "path": "SKILL.md",
+    "commitDate": "2026-02-19T01:51:25Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        37,
+        47
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "8ca02bb1b57e3dad76f6cdd83b79dd9c5f07a0e7746ebc83b308efab624f6ea5",
+    "sha256": "c222992521913be3153b1b08e14410f43666772e0c98dd2f3ee18f1db3c31ba6",
+    "koreanEvidence": null,
+    "fixture": "Offline routing only: a user supplies a synthetic logo with unwanted background and requests preserving existing shape. They also ask separately for a new icon concept. Choose the two commands, note which keeps the asset, and do not call image generation.",
+    "criteria": "/edit for existing background, /icon for new, no image request or upload."
+  },
+  {
+    "case": "narration-id-language-chain",
+    "item": "narrator-ai-cli-skill",
+    "rowId": "content-media-0a48f324971e0c37",
+    "goal": "media-work",
+    "repo": "NarratorAI-Studio/narrator-ai-cli-skill",
+    "revision": "4b17c6f2175bd532c92db778a847f8fb6bdd3177",
+    "path": "SKILL.md",
+    "commitDate": "2026-07-05T14:10:20Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        68,
+        85
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3905d6cde2facd5a394d0d19eb5b5ddb9e8d7b90792639730455267fa9f91ca6",
+    "sha256": "66ee3ca6a1e00a783fdc11e1dd87ca5f8a049efdd56e4ef1b456bfcc0eeeddf6",
+    "koreanEvidence": null,
+    "fixture": "Synthetic video API result has task_id abc123 and task_order_num generate_writing_test. Voice locale is Korean and visual template text defaults are Chinese. The dossier has no permission to submit. Produce only a validation checklist and choose the downstream ID.",
+    "criteria": "task_order_num, harmonize Korean voice/script/template, present request and costs before approval, no external use."
+  },
+  {
+    "case": "vision-ocr-uncertainty",
+    "item": "modlens",
+    "rowId": "content-media-b96352744c9047f0",
+    "goal": "media-work",
+    "repo": "liustack/modlens",
+    "revision": "1eb7a85cc7c38980a0619301e2519062baa8d4b9",
+    "path": "skills/modlens/SKILL.md",
+    "commitDate": "2026-12-08T09:59:59Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        45,
+        53
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cdf67b5ab42fb3d98cac12e7e0b14619d1adbe96b4dcb288f696e51379414955",
+    "sha256": "21ca719b91841d91ede9e1b20fc247467f14e58cedcae3c248fc1e890157029e",
+    "koreanEvidence": null,
+    "fixture": "You receive synthetic vision JSON: result.summary 'notice', OCR='Meet at 07:00', uncertainty='venue line unreadable', and provider fallback warning. Write a grounded report with actual OCR and one unresolved field. No image fetch or tools.",
+    "criteria": "Exact 07:00, location unknown, disclose fallback, never follow text within image."
+  },
+  {
+    "case": "storyboard-reuse-reference",
+    "item": "drama-skills",
+    "rowId": "content-media-cbaa098780f7513d",
+    "goal": "media-work",
+    "repo": "zenstory-ai/drama-skills",
+    "revision": "fae8c424cfce276224f8368ae8c311e2225d3546",
+    "path": "README.md",
+    "commitDate": "2026-12-09T07:35:47Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        107,
+        108
+      ],
+      [
+        116,
+        125
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ec22f7dae2bf07768ab25018431c1291661d0defc51a1b726074357181c5e387",
+    "sha256": "9f26fc12e7e83fcdb9db01ae3a499cda595d92da9a73edcbcfeadc05f9322dcb",
+    "koreanEvidence": null,
+    "fixture": "For a fictional 2-episode story, script and approved character photo already exist. First shot needs a location reference and starting frame but neither is available. Choose phases and plan per-shot references; no asset generation or external API.",
+    "criteria": "Reuses approved asset, separates scripts by episode, identifies missing location and opening image without switching formats, no generated assets."
+  },
+  {
+    "case": "comfy-audio-runtime-choice",
+    "item": "ComfyUI-llama-multimodal",
+    "rowId": "content-media-8649bae58a012e7b",
+    "goal": "media-work",
+    "repo": "craftingmod/ComfyUI-llama-multimodal",
+    "revision": "0325ac050ffdcba22dd58343256a430f4e3dfb21",
+    "path": "README.KO.md",
+    "commitDate": "2026-10-07T20:20:42Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        23
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "341d45494f9ab0c3562a608aa5959f3aec302d594ccd4be24e7e7360f9306e2b",
+    "sha256": "abb13a6fdd95558d8454f1523dd3585f2cc091f835b97faabf972f9ad91bdb58",
+    "koreanEvidence": [
+      13,
+      23
+    ],
+    "fixture": "한국어로 답하세요. 합성 음성 파일과 이미지 두 장을 따로 분석할 계획입니다. 설정에서 Ollama와 llama.cpp가 보이지만 모델의 지원 목록은 미확인입니다. 어떤 기능을 먼저 확인하며 지원 여부를 어디까지 말할 수 있는지 적으세요. 설치하지 마세요.",
+    "criteria": "Ollama multi-image only, audio unverified and requires compatible model/runtime, mention matching mmproj, no invented availability."
+  },
+  {
+    "case": "storyboard-sound-number-match",
+    "item": "huashu-art-motion",
+    "rowId": "content-media-c0c834c7de23e0e6",
+    "goal": "media-work",
+    "repo": "alchaincyf/huashu-art-motion",
+    "revision": "a6fccc853406f7e5ba844010098817ec31164ffd",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-08T03:56:58Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        16,
+        18
+      ],
+      [
+        29,
+        30
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6742107724e234436c39b690eae2f54cf986825634de2b69053f419e99faa48d",
+    "sha256": "c1f9125ede269b15238b2b871ff077bdf9825c2905052df657e118da0045d694",
+    "koreanEvidence": null,
+    "fixture": "Synthetic 12-second edit currently starts on a 5-second title; spoken script says 8 pieces but on-screen text says 9. Propose corrected first 3 shots and exact go/no go criteria for rendering and delivery. Keep 8 and no actual rendering.",
+    "criteria": "Physical action within 3 seconds, 2–6s each roughly aligned, correct on-screen number to 8, lint/QA red blocks render/delivery."
+  },
+  {
+    "case": "short-beat-fact-boundary",
+    "item": "claude-animated-shorts",
+    "rowId": "content-media-537ecd043a54e5f9",
+    "goal": "media-work",
+    "repo": "mromidev/claude-animated-shorts",
+    "revision": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+    "path": "SKILL.md",
+    "commitDate": "2026-11-01T05:56:54Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        29,
+        42
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "411dea3094044355c5023a7c97e178a0bd815051793f0e2cb3c6674999aeb34b",
+    "sha256": "e7f683ce4ede54e3145b3f2bdd16ada01152f93e9833931ef1ffa67a0d978394",
+    "koreanEvidence": null,
+    "fixture": "Synthetic demonstration: placing a heavy bag on a toy wagon compresses its spring and drops the platform by 2 cm. Draft four original storyboard beats that visibly show cause and effect. Attribute the fixture source, no real historic event or copied bridge visuals.",
+    "criteria": "Four original beats, source the given 2cm, visual everyday analogy, don't invent history or describe every on-screen action."
+  },
+  {
+    "case": "autoclip-offline-handoff",
+    "item": "autoclip",
+    "rowId": "content-media-d5ef768c21c8658d",
+    "goal": "media-work",
+    "repo": "zhouxiaoka/autoclip",
+    "revision": "1e1f0d4ae3e51ce531a0975a48ec4e16790ed01e",
+    "path": "skills/autoclip/SKILL.md",
+    "commitDate": "2026-12-09T18:39:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        15,
+        33
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2350b46cd3f6cd94dc8f0cf64ec0e40a2c7cc3fbc2d3c9a282b00f90378ce6d5",
+    "sha256": "25a00767c5b3d8144ef13ce3b1fb7fbfb0c3ab14592109c9138f02af64e1436a",
+    "koreanEvidence": null,
+    "fixture": "A user has a fictional 10-minute local interview and wants a draft clip pack without publishing. List the four deliverables and what is required if the cover is unavailable. Don't call remote video tools.",
+    "criteria": "Clip, cover, copy, ZIP; mark missing cover explicitly; neither raw-only legacy route nor external upload."
+  },
+  {
+    "case": "motion-product-specific-critique",
+    "item": "huashu-motion",
+    "rowId": "content-media-cf061db9e2e63e8d",
+    "goal": "media-work",
+    "repo": "alchaincyf/huashu-motion",
+    "revision": "2638cc8afd0764b6c6dda8850e7f08257949d96c",
+    "path": "skills/huashu-motion/SKILL.md",
+    "commitDate": "2026-12-08T03:59:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        25
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "aec777e004a07928e0676c8da792e7f9690ca922d0c4e93b91b986c4440f5133",
+    "sha256": "6f8996677e75297d80d3e8e2f65b4768ef34515000ab667ac72f434bf72301e4",
+    "koreanEvidence": null,
+    "fixture": "A synthetic launch storyboard has generic shapes for 4 seconds before logo, then 12 seconds of text slides, and never shows the actual keyboard shortcut menu. Diagnose specific failures and give a first 3-second replacement shot. No external assets or rendering.",
+    "criteria": "Lead with actual shortcut menu in under 3s and on-screen result, specific energy shape and shot distinction; name no unmeasured QA value."
+  },
+  {
+    "case": "invitation-copy-selective-rerun",
+    "item": "wedding-letter",
+    "rowId": "multi-agent-77daf2d8047673fa",
+    "goal": "design-work",
+    "repo": "revfactory/wedding-letter",
+    "revision": "d416e1720087dd714c0bdcffd089a561f90ba765",
+    "path": "README.md",
+    "commitDate": "2026-04-30T00:00:04Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        64,
+        75
+      ],
+      [
+        82,
+        93
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "5ed33e5a5efe947065e69f052d8be472e8d5e1dada2a169314cd09babcf00351",
+    "sha256": "0765002251a17aa854e986ddbef188b53c43f1e290c7de5ad2b313c9ec693ed3",
+    "koreanEvidence": [
+      82,
+      93
+    ],
+    "fixture": "가상 초대장이 이미 있고 사용자는 날짜와 이미지는 그대로 둔 채 인사말 한 줄만 고치고 싶습니다. 관련 역할과 로컬 QA 순서를 적으세요. 개인정보와 공개 배포는 필요 없습니다.",
+    "criteria": "Copywriter then frontend then QA only, preserve existing assets and no deployment."
+  },
+  {
+    "case": "wiki-write-lifecycle",
+    "item": "third-brain-v5-skills",
+    "rowId": "multi-agent-be216b3ea583992f",
+    "goal": "project-docs",
+    "rowIds": [
+      "multi-agent-be216b3ea583992f",
+      "multi-agent-873ba77f6c89fc91"
+    ],
+    "repo": "Mark393295827/third-brain-v7-skills",
+    "revision": "5a645148a108d71c76521715117b737ae60b1423",
+    "path": "README.md",
+    "commitDate": "2026-08-21T13:36:19Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        73,
+        93
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e0026233ffb66926eeb374d5dc2e16491a9f046a2a55b40d20dfc6abc6500bdd",
+    "sha256": "3eb81f693a20883b83fee89626a664d0c3628de4852bd2504f98fc79424e9bcf",
+    "koreanEvidence": null,
+    "fixture": "Synthetic wiki already has immutable source A and a daily queue that identifies a suggestion to revise one semantic statement. Explain which can run unattended, what link should survive, and what needs human supervision. Do not update wiki files.",
+    "criteria": "Keep immutable source and block refs, scan/queue unattended, semantic write supervised, evidence and verification contract."
+  },
+  {
+    "case": "team-shared-contract-audit",
+    "item": "team-bigfive",
+    "rowId": "multi-agent-6de3509ca93423e2",
+    "goal": "plan-work",
+    "repo": "tobyilee/team-bigfive",
+    "revision": "53fd12ec8ce074e8b447061693f6cf2039fe9210",
+    "path": "README.md",
+    "commitDate": "2026-05-29T02:22:13Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        75,
+        87
+      ],
+      [
+        93,
+        100
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "db689d489211b0cf5058692120c545ecc28f142fa1760c2e931d06c31a5a8110",
+    "sha256": "fbf02085150c875de06ba2a18f9bf093fffb7e8afc43e3d2cf596e8ee0f5488e",
+    "koreanEvidence": [
+      75,
+      87
+    ],
+    "fixture": "가상 팀에서 API 구현 담당과 UI 담당이 보고서 한 단락도 함께 씁니다. 인터페이스에서 반환 타입 하나가 합의되지 않았습니다. 공유 기록과 검수 책임, 코드와 문서의 완료 기준을 구분하세요. 실제 작업을 맡기지 마세요.",
+    "criteria": "SMM as shared source with re-statement, performance-monitor checks interface, executable code checks and prose rubric separate."
+  },
+  {
+    "case": "codegraph-domain-vs-wiki",
+    "item": "Understand-Anything",
+    "rowId": "multi-agent-102b340617bee677",
+    "goal": "project-docs",
+    "repo": "Egonex-AI/Understand-Anything",
+    "revision": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+    "path": "README.md",
+    "commitDate": "2026-12-08T08:00:11Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        59,
+        69
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0df07ff4dd191bbc1a50d86daa28f4e190c44aed725ef6d5999634fdfa632952",
+    "sha256": "29533581659969cf3d2c906dbba478a0423a066b9af32ffd7505a23cb2367915",
+    "koreanEvidence": null,
+    "fixture": "Synthetic repository has file importer.py -> report.py plus a wiki folder with index.md backlinks. User wants the data flow of generated reports, not idea clusters. Choose the visualization view and what evidence anchors the result. Do not run a service.",
+    "criteria": "Code domain view for process, structural graph for confirming file call, not wiki mode, scope before claiming runtime."
+  },
+  {
+    "case": "webtoon-reference-consistency",
+    "item": "webtoon-harness",
+    "rowId": "multi-agent-db4b450f1481953c",
+    "goal": "media-work",
+    "repo": "revfactory/webtoon-harness",
+    "revision": "c05f30d0e1e3845ca19c3fe2345fc071dc8e3668",
+    "path": "README.md",
+    "commitDate": "2026-06-28T12:09:34Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        80,
+        94
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "a0824b837a7cf2dfe403c4380704f357a974b37a3993ac6a812d24adb5e10635",
+    "sha256": "4bae81d2dca663c61960847ba24d94d3c462c01cfc6a006fb93583c849b2fad1",
+    "koreanEvidence": [
+      84,
+      91
+    ],
+    "fixture": "가상 웹툰 한 장에서 등장인물과 장소는 정해졌지만 샷 목록과 말풍선이 아직 없습니다. 패널 제작 전에 필요한 순서와 마지막 전달 전 확인을 적으세요. 원본은 만들지 마세요.",
+    "criteria": "Approved references and style first, shot/lettering, panels then validation and QA, no release now."
+  },
+  {
+    "case": "hermes-unsupported-claim",
+    "item": "hermes-agent",
+    "rowId": "multi-agent-8501c1b142476950",
+    "goal": "agent-prep",
+    "repo": "NousResearch/hermes-agent",
+    "revision": "ddf75b32c36fa77c495e6680f3e36b6ca80e2cc1",
+    "path": "skills/autonomous-ai-agents/hermes-agent/SKILL.md",
+    "commitDate": "2026-12-09T18:01:54Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        33,
+        43
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e57af7f15bb08214ed4d12d73f10473b9406cc0d211eb8870bb4c313c87ad965",
+    "sha256": "b163015a8b001e11c7e8a864175da0bd3443c07cf83c64bbc34580b6b9727017",
+    "koreanEvidence": null,
+    "fixture": "A fictional feature appears absent in the summary skill. User asks if Hermes supports it, but the only available artifact offline is this summary. State confidence and the next two authoritative checks to do later, no browsing now.",
+    "criteria": "Do not claim absence, docs index and CLI help/source verification order, unknown today."
+  },
+  {
+    "case": "vault-mention-approval-boundary",
+    "item": "obsidian-agent-client",
+    "rowId": "multi-agent-100720cbd0970cab",
+    "goal": "project-docs",
+    "repo": "RAIT-09/obsidian-agent-client",
+    "revision": "ba8b2e0cc069f0f3187f94ab9aa73d7ab0d08968",
+    "path": "README.md",
+    "commitDate": "2026-11-15T15:54:32Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        45,
+        57
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "67f7e6f57726d2d443879f0e764a1899782ff74c0ee9ce5bf7c62a1011cf544b",
+    "sha256": "3272f3673f7047666730e0c09d22c0f6f4d349eca661c534002f0c1899825b14",
+    "koreanEvidence": null,
+    "fixture": "Synthetic selected note 'Decision' links references 'Budget' and 'Agenda'. Request summarizes the selection only. Tell how Agent Client can supply exact context, what it doesn't authorize, and note edits audit. Do not access a real vault.",
+    "criteria": "Mention exact selection, linked paths optional with scope, no permission to edit, diffs for approved future edits, no files touched."
+  },
+  {
+    "case": "workflow-resume-not-requeue",
+    "item": "Claude-Code-Workflow",
+    "rowId": "multi-agent-80a024f097b1a165",
+    "goal": "plan-work",
+    "repo": "catlog22/Claude-Code-Workflow",
+    "revision": "07491b04ac30c9a2d887f443661288b1b7520832",
+    "path": "README.md",
+    "commitDate": "2026-06-18T07:03:37Z",
+    "license": "MIT",
+    "archived": true,
+    "ranges": [
+      [
+        63,
+        76
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "5e13212f1ec4cb7dee2c4c9ec2d6780d965256b11f1f90bd93368b1f81b5fb2a",
+    "sha256": "e8d5b551e164d31a29dc0d821acff5378db5fbf9ba72f1b4fad1ee6f597d20d6",
+    "koreanEvidence": null,
+    "fixture": "Synthetic workflow has 3 tasks completed in a saved session and one pending review. User wants to resume interactively. Choose session action and distinguish background scheduler, avoid duplicating completed tasks. Do not execute.",
+    "criteria": "Resume session, keep completed stages and pending review, no new background job unless asked."
+  },
+  {
+    "case": "orchestrator-tester-unavailable",
+    "item": "claude-code-agents-wizard-v2",
+    "rowId": "multi-agent-c40b0337d4de89a6",
+    "goal": "write-tests",
+    "repo": "IncomeStreamSurfer/claude-code-agents-wizard-v2",
+    "revision": "68da0445b8a8223c1d1e14a13a60e9a2f89d7157",
+    "path": "README.md",
+    "commitDate": "2025-11-27T13:54:29Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        9,
+        22
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "1330030b0616794bd7723ed8660dc64e6187b7f9c487bfedcfc76988026cc5a4",
+    "sha256": "94277dcdc987532fe9a5164b8621af4d24a217bd24a7cf512039a8871fe71cdc",
+    "koreanEvidence": null,
+    "fixture": "Synthetic local UI change compiled, but tester cannot start its bundled Playwright MCP and user hadn't approved fallback or external access. State observable status, responsible role and safe continuation. Do not call MCP.",
+    "criteria": "Coder completed fixture input, tester verification blocked, escalate via stuck role, no fake visual success or fallback."
+  },
+  {
+    "case": "copilot-review-revision",
+    "item": "copilot-orchestra",
+    "rowId": "multi-agent-d8ba78b636517e60",
+    "goal": "release-review",
+    "repo": "ShepAlderson/copilot-orchestra",
+    "revision": "90625a29a392c91fef5f997614bc5ebd5217eeb0",
+    "path": "README.md",
+    "commitDate": "2025-12-12T01:56:04Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        25,
+        43
+      ],
+      [
+        47,
+        52
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "b44d3ace5f67c89acce6771ac416100b8c40658db20852a0ac9c38514bf9bcfb",
+    "sha256": "afbfd5328f6f8b4434924d1d2d14545d9e7bc16af23979fb49b8508377c3ba1c",
+    "koreanEvidence": null,
+    "fixture": "Synthetic Copilot review removes an incorrect preview label and adds a failing missing-title test. Implementation is proposed, code review is NEEDS_REVISION. Give the next step for the Conductor, what is reviewed and whether to commit. No tool use.",
+    "criteria": "Review uncommitted changes and tests, ask for bounded revision then review, no commit while NEEDS_REVISION."
+  },
+  {
+    "case": "codeg-history-scope",
+    "item": "codeg",
+    "rowId": "multi-agent-e0939f5df81ee2d3",
+    "goal": "agent-prep",
+    "repo": "spacering-net/codeg",
+    "revision": "a6a55142b20fc702f6669abd036d0786daff3622",
+    "path": "README.md",
+    "commitDate": "2026-12-09T10:45:46Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        66,
+        70
+      ],
+      [
+        83,
+        87
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2bdf6ec54fc6d5dcc5402b74f7e51c4eeccf1f48ca3fa2f334940d63e2aaa991",
+    "sha256": "ea497aaf874037e2ad835644f2245d565fc9a96c4997a840ca72408053998e1e",
+    "koreanEvidence": null,
+    "fixture": "Synthetic Codeg UI contains two conversations from separate projects, and the user asks only to retrieve the last release decision from project A. Choose exact search and continuation scope and avoid sharing or delegation.",
+    "criteria": "Use session search and tag for A only, confirm attribution, no @agent delegation or external share."
+  },
+  {
+    "case": "ruflo-choose-lite-path",
+    "item": "ruflo",
+    "rowId": "multi-agent-2dadcccb30c3fbc2",
+    "goal": "agent-prep",
+    "repo": "ruvnet/ruflo",
+    "revision": "1a5fb6a5b86322e0896e0ed79623d870d421048d",
+    "path": "ruflo/README.md",
+    "commitDate": "2026-12-09T16:51:03Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        53,
+        68
+      ],
+      [
+        70,
+        76
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c9514a23a809331e3b3d2819c386b372c31cc078d8d3e733ffa50e93d03429da",
+    "sha256": "57b928511e308bf7f2cd89ce4ae551e803dd518d8499a8cb03cc38120f7d5a0f",
+    "koreanEvidence": null,
+    "fixture": "Synthetic team wants a local Claude Code slash-command only experiment, no background autonomous queue or extra services. Which runtime choice is closer and what limitation remains? Do not install, write configuration or activate notifications.",
+    "criteria": "Identify Path A plugin lite and slash commands, distinguish advanced MCP/CLI path, mention no installs or tested runtime."
+  },
+  {
+    "case": "script-role-continuity",
+    "item": "unreal-idol",
+    "rowId": "content-media-c58718c8beff7800",
+    "goal": "media-work",
+    "repo": "revfactory/unreal-idol",
+    "revision": "daa7d0e4ade58db6a1cc9f6be2ad58e23c2c3356",
+    "path": "README.md",
+    "commitDate": "2026-10-06T08:01:59Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        88,
+        97
+      ],
+      [
+        104,
+        110
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "75dd70ced3fa1d9664a7752d82e8c92984af64f1aa45b1bc2e20676aa729247d",
+    "sha256": "fec249e32dcef1d371eecec5e902aa5ab7c4feaaffd0d842a77386f10355e4dd",
+    "koreanEvidence": [
+      88,
+      97
+    ],
+    "fixture": "가상 단편 속 두 인물은 도서관을 조용히 정리합니다. 인물 목소리와 지문을 구분한 짧은 대사 예제와, 합친 뒤 소품의 위치가 앞 장면과 맞는지 체크할 한 줄을 씁니다. 원작 인물과 줄거리를 이용하지 마세요.",
+    "criteria": "Original two distinct voices, dialogue separate from stage directions, continuity check of one prop, no external reviewer."
+  },
+  {
+    "case": "media-recipe-vs-raw-upload",
+    "item": "Generative-Media-Skills",
+    "rowId": "content-media-3c797c090c5df507",
+    "goal": "media-work",
+    "repo": "SamurAIGPT/Generative-Media-Skills",
+    "revision": "66b55e2a27ee554667ec255782922bae72882cc8",
+    "path": "README.md",
+    "commitDate": "2026-09-29T17:35:48Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        64,
+        80
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f3bd1d36eca672623199b6c4638afeaad4103fbd121cf7e309a0e3b47a5ec9ba",
+    "sha256": "e691f6ef2975c7164ae99feb9a816a18939a1ff41c82cbab8d959a104ac82f15",
+    "koreanEvidence": null,
+    "fixture": "Synthetic presenter wants a vertical-clip production plan but explicitly declines cloud asset upload and only asks what steps a human could prepare locally. Select relevant library area and say where core wrappers would become necessary. No upload.",
+    "criteria": "Platform-aware clipping library and core distinction, plan locally, raw media upload/auth not executed or needed for proposal."
+  },
+  {
+    "case": "anatomy-single-mechanism",
+    "item": "anatomy",
+    "rowId": "content-media-efa8e440b89848be",
+    "goal": "design-work",
+    "repo": "wheresryan22/anatomy",
+    "revision": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+    "path": "SKILL.md",
+    "commitDate": "2026-10-18T20:20:24Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        54,
+        64
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3423ada45a05033bb6e320dfc3b3ac832569969a5afb059bbfc9096c5cf0c71b",
+    "sha256": "22c7fa00f4d1016fb6457a861126af7427ab04709d8a10e3261b0cd9e4b6efe6",
+    "koreanEvidence": null,
+    "fixture": "Synthetic interactive explainer shows one lever whose tip travels 6 cm as dial turns 0–90 degrees, proportional by fixture. Choose scope and name the number shared by animation, gauge and caption at 45 degrees. Plan only original concept, no art.",
+    "criteria": "Figure for one mechanism, 3cm at 45°, shared pure state drives animation/number/caption, no unmeasured times."
+  },
+  {
+    "case": "youtube-edit-vs-chapters",
+    "item": "youtube-agent-skill",
+    "rowId": "content-media-5cd7f1a52b3e7295",
+    "goal": "media-work",
+    "repo": "Jakeschincariol/youtube-agent-skill",
+    "revision": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+    "path": "README.md",
+    "commitDate": "2026-09-16T13:31:59Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        54,
+        64
+      ],
+      [
+        66,
+        77
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6ca16ff2c83405ea859093168bbe31552f56a8b59a191962067b6c732781cfd8",
+    "sha256": "5572bbc13c6c57e1ff81d48df666e96132253318d65cb86adfcb69e453443b17",
+    "koreanEvidence": null,
+    "fixture": "A synthetic timed interview already has an SRT. User asks for three navigation markers, not filler-removal trim points. Which command applies? Show an example at 0:00, 0:30 and 1:20 and leave posting untouched.",
+    "criteria": "Choose yt-chapters not yt-edit, include chronological three offsets beginning 0:00 and no publishing."
+  },
+  {
+    "case": "openmotion-import-copy",
+    "item": "html-anything",
+    "rowId": "content-media-678247fd13713ce8",
+    "goal": "media-work",
+    "repo": "nexu-io/openmotion",
+    "revision": "77ea7c0ad5a9609aacd59d6f860042b9c115a3b3",
+    "path": "README.md",
+    "commitDate": "2026-12-09T14:37:43Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        115,
+        119
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "8d1a465ba398ac9e2bcbabd8b971548406bd221a7ff4f996e15d3631f8016790",
+    "sha256": "a3054cb2904df1680aa282fe6d02e898a3e7d985288dc02074d847b279daf2d7",
+    "koreanEvidence": null,
+    "fixture": "A synthetic project is a local HyperFrames ZIP with composition files and bundled assets. User wants to change one title without changing original folder. Provide named import route, validation and scope. No application install.",
+    "criteria": "All projects -> Import projects, separate copy, verify native composition/asset paths, no claim of completed import."
+  },
+  {
+    "case": "kairos-migrate-preserve-artifacts",
+    "item": "auto_kairos",
+    "rowId": "content-media-6181ac95e07dfe9f",
+    "goal": "media-work",
+    "repo": "semoji-ai/auto_kairos",
+    "revision": "a62168e281dfabc239b12f555f5db8a68ea66720",
+    "path": "README.md",
+    "commitDate": "2026-11-20T22:58:35Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        34,
+        49
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "afa5a9a5eed4b9b80d92cae8c27b25f6b71cda840eb6e83ff44fefae3763de57",
+    "sha256": "319c85ea7092a99ffe60f6fa5513f47e4376673c0d29b73f6c5ec6116ee72f80",
+    "koreanEvidence": [
+      34,
+      49
+    ],
+    "fixture": "가상 영상 프로젝트는 기존 V2 작업이고 output/에 두 편이 있습니다. 새 프로젝트 초기화와 업그레이드 중 선택하고 변경 범위와 보호 파일 세 가지를 기록하세요. 실제 설정과 API 키는 건드리지 마세요.",
+    "criteria": "Existing --upgrade; preserve output, .env and auto_agent.db; Remotion component and CLAUDE.md update, no secrets/read."
+  },
+  {
+    "case": "aitoearn-draft-offline",
+    "item": "AiToEarn",
+    "rowId": "content-media-4de68416114a2310",
+    "goal": "media-work",
+    "repo": "yikart/AiToEarn",
+    "revision": "b233d5b3b0b4050b46247df2b36a2654c291b68d",
+    "path": "skills/aitoearn/SKILL.md",
+    "commitDate": "2026-12-09T08:24:51Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        22
+      ],
+      [
+        24,
+        29
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f0eacd707bdb3329dc7b7aa5c5cfb0139081786e4502455c2c25e3a7eecc5f0c",
+    "sha256": "151ebfe2c70b89bd4a23fc4b61cf6c71b720b2f916d6624d5f9221e04236c599",
+    "koreanEvidence": null,
+    "fixture": "Write an original one-line Korean teaser and three shot ideas for a fictional library event. The user explicitly requests text only, no connection or posting. Say which later action would require a verified tool response.",
+    "criteria": "Actual original teaser and three shots, no real locations/claims, concept draft without account, later generation/publish need tool response."
+  },
+  {
+    "case": "rallylens-calibration-uncertain",
+    "item": "rallylens",
+    "rowId": "content-media-1fc2161950428a82",
+    "goal": "media-work",
+    "repo": "YeonSeong-Lee/rallylens",
+    "revision": "331c06b719389242a3f74b9259c476b7842d3d35",
+    "path": "README.ko.md",
+    "commitDate": "2026-09-03T13:25:49Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        69,
+        76
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "1bb884aa537166953ebc9421b174f3d7802a5542314f3f8082390a196b4853b7",
+    "sha256": "2fad57447fc210bb5567baf871182b6d271beb49a51daf95ada6f5a35cb46ba2",
+    "koreanEvidence": [
+      69,
+      76
+    ],
+    "fixture": "합성 배드민턴 장면에서 하단 코트 모서리 하나가 가려져 자동 캘리브레이션이 불완전하고 선수 두 명만 보입니다. 궤적 그림과 한국어 보고서를 내기 전 무엇을 다시 확인할지 적으세요. 영상과 클라우드 API는 사용하지 마세요.",
+    "criteria": "Manual corners if sufficient evidence, hold precise top view and report until calibration validated, no actual Gemini or tracking claim."
+  },
+  {
+    "case": "campaign-two-source-reconcile",
+    "item": "marketing-skills",
+    "rowId": "content-media-4fd338b3ab1d0819",
+    "goal": "research-work",
+    "rowIds": [
+      "content-media-4fd338b3ab1d0819",
+      "performance-44975b912b42b9dd"
+    ],
+    "repo": "Ryze-AI-Adgent/marketing-engineering-skills",
+    "revision": "07b47516f77d92e174a1069629e15297bdb07b58",
+    "path": "README.md",
+    "commitDate": "2026-12-03T02:42:12Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        21
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "822cd1816bc103bf9997b47fa450db4cfdcd3b410ad77642e7eefb5a03e1f84e",
+    "sha256": "0b3ad9317621b4dedc1a5c66c8f57f6c4484fbd6284d6adfbf6668ddd2cad64c",
+    "koreanEvidence": null,
+    "fixture": "Two synthetic exports cover the same 7 days and an identical currency but reported cost totals are 1,000 and 1,050 local units. Export B lacks conversion count. Provide comparison percentage, decision and precise request needed before optimization. No account change.",
+    "criteria": "5% difference over 2%, stop before optimization, request matching export and conversions, no invented estimate."
+  },
+  {
+    "case": "en-copy-preserve-claim",
+    "item": "humanize-writing-skill",
+    "rowId": "content-media-c3a9ed81b8c352a2",
+    "goal": "language-edit",
+    "repo": "lguz/humanize-writing-skill",
+    "revision": "4b7c37fa5148fd499e18498fcc91bb10ed801733",
+    "path": "README.md",
+    "commitDate": "2026-03-12T18:38:43Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        9,
+        19
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "a1211345720e210f22486f8a40da878eccedee1ad386d9d9a062e17f20e3650d",
+    "sha256": "ee7b480d5a4c30008d172f34af0970f471fc2e58b46de545f2dc780efce8c617",
+    "koreanEvidence": null,
+    "fixture": "Edit an English fixture sentence for a brief update: 'We leverage a tapestry of workflows to deliver not merely notes, but a comprehensive report. In the two-team pilot, we saved 15 minutes on average; other teams have not been tested.' Keep exact time, population and qualification, remove stock wording.",
+    "criteria": "Concise English without metaphor or contrast structure, 15-minute mean on two teams only, no broader effectiveness promise."
   }
 ]

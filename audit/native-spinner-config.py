@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
 """Exercise the pinned spinner configuration merger on a synthetic profile."""
 import argparse
-import hashlib
-import io
 import json
 from pathlib import Path
-import subprocess
-import tarfile
-from uuid import uuid4
 
-IMAGE = "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5"
+from offline_python import run_fixture
+
 ARTIFACTS = {
     "merge-hooks.py": "a370030bac9ae38a0d24cbf46a26b8ae739694988373d7bee29c87a6ed0c066f",
     "snippet.json": "96459a5285e830e7fbb98c7535b42f07c0be27d5229d082a7cf1776cc5197e6d",
@@ -71,37 +67,11 @@ def main():
     parser.add_argument("merge_source", type=Path)
     parser.add_argument("snippet", type=Path)
     args = parser.parse_args()
-    files = {"merge-hooks.py": args.merge_source.read_bytes(), "snippet.json": args.snippet.read_bytes()}
-    for name, raw in files.items():
-        if hashlib.sha256(raw).hexdigest() != ARTIFACTS[name]:
-            raise ValueError(f"Artifact differs from reviewed source: {name}")
-    buffer = io.BytesIO()
-    with tarfile.open(fileobj=buffer, mode="w") as archive:
-        for filename, content in (*files.items(), ("fixture.py", DRIVER.encode())):
-            entry = tarfile.TarInfo(filename)
-            entry.size = len(content)
-            archive.addfile(entry, io.BytesIO(content))
-    docker = ["docker", "--context", "desktop-linux"]
-    name = "catalog-spinner-" + uuid4().hex[:12]
-    command = [
-        *docker, "run", "--rm", "--name", name, "--pull", "never", "-i",
-        "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges=true",
-        "--user", "65534:65534", "--pids-limit", "32", "--memory", "192m", "--cpus", "0.75",
-        "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m,mode=1777", "-e", "HOME=/tmp",
-        IMAGE, "sh", "-eu", "-c",
-        "mkdir /tmp/practice; cd /tmp/practice; tar -xf -; env -i HOME=/tmp /usr/local/bin/python -I fixture.py",
-    ]
-    try:
-        run = subprocess.run(command, input=buffer.getvalue(), capture_output=True, timeout=15)
-    except subprocess.TimeoutExpired:
-        subprocess.run([*docker, "stop", "--time", "0", name], timeout=10, capture_output=True)
-        raise
-    if not run.stdout:
-        raise RuntimeError(run.stderr.decode(errors="replace")[-500:])
-    result = json.loads(run.stdout)
-    result.update(containerImage=IMAGE, artifacts=ARTIFACTS, fixtureSha256=hashlib.sha256(DRIVER.encode()).hexdigest(), exitCode=run.returncode)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    raise SystemExit(run.returncode)
+    files = {"merge-hooks.py": args.merge_source, "snippet.json": args.snippet}
+    artifacts = {name: (path, ARTIFACTS[name]) for name, path in files.items()}
+    outcome = run_fixture("spinner", artifacts, DRIVER)
+    print(json.dumps(outcome, ensure_ascii=False, indent=2))
+    raise SystemExit(outcome["exitCode"])
 
 
 if __name__ == "__main__":

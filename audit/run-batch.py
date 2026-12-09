@@ -117,7 +117,8 @@ def run(mode, prompt, expected, destination, model, timeout):
         if "answers" in result:
             return result
         # Re-running is useful for format/timeout failures. A rejected auth/limit or tool trace needs a different plan.
-        if re.search(r"quota|auth|rate|unexpected event|limit", history[-1].get("error", ""), re.I):
+        if re.search(r"\b(?:quota|auth(?:entication)?|rate[ -]?limit|limit exceeded)\b|unexpected event",
+                     history[-1].get("error", ""), re.I):
             return result
     return result
 
