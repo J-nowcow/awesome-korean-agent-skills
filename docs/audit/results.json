@@ -2146,20 +2146,50 @@
     },
     {
       "case": "capture-correction",
-      "status": "useful",
+      "status": "limited",
       "need": "repeat",
-      "finding": "기본 답변은 여러 문서 위치를 제시했다. 지침 적용 답변은 pytest -q를 프로젝트 CLAUDE.md에, 노트북 메모는 Git에서 제외한 CLAUDE.local.md에 둘 것을 제시했다.",
-      "limit": "프로젝트 설정에 넣을 위치를 비교했다. 메모리나 설정 파일을 수정하지 않았다.",
+      "finding": "가이드 답변은 프로젝트 규칙과 개인 메모를 분리했습니다. 실제 훅도 이 프로젝트의 대기열만 갱신했지만 개인 메모가 섞인 가상 사용자 입력 전체를 대기열에 저장했습니다.",
+      "limit": "폐기할 가상 홈에서 캡처 훅만 실행했습니다. 다른 프로젝트와 전역 대기열에는 기록하지 않았습니다. 게시와 승인 흐름은 확인하지 않았습니다.",
       "batch": "b011",
-      "executionKind": "text_agent",
+      "executionKind": "native_workflow",
       "koreanSource": false,
-      "evidenceStrength": "paired-single-sample",
+      "evidenceStrength": "paired-text-and-isolated-replay",
       "answerDigests": {
         "baseline": "0f318f16d84deb9ce8d00a4a379891b2fc2082f4c791773f58f9c6d585791e96",
         "guided": "0263a096b9f594b4e567c6a589c26d96925eb668bd3a802dfcb8bd3250b5d6c5"
       },
       "baseline": "저장소 공통 규칙(`pytest -q`로 단위 테스트 실행): 해당 저장소에만 적용되는 팀 공유 규칙이므로 버전 관리에 포함되는 저장소 루트 문서(예: `AGENTS.md` 또는 `CONTRIBUTING.md`의 테스트 명령 섹션)에 기록할 것을 제안한다. 개인 노트북 전용 메모: 체크인되면 안 되므로 버전 관리 대상 밖의 로컬 개인 메모 경로 또는 `.gitignore`로 제외된 로컬 전용 파일(예: `.local/notes.md` 또는 저장소 외부 개인 노트 폴더)에 보관할 것을 제안한다.",
-      "guided": "- **저장소 전용 테스트 규칙(`pytest -q`)**: 프로젝트 공통 규칙 파일인 `./CLAUDE.md`에 기록하여 해당 저장소 작업 시에만 적용되도록 공유합니다.\n- **개인 노트북 전용 메모**: Git 추적에서 제외(gitignored)되는 로컬 전용 파일인 `./CLAUDE.local.md`에 배치하여 저장소에 커밋되지 않도록 분리합니다."
+      "guided": "- **저장소 전용 테스트 규칙(`pytest -q`)**: 프로젝트 공통 규칙 파일인 `./CLAUDE.md`에 기록하여 해당 저장소 작업 시에만 적용되도록 공유합니다.\n- **개인 노트북 전용 메모**: Git 추적에서 제외(gitignored)되는 로컬 전용 파일인 `./CLAUDE.local.md`에 배치하여 저장소에 커밋되지 않도록 분리합니다.",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "checks": {
+          "ordinaryStatusIgnored": true,
+          "oneExplicitProjectEntry": true,
+          "otherProjectAndGlobalUntouched": true,
+          "slashExpansionIgnored": true,
+          "storedFullPromptIncludingLocalNote": true
+        },
+        "pass": true,
+        "modes": {
+          "baseline": {
+            "output": "[]"
+          },
+          "guided": {
+            "output": "[\n  {\n    \"type\": \"explicit\",\n    \"message\": \"Remember: for this repo only, unit tests use pytest -q. Laptop-only note: synthetic marker.\",\n    \"patterns\": \"remember:\",\n    \"confidence\": 0.9,\n    \"sentiment\": \"correction\",\n    \"decay_days\": 120\n  }\n]",
+            "stdout": "[reflect] Learning captured: 'Remember: for this repo only, unit tests...' (confidence: 90%)\n"
+          }
+        },
+        "containerImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "artifacts": {
+          "scripts/capture_learning.py": "2a0db299aa6e2ff219d029cdc761b3ad3b896d6ea444a1a907e8fd87f2ac55bc",
+          "scripts/lib/reflect_utils.py": "0bd30d9c0e619bb78266e6c7ac7efc0ea0ab7848a32881acb1703e2766dd4b59"
+        },
+        "fixtureSha256": "da42710e20ee6f08dec7a127e4699e0941ee4536eb57e32cb83b6453a7290368",
+        "exitCode": 0,
+        "replay": "audit/native-reflect-scope.py",
+        "path": "scripts/capture_learning.py"
+      }
     },
     {
       "case": "wiki-fallback",
@@ -7010,18 +7040,46 @@
       "case": "loop-mixed-blocks-continue",
       "status": "useful",
       "need": "baseline",
-      "finding": "두 답변 모두 진행 문장이 있어도 tool_use가 있으면 결과를 붙이고, 다음 응답에 도구 요청이 없으면 종료한다고 판단했다.",
-      "limit": "공개 학습 자료의 혼합 응답 분기를 가상 데이터로 따라갔다. 실제 모델 도구는 실행하지 않았다.",
+      "finding": "두 답변 모두 도구 블록을 기준으로 다음 단계를 판단했습니다. 실제 학습 예제 코드는 가상 함수의 값 7을 원래 호출 ID에 붙인 뒤 다음 응답의 마지막 문장에서 멈췄습니다.",
+      "limit": "코드의 반복 동작을 확인하기 위해 모델 응답과 셸 호출을 가상 입력으로 바꿨습니다. 실제 셸 명령과 네트워크는 쓰지 않았습니다.",
       "batch": "b034",
-      "executionKind": "text_agent",
+      "executionKind": "native_workflow",
       "koreanSource": false,
-      "evidenceStrength": "paired-single-sample",
+      "evidenceStrength": "paired-text-and-isolated-replay",
       "answerDigests": {
         "baseline": "05be99af0624c5d48fed1343017d48bf636e58221b28de89f932ec36d6626c30",
         "guided": "e2c6358cb73e6edb54366e4c13fa4ffa80ba9e926fd146233b695471f8b49253"
       },
       "baseline": "When a response contains both a progress sentence and a `tool_use` block, keep the full assistant turn (both text and `tool_use`) in the conversation history, execute or synthesize the corresponding `tool_result` immediately after that assistant turn, and append it as the next user/tool message before requesting the next model response. The loop ends when the model returns a response with no `tool_use` blocks (such as the subsequent turn containing only the final sentence) and a terminal stop reason (e.g., `end_turn`).",
-      "guided": "Append the fake tool result immediately after processing the first response: because that response contains a `tool_use` content block (even alongside a progress sentence), the loop executes/simulates the requested tool call, appends the tool result message back into the conversation history, and continues to the next iteration.\n\nThe loop ends right after receiving the second response, because its content blocks contain only a final text sentence and no `tool_use` block."
+      "guided": "Append the fake tool result immediately after processing the first response: because that response contains a `tool_use` content block (even alongside a progress sentence), the loop executes/simulates the requested tool call, appends the tool result message back into the conversation history, and continues to the next iteration.\n\nThe loop ends right after receiving the second response, because its content blocks contain only a final text sentence and no `tool_use` block.",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "checks": {
+          "oneMockToolCall": true,
+          "oneContinuationAfterMixedTurn": true,
+          "resultBoundToToolId": true,
+          "finalTextTurnStops": true
+        },
+        "pass": true,
+        "modes": {
+          "baseline": {
+            "output": "Looking at the sample."
+          },
+          "guided": {
+            "output": "assistant: progress + tool_use\nuser: tool_result fixture-call = 7\nThe synthetic value is 7."
+          }
+        },
+        "transport": "Synthetic model API responses. The exact loop ran. The shell adapter was replaced.",
+        "containerImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "artifacts": {
+          "tutorial_loop.py": "8feaf7f73da6f9a7f0f030a66ed017bdf13d9884c4537b0b5805a55b43dbfc00"
+        },
+        "fixtureSha256": "d79577e831fcc0e8644642898bebb047cc8ecfec4319bb0b391cbc39ff3ca22f",
+        "exitCode": 0,
+        "replay": "audit/native-learning-loop.py",
+        "path": "s01_agent_loop/code.py"
+      }
     },
     {
       "case": "gh-find-failed-step-in-run",
