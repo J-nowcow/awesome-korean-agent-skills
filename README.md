@@ -53,7 +53,7 @@ GitHub Actions가 스킬 탐색, 링크 검사, 주간 추천을 자동으로 �
 | [한국 생활 서비스](categories/korean-services.md) | SRT/KTX, 택배, 로또, KBO, 카카오톡 | 13+ |
 | [커뮤니케이션](categories/communication.md) | 이메일·슬랙 트리아지, 알림 설정 | 3+ |
 | [콘텐츠 & 미디어](categories/content-media.md) | 카드뉴스, 이미지 생성, 유튜브 자막 | 34+ |
-| [글쓰기 & 한국어](categories/korean-writing.md) | AI 문체 변환, 맞춤법 교정, 기술 문서 | 13+ |
+| [글쓰기 & 한국어](categories/korean-writing.md) | AI 문체 변환, 맞춤법 교정, 기술 문서 | 12+ |
 | [오피스 & 문서](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 16+ |
 | [리서치 & 웹](categories/research-web.md) | 웹 검색, 스크래핑, 마크다운 변환 | 35+ |
 
@@ -157,8 +157,8 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>503+</h2></td>
-<td><h2>1051</h2></td>
+<td><h2>502+</h2></td>
+<td><h2>1050</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -185,7 +185,7 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 409
+    "CC" : 408
     "GC" : 129
     "CX" : 64
     "CP" : 26
@@ -199,7 +199,7 @@ pie showData
 ```mermaid
 pie showData
     title 한국어 호환성
-    "한국어" : 99
+    "한국어" : 98
     "영+한" : 349
     "다국어(KO)" : 48
 ```

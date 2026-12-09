@@ -53,7 +53,7 @@ GitHub Actions automates skill discovery, link checks, and weekly picks. [How it
 | [Korean Life Services](categories/korean-services.md) | SRT/KTX, parcel tracking, lotto, KBO, KakaoTalk | 13+ |
 | [Communication](categories/communication.md) | Email & Slack triage, notification settings | 3+ |
 | [Content & Media](categories/content-media.md) | Card news, image generation, YouTube subtitles | 34+ |
-| [Writing & Korean Language](categories/korean-writing.md) | AI style transfer, spell checking, technical docs | 13+ |
+| [Writing & Korean Language](categories/korean-writing.md) | AI style transfer, spell checking, technical docs | 12+ |
 | [Office & Documents](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 16+ |
 | [Research & Web](categories/research-web.md) | Web search, scraping, Markdown conversion | 35+ |
 

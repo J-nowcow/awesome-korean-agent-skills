@@ -1,0 +1,25 @@
+[
+  {
+    "id": "korean-writing-2564e5a2c3793677",
+    "category": "korean-writing",
+    "type": "agent",
+    "sectionKind": "agent",
+    "name": "naver-blog-automation",
+    "row": "categories/korean-writing.md#L40",
+    "registeredUrls": [
+      "https://github.com/choigpt-ai/naver-blog-automation"
+    ],
+    "claimedTools": [
+      "CC"
+    ],
+    "claimedLanguage": "ko",
+    "status": "retired",
+    "removedBy": "aae9fe986850ea3fc7cd4d0d3f19dded5be5a033",
+    "removalPullRequest": "https://github.com/J-nowcow/awesome-korean-agent-skills/pull/1078",
+    "sourceCheck": {
+      "observedDate": "2026-12-10",
+      "httpStatus": 404,
+      "url": "https://github.com/choigpt-ai/naver-blog-automation"
+    }
+  }
+]

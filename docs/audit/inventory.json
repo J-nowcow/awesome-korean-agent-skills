@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "catalogSha256": "3dbc49654c8ba7d622100c79a4435b525507452f401759dbb12da20af24dce2c",
+  "catalogSha256": "355f5a13f9d2a0bc4cbd154ae8d39d9f6d7db9d74fedf4e2010bbef3696f9d32",
   "counts": {
     "failed": 5,
     "limited": 46,
-    "queued": 379,
+    "queued": 378,
     "useful": 73
   },
   "rows": [
@@ -298,7 +298,6 @@
     {"id": "korean-writing-bf2ddca90958443f", "category": "korean-writing", "type": "skill", "sectionKind": "skill", "name": "jobstack", "row": "categories/korean-writing.md#L28", "registeredUrls": ["https://github.com/thesun4sky/jobstack"], "claimedTools": ["CC"], "claimedLanguage": "ko", "status": "queued"},
     {"id": "korean-writing-3c01a1306c98928f", "category": "korean-writing", "type": "skill", "sectionKind": "skill", "name": "suno-lyrics-skill", "row": "categories/korean-writing.md#L29", "registeredUrls": ["https://github.com/previtlab/suno-lyrics-skill"], "claimedTools": ["CC"], "claimedLanguage": "ko", "status": "queued"},
     {"id": "korean-writing-786cfd143c3dd233", "category": "korean-writing", "type": "command", "sectionKind": "command", "name": "fluent-korean", "row": "categories/korean-writing.md#L34", "registeredUrls": ["https://github.com/snflkd/fluent-korean"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "evidence": "fluent-incident", "status": "useful", "executionKind": "text_agent"},
-    {"id": "korean-writing-2564e5a2c3793677", "category": "korean-writing", "type": "agent", "sectionKind": "agent", "name": "naver-blog-automation", "row": "categories/korean-writing.md#L40", "registeredUrls": ["https://github.com/choigpt-ai/naver-blog-automation"], "claimedTools": ["CC"], "claimedLanguage": "ko", "status": "queued"},
     {"id": "multi-agent-df5b62b3349a7b29", "category": "multi-agent", "type": "skill", "sectionKind": "skill", "name": "autopilot", "row": "categories/multi-agent.md#L15", "registeredUrls": ["https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/autopilot"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "status": "queued"},
     {"id": "multi-agent-45a421094c4ffd41", "category": "multi-agent", "type": "skill", "sectionKind": "skill", "name": "team", "row": "categories/multi-agent.md#L16", "registeredUrls": ["https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/team"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "status": "queued"},
     {"id": "multi-agent-e4fe210f0b6b3bb5", "category": "multi-agent", "type": "skill", "sectionKind": "skill", "name": "ralph", "row": "categories/multi-agent.md#L17", "registeredUrls": ["https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/ralph"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "status": "queued"},
@@ -537,7 +536,6 @@
     "office-docs-9d3e525ad646a913",
     "office-docs-a182398f71420538",
     "office-docs-c86638237d58b870",
-    "korean-writing-2564e5a2c3793677",
     "korean-writing-3c01a1306c98928f",
     "korean-writing-89d349c94b10db68",
     "korean-writing-8fa66fc8645dba60",

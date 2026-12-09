@@ -1,6 +1,6 @@
 # Catalog practice audit
 
-The row inventory covers the 503 catalog entries in this snapshot. Inspect its counts for qualified, limited, missed, blocked and queued rows. A pinned source or candidate file is preflight metadata. It does not certify how the artifact works.
+The row inventory covers every entry in the active catalog. The original 503-row scope includes the retired entry recorded in [retired.json](../docs/audit/retired.json). Inspect its counts for qualified, limited, missed, blocked and queued rows. A pinned source or candidate file is preflight metadata. It does not certify how the artifact works.
 
 ## Evidence and scores
 
