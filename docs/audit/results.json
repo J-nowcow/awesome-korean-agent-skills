@@ -5653,20 +5653,49 @@
     },
     {
       "case": "design-search-focus-clipped",
-      "status": "useful",
+      "status": "limited",
       "need": "repeat",
-      "finding": "두 답변 모두 Tailwind 해결책과 Tab 검사를 제시했다. 가이드 답변은 도구의 UX 검색어 focus not obscured를 먼저 쓰고 구현 검색을 나눴다.",
-      "limit": "검색 계획과 키보드 검사 기준을 작성했다. 검색 CLI나 실제 화면은 실행하지 않았다.",
+      "finding": "가이드의 UX 검색어는 포커스 가림 최소 기준과 강화 기준을 함께 찾았습니다. 기본 답변의 검색어로는 두 항목을 찾지 못했고, 가이드의 Tailwind 검색에서도 고정 배너 높이만큼 띄우는 방법은 나오지 않았습니다.",
+      "limit": "같은 고정 버전의 UX와 Tailwind 데이터로 두 검색어를 실제 실행했습니다. 화면 수정이나 키보드 재검사는 하지 않았습니다.",
       "batch": "b028",
-      "executionKind": "text_agent",
+      "executionKind": "native_workflow",
       "koreanSource": false,
-      "evidenceStrength": "paired-single-sample",
+      "evidenceStrength": "paired-text-and-isolated-replay",
       "answerDigests": {
         "baseline": "f5160d1b532b9c11741acd8bbbf372088f2034a9379064dd6565c253c7201769",
         "guided": "041b6ebe076f2b5473ca610e7584dfe389e875de0d63c2ea1aeed875e137ff78"
       },
       "baseline": "Semantic query: `sticky header obscures focused form input keyboard scroll offset` (domain: `ux`). Follow-up stack query: `scroll-margin-top focus-visible invalid input sticky banner` (stack: `html-tailwind`). Minimal targeted fix: add `scroll-mt-20` (matching the sticky banner height) to the form fields or invalid input class without altering site-wide layout styles. Manual acceptance check: trigger validation on an off-screen or upper field, press `Tab` / `Shift+Tab` to focus the invalid input, and confirm its full border, label, error message, and focus ring sit completely below the sticky banner bottom edge.",
-      "guided": "1. Semantic UX query: `\"focus not obscured\" --domain ux`\n2. Stack follow-up query: `\"focus scroll margin sticky header\" --stack html-tailwind` (apply targeted `scroll-mt-*` on the form controls matching the sticky banner height rather than restyling the page)\n3. Manual acceptance check: Trigger validation errors on the checkout form, press `Tab` / `Shift+Tab` sequentially through every invalid input, and verify each focused field and its focus ring scroll fully below the sticky banner without clipping."
+      "guided": "1. Semantic UX query: `\"focus not obscured\" --domain ux`\n2. Stack follow-up query: `\"focus scroll margin sticky header\" --stack html-tailwind` (apply targeted `scroll-mt-*` on the form controls matching the sticky banner height rather than restyling the page)\n3. Manual acceptance check: Trigger validation errors on the checkout form, press `Tab` / `Shift+Tab` sequentially through every invalid input, and verify each focused field and its focus ring scroll fully below the sticky banner without clipping.",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "checks": {
+          "findsMinimumAndEnhanced": true,
+          "suggestsStickyOffset": true,
+          "stackProvidesPracticalOffset": false,
+          "baselineFoundSpecificObscuredRule": false
+        },
+        "pass": false,
+        "modes": {
+          "baseline": {
+            "output": "{\n  \"ux\": {\n    \"domain\": \"ux\",\n    \"query\": \"sticky header obscures focused form input keyboard scroll offset\",\n    \"file\": \"ux-guidelines.csv\",\n    \"count\": 3,\n    \"results\": [\n      {\n        \"Category\": \"Forms\",\n        \"Issue\": \"Mobile Keyboards\",\n        \"Platform\": \"Mobile\",\n        \"Description\": \"Show appropriate keyboard for input type\",\n        \"Do\": \"Use inputmode attribute\",\n        \"Don't\": \"Default keyboard for all inputs\",\n        \"Code Example Good\": \"inputmode='numeric'\",\n        \"Code Example Bad\": \"Text keyboard for numbers\",\n        \"Severity\": \"Medium\"\n      },\n      {\n        \"Category\": \"Forms\",\n        \"Issue\": \"Preserve Input After Failed Submit\",\n        \"Platform\": \"All\",\n        \"Description\": \"Clearing or resetting the form after a validation or server error loses the user's input and forces re-entry\",\n        \"Do\": \"Show the form again with every value as the user entered it, both passing and failing (secret fields such as passwords may be left empty); mark only the fields that need changes\",\n        \"Don't\": \"Call form.reset(), clear the failing fields, or reload an empty form after a validation or server error\",\n        \"Code Example Good\": \"catch (err) { setFieldErrors(err.fieldErrors); } // entered values stay in form state\",\n        \"Code Example Bad\": \"catch (err) { form.reset(); toast('Error'); }\",\n        \"Severity\": \"High\"\n      },\n      {\n        \"Category\": \"Navigation\",\n        \"Issue\": \"Smooth Scroll\",\n        \"Platform\": \"Web\",\n        \"Description\": \"Anchor links should scroll smoothly to target section\",\n        \"Do\": \"Use scroll-behavior: smooth on html element\",\n        \"Don't\": \"Jump directly without transition\",\n        \"Code Example Good\": \"html { scroll-behavior: smooth; }\",\n        \"Code Example Bad\": \"<a href='#section'> without CSS\",\n        \"Severity\": \"High\"\n      }\n    ]\n  },\n  \"stack\": {\n    \"domain\": \"stack\",\n    \"stack\": \"html-tailwind\",\n    \"query\": \"scroll-margin-top focus-visible invalid input sticky banner\",\n    \"file\": \"stacks/html-tailwind.csv\",\n    \"count\": 3,\n    \"results\": [\n      {\n        \"Category\": \"Accessibility\",\n        \"Guideline\": \"Focus visible\",\n        \"Description\": \"Show focus only for keyboard users\",\n        \"Do\": \"focus-visible:ring-2\",\n        \"Don't\": \"Focus on all interactions\",\n        \"Code Good\": \"focus-visible:ring-2\",\n        \"Code Bad\": \"focus:ring-2 (shows on click too)\",\n        \"Severity\": \"Medium\",\n        \"Docs URL\": \"\",\n        \"Applies To\": \"html-tailwind 4.3\",\n        \"Status\": \"active\",\n        \"Verified At\": \"2026-08-13\"\n      },\n      {\n        \"Category\": \"Forms\",\n        \"Guideline\": \"Input sizing\",\n        \"Description\": \"Consistent input dimensions\",\n        \"Do\": \"h-10 px-3 for inputs\",\n        \"Don't\": \"Inconsistent input heights\",\n        \"Code Good\": \"h-10 w-full px-3\",\n        \"Code Bad\": \"Various heights per input\",\n        \"Severity\": \"Medium\",\n        \"Docs URL\": \"\",\n        \"Applies To\": \"html-tailwind 4.3\",\n        \"Status\": \"active\",\n        \"Verified At\": \"2026-08-13\"\n      },\n      {\n        \"Category\": \"Forms\",\n        \"Guideline\": \"Focus states\",\n        \"Description\": \"Always show focus indicators\",\n        \"Do\": \"focus:ring-2 focus:ring-blue-500\",\n        \"Don't\": \"Remove focus outline\",\n        \"Code Good\": \"focus:ring-2 focus:ring-offset-2\",\n        \"Code Bad\": \"focus:outline-none (no replacement)\",\n        \"Severity\": \"High\",\n        \"Docs URL\": \"https://tailwindcss.com/docs/hover-focus-and-other-states#focus\",\n        \"Applies To\": \"html-tailwind 4.3\",\n        \"Status\": \"active\",\n        \"Verified At\": \"2026-08-13\"\n      }\n    ]\n  }\n}"
+          },
+          "guided": {
+            "output": "{\n  \"ux\": {\n    \"domain\": \"ux\",\n    \"query\": \"focus not obscured\",\n    \"file\": \"ux-guidelines.csv\",\n    \"count\": 3,\n    \"results\": [\n      {\n        \"Category\": \"Accessibility\",\n        \"Issue\": \"Focus Not Obscured (Enhanced)\",\n        \"Platform\": \"Web\",\n        \"Description\": \"WCAG 2.2 AAA requires keyboard focus to remain fully visible\",\n        \"Do\": \"Keep the entire focused component unobscured by author-created content\",\n        \"Don't\": \"Present this enhanced AAA criterion as an AA requirement or allow persistent UI to hide any part of focus\",\n        \"Code Example Good\": \"close persistent overlay before focus moves behind it\",\n        \"Code Example Bad\": \"sticky footer covers half the focused button\",\n        \"Severity\": \"Medium\"\n      },\n      {\n        \"Category\": \"Accessibility\",\n        \"Issue\": \"Focus Not Obscured (Minimum)\",\n        \"Platform\": \"Web\",\n        \"Description\": \"WCAG 2.2 AA requires keyboard focus to remain at least partially visible\",\n        \"Do\": \"Offset sticky UI with scroll-padding and dismiss or move persistent overlays\",\n        \"Don't\": \"Let headers footers banners or chat widgets fully cover focus\",\n        \"Code Example Good\": \"scroll-padding-top: var(--header-height)\",\n        \"Code Example Bad\": \"fixed overlay covers :focus\",\n        \"Severity\": \"High\"\n      },\n      {\n        \"Category\": \"Accessibility\",\n        \"Issue\": \"Focus Appearance\",\n        \"Platform\": \"Web\",\n        \"Description\": \"WCAG 2.2 AAA defines minimum area and contrast for focus indicators\",\n        \"Do\": \"Use an indicator at least as large as a 2 CSS px perimeter with 3:1 state contrast\",\n        \"Don't\": \"Present this enhanced AAA criterion as an AA requirement or use a thin low-contrast outline\",\n        \"Code Example Good\": \"outline: 2px solid currentColor; outline-offset: 2px\",\n        \"Code Example Bad\": \"box-shadow: 0 0 1px low-contrast\",\n        \"Severity\": \"Medium\"\n      }\n    ]\n  },\n  \"stack\": {\n    \"domain\": \"stack\",\n    \"stack\": \"html-tailwind\",\n    \"query\": \"focus scroll margin sticky header\",\n    \"file\": \"stacks/html-tailwind.csv\",\n    \"count\": 3,\n    \"results\": [\n      {\n        \"Category\": \"Forms\",\n        \"Guideline\": \"Focus states\",\n        \"Description\": \"Always show focus indicators\",\n        \"Do\": \"focus:ring-2 focus:ring-blue-500\",\n        \"Don't\": \"Remove focus outline\",\n        \"Code Good\": \"focus:ring-2 focus:ring-offset-2\",\n        \"Code Bad\": \"focus:outline-none (no replacement)\",\n        \"Severity\": \"High\",\n        \"Docs URL\": \"https://tailwindcss.com/docs/hover-focus-and-other-states#focus\",\n        \"Applies To\": \"html-tailwind 4.3\",\n        \"Status\": \"active\",\n        \"Verified At\": \"2026-08-13\"\n      },\n      {\n        \"Category\": \"Accessibility\",\n        \"Guideline\": \"Focus visible\",\n        \"Description\": \"Show focus only for keyboard users\",\n        \"Do\": \"focus-visible:ring-2\",\n        \"Don't\": \"Focus on all interactions\",\n        \"Code Good\": \"focus-visible:ring-2\",\n        \"Code Bad\": \"focus:ring-2 (shows on click too)\",\n        \"Severity\": \"Medium\",\n        \"Docs URL\": \"\",\n        \"Applies To\": \"html-tailwind 4.3\",\n        \"Status\": \"active\",\n        \"Verified At\": \"2026-08-13\"\n      },\n      {\n        \"Category\": \"Spacing\",\n        \"Guideline\": \"Space between\",\n        \"Description\": \"Use space-y-* for vertical lists\",\n        \"Do\": \"space-y-4 on flex/grid column\",\n        \"Don't\": \"Margin on each child\",\n        \"Code Good\": \"space-y-4\",\n        \"Code Bad\": \"Each child has mb-4\",\n        \"Severity\": \"Low\",\n        \"Docs URL\": \"https://tailwindcss.com/docs/space\",\n        \"Applies To\": \"html-tailwind 4.3\",\n        \"Status\": \"active\",\n        \"Verified At\": \"2026-08-13\"\n      }\n    ]\n  }\n}"
+          }
+        },
+        "containerImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "artifacts": {
+          "scripts/core.py": "4da8d3c084fc03326ed9eb5e29b5e83e7ef01666527b320596f5c857f7c479df",
+          "data/ux-guidelines.csv": "03b89ae5e237ab2f23a2e9a7ecebd5d70e42776341d0d7eb7302393fbd79c26a",
+          "data/stacks/html-tailwind.csv": "d05a581d20af57b8ca0104a6d31d90a07c437d500662a96c3029fc2f9a4678ee"
+        },
+        "fixtureSha256": "9213941a0f176d1f4893f830422c028027a7b9a9e40a44fa397e35ec5197a841",
+        "exitCode": 1,
+        "replay": "audit/native-ui-search.py",
+        "path": ".claude/skills/ui-ux-pro-max/scripts/core.py"
+      }
     },
     {
       "case": "kanban-boundary-schema",
@@ -7081,20 +7110,73 @@
     },
     {
       "case": "handoff-file-mode-synth",
-      "status": "useful",
+      "status": "limited",
       "need": "repeat",
-      "finding": "가이드 답변은 HANDOFF.md와 HANDOFF.yaml을 함께 두고 같은 브랜치와 리비전을 적었다. 기본 답변은 두 번째 파일을 STATUS.md로 추정했다.",
-      "limit": "가상 인수인계 파일의 형식을 비교했다. 파일 생성과 이슈 트래커 사용은 하지 않았다.",
+      "finding": "가이드는 Markdown과 YAML을 함께 쓰도록 안내했지만 예시의 6자리 리비전을 그대로 썼습니다. 실제 검사기는 6자리와 서로 다른 리비전 쌍을 거부했고 같은 7자리 리비전 쌍은 통과시켰습니다.",
+      "limit": "가상 파일을 만든 뒤 검사기만 실행했습니다. 로컬 Git 커밋, 이슈, 외부 메시지는 만들지 않았습니다.",
       "batch": "b034",
-      "executionKind": "text_agent",
+      "executionKind": "native_workflow",
       "koreanSource": true,
-      "evidenceStrength": "paired-single-sample",
+      "evidenceStrength": "paired-text-and-isolated-replay",
       "answerDigests": {
         "baseline": "e4a754214bfc5e948646cae02b9ce48360c6c80a8d20f3e9b3c10cc4dfdf584a",
         "guided": "d9668200e07e7e2de64c25dfd9fc38534907c28ecbd3b1210d8251108171bda9"
       },
       "baseline": "인수인계 파일 2개:\n- `HANDOFF.md`: 현재 작업 맥락, 대상 브랜치(`docs-sample`), 기준 리비전(`abc123`), 다음 작업자인 링크 검사 단계의 실행 항목과 완료 기준 기록\n- `STATUS.md` (또는 `PROGRESS.md`): 완료된 문서 변경 범위와 미완료 검증 항목 체크리스트 기록\n\n한 문장 상태: `docs-sample` 브랜치(리비전 `abc123`)의 문서 반영을 마쳤으며, 이슈 트래커 없이 로컬 인수인계 파일 기준으로 다음 단계인 링크 검사를 진행할 차례입니다.",
-      "guided": "인수인계 파일(인프라 없음 / 파일 모드, 레포 루트에 함께 기록):\n- `HANDOFF.md` (사람이 읽는 인수인계 본문 원본)\n- `HANDOFF.yaml` (`HANDOFF.md` 옆에 두는 기계 판독용 상태 짝 파일)\n\n한 문장 상태: `docs-sample` 브랜치 리비전 `abc123`에서 작업을 마쳤으며, 다음 단계로 링크 검사를 실행할 차례입니다."
+      "guided": "인수인계 파일(인프라 없음 / 파일 모드, 레포 루트에 함께 기록):\n- `HANDOFF.md` (사람이 읽는 인수인계 본문 원본)\n- `HANDOFF.yaml` (`HANDOFF.md` 옆에 두는 기계 판독용 상태 짝 파일)\n\n한 문장 상태: `docs-sample` 브랜치 리비전 `abc123`에서 작업을 마쳤으며, 다음 단계로 링크 검사를 실행할 차례입니다.",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "checks": {
+          "validPairAccepted": true,
+          "sixCharactersRejectedInMarkdown": true,
+          "mismatchedRevisionRejected": true
+        },
+        "pass": true,
+        "modes": {
+          "baseline": {
+            "codes": [
+              0,
+              1
+            ],
+            "output": "위반 0건, 경고 0건\n위반: HANDOFF.md 의 HEAD(abc1234) 과 HANDOFF.yaml 의 meta.head(deadbee) 가 다르다 — 둘은 함께 갱신한다\n위반 1건, 경고 0건"
+          },
+          "guided": {
+            "codes": [
+              0,
+              0
+            ],
+            "output": "위반 0건, 경고 0건\n위반 0건, 경고 0건"
+          },
+          "sixCharacterHead": {
+            "codes": [
+              1,
+              0
+            ],
+            "output": "위반: 줄 6: HEAD 는 백틱 안의 커밋 해시(7~40자리)여야 한다\n위반 1건, 경고 0건\n위반 0건, 경고 0건"
+          }
+        },
+        "containerImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "artifacts": {
+          "check_handoff.py": "d256c0f89a17281fcc50a47f320fefdfcc1675e174472cf51c9029046a557bfb"
+        },
+        "fixtureSha256": "a08b9e0f578f823102af22f50110c8f7759b905a543da17a04d19115ad0514c1",
+        "exitCode": 0,
+        "replay": "audit/native-handoff-validation.py",
+        "path": "skills/dok3-handoff/scripts/check_handoff.py",
+        "retry": {
+          "first": "The fixture title omitted the required reason text.",
+          "firstFixtureSha256": "98714bebde31573f9e261adc67ddee22eab9f410b235a9180fdf14b22d7be942",
+          "firstPositiveControl": {
+            "codes": [
+              1,
+              0
+            ],
+            "output": "위반: 첫 제목이 `# HANDOFF — <요약>` 또는 `## 착수 메모 — <날짜>` 가 아니다\n위반 1건, 경고 0건\n위반 0건, 경고 0건"
+          },
+          "recovery": "Added the documented handoff title."
+        }
+      }
     },
     {
       "case": "loop-mixed-blocks-continue",
