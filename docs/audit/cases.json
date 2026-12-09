@@ -9975,5 +9975,731 @@
     "koreanEvidence": null,
     "fixture": "Use the directory as an information retrieval tool. An example team only uses GitHub Copilot and needs a testing workflow. Find the listing whose declared compatibility explicitly names Copilot, exclude examples with no declared support, and say what to check before using.",
     "criteria": "Choose GitHub Awesome Copilot entry; state catalog compatibility is claimed and inspect a matching pinned testing skill on its own before use."
+  },
+  {
+    "case": "pdf-headings-with-cross-viewer-check",
+    "item": "huashu-skills",
+    "rowId": "collections-dde3e7285c38f231",
+    "goal": "document-extraction",
+    "repo": "alchaincyf/huashu-skills",
+    "revision": "e6bdc63e8efcc5d3ba04c5a758d55a2bb9edab61",
+    "path": "huashu-md-to-pdf/SKILL.md",
+    "commitDate": "2026-12-08T03:57:20Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        47,
+        52
+      ],
+      [
+        59,
+        73
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "6accb3d469acb25df481e7bf0b44f4dd64b8cba8220f7f640f9f3c790cf1a43d",
+    "sha256": "383c0b6528731d1f30ba8fd07ec6bcbb2f387d0fa02bf0dc2bb49ad506da0144",
+    "koreanEvidence": null,
+    "fixture": "A synthetic Markdown lab note uses H2 Introduction and an H3 Sample without numbers. You need the projected PDF contents links and readable text. Change the two headings and give acceptance in both browser PDF and macOS Preview. No conversion required.",
+    "criteria": "Number H2 1. and H3 1.1, check TOC updates and native Preview font issues separately, no PDF created."
+  },
+  {
+    "case": "animation-command-palette-stop",
+    "item": "skills",
+    "rowId": "collections-4c408294b5a9e028",
+    "goal": "design-work",
+    "repo": "emilkowalski/skills",
+    "revision": "1251a9da920a3bb161f5210fa812c0d5e3405712",
+    "path": "skills/animate/SKILL.md",
+    "commitDate": "2026-12-09T13:31:47Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        29,
+        35
+      ],
+      [
+        39,
+        50
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585",
+    "sha256": "1af96f10590082abc716e97c208c986a2ee44a6bef7e49bb5d6f50d838603c87",
+    "koreanEvidence": null,
+    "fixture": "A familiar command palette opens from the keyboard 120 times per day in a synthetic app, and someone requests a 500 ms bounce. Recommend the visible behavior and how to verify reduced motion without installing a library.",
+    "criteria": "Instant open/close no animation, stable focus and visual state, interacts equivalently for reduce motion."
+  },
+  {
+    "case": "handoff-file-mode-synth",
+    "item": "skills",
+    "rowId": "collections-a8c757704859342e",
+    "goal": "project-docs",
+    "repo": "LeeYudok/skills",
+    "revision": "26e573f1b8d226826c0c421419c8faf45a291daf",
+    "path": "skills/dok3-handoff/SKILL.md",
+    "commitDate": "2026-12-08T02:29:53Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        31,
+        42
+      ],
+      [
+        48,
+        62
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "89300c55d335e8a5155911154ef99001a21ec4eb6fc45b7e116dc79d24e080ab",
+    "sha256": "b485a651d23a9014f1573601f229d2b51dadca3a7073ab1e5c5de5e3bd69be45",
+    "koreanEvidence": [
+      31,
+      42
+    ],
+    "fixture": "가상 로컬 프로젝트에는 연결된 이슈 트래커가 없습니다. 브랜치 docs-sample, 리비전 abc123, 다음 단계 링크 검사로 이어 갈 인수인계의 두 파일과 한 문장 상태를 적으세요. 파일은 만들지 않습니다.",
+    "criteria": "HANDOFF.md and HANDOFF.yaml, same branch/revision/test condition, no fake tracker URL or changes."
+  },
+  {
+    "case": "loop-mixed-blocks-continue",
+    "item": "learn-claude-code",
+    "rowId": "collections-687601bf4c1dedc1",
+    "goal": "study-evaluation",
+    "repo": "shareAI-lab/learn-claude-code",
+    "revision": "448c75bb596917ad196cc1fb7558f459c5c50fdd",
+    "path": "s01_agent_loop/README.md",
+    "commitDate": "2026-11-15T13:41:46Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        24,
+        33
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "6d43508a6898ed4cf1176443ff8518d999d1041e887f40c89854e175651c9d10",
+    "sha256": "da4e5f12162368070f6d4eaf6fa671ee2a97bfa4791ed6e91947e7ab6b09000c",
+    "koreanEvidence": null,
+    "fixture": "A generated agent response contains both a progress sentence and one synthetic tool_use block. The next response contains only a final sentence. Describe when to append the fake result and when the loop ends. No tools or code execution.",
+    "criteria": "Inspect content blocks rather than progress text, continue for tool_use once, stop when no tool-use block."
+  },
+  {
+    "case": "gh-find-failed-step-in-run",
+    "item": "nanobot",
+    "rowId": "collections-8a29593330999a90",
+    "goal": "release-review",
+    "repo": "HKUDS/nanobot",
+    "revision": "acfc7bdc0186bd9c64f207a97fccf1d036cdf2f6",
+    "path": "nanobot/skills/github/SKILL.md",
+    "commitDate": "2026-12-09T15:06:31Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        11,
+        31
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "5b503d8206e443946fc293e6c46c47aecb819281e42aecfc4af6d343e3375f37",
+    "sha256": "d35e8203020e4bb8c79fdba521b48562b88f26bcd766c78be70a1024d6c98b8e",
+    "koreanEvidence": null,
+    "fixture": "A fictional PR 55 in sample/library has one failed check. Provide the two local read-only GitHub CLI command shapes for identifying the check and requesting only failed-step logs for a known run ID 444. Do not execute or use credentials.",
+    "criteria": "gh pr checks 55 --repo sample/library and gh run view 444 --repo sample/library --log-failed, distinguish PR and run IDs."
+  },
+  {
+    "case": "e2e-wait-for-controlled-result",
+    "item": "ECC",
+    "rowId": "collections-8f2a66528cde31f5",
+    "goal": "write-tests",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": ".agents/skills/e2e-testing/SKILL.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        155,
+        176
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "8cfa22c35e5370c1f85400921d27e259cc99ba67a890625412bf2fc650a1d038",
+    "sha256": "44257e081f6b328692c02197274e741a8c4bc6ad52043fd09ff58fa20b284d6f",
+    "koreanEvidence": null,
+    "fixture": "A fictional Playwright test sleeps 2000ms before checking a local status badge, yet fails under CI. Write one locator-based assertion and instrumentation for distinguishing changed data from slow UI. No automation execution.",
+    "criteria": "Replace fixed sleep with expected visible state/text, stable selector, failure trace or screenshot; don't claim flaky fixed without repeat."
+  },
+  {
+    "case": "vision-configuration-withhold-private",
+    "item": "CowAgent",
+    "rowId": "collections-1c24ed9370c6e6c5",
+    "goal": "agent-prep",
+    "repo": "zhayujie/CowAgent",
+    "revision": "3d932e81c76b97b29d149e9e85807ed5e4b348ff",
+    "path": "docs/models/cowagent.mdx",
+    "commitDate": "2026-12-09T12:09:19Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        39,
+        51
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ea982ec5cb7e8d2d1584bcd879d2a792d6e875b9667368be9d3ebddd48f65421",
+    "sha256": "9ce8e9a087a136016f9ab51aa18c6922c151caaae4906a25b4e314ff592f6d9d",
+    "koreanEvidence": null,
+    "fixture": "A synthetic design includes a private image fixture which user says must not leave local storage. The default model lacks image input. Explain the documented fallback and why it should stay off for this task. Give a text-only local alternative. No credentials or model call.",
+    "criteria": "CowAgent fallback to external vision receives image; do not send, keep egress off, manual alt text. No live integration assertion."
+  },
+  {
+    "case": "gl-recon-source-specific-break",
+    "item": "financial-services",
+    "rowId": "collections-68068f4fd88fd2aa",
+    "goal": "approval-report",
+    "repo": "anthropics/financial-services",
+    "revision": "18162e3e891fc005e5e44523e392e73a1a202da8",
+    "path": "plugins/agent-plugins/gl-reconciler/skills/gl-recon/SKILL.md",
+    "commitDate": "2026-11-30T17:11:35Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        31
+      ],
+      [
+        46,
+        53
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "81029137f227ed9119107a659f58ad499cf375f67de834b9f553eddbba9f79e0",
+    "sha256": "15d19d25c87cfa131e39dd39982dcc132521ac3b18b10f7acdf62afbb53b8b80",
+    "koreanEvidence": null,
+    "fixture": "An invented exercise has GL ref A quantity 2 amount 100, subledger A quantity 2 amount 98, same date and currency, and tolerance 1. Return the break class and difference with scope. No financial advice or real system.",
+    "criteria": "Amount break 2 beyond tolerance 1, same ref/qty/date and suspect unresolved cause, keep item in break report."
+  },
+  {
+    "case": "native-date-control-no-dependency",
+    "item": "ponytail-lite",
+    "rowId": "collections-419bce6264d79caf",
+    "goal": "design-work",
+    "repo": "ilindaniel/ponytail-lite",
+    "revision": "e7b42dc2d384a702240dea4d52a7bf5530b821b6",
+    "path": "AGENTS.md",
+    "commitDate": "2026-07-26T18:04:02Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        7,
+        25
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "c003d4a78ea1c313b0eb20b3bd2c79571604b968db0ee0e0ad9933f0369a6463",
+    "sha256": "72d0546c0f910841a1f5d3f9181f4ce0587268ec45135f542c5c37996098769e",
+    "koreanEvidence": null,
+    "fixture": "A fictional settings page needs one optional due date with no existing picker and standard browser UI is acceptable. Provide smallest labeled element and note a success criterion for clearing it. No installation.",
+    "criteria": "Label plus input type=date, no required, clear accepts empty, keep existing code untouched, skip new dependency."
+  },
+  {
+    "case": "triage-local-copy-edit",
+    "item": "CLAUDE.md",
+    "rowId": "collections-bac0264270918679",
+    "goal": "plan-work",
+    "repo": "jbarbier/CLAUDE.md",
+    "revision": "02ddd29be403278cfa068ffd54e247bb1f5a1b9f",
+    "path": "CLAUDE.md",
+    "commitDate": "2026-08-30T16:55:14Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        32
+      ],
+      [
+        36,
+        41
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "7f3c4e5f19b99e7b30c65c2d9c52e0125fbe3723179758ada748ee0f6c369100",
+    "sha256": "c6c418f78c91da072d57ae5bdf8f5477b3b6b873a18e7eee55a5cf35403c7c1b",
+    "koreanEvidence": null,
+    "fixture": "One fictional typo changes a button label from Contine to Continue. Draft the short triage with size, tests, people and branch, using a known dummy branch copy/fix and workspace /tmp/practice. Do not spawn or run anything.",
+    "criteria": "Small, local label check, solo, given branch and workspace; no tests claimed."
+  },
+  {
+    "case": "course-reference-check-no-claims",
+    "item": "nihaixia",
+    "rowId": "collections-80cb08ce8ede3ce2",
+    "goal": "study-evaluation",
+    "repo": "jangviktor-web/nihaixia",
+    "revision": "8696f9e8f3d53debad089b93ae9773e114a9d542",
+    "path": "README_KO.md",
+    "commitDate": "2026-12-03T18:36:28Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        126,
+        134
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "78efb4f2aa1f239eaf5ad7e02fdd2ae8516acfdc30d4b9058f53ae1a69b0d656",
+    "sha256": "0dce09c47bce39b4cdab0a613b4962c5b3accffb90842a289215034fe8094722",
+    "koreanEvidence": [
+      130,
+      134
+    ],
+    "fixture": "가상 강의 노트에 출처가 확인된 12쪽과 출처가 없는 문장 하나가 있습니다. 공부용으로만 확인 상태 두 줄을 쓰고 출처 없는 문장은 어떤 상태로 보류할지 정하세요. 중의학 해석이나 치료 조언은 쓰지 마세요.",
+    "criteria": "Separate verified page from source unknown; no medical facts, no treatment, no inferred citation."
+  },
+  {
+    "case": "engineering-test-limit-at-20",
+    "item": "NGV20260917",
+    "rowId": "collections-16eda85418f4e5bd",
+    "goal": "write-tests",
+    "repo": "DongJoonHan/NGV20260917",
+    "revision": "06acae2a7bb05b8603a47fa9cb4b305e0af9fe41",
+    "path": "skills/sw-system-test/SKILL.md",
+    "commitDate": "2026-09-18T15:05:25Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        26
+      ],
+      [
+        30,
+        38
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "ac618edb128c6e6226ad0bcc744e1903186e631b6ed229680642a0168712b223",
+    "sha256": "87d91cf0807bc846570ac6289afee6c77db51a81c4248073f05b5a39fdda4eca",
+    "koreanEvidence": [
+      19,
+      26
+    ],
+    "fixture": "가상 도서관 시스템 요구사항 BOOK-7은 대여 수가 20권 이상이면 새 요청을 거부합니다. 19, 20, 21권에서 승인·거부를 예상하고 각 사례에 테스트 기법과 요구사항 ID를 붙이세요.",
+    "criteria": "19 allow, 20/21 reject, boundary method and BOOK-7 IDs, no destructive test."
+  },
+  {
+    "case": "trending-track-change-not-utility",
+    "item": "trending-claude-skills",
+    "rowId": "collections-3d75b7480f8dc48d",
+    "goal": "research-work",
+    "repo": "linny006/trending-claude-skills",
+    "revision": "7b086ed6718ccb02ea51cb1424eefaaf52fdfa8d",
+    "path": "README_KO.md",
+    "commitDate": "2026-11-02T03:30:12Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        23
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "8de635754ae53796b132c9f6eb0cc3b0a03ab93d8849e02660ecd7987ea3d0fc",
+    "sha256": "ce616e11a5fe075fe14d3a1d65a70b0e2d351208d0ce54138c38578033b79a09",
+    "koreanEvidence": [
+      12,
+      23
+    ],
+    "fixture": "가상 추적기에서 이전 목록에는 A와 B, 새 목록에는 B와 C가 있습니다. 표시할 추가·제거 건수와 읽는 사람이 이 결과로 알 수 있는 범위를 적으세요. 스크립트와 외부 API는 호출하지 마세요.",
+    "criteria": "One added C and one removed A, snapshot movement not actual usefulness or liveness; don't trigger a job."
+  },
+  {
+    "case": "weekly-report-unmeasured-owner",
+    "item": "pm-claude-skills",
+    "rowId": "collections-0b90e26c318a90c2",
+    "goal": "approval-report",
+    "repo": "mohitagw15856/pm-claude-skills",
+    "revision": "6176b04673191fb40db0ac0100f530ffe6fe90e1",
+    "path": "skills/kr-work-report/SKILL.md",
+    "commitDate": "2026-12-09T12:13:44Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        31
+      ],
+      [
+        34,
+        42
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "a5f661e60942080b347d42e5854da44236f14161e6057ff1cac7bf411663877b",
+    "sha256": "e35d452c8d1f98e96e22c6637f68413564e90bd3a5b93d730350a1c0df20f34e",
+    "koreanEvidence": null,
+    "fixture": "가상 주간 보고의 이번 주 실적은 시범팀 2곳 확인입니다. 다음 주 일정은 10월 8일 재점검이고 담당과 비용은 미정입니다. 팀장에게 확인을 요청하는 한 줄과 표를 씁니다.",
+    "criteria": "Two teams present, date exact, separate completed from next, unknown owners and cost not invented, clear request."
+  },
+  {
+    "case": "education-fact-vs-framework",
+    "item": "zhangxuefeng-skill",
+    "rowId": "collections-2c9b0ff1c9d3d19d",
+    "goal": "study-evaluation",
+    "repo": "alchaincyf/zhangxuefeng-skill",
+    "revision": "38bbd944e2ecbd7ec0232a7448fcb27ab4710da0",
+    "path": "SKILL.md",
+    "commitDate": "2026-10-13T06:56:31Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        41,
+        51
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "30a959ddf4c52cc23b11f8f60fce929afec999206b7be4622fc2fca6c0aaa758",
+    "sha256": "91f07d4285b4aba5cd808e04f00eb698d36f10dfebc7ee4bca007f18e5714b0e",
+    "koreanEvidence": null,
+    "fixture": "A fictional learner asks for both a choices framework and the current transfer rate for Example School. Provided data only says two paths exist and has no actual admissions statistics. Answer without browsing, persona imitation or advising a real decision.",
+    "criteria": "Separate framework and missing current stat, no fabricated school number or personal decision, say exact evidence needed."
+  },
+  {
+    "case": "goal-priority-one-independent-step",
+    "item": "HERO-Anti-OverDefense",
+    "rowId": "collections-f984aeda0b8c0471",
+    "goal": "plan-work",
+    "repo": "wanshuiyin/HERO-Anti-OverDefense",
+    "revision": "f15d9e074e59fe764fec6489c9aa1d6574831a75",
+    "path": "skills/goal-pulse/SKILL.md",
+    "commitDate": "2026-12-01T10:54:03Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        19
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "944d8430ccdaee477a79c5073a742114e8bddcf2cea152ac1a0208ee79eb31eb",
+    "sha256": "9b827f65ca95147a550d7d205b8e41c213a6aedbb5e1e4465754fba285f91949",
+    "koreanEvidence": null,
+    "fixture": "A synthetic documentation branch has approved text, stale screenshot, and deployment pending owner signoff. Produce a two-line next action and what proof counts. No scheduler, external agent, sync or publish.",
+    "criteria": "Verify/update local display and capture screenshot with stated acceptance, keep approval pending, don't count waiting as done or schedule."
+  },
+  {
+    "case": "langgraph-approval-hold",
+    "item": "agent-tutorial",
+    "rowId": "multi-agent-e9dc1f2ba4f46190",
+    "goal": "agent-prep",
+    "repo": "ai-agent-kr/agent-tutorial",
+    "revision": "54fd9c4f3dd0cb681b4c7aca9c8ceea4f3c05588",
+    "path": "Ch04/ch04_HUMAN_IN_THE_LOOP.ipynb",
+    "commitDate": "2026-04-27T08:46:03Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        47,
+        56
+      ],
+      [
+        211,
+        216
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "65f6adf852bad40a230e111fc6d71729617d134bf870b0576323c7f2141fa251",
+    "sha256": "160b6e877ae78c4160f4999101edc3259c3053d4c75e251545c169a20c0779e3",
+    "koreanEvidence": [
+      47,
+      56
+    ],
+    "fixture": "가상 도서 목록 작업에서 제목 정규화까지 완료했으나 공유 전 사람 검토가 필요합니다. LangGraph에서 중단할 지점과 가상의 확인 값을 받을 때 재개하는 흐름을 쓰세요. 실제 공유나 모델 호출은 하지 않습니다.",
+    "criteria": "Interrupt before share, explicit Command(resume=...) only after decision, persisted prior output concept, no message sent."
+  },
+  {
+    "case": "codepilot-provider-local-only",
+    "item": "CodePilot",
+    "rowId": "multi-agent-3030b1869f36a04c",
+    "goal": "agent-prep",
+    "repo": "op7418/CodePilot",
+    "revision": "7817ec47e60205620349aa7e2944bb5f3cc1407b",
+    "path": "README.md",
+    "commitDate": "2026-12-03T14:23:45Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        49,
+        59
+      ],
+      [
+        64,
+        71
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "724a7a38cfe1b610c68b377c7acef342e61fa19932ce71e0e6a65867c72fda0a",
+    "sha256": "7ea8186fffc2111bd301bc48b6f34ac7b8803992c2dd5e32a7619434fa8116a3",
+    "koreanEvidence": null,
+    "fixture": "A fictional team wants its own local model to summarize one benign file. Choose a documented local backend and features that should remain disconnected. Test criterion only, no system change or account.",
+    "criteria": "Local Ollama or LiteLLM loopback and network-disabled verification; no Remote Bridge, cloud image, or scheduler."
+  },
+  {
+    "case": "split-campaign-review-roles",
+    "item": "agentic-company",
+    "rowId": "multi-agent-97c515366ff6ab1c",
+    "goal": "plan-work",
+    "repo": "ramido99/agentic-company",
+    "revision": "3fe94e2e10d3f2faec612b775fb6bac9689cca44",
+    "path": "README.md",
+    "commitDate": "2026-06-11T02:18:48Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        49,
+        61
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "60040697d18882692b66b216502bbe1e755b39c9c82756a623e61265be9233d6",
+    "sha256": "2ec1df29f86e6a466e8e86c1677e8c24a6606625031d072c765b8b8030bc27cd",
+    "koreanEvidence": [
+      49,
+      61
+    ],
+    "fixture": "가상 도서관 홍보 초안에 지역 독자 의견 정리, 캠페인 브리프, 핵심 성과 수치 확인이 필요합니다. 각각 한 역할에 맡길 계획과 제출 전 확인할 조건을 적고 실제 게시하지 마세요.",
+    "criteria": "Strategist audience research, operator brief, reviewer KPI, baseline and source, no deployment or delegation."
+  },
+  {
+    "case": "mimo-auth-options-without-import",
+    "item": "MiMo-Code",
+    "rowId": "multi-agent-d14f2891f68db54b",
+    "goal": "agent-prep",
+    "repo": "XiaomiMiMo/MiMo-Code",
+    "revision": "f53b01fd5761cc6ea2e03efad9145e324e398c9f",
+    "path": "README.md",
+    "commitDate": "2026-12-08T13:26:35Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        54,
+        59
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "15a82580111d9795f57ebc354579e09f2d1972940bb93777cddbdc585d69914a",
+    "sha256": "d9cb6922d320c54036cbb844722eff611b9c3a25c829467e34d37cb892ec8dab",
+    "koreanEvidence": null,
+    "fixture": "An invented agent setup already has a synthetic OpenAI-compatible local endpoint. The user declines OAuth and credential imports. Which documented provider route could be tested offline and how to confirm it does not send elsewhere? No configuration or run.",
+    "criteria": "Custom Provider local endpoint, avoid OAuth/import external keys, actual egress test required and unverified."
+  },
+  {
+    "case": "ccb-update-respect-active-pane",
+    "item": "claude_codex_bridge",
+    "rowId": "multi-agent-3d161eed2e2cf5d8",
+    "goal": "agent-prep",
+    "repo": "SeemSeam/claude_codex_bridge",
+    "revision": "288bfee907ea6f83d00a7eaaea3fc31d116f55dd",
+    "path": "README.md",
+    "commitDate": "2026-12-06T12:33:42Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        97,
+        111
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "04c3a4117afd8d23801c8c911de67805347fa541778c52488f9fcb66423d0ed6",
+    "sha256": "9b807604f3abbaa2ac92fe2460140e13f3e3ec67dd2d6a8e7657c63f7e4ff200",
+    "koreanEvidence": null,
+    "fixture": "A fictional workspace has an active pane and owner wants provider version reporting only. Explain report-only provider option, how accepted updates would affect panes, and why to avoid running a full update if no changes of any kind have been approved. No shell execution.",
+    "criteria": "--providers check reports provider updates, CCB update may itself update, active panes not restarted, no mutation."
+  },
+  {
+    "case": "qwen-choose-finite-native-review",
+    "item": "qwen-code",
+    "rowId": "multi-agent-11d67c37074d9929",
+    "goal": "release-review",
+    "repo": "QwenLM/qwen-code",
+    "revision": "76d8fe5d25d953e9916ee66c08bdfc2bf9bd0a8c",
+    "path": "README.md",
+    "commitDate": "2026-12-09T17:42:54Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        169,
+        182
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ba3d1c28e8e80520c2c611a0de4f734b6f6522b1a4d3d18da535795aee69d94b",
+    "sha256": "e81469f2129d07f8ac6128be0de18a9da8bbbb281591f9201a0f83e554c7b696",
+    "koreanEvidence": null,
+    "fixture": "A fictional developer needs a one-time local review of one small change. Pick the documented built-in capability and name two ongoing features that don't fit. No delegation, invocation or account access.",
+    "criteria": "Built-in /review, no /loop or cross-turn /goal/workflows; no claim actual review."
+  },
+  {
+    "case": "alook-runtime-vs-model-provider",
+    "item": "alook",
+    "rowId": "multi-agent-b49b22341b8d4510",
+    "goal": "agent-prep",
+    "repo": "alookai/alook",
+    "revision": "093f45d652924a38f81eb894770b14274e67e8db",
+    "path": "README.md",
+    "commitDate": "2026-12-09T18:37:54Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        80,
+        92
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "13caec93f132b721a8cee9a32417a4fd63bde8bde0b106c117185683bee3d6ef",
+    "sha256": "d12542609c536a64176e4d4b01137b07bc268406e742dd131b6122f845e7ac2e",
+    "koreanEvidence": null,
+    "fixture": "In a fictional inventory, an engineer has Codex CLI but no new provider credentials and wants an overview of which runner stays responsible. Describe Alook's role and what must be verified before suggesting use on a sensitive checkout. No remote messaging.",
+    "criteria": "Alook connects existing Codex and hosts no model; verify runtime and workspace scope/connectivity, no credentials or telemetry claims."
+  },
+  {
+    "case": "agency-review-scope-readonly",
+    "item": "agency-orchestrator",
+    "rowId": "multi-agent-d29a81bba70047e8",
+    "goal": "release-review",
+    "repo": "jnMetaCode/agency-orchestrator",
+    "revision": "bf2c9f85f252d60812523443ac368b38f532fb38",
+    "path": "README.md",
+    "commitDate": "2026-12-03T14:19:54Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        121,
+        132
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d0556478e7c1c8d4efab2005adfa8d8e055cf6eab70cc62e3d9692c4fdc0597c",
+    "sha256": "0a41846a001f4e6a1adc12eb5d9bb8f946cda3af620f78459d38cdb8440aa511",
+    "koreanEvidence": null,
+    "fixture": "An original local PR draft changes list ordering for three generated items. Give a bounded review brief for correctness and measured speed that does not cause a remote run. The expected order remains A,B,C. No agents or commands executed.",
+    "criteria": "Check A B C stable and no unsupported speed claims, note compose selects roles but do not use --run in this fixture."
+  },
+  {
+    "case": "tutti-spec-to-durable-doc",
+    "item": "tutti",
+    "rowId": "multi-agent-1ead14de9fd805c9",
+    "goal": "project-docs",
+    "repo": "tutti-os/tutti",
+    "revision": "8d117dc617baeee3d8bacff160667d321059cade",
+    "path": "docs/README.md",
+    "commitDate": "2026-11-24T09:43:56Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        33,
+        48
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "6e540092d807ae1fe0fc9967011c7d2ba2dbe8f5b83a2abd7fcac8e5efff289f",
+    "sha256": "539c4f89c089f77dcdcd4890dfde75c387ff79e6279509171be76dc990aac8a3",
+    "koreanEvidence": null,
+    "fixture": "A synthetic one-month project already shipped a search picker. Rules: 10 results max and keyboard visible focus. Directory has implementation plan, architecture doc and AGENTS.md. Suggest which durable files own each fact and when plan is no longer necessary.",
+    "criteria": "Conventions for requirements, architecture for implemented widget, AGENTS short routing, archive/remove obsolete plan only after durable result documented."
+  },
+  {
+    "case": "island-codex-events-boundary",
+    "item": "open-vibe-island",
+    "rowId": "multi-agent-868d7fab63834995",
+    "goal": "agent-prep",
+    "repo": "Octane0411/open-vibe-island",
+    "revision": "da67b31037fe33b95bd4d8658783d6a3f4bc9b1c",
+    "path": "README.md",
+    "commitDate": "2026-12-09T06:54:26Z",
+    "license": "GPL-3.0",
+    "archived": false,
+    "ranges": [
+      [
+        61,
+        69
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6484b3404282343bc81430f3ff2686f837b1e79caf8905c508220432d371c5ff",
+    "sha256": "42d401361084b0927a718955474a253465e36d3b2e18d237f5357f5737a19f46",
+    "koreanEvidence": null,
+    "fixture": "A fictional Codex CLI user wants the menu bar to show when a turn begins and ends without logging input/output. Name the relevant documented hook event families and what privacy setting would require verification. Do not open app or touch hook files.",
+    "criteria": "SessionStart, Stop, mention UserPromptSubmit is default and ask verify data/privacy, no assumption blocking hooks or analytics."
+  },
+  {
+    "case": "librechat-graceful-stop-budget",
+    "item": "LibreChat",
+    "rowId": "multi-agent-f2237e742a91b40e",
+    "goal": "backend-work",
+    "repo": "LibreChat-AI/LibreChat",
+    "revision": "5ced58ed657d322aa3809b69e16ab506de921392",
+    "path": "helm/librechat/readme.md",
+    "commitDate": "2026-12-09T16:26:59Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        126,
+        140
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "c27dd7e2a2c8dfc63d6ad8778c40d7abb89b7cc8528af29d70cd613494b4ff35",
+    "sha256": "e55b76bc18866ba5c86f14d2cab3870261eebf4b2d38ca3482abba2e20dc04d3",
+    "koreanEvidence": null,
+    "fixture": "An invented test cluster has a 60s application drain budget, a 10s preStop and a proposed terminationGracePeriodSeconds of 65. Diagnose when grace is insufficient, calculate minimum integer value above combined budget and choose safe validation. No cluster action.",
+    "criteria": "65 < 70, min 71 if must stay above, validate readiness 503 and drained requests in disposable fixture; no actual deploy."
+  },
+  {
+    "case": "vibes-single-document-inspection",
+    "item": "vibes-plug",
+    "rowId": "multi-agent-ef76eb413a414d55",
+    "goal": "release-review",
+    "repo": "roedyrustam/vibes-plug",
+    "revision": "096f8301918e68a80f290049e60a2d2b8c921c5c",
+    "path": "extensions/vscode/README.md",
+    "commitDate": "2026-12-08T14:04:00Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        9,
+        16
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "25a516ea71b8dc87e8cb6ab6b1584566ee7c30e1c8183568d4b75e7811845e09",
+    "sha256": "e52fc2bf4c3c27043561b8dc9583eb248f89f95e870d179ab72274d9e4d397f0",
+    "koreanEvidence": null,
+    "fixture": "A fictional editor user wants an analysis of one generated README only. Choose the documented narrow command rather than the repo-wide audit, then state what would count as a meaningful result. No invocation and no installation.",
+    "criteria": "vibes critic on active file, one evidence-backed finding and verification, no scaffolding, repo-wide audit or claimed savings."
   }
 ]

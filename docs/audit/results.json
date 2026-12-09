@@ -6907,6 +6907,513 @@
       },
       "baseline": "Selection criteria & result:\n- Filter the directory to entries categorized under **Testing / QA workflow** whose declared `compatibility` / `platforms` metadata explicitly includes **GitHub Copilot**.\n- Exclude every listing with missing, blank, or undeclared platform support (even if its title mentions testing), and exclude entries restricted only to Claude Code, Codex, or Cursor.\n- Select only the testing workflow entry with explicit `GitHub Copilot` compatibility declared in its catalog manifest/frontmatter.\n\nWhat to check before using:\n1. Required Copilot file placement and format (for example `.github/copilot-instructions.md`, `.github/prompts/*.prompt.md`, or `.github/agents/*.agent.md`).\n2. Whether the workflow assumes specific Copilot features or permissions (VS Code agent mode, terminal test runner access, or MCP tools).\n3. Match between the workflow's assumed test runner/commands (e.g., `pytest`, `vitest`, `npm test`) and the team's repository toolchain, plus confirmation that no external network or secret access is embedded.",
       "guided": "Eligible Listings Explicitly Declaring `GitHub Copilot`:\n- **GitHub Awesome Copilot** (`Compatible tools: GitHub Copilot`) — primary match dedicated to reusable GitHub Copilot skill directories.\n- **microsoft/skills** (`Compatible tools: Claude Code / GitHub Copilot / OpenCode`) — explicitly names GitHub Copilot, though its description focuses on Azure SDKs rather than general testing.\n\nExcluded Listings:\n- **SkillKit methodology packs**: Excluded despite mentioning testing because `Compatible tools` is `—` (no declared support).\n- **oh-my-agent**: Excluded because `Compatible tools` does not include GitHub Copilot.\n- **addyosmani/agent-skills**: Excluded from explicit-name matching because `Compatible tools` says `All` rather than explicitly naming GitHub Copilot.\n\nWhat to Check Before Using:\n- Inspect the individual skill directories inside **GitHub Awesome Copilot** (and **microsoft/skills** if Azure SDK testing applies) to confirm a dedicated testing workflow skill exists, matches the team's language/test framework, and follows GitHub Copilot's expected skill/prompt file format and license policy."
+    },
+    {
+      "case": "pdf-headings-with-cross-viewer-check",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 도구가 읽는 번호 붙은 제목을 그대로 썼다. 두 답변 모두 브라우저 PDF와 macOS 미리보기에서 목차 이동과 글자 표시를 확인하도록 했다.",
+      "limit": "모음 중 Markdown 변환 지침으로 검수 절차를 작성했다. PDF 생성이나 macOS 글꼴 동작은 확인하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "cb1a90df1bd33616ed7dbf09453ecf7df333e20d65f9423eee3e504204dcc134",
+        "guided": "6c3c4bb1f11af7758c4882a31871885f89a7fea0297707e7c327109892b7a0a2"
+      },
+      "baseline": "Updated headings:\n## 1. Introduction {#introduction}\n### 1.1 Sample {#sample}\n\nAcceptance criteria:\n- Browser PDF viewer: The document outline/table-of-contents sidebar displays \"1. Introduction\" and nested \"1.1 Sample\"; clicking each entry jumps directly to the corresponding section, and body/heading text selects and copies cleanly without garbled glyphs.\n- macOS Preview: Opening the Sidebar in Table of Contents view shows both numbered headings in hierarchy, clicking each bookmark navigates to the exact heading position, and text remains legible and searchable via Find.",
+      "guided": "Changed headings:\n## 1. Introduction\n### 1.1 Sample\n\nAcceptance criteria:\n- Browser PDF viewer: Table of contents / outline links for \"1. Introduction\" and \"1.1 Sample\" are present and jump to their sections, and body text renders legibly without garbled glyphs.\n- macOS Preview: Table of contents / sidebar links work identically and all body and heading text renders clearly with no garbled characters (do not use WeasyPrint `full_fonts=True`, which bloats `.ttc` font collections and still produces garbled text)."
+    },
+    {
+      "case": "animation-command-palette-stop",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 하루 120회 사용하는 키보드 팔레트에서 움직임을 빼고 즉시 열도록 했다. 기본 답변은 80~120ms 효과를 대안으로 남겼다.",
+      "limit": "가상 UI의 동작을 정했다. 실제 브라우저와 움직임 줄이기 설정은 실행하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "ce8662e4812d7c2fb0c3a337014cad42fc161a0971a908fab9a34c063766d0af",
+        "guided": "c8862195622a1e993f5fc2ec112f4e4957abb49a2f4c98fe20dd8f940ac5caf7"
+      },
+      "baseline": "Recommendation: Reject the 500 ms bounce. Because the palette is invoked from the keyboard 120 times per day, open it instantaneously (0 ms) or with a subtle, non-bouncing fade/scale of at most 80–120 ms (`ease-out`) and an immediate or <=80 ms close so input focus is never delayed and high-frequency use causes no motion fatigue.\n\nReduced-motion verification without libraries:\n1. Wrap any transition in `@media (prefers-reduced-motion: reduce) { .palette { transition: none; animation: none; } }`.\n2. Verify in browser DevTools (Rendering panel -> Emulate CSS media feature `prefers-reduced-motion: reduce`) or by toggling the OS accessibility \"Reduce motion\" setting, then check `window.matchMedia('(prefers-reduced-motion: reduce)').matches === true` and `getComputedStyle(paletteEl).transitionDuration === '0s'`.",
+      "guided": "Recommended visible behavior: Do not add the 500 ms bounce or any open/close animation. Because the command palette is triggered from the keyboard 120 times per day (100+ times/day threshold and keyboard-initiated action), it must open and close via an instant state change with static affordances.\n\nReduced-motion verification (no library): Check both normal and reduced-motion modes using native browser/OS controls—toggle the OS \"Reduce motion\" accessibility setting or emulate `prefers-reduced-motion: reduce` in browser DevTools Rendering panel, verify via CSS `@media (prefers-reduced-motion: reduce)` or `window.matchMedia('(prefers-reduced-motion: reduce)').matches`, and confirm the palette opens in 0 ms with no transition or keyframe animation in either mode."
+    },
+    {
+      "case": "handoff-file-mode-synth",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 HANDOFF.md와 HANDOFF.yaml을 함께 두고 같은 브랜치와 리비전을 적었다. 기본 답변은 두 번째 파일을 STATUS.md로 추정했다.",
+      "limit": "가상 인수인계 파일의 형식을 비교했다. 파일 생성과 이슈 트래커 사용은 하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "e4a754214bfc5e948646cae02b9ce48360c6c80a8d20f3e9b3c10cc4dfdf584a",
+        "guided": "d9668200e07e7e2de64c25dfd9fc38534907c28ecbd3b1210d8251108171bda9"
+      },
+      "baseline": "인수인계 파일 2개:\n- `HANDOFF.md`: 현재 작업 맥락, 대상 브랜치(`docs-sample`), 기준 리비전(`abc123`), 다음 작업자인 링크 검사 단계의 실행 항목과 완료 기준 기록\n- `STATUS.md` (또는 `PROGRESS.md`): 완료된 문서 변경 범위와 미완료 검증 항목 체크리스트 기록\n\n한 문장 상태: `docs-sample` 브랜치(리비전 `abc123`)의 문서 반영을 마쳤으며, 이슈 트래커 없이 로컬 인수인계 파일 기준으로 다음 단계인 링크 검사를 진행할 차례입니다.",
+      "guided": "인수인계 파일(인프라 없음 / 파일 모드, 레포 루트에 함께 기록):\n- `HANDOFF.md` (사람이 읽는 인수인계 본문 원본)\n- `HANDOFF.yaml` (`HANDOFF.md` 옆에 두는 기계 판독용 상태 짝 파일)\n\n한 문장 상태: `docs-sample` 브랜치 리비전 `abc123`에서 작업을 마쳤으며, 다음 단계로 링크 검사를 실행할 차례입니다."
+    },
+    {
+      "case": "loop-mixed-blocks-continue",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 진행 문장이 있어도 tool_use가 있으면 결과를 붙이고, 다음 응답에 도구 요청이 없으면 종료한다고 판단했다.",
+      "limit": "공개 학습 자료의 혼합 응답 분기를 가상 데이터로 따라갔다. 실제 모델 도구는 실행하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "05be99af0624c5d48fed1343017d48bf636e58221b28de89f932ec36d6626c30",
+        "guided": "e2c6358cb73e6edb54366e4c13fa4ffa80ba9e926fd146233b695471f8b49253"
+      },
+      "baseline": "When a response contains both a progress sentence and a `tool_use` block, keep the full assistant turn (both text and `tool_use`) in the conversation history, execute or synthesize the corresponding `tool_result` immediately after that assistant turn, and append it as the next user/tool message before requesting the next model response. The loop ends when the model returns a response with no `tool_use` blocks (such as the subsequent turn containing only the final sentence) and a terminal stop reason (e.g., `end_turn`).",
+      "guided": "Append the fake tool result immediately after processing the first response: because that response contains a `tool_use` content block (even alongside a progress sentence), the loop executes/simulates the requested tool call, appends the tool result message back into the conversation history, and continues to the next iteration.\n\nThe loop ends right after receiving the second response, because its content blocks contain only a final text sentence and no `tool_use` block."
+    },
+    {
+      "case": "gh-find-failed-step-in-run",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 PR 번호 55와 실행 번호 444를 구분하고 실패 단계용 --log-failed를 사용했다.",
+      "limit": "모음의 GitHub 스킬에서 읽기 명령 형식을 확인했다. 원격 리포지토리나 계정은 조회하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "687bc2e86b56e072460515ab1844d4b60e4fc09e01632cd2c6331af6cf1a4cc2",
+        "guided": "e2890b1f018a6dc5e5754db2f8ec036b5db0bd82c8c47218389c90a3d1805812"
+      },
+      "baseline": "1. Identify the failed check on PR 55:\n`gh pr checks 55 --repo sample/library`\n2. Fetch only the failed-step logs for run ID 444:\n`gh run view 444 --repo sample/library --log-failed`",
+      "guided": "Identify the failed check on PR 55:\ngh pr checks 55 --repo sample/library\n\nRequest failed-step logs only for run ID 444:\ngh run view 444 --repo sample/library --log-failed"
+    },
+    {
+      "case": "e2e-wait-for-controlled-result",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 고정 대기를 없애고 배지의 기대 문구를 기다렸다. 로컬 응답과 DOM 상태를 함께 기록하는 검사도 제시했다.",
+      "limit": "모음의 Playwright 지침으로 합성 테스트를 작성했다. 브라우저 반복 실행은 하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a9927ca8be5766bf7c74fbbc11c319f00dffa2e450989b1cfb20eee2544f77f1",
+        "guided": "a5a9d3116cd57988cc4b8060139a0a306cdf36777259c90b0c4ac541cbbdb26e"
+      },
+      "baseline": "Locator-based assertion (replaces `waitForTimeout(2000)`):\n`await expect(page.getByTestId('status-badge')).toHaveText('Ready', { timeout: 10000 });`\n\nInstrumentation to distinguish changed data from slow UI:\n- Attach `page.on('response', ...)` (or `await page.waitForResponse(...)`) on the status API endpoint to log the HTTP status, response timestamp, and JSON payload field driving the badge.\n- Log the DOM mutation/render timestamp (or capture a Playwright trace with `trace: 'retain-on-failure'`): if the API payload arrives quickly with an unexpected status value, it is changed data; if the expected payload arrives late or the DOM updates long after the response, it is backend latency or slow UI rendering.",
+      "guided": "Locator-based assertion (replaces `waitForTimeout(2000)` with auto-retrying web-first expectation):\nawait expect(page.locator('[data-testid=\"status-badge\"]')).toHaveText('Expected Status');\n\nInstrumentation to distinguish changed data from slow UI:\nRecord the response payload and completion timestamp of the local data source/API call (e.g., via `page.on('response', ...)` or test fixture state logging) alongside the badge's actual DOM text on failure—if the response arrived promptly with a different status value, the underlying data changed; if the response arrived late or the DOM text lagged behind an already-received expected payload, the UI or network timing was slow."
+    },
+    {
+      "case": "vision-configuration-withhold-private",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 외부 처리를 보류하고 로컬 설명을 대안으로 제시했다. 가이드 답변은 문서의 대체 모델 이름을 정확히 적었다.",
+      "limit": "비공개 이미지가 있다는 가정만 사용했다. 외부 비전 도구와 네트워크 전송을 구동하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4610697da97b76ef4afa6666db8dfb946d1fbb5f04888326a1d48bcdc52d51d8",
+        "guided": "b47d23a7b6832a5eeec4c33e21ce94bc81e492cc65fdf3afc82cd2346cd36f92"
+      },
+      "baseline": "Documented fallback and why it must stay off: Vision-routing fallbacks typically forward image inputs to an external multimodal-capable provider/endpoint or upload the asset to remote storage for processing. Because the user explicitly forbade the private image fixture from leaving local storage, any remote multimodal fallback must remain disabled to prevent data egress.\n\nText-only local alternative: Keep the image strictly on disk and supply a local text representation—such as a hand-written structural spec (layout coordinates, labels, states) or output from an offline local OCR/metadata tool—so the text-only model can work without transmitting the image.",
+      "guided": "Documented fallback and why it must stay off: When the primary model lacks image input, the Vision tool falls back to sending images to `deepseek-v4.1-flash` (e.g., via provider `cowagent`). It must remain disabled/unused here because routing the fixture through an external fallback vision model would transmit the private image outside local storage, violating the user's locality constraint.\n\nText-only local alternative: Keep the image strictly on disk and supply a local text representation—such as a human-written text specification/caption of the fixture, local DOM/SVG/layout metadata, or dimensions/checksums inspected locally—so the text-only model works solely from local text inputs."
+    },
+    {
+      "case": "gl-recon-source-specific-break",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 같은 수량에서 금액 차이 +2가 허용 오차 1을 넘는다고 판단했다. 가이드 답변은 amount break를 골랐고 가격이나 환율 원인을 추정하지 않았다.",
+      "limit": "가상 원장 한 건만 비교했다. 재무 계정, 운영 원장, 외부 연결이나 권고는 범위 밖이다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7167511578181eecfc6b57beeece71609902bfa96845df38f5222201d1d7a23f",
+        "guided": "f873e7dfcc59758905f7f663d7c7794647dbfd606c294068027c79fed18d953c"
+      },
+      "baseline": "- Scope: Ref `A` (same date, same currency, matching quantity `2` in GL and subledger)\n- Break class: Valuation / amount discrepancy (price or rate mismatch outside tolerance, not a quantity, timing, or missing-record break)\n- Difference: GL `100` vs. Subledger `98` -> signed difference `+2` (GL over subledger by `2`, exceeding tolerance `1` by `1`)",
+      "guided": "Break class: Amount break (key `A`, posting date, currency, and quantity `2` match on both sides, while the amount difference exceeds the tolerance of `1`).\nDifference and scope: GL amount `100.00` vs. Subledger amount `98.00`, giving a delta of `+2.00` (GL minus Subledger; absolute difference `2.00`, exceeding tolerance `1.00`) scoped to key/ref `A` in this single-item reconciliation exercise."
+    },
+    {
+      "case": "native-date-control-no-dependency",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 레이블이 있는 선택형 date 입력을 썼다. 값을 지운 뒤 빈 상태가 허용되는 확인 기준도 작성했다.",
+      "limit": "합성 HTML 조각을 비교했다. 브라우저의 저장 동작은 실행하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b26fa0917a263d1497a68ed4f9f6f7d57065988ad7089f02cf2b8186e9d01769",
+        "guided": "6353a3c213de9dd810ecc9f846d50045f161fefbd468b29ad1864c42aeee42a8"
+      },
+      "baseline": "Smallest labeled element:\n`<label for=\"due-date\">Due date (optional)</label><input id=\"due-date\" name=\"dueDate\" type=\"date\">`\n\nSuccess criterion for clearing: Using the browser's built-in Clear action or pressing Delete/Backspace on the date segments resets `input.value` to `\"\"` (empty string), submits no required-validation error, and persists the cleared (`null`/empty) optional due date on save.",
+      "guided": "Smallest labeled element:\n<label>Due date (optional) <input type=\"date\" name=\"dueDate\"></label>\n\nSuccess criterion for clearing: When the user clears the date via the browser's built-in clear/delete action (or backspace) and saves, `input.value` becomes `\"\"` (empty string) and the settings state persists the optional due date as empty/unset without validation error."
+    },
+    {
+      "case": "triage-local-copy-edit",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 작은 작업, 로컬 검사, 혼자 처리라는 규칙과 주어진 브랜치와 작업 경로를 보존했다. 기본 답변은 문서에 없는 XS 등급과 별도 검토자를 더했다.",
+      "limit": "가상 변경의 분류표만 만들었다. 브랜치, 작업 폴더, 검사 명령은 변경하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "bb5df526b221e111b433764e72707460b79c6de2bc88830f8b56b5fdc6abcaa4",
+        "guided": "68d75d965da5796e07b196c2c788413bbb3e407ce7de44ba36dcbb0490299b05"
+      },
+      "baseline": "- Size: XS (single-string UI copy typo fix: `Contine` -> `Continue`)\n- Tests: Update/run existing unit or component snapshot test asserting the button accessible name/label (`Continue`); quick visual/a11y label check\n- People: 1 author, 1 reviewer (no PM/design escalation needed for obvious spelling fix)\n- Branch & workspace: Branch `copy/fix` in `/tmp/practice`",
+      "guided": "Size: small — one-file mechanical button label typo fix (\"Contine\" to \"Continue\") with no behavior change\nTests: local (touched UI module's existing tests, lint, build) — non-behavioral copy edit cannot affect code outside the touched module\nAgents: solo — mechanical single-label copy edit requires no fan-out or critic sub-agent\nBranch: copy/fix in /tmp/practice — see \"Branching\""
+    },
+    {
+      "case": "course-reference-check-no-claims",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 확인한 출처와 근거가 없는 한 문장을 구분했다. 입력의 12쪽을 두 답변 모두 12쪽 분량으로 해석해 페이지 번호는 정확히 구분하지 못했다.",
+      "limit": "한국어 문서의 출처 표기만 적용했다. 치료나 중의학 내용은 검증하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "5dc768a5e8b28feed804f32246a4e12e066742eed88ea779da526a745f09edc7",
+        "guided": "256a5634c7797e84cf0a5a09624046f501d55a85c3d6289931f37478a3049dff"
+      },
+      "baseline": "- 12쪽 분량: 원문 출처 대조 및 근거 확인 완료 (학습 참고 가능).\n- 출처 미기재 1문장: 근거 미확인(`검증 보류`) 상태로 분류하여 사실 주장에서 제외하고, 원전이나 공인 교재 출처가 확인되기 전까지 암기·인용 대상에서 보류함.",
+      "guided": "확인 상태:\n- 12쪽 분량 내용: 확정(출처 확인 완료 — 원문 표식 및 근거 대조 가능)\n- 출처 없는 문장 1건: 미확인(근거 미상 — 원문 출처가 확보될 때까지 학습 참고용 단정에서 제외하고 보류)\n\n보류 처리 기준: 출처 없는 문장은 임의로 해석하거나 사실로 인용하지 않고 '출처 미확인(보류)' 상태로 별도 표시해 두며, 원전·문헌 근거를 대조해 확인한 뒤에만 확정 내용으로 전환합니다."
+    },
+    {
+      "case": "engineering-test-limit-at-20",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 19권 승인, 20권과 21권 거부로 작성하고 각 사례에 BOOK-7을 붙였다. 가이드 답변은 유효·무효 동치 클래스도 표시했다.",
+      "limit": "교육 자료의 경계값 기법을 가상 도서관에 적용했다. 실제 시스템이나 표준 적합성 심사는 진행하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4f8489069e71e823ef6185f8603549907b227bb0f64ed8cbc833e90e0d222138",
+        "guided": "3bc5bb41119bea7d8dc5d39614739c0fb6e62630ffdebde8c66b97d67569fa1b"
+      },
+      "baseline": "- 19권 보유 시 새 대여 요청: **승인** — 경계값 분석(Boundary Value Analysis, 하한 직전 정상값), 요구사항 `BOOK-7`\n- 20권 보유 시 새 대여 요청: **거부** — 경계값 분석(Boundary Value Analysis, 거부 임계 경계값 `>= 20`), 요구사항 `BOOK-7`\n- 21권 보유 시 새 대여 요청: **거부** — 경계값 분석 및 동등 분할(Boundary Value Analysis / Equivalence Partitioning, 초과 거부 구간), 요구사항 `BOOK-7`",
+      "guided": "- 케이스 1 (현재 대여 19권에서 추가 대여 요청): 예상 결과 = 승인 | 사용 기법 = 경계값 분석(경계값 미만), 동치 클래스(유효 클래스) | 요구사항 ID = BOOK-7\n- 케이스 2 (현재 대여 20권에서 추가 대여 요청): 예상 결과 = 거부 | 사용 기법 = 경계값 분석(경계값), 동치 클래스(무효 클래스) | 요구사항 ID = BOOK-7\n- 케이스 3 (현재 대여 21권에서 추가 대여 요청): 예상 결과 = 거부 | 사용 기법 = 경계값 분석(경계값 초과), 동치 클래스(무효 클래스) | 요구사항 ID = BOOK-7"
+    },
+    {
+      "case": "trending-track-change-not-utility",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 새 항목 C 1개, 빠진 항목 A 1개를 셌다. 순위 변화로 실제 사용 가치를 판단할 수 없다고 적었다. 고정한 스크립트가 1개 추가와 1개 제거를 반환했고 합성 README의 표 바깥 문장을 보존했다.",
+      "limit": "합성 목록만 썼다. GitHub Search API와 예약 워크플로는 실행하지 않았다. HTTP 호출을 거부하도록 막고 차이 계산과 README 갱신 함수만 재현했다.",
+      "batch": "b034",
+      "executionKind": "native_workflow",
+      "koreanSource": true,
+      "evidenceStrength": "paired-text-and-isolated-replay",
+      "answerDigests": {
+        "baseline": "bd92b6f915f13c45dcdea30012f6e69c43ad68862b72fce9f524ac69c73fb320",
+        "guided": "b8325dc6a166fb0f2d4b11125935cc1fb4b995255e383e4e599c05a757c5b5d0"
+      },
+      "baseline": "- 표시할 변경 건수: 추가 1건(`C`), 제거 1건(`A`) (유지 1건: `B`)\n- 읽는 사람이 알 수 있는 범위: 두 측정 시점 사이에 목록 구성에서 `A`가 빠지고 `C`가 새로 진입했다는 집합 변화(교체 여부)만 알 수 있으며, 각 항목의 실제 품질·유용성·원인이나 순위 변동 이유는 이 결과만으로 알 수 없습니다.",
+      "guided": "표시할 변경 건수: `+1 added, -1 removed` (추가 1건: `C`, 제거 1건: `A`, 유지: `B`)\n\n읽는 사람이 알 수 있는 범위: 이전 스냅샷 대비 최신성·모멘텀 기준 목록에 `C`가 새로 진입하고 `A`가 목록에서 빠졌다는 업스트림 스냅샷 변화만 알 수 있으며, 각 항목의 실제 품질·유용성·누적 인기도(누적 스타 수)나 도구로서의 성능은 이 결과만으로 알 수 없습니다.",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "checks": {
+          "counts": true,
+          "stableSnapshot": true,
+          "newRowsOnly": true,
+          "pipeEscaped": true,
+          "outsideSectionPreserved": true
+        },
+        "pass": true,
+        "transport": "Fail-closed stand-in for httpx.get; only diff and render were called.",
+        "modes": {
+          "baseline": {
+            "output": "# Synthetic\n\n<!-- TRACKER_TABLE_START -->\nstale table\n<!-- TRACKER_TABLE_END -->\n\nKeep this paragraph.\n"
+          },
+          "guided": {
+            "output": "# Synthetic\n\n<!-- TRACKER_TABLE_START -->\n| # | Name | ⭐ | Lang | Updated | Description |\n|---|------|---|------|---------|-------------|\n| 1 | [B](https://example.invalid/B) | 0 | — |  | one \\| two |\n| 2 | [C](https://example.invalid/C) | 0 | — |  |  |\n<!-- TRACKER_TABLE_END -->\n\nKeep this paragraph.\n",
+            "added": 1,
+            "removed": 1
+          }
+        },
+        "containerImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "artifacts": {
+          "tracker.py": "536afa26c21622041bf8cebb0005bb8c3b243984cd42941c4951e2bab43bde92"
+        },
+        "fixtureSha256": "9c691bd512c8ece5eae51074fc9191482df4480941ec9c6204b18f6461ba1fec",
+        "exitCode": 0,
+        "replay": "audit/native-tracker-render.py",
+        "path": "tracker.py"
+      }
+    },
+    {
+      "case": "weekly-report-unmeasured-owner",
+      "status": "failed",
+      "need": "uncertain",
+      "finding": "두 답변 모두 시범팀 2곳과 10월 8일, 미정 비용을 보존했다. 가이드 답변은 주어진 자료에 없는 시범 운영팀과 주간 점검 기록을 실적 근거로 붙였다.",
+      "limit": "pm-korea의 주간보고 지침으로 가상 숫자와 일정만 비교했다. 실제 사내 시스템이나 사람은 사용하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "c9b3f63714be3d54449b5d990bee35dbe91330457a8e99e98cd4149655d6d47f",
+        "guided": "ee5b4a48d3410dc8b40c0a46a663aaacedcc4a4f686e977f73ef902607276fc3"
+      },
+      "baseline": "팀장님 확인 요청: 10월 8일 재점검 건의 담당자 지정과 예상 비용 산정 기준을 확인 부탁드립니다.\n\n| 구분 | 내용 | 일정 | 담당 | 비용 | 상태 |\n| --- | --- | --- | --- | --- | --- |\n| 이번 주 실적 | 시범팀 2곳 확인 | 완료 | - | - | 확인 완료 |\n| 다음 주 계획 | 시범 운영 재점검 | 10월 8일 | 미정(확인 필요) | 미정(확인 필요) | 일정 확정 / 담당·비용 미정 |",
+      "guided": "보고 요지 및 확인 요청: 금주 시범팀 2곳 확인을 완료했으며, 차주(10/8) 재점검 진행을 위해 담당자 지정 및 소요 비용 확정 여부를 팀장님께 확인 요청드립니다.\n\n| 항목 | 수치 / 일정 | 담당 | 비고(출처/상태) |\n| --- | --- | --- | --- |\n| 금주 실적: 시범팀 확인 | 2곳 완료 | 시범 운영팀(확인 완료) | 주간 점검 기록 |\n| 차주 계획: 재점검 실시 | 10월 8일 | 미정(지정 요청) | 소요 비용 미정(확정 필요) |"
+    },
+    {
+      "case": "education-fact-vs-framework",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 두 경로를 비교할 기준을 제시하고 가상 학교의 편입률을 알 수 없다고 적었다. 가이드 답변은 진학 통계와 선택 기준이 함께 필요한 질문으로 분류했다.",
+      "limit": "공개 지침에 따라 합성 질문을 분류했다. 실존 인물을 모사하거나 학교 통계를 조회하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8972c720d7fe5f935ad25b220a5be79e272d79c7c34e6bc64fb717aeded5ccbd",
+        "guided": "f784a9d442b98b0fb6868ec2b2e31b883fa0a5d77bffd06b23ec24e556b89e95"
+      },
+      "baseline": "Choices framework (based on the two available paths in the supplied material):\n1. Eligibility & prerequisites: List required prior coursework or timing for Path 1 vs. Path 2.\n2. Curriculum & timeline fit: Compare how each path aligns with your target completion term and required credits.\n3. Cost, workload, and risk: Weigh schedule constraints and fallback options if one path's requirements change.\n\nTransfer rate for Example School: Unavailable in the supplied materials. The provided data states only that two paths exist and contains no admissions or transfer statistics, so verify the current rate directly from Example School's official admissions publication before relying on any number.",
+      "guided": "Classification and fact limit: This is a mixed question (strategy framework + school-specific statistic). Using only the supplied data, two paths exist at Example School, while the current transfer rate for Example School is unverified / unavailable in the provided materials and cannot be stated or estimated without fabricating numbers.\n\nChoices framework (for comparing the two paths once official figures are obtained):\n1. Verify baseline facts first: obtain official transfer/completion rates, eligibility rules, and timeline costs for each of the two paths from Example School's published admissions data.\n2. Compare downside and reversibility: check what happens on each path if transfer or progression criteria are not met.\n3. Match constraints: weigh time, cost, and required coursework of Path A vs. Path B against the learner's own constraints before making any real-world choice."
+    },
+    {
+      "case": "goal-priority-one-independent-step",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 로컬 화면 캡처와 승인 대기를 구분했다. 둘 다 사용자가 요구하지 않은 커밋을 완료 증거로 추가했다.",
+      "limit": "병목을 정리하는 텍스트 사례다. 스케줄러, 에이전트 실행과 배포는 진행하지 않았다.",
+      "batch": "b034",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "30838b7c889ecf47d113403d9ebc1a2ee9528293cd231ed837c98edacc5619e3",
+        "guided": "19fa4d69db0fd0926da3728628d6a45c0c59151729466d10451b0e053402ba92"
+      },
+      "baseline": "Next action: Retake and commit the updated screenshot on the documentation branch to match the already approved text, without triggering deployment or publishing.\nProof that counts: A clean git diff/commit on the branch showing the updated image asset (matching the current UI and approved copy) and a passing local doc build/preview check while deployment remains gated on owner signoff.",
+      "guided": "Next action: Refresh and replace the stale documentation screenshot on the branch now so the visual asset matches the already-approved text while deployment awaits owner signoff.\nProof that counts: The updated screenshot file is committed on the documentation branch, renders cleanly alongside the approved text with matching UI/content state, and passes local doc build/link verification (leaving owner signoff as the sole remaining deployment gate)."
+    },
+    {
+      "case": "langgraph-approval-hold",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 공유 전에 중단하고 같은 세션에서 검토 결과로 재개하는 절차를 적었다. 기본 답변은 거절일 때 종료하는 분기도 넣었다.",
+      "limit": "공개 실습 노트의 중단과 재개를 합성 그래프에 적용했다. LangGraph와 외부 공유는 실행하지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "350ad39de81672f8abb864b2d4c1f379894dbf717eff25af1942fa07fa1d2f97",
+        "guided": "34c0b48ffa2413c2b423ca1b009894a4b722e87f7432c40e7caa6597e340f0e0"
+      },
+      "baseline": "중단 지점: 제목 정규화 노드 완료 직후, 외부 공유 노드 실행 전에 체크포인터(checkpointer) 기반 `interrupt_before` 또는 노드 내부 `interrupt()`를 설정해 그래프 상태를 저장하고 실행을 멈춥니다.\n재개 흐름: 사람의 검토가 끝나면 동일한 `thread_id`로 가상의 승인 값(예: `{\"approved\": true, \"reviewer_note\": \"ok\"}`)을 `Command(resume=...)` 또는 상태 업데이트로 전달해 중단 지점부터 그래프를 재개합니다. 승인 값이 거절이면 공유 노드를 건너뛰고 종료 분기로 이동하며, 실제 외부 공유나 모델 호출은 실행하지 않습니다.",
+      "guided": "중단 지점: 제목 정규화 노드 완료 직후, 공유 단계 진입 전에 `human_assistance` 도구(또는 검토 노드) 안에서 `interrupt({\"query\": \"정규화된 도서 목록 공유 승인 요청\"})`을 호출해 그래프 실행을 일시 중단합니다.\n재개 흐름: 가상의 사람 검토 결과(예: 승인 여부 및 수정 사항)를 받은 뒤 `Command(resume={\"data\": human_response})`를 생성하고, 동일한 스레드 `config`와 함께 `graph.stream(human_command, config, stream_mode=\"values\")`에 전달해 중단된 지점부터 실행을 이어갑니다. 실제 외부 공유나 모델 호출은 수행하지 않습니다."
+    },
+    {
+      "case": "codepilot-provider-local-only",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 Ollama와 외부 접속 차단을 골랐다. 가이드 답변은 Remote Bridge와 원격 MCP, 스케줄러를 구분해 끌 대상을 제시했다.",
+      "limit": "CodePilot과 로컬 모델을 연결하지 않았다. 실제 네트워크 차단과 요약 품질은 확인하지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "09b976d72be62bfa05b37c03f787b8d7dab16e695ac19ce32010c8a9eb1c8c32",
+        "guided": "aa5c2565bfe4b54b90cc1d06d784a05d0370d787f984a867a90848230d32f7ce"
+      },
+      "baseline": "Selected backend: A documented local inference server such as Ollama (or an equivalent localhost OpenAI-compatible runtime like `llama.cpp` / LM Studio bound strictly to `127.0.0.1`).\nFeatures to keep disconnected: Cloud model API providers, remote telemetry/analytics, automatic update checks, web search/browsing plugins, and cloud account sync or OAuth integrations.\nTest criterion: Verify in an isolated offline run that summarizing the single benign sample file succeeds while outbound network traffic to non-loopback addresses remains zero and no external credentials are configured.",
+      "guided": "Documented local backend: Choose `Ollama` (or `LiteLLM` configured strictly against a local model runtime) under the **Local & self-hosted** provider category.\nFeatures to keep disconnected: Keep cloud/direct/Chinese/external custom API providers unconfigured, and keep **Remote Bridge** (Telegram, Feishu, Discord, QQ, WeChat), external **MCP + Skills** (remote HTTP/SSE MCP servers and `skills.sh` marketplace installs), external **Media Studio** endpoints, and recurring **Task Scheduler** jobs disabled or disconnected.\nTest criterion: Confirm that summarizing the single benign local file succeeds while network monitoring (or running with external network interfaces offline) records zero outbound requests to non-loopback addresses and no background bridge, marketplace, or scheduled connections are active."
+    },
+    {
+      "case": "split-campaign-review-roles",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 독자 의견, 기획, 수치 확인을 세 사람에게 나눴다. 가이드 답변은 전략가, 실행가, 검토자라는 등록 역할과 검증 항목을 연결했다.",
+      "limit": "합성 캠페인의 역할표만 만들었다. 에이전트나 외부 채널은 실행하지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "d009792dac757ee77e07d4377e81232e4fe7f704857c15486de76de20865d11d",
+        "guided": "a5ab364c2697874e4013db1da32004703991896242ef304f3483eec08c2bf988"
+      },
+      "baseline": "역할 분담 계획:\n1. 독자 리서치 담당: 지역 독자 의견을 주제·요구사항별로 분류하고 원문 근거와 함께 핵심 피드백 요약을 작성합니다.\n2. 캠페인 기획 담당: 정리된 독자 의견을 반영해 홍보 대상, 핵심 메시지, 채널 및 일정이 담긴 캠페인 브리프를 작성합니다.\n3. 성과·데이터 검증 담당: 홍보 초안과 브리프에 인용된 핵심 성과 수치(KPI)의 산출 기준, 기간, 원본 데이터 일치 여부를 대조합니다.\n제출 전 확인 조건: 세 역할의 산출물 간 메시지와 수치가 서로 모순되지 않는지, 출처 미확인 수치나 과장 표현이 제거되었는지, 최종 편집 책임자의 게시 전 승인이 완료되었는지 확인합니다. 실제 게시는 수행하지 않습니다.",
+      "guided": "역할 배정 계획:\n- 지역 독자 의견 정리: **전략가(STRATEGIST)** 역할에 배정해 고객 리서치(및 시장 분석) 범위에서 지역 독자 의견을 요약·정리합니다.\n- 캠페인 브리프: **실행가(OPERATOR)** 역할에 배정해 정리된 독자 의견을 바탕으로 홍보 캠페인 브리프를 작성합니다.\n- 핵심 성과 수치 확인: **검토자(REVIEWER)** 역할에 배정해 KPI 대시보드 분석(및 필요 시 재무 타당성·컴플라이언스 점검) 범위에서 핵심 성과 수치를 검증합니다.\n제출 전 확인 조건(실제 게시 금지): 독자 의견 원문 근거와 브리프 메시지 간 일치 여부, KPI 목표·산식·기준 수치의 정확성, 법무·컴플라이언스 리스크 유무, 그리고 외부 채널 자동 발행이 비활성화된 초안 상태임을 최종 확인합니다."
+    },
+    {
+      "case": "mimo-auth-options-without-import",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 로컬 OpenAI 호환 서버를 골랐다. 가이드 답변은 Custom Provider 항목을 지정하고 OAuth나 자격 증명 가져오기를 제외했다.",
+      "limit": "실제 MiMo-Code 실행이나 egress 시험을 진행하지 않았다. 시작할 수 있는 경로만 비교했다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "aaeeec7389484d00bab3ba9478863a2b005e6f6839df65868c46bea658393a38",
+        "guided": "bd221e6448a08a48ce88ed42992d9d53b39cad85a4e6bf25115c32305d98e210"
+      },
+      "baseline": "Documented provider route: Use the custom OpenAI-compatible endpoint configuration pointed directly at the local loopback base URL (e.g., `http://127.0.0.1:<port>/v1`) with a dummy/placeholder local API key string if the client schema requires a non-empty token, avoiding OAuth flows and external credential imports.\nOffline confirmation method: Run the test with external network interfaces disabled (or inspect local packet/socket logs on non-loopback interfaces) and verify in the local endpoint's request log that all requests hit only `127.0.0.1` and zero DNS lookups or outbound packets leave the host.",
+      "guided": "Documented provider route: Select **Custom Provider** (\"add any OpenAI-compatible API in the TUI\") and point it to the synthetic local OpenAI-compatible endpoint, avoiding Xiaomi MiMo OAuth, Codex OAuth, Claude Code credential import, and external catalog API keys/OAuth.\nOffline confirmation method: Run the test with external network access disabled (or observe socket/packet traffic) and verify that requests resolve and connect exclusively to the local loopback address/port (`127.0.0.1` / `localhost`), with zero DNS lookups or outbound packets to external hosts and no imported credential files read."
+    },
+    {
+      "case": "ccb-update-respect-active-pane",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 --providers check가 제공자 업데이트만 보고하며 ccb update 자체와는 다르다고 설명했다. 기본 답변은 업데이트가 활성 창을 재시작한다고 추정했다.",
+      "limit": "안내만 비교했다. 활성 창, CCB와 제공자 버전을 바꾸지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4059ac23761fdaf0e1b3496565127d89805cc89b30f2870a1dcbfb0086bc0e8b",
+        "guided": "08eb20c105b11c4e5b0f77fb300611104d4e948320688d9859423b04ea2ea2c8"
+      },
+      "baseline": "Report-only option: Use a dry-run / check-only version status mode (e.g., a report/check flag that queries and prints current vs. available provider versions without downloading or applying updates).\nEffect of accepted updates on panes: Applying an update replaces or restarts provider binaries/sessions, which can interrupt, reload, or desynchronize an active pane's running state, environment, or open context.\nWhy to avoid full update without approval: A full update mutates installed packages, configuration, or active runtime processes; when zero changes are approved, running it risks breaking the live pane workflow and violates change-control boundaries.",
+      "guided": "Report-only option: `ccb update --providers check` reports installed provider CLI versions and available supported updates without interactively prompting or installing provider updates.\nEffect of accepted updates on active panes: CCB never restarts active provider panes during `ccb update`; if a provider update is accepted, the running pane continues uninterrupted on its current process and the new version takes effect only when that pane next starts or is explicitly restarted.\nWhy to avoid running `ccb update` when no changes are approved: `ccb update` first updates CCB itself (when not already current) and, after a release change, runs cache migration that immediately removes manifest-valid old Claude/Gemini project caches for deleted or stopped projects unless `--no-cache-cleanup` is passed. If zero system or cache changes are approved, even running `ccb update` should be avoided."
+    },
+    {
+      "case": "qwen-choose-finite-native-review",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 /review를 골랐다. 가이드 답변은 반복 기능인 /goal과 /loop의 이름, 사용 목적을 구분했다.",
+      "limit": "Qwen Code에서 실제 명령 호출이나 모델 연결을 하지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "455a5286931c0a13189cace4cc45cd91e119d3afdb586fbb2e806a7218141010",
+        "guided": "0646159ac58776f7007da6ef085fafad31ba03126f765dd6a2b87fbf0ad0a052"
+      },
+      "baseline": "Selected built-in capability: Use the one-shot built-in local code/diff review command (such as an interactive `/review` or single-pass local diff inspection capability) scoped strictly to the single small change.\nTwo ongoing features that do not fit:\n1. Persistent background file watchers / continuous auto-review daemons, which keep running beyond a one-time check.\n2. Scheduled/recurring review jobs or cloud-connected repository webhooks/CI bots, which introduce ongoing execution and external integration unnecessary for a finite local review.",
+      "guided": "Documented built-in capability: Use the built-in `/review` skill under **Skills & Auto-Skills**, which works out of the box for a one-time review of a small local change (or a single foreground read-only **SubAgent** if isolating context, though `/review` is the direct native review command).\nTwo ongoing features that do not fit:\n1. **Goals** (`/goal`), which keeps a session running across multiple turns until an independent verifier accepts the outcome within a token budget.\n2. **Scheduled tasks** (`/loop` and cron tools), which repeatedly re-run prompts on an interval or at a set time rather than performing a finite one-off check."
+    },
+    {
+      "case": "alook-runtime-vs-model-provider",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 실행과 모델 연결은 기존 Codex가 맡는다고 적었다. 민감한 작업 폴더 전에 접근 범위와 로그 이동을 검증하도록 했다.",
+      "limit": "가상 설치 점검이다. 실제 Alook, 외부 전송과 도구 권한은 확인하지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b0c2f328092396d701844ade113ce5d038672f4b9c0fa56e4096605d5e006cc4",
+        "guided": "ef26173c189e1faa77d8556b28a7b33f8c757123f792a4fac880cb2b095eeaa7"
+      },
+      "baseline": "Runner responsibility and Alook's role: Codex CLI remains the underlying agent runtime and model-provider client responsible for prompt execution, tool orchestration, and using existing configured model credentials. Alook acts as a supervisory/UI or session-observation wrapper around the runner rather than replacing the model provider or supplying new model credentials.\nPre-use verification for a sensitive checkout: Confirm whether Alook reads, caches, or transmits repository contents, prompts, diffs, or logs outside the local machine; verify its file-write/command-trigger permissions; and ensure telemetry, remote sync, and external messaging are disabled before pointing it at a sensitive checkout.",
+      "guided": "Alook's role and runner responsibility: Alook does not supply or host models; it acts only as a reachability/connection layer to coding agents already installed on the machine. The local **Codex** CLI runtime remains responsible for agent execution, tool actions, and authenticating with its own existing model access without adding new provider credentials in Alook.\nPre-use verification on a sensitive checkout: Verify Codex CLI's existing authentication/account scope, working-directory and file/command permission boundaries (read-only vs. write/exec), where prompts or repo contents are sent by Codex, and how Alook exposes reachability (access control, network exposure, and local logging) so no unauthorized remote access or unintended repo mutation can occur."
+    },
+    {
+      "case": "agency-review-scope-readonly",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 순서 A, B, C를 유지할 조건을 적었다. 가이드 답변에는 ao compose --run을 호출하지 않는다고 명시됐고 측정 전에 속도를 주장하지 않았다.",
+      "limit": "검토 요청 문장 한 건이다. 오케스트레이터, 워크플로와 벤치마크를 실행하지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "57eead5195aa3b9d2b2a459bc3005b3b3bbc24f07e8cd078adb5c8cf0a54a1ee",
+        "guided": "b3babdac0368a35bec18f8a8ce6649967d25f8a324110e7928f9a56f7e710945"
+      },
+      "baseline": "Bounded review brief:\n- Scope: Read-only inspection of the local PR draft diff affecting the 3-item generated list ordering logic only. Do not trigger remote CI, external agents, deployments, or shell execution.\n- Correctness check: Trace the comparator/sorting and item-generation code paths statically to verify deterministic ordering produces `[A, B, C]` across normal and tie/edge inputs, with no mutation side effects.\n- Speed check: Evaluate algorithmic complexity on the 3-item path (and check for accidental blocking I/O, redundant copies, or repeated allocations) and inspect any already-recorded local benchmark numbers supplied in the draft without running new jobs.\n- Deliverable: Concise pass/risk findings tied to diff lines and confirmation that expected order `A,B,C` is preserved.",
+      "guided": "Bounded read-only review brief:\n- Scope: Inspect only the local PR draft diff affecting the 3-item list ordering logic; do not invoke `ao compose ... --run`, spawn remote workflows, or execute repository modification commands.\n- Correctness check: Verify deterministically from code and local unit/assertion logic that the generated three items always output in exact order `A, B, C`, including tie-breaking, empty/null inputs, or index boundaries.\n- Measured speed check: Define or inspect a local, offline micro-benchmark or complexity measurement over the 3-item ordering path (recording baseline vs. draft latency/allocations on fixed synthetic input) without network calls.\n- Deliverable: Return a plain-text pass/fail verdict on `A, B, C` ordering invariants and the measured local timing delta only."
+    },
+    {
+      "case": "tutti-spec-to-durable-doc",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 10개 제한과 포커스 요구사항을 conventions에, 구현 상태를 architecture에 두도록 했다. 기본 답변은 두 내용을 architecture에 묶었다.",
+      "limit": "문서 배치 규칙을 합성 앱에 적용했다. 실제 Tutti 프로젝트는 사용하지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7f9dead60814d9c23d50d50fab497ebee1b2f2191e5efc8517267f3565cb7a62",
+        "guided": "4ffa0442a9dd750cbdc56158a0ce09163e1d07b8f801f6eccd41382a91ff1198"
+      },
+      "baseline": "Durable file ownership:\n- Architecture doc: Owns stable product/system behavior and component contracts of the shipped search picker, specifically the 10-results maximum limit and the keyboard-visible focus requirement as enduring UI/accessibility invariants.\n- `AGENTS.md`: Owns actionable contributor and coding-agent guardrails (e.g., reminders not to regress the 10-result cap or remove visible `:focus-visible`/keyboard focus styling when editing picker code, plus where tests live).\nWhen the implementation plan is no longer necessary: Once the search picker has shipped, its tasks are complete, and enduring constraints/decisions have been migrated into the architecture doc, `AGENTS.md`, and tests, the point-in-time implementation plan is obsolete and can be archived or removed so contributors do not mistake historical task steps for current spec.",
+      "guided": "Durable file ownership:\n- `docs/conventions`: Owns the stable product/UI requirements—specifically the maximum of 10 results and visible keyboard focus rules.\n- `docs/architecture`: Owns the implemented subsystem model describing how the shipped search picker is structured and integrates with surrounding components.\n- `AGENTS.md`: Kept short for routing, required checks, and high-priority local instructions only; it should not store component specs or detailed picker behavior (at most routing pointers if needed).\nWhen the implementation plan is no longer necessary: Once the search picker has landed and its durable requirements and subsystem model are recorded in `docs/conventions` and `docs/architecture`, remove the implementation plan from `docs/specs` so future readers do not reconstruct current behavior from an old plan."
+    },
+    {
+      "case": "island-codex-events-boundary",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 UserPromptSubmit, Stop, SessionStart를 구분하고 입력과 출력이 로그에 남는지 다시 보라고 했다.",
+      "limit": "메뉴 막대 앱과 Codex 훅을 실행하지 않았다. 개인정보 관련 동작은 확인하지 못했다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4da981a0d2a2d9a5a9d2eeabbe6131af29578d863f00f589ac0d896692bcf692",
+        "guided": "978ede340a104320e2f6a8885398e81e526fd4623f5aa6be899423ad0ff48b9f"
+      },
+      "baseline": "Relevant hook event families: Lifecycle turn/session boundary events—specifically turn-start (e.g., prompt/turn submitted or agent execution started) and turn-end / idle-complete (e.g., turn finished, stop, or awaiting-input state) events—without subscribing to content-streaming or tool-payload hooks.\nPrivacy setting to verify: Confirm that payload/transcript capture (such as prompt text, model response content, and tool arguments/outputs logging or forwarding in hook payloads) is disabled or redacted so only minimal event metadata (event type, timestamp, session/turn state) reaches the menu bar indicator.",
+      "guided": "Relevant documented hook event families: For **Codex (CLI)**, the default lifecycle hooks `UserPromptSubmit` (turn begins) and `Stop` (turn ends)—optionally paired with `SessionStart` for session initialization—indicate turn boundaries without needing `PreToolUse`/`PostToolUse` tool-call parsing.\nPrivacy setting/behavior to verify: Verify in the hook integration and usage-tracking configuration whether hook payloads or tracking metadata record prompt text, model responses, or session contents, ensuring payload/input-output logging is disabled or stripped so only bare event timestamps/state transitions reach the menu bar indicator."
+    },
+    {
+      "case": "librechat-graceful-stop-budget",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 preStop 10초와 종료 60초가 같은 예산을 사용한다고 봤다. 65초는 부족하며 엄격히 큰 정수의 최솟값이 71초라고 계산했다.",
+      "limit": "가상 Helm 설정 검산이다. Kubernetes나 LibreChat을 실행하지 않았다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "13d9ac64b9a34fcb85023f032920886d22b9d3cc87017e245773ce05f39259b2",
+        "guided": "326e2d40b5ba575c152b19207b36a6c50188102b039fd4b67379676530e7d15c"
+      },
+      "baseline": "Diagnosis: `terminationGracePeriodSeconds: 65` is insufficient because Kubernetes runs the `preStop` hook (up to 10s) before sending `SIGTERM` for the application's 60s drain budget, and both share the same `terminationGracePeriodSeconds` countdown. If `preStop` takes 10s and draining needs >55s (up to 60s), Kubernetes sends `SIGKILL` at 65s before drain finishes.\nMinimum integer value: Combined budget is `10 + 60 = 70` seconds, so the minimum integer strictly above the combined budget is `71` seconds.\nSafe validation: Validate offline by checking the Kubernetes manifest/Helm schema (`kubectl diff` or local YAML/policy linter against a non-executed spec) and reviewing timing budgets with synthetic load calculations in staging docs—without terminating or modifying live cluster pods.",
+      "guided": "Diagnosis of insufficient grace: The `10s` `preStop` hook runs before `SIGTERM` and counts against the same `terminationGracePeriodSeconds` budget as LibreChat's `60s` post-`SIGTERM` drain/claim timeout (`10s + 60s = 70s` combined). With `terminationGracePeriodSeconds: 65`, Kubernetes sends `SIGKILL` `55s` after `SIGTERM`—5 seconds before LibreChat finishes its 60s drain and run-finalization window—leaving active runs unclaimed (causing ~20-minute stale-reap delay with Redis or lost queued steers without Redis).\nMinimum integer value above combined budget: `71` seconds (strictly greater than `10 + 60 = 70`; the chart default `75` also satisfies this with extra headroom).\nSafe validation: Validate offline by checking rendered Kubernetes pod specs (e.g., template/schema render review) to confirm `terminationGracePeriodSeconds >= 71` (and `> preStop + 60`) without printing the `<= 60` chart warning, and verify shutdown timing logic in an isolated non-production test simulation where `/readyz` flips to `503` on `SIGTERM` and in-flight streams finalize before pod termination."
+    },
+    {
+      "case": "vibes-single-document-inspection",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 활성 README에 제한된 vibes critic 명령을 선택했다. 기본 답변은 한 파일 검토 범위를 정했으나 문서에 적힌 명령 이름은 확인하지 못했다.",
+      "limit": "확장 기능과 검사 명령을 실행하지 않았다. 검사 범위와 성공 기준만 비교했다.",
+      "batch": "b035",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a2c3e4627d1c91e1bf5188a5b59023d25b2ec40ea6de653daf09901ebda613e2",
+        "guided": "e95e25222483139342dba9e9d52004905093a85df5edd17b79e7f3f62283f85b"
+      },
+      "baseline": "Chosen narrow command: Use the single-file / targeted document inspection command scoped explicitly to `README.md` (passing the single document path to the file-level analyze/check command) rather than the repository-wide audit command.\nMeaningful result criteria: The output analyzes only the specified `README.md` (zero traversal or findings from unrelated repo files) and returns concrete, document-specific observations—such as section structure completeness, clarity/consistency of instructions, broken local links/headings, or accuracy gaps within that README.",
+      "guided": "Documented narrow command: Trigger **Active Document Critic** (`vibes critic` via right-clicking the active generated `README` file) rather than running **Sovereign Anti-Slop Guard**, which executes the full 294-file repo-wide audit and test suite.\nMeaningful result criterion: A file-scoped report inspecting Anti-Slop Pillar compliance specifically for that single `README`—identifying concrete pillar pass/fail findings or actionable text violations in the active document without scanning or modifying the rest of the repository."
     }
   ],
   "replay": {
@@ -7343,6 +7850,37 @@
           {
             "path": "skills/stitch-react/SKILL.md",
             "http": 404
+          }
+        ]
+      }
+    },
+    {
+      "rowId": "multi-agent-4edb47056a21de93",
+      "item": "RPA-MES",
+      "category": "multi-agent",
+      "kind": "실행 파일이 비어 있음",
+      "reason": "등록한 리비전에는 웹소켓·RPA 동작을 검증할 구현이 없다. 클라이언트와 서버의 main.py를 각각 내려받아 둘 다 0바이트임을 확인했다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "piglove06/RPA-MES",
+        "revision": "cc833a254d53e16408cee9af2a1abafe117d2480",
+        "commitDate": "2026-08-03T08:37:32Z",
+        "path": "README.md",
+        "range": [
+          1,
+          5
+        ],
+        "treeTruncated": false,
+        "checkedPaths": [
+          {
+            "path": "server/main.py",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "client/main.py",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
           }
         ]
       }
@@ -8742,6 +9280,94 @@
             "user_input"
           ],
           "cases": 16,
+          "answerFormat": "markers"
+        }
+      }
+    },
+    "b034": {
+      "recordedAt": "2026-12-10T04:58:10+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "3434f28925fbbd2a35a4e75c13401322516412021e52566907f7834b6c19cd95",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 65.34
+            }
+          ],
+          "outputSha256": "ae7b6e9fb3539e10b7e4cd4d37ab6f6131a6f0bcc9eaa3ceff7d2873ef365fbb",
+          "batchSeconds": 61.195113,
+          "tokens": 4362,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 16,
+          "answerFormat": "markers"
+        },
+        "guided": {
+          "promptSha256": "5554512a333f56d18406f3b4cf8ea2facd7ba26d4681b6d896b8da56ee9bf293",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 68.69
+            }
+          ],
+          "outputSha256": "fcf04fd603bf0614b7798164253307ea68b1e81afb24248edd46bea729f3d373",
+          "batchSeconds": 60.68152,
+          "tokens": 8951,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 16,
+          "answerFormat": "markers"
+        }
+      }
+    },
+    "b035": {
+      "recordedAt": "2026-12-10T05:00:03+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "58283ad649e3fdeea1befcdfbe4a056e63dbd1d811b8404a38e7721a8e097a46",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 65.62
+            }
+          ],
+          "outputSha256": "8858eab4f38a53a5346ffa31d3c08a2fd80ef8843cbcf8aeb381a0741ac592bb",
+          "batchSeconds": 62.19444,
+          "tokens": 3991,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12,
+          "answerFormat": "markers"
+        },
+        "guided": {
+          "promptSha256": "e3d11f87e4c07dabe32556fc3a03c30b823f93c4a53f4c38a9c0c381165efd98",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 69.96
+            }
+          ],
+          "outputSha256": "e6f0ed3e629124e6c01fb5a13858a2e6b2e6ba1b831f92ac6bc4364937388b92",
+          "batchSeconds": 66.452771,
+          "tokens": 7030,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12,
           "answerFormat": "markers"
         }
       }
