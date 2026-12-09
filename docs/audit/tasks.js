@@ -106,7 +106,7 @@ function setUp([goals, cases, results, inventory]) {
     const baselineRecord = records.get(goal.firstCase);
     const baselineCase = cases.find(example => example.case === goal.firstCase);
     const comparison = append(baseline, "details");
-    append(comparison, "summary", "기본 모델로 비교한 입력과 답 보기");
+    append(comparison, "summary", "기본 모델에 준 입력과 답 보기");
     detail(comparison, "비교 입력", baselineCase.fixture);
     append(comparison, "pre", baselineRecord.baseline);
 
@@ -135,7 +135,7 @@ function setUp([goals, cases, results, inventory]) {
       detail(card, "근거 범위", record.executionKind === "native_artifact"
         ? "격리 환경에서 실제 도구 사용 결과를 대조"
         : record.executionKind === "native_workflow"
-        ? "기본 모델과 공개 지침의 답을 비교하고, 격리 환경에서 절차를 재현"
+        ? "기본 답변과 지침을 적용한 답을 비교한 뒤 격리 환경에서 절차를 재현"
         : "같은 과제를 기본 모델과 공개 지침으로 한 번씩 비교");
       detail(card, "사용 조건", record.limit);
       detail(card, "카탈로그에 적힌 도구", row.claimedTools.map(code => tools[code] || code).join(", ") || "미기재");
@@ -146,7 +146,7 @@ function setUp([goals, cases, results, inventory]) {
         append(trace, "summary", "실습 환경과 기록 번호");
         detail(trace, "모델", batch.model);
         detail(trace, "기록", `${record.batch} · ${batch.recordedAt.slice(0, 10)}`);
-        detail(trace, "시간 기준", "실행 시간과 토큰 사용량은 같은 묶음의 합계입니다. 과제 하나의 시간이나 비용으로 환산할 수 없습니다.");
+        detail(trace, "시간 기준", "같은 묶음의 시간과 토큰 사용량을 합산했습니다. 과제 하나의 시간이나 비용으로 환산할 수 없습니다.");
       }
       if (record.nativeEvidence?.modes?.guided?.output) {
         showResult(card, "격리 환경에서 실행한 결과 보기", record.nativeEvidence.modes.guided.output);

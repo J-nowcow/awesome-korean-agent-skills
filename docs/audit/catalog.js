@@ -66,7 +66,7 @@ Promise.all(["inventory", "sources", "cases", "results"].map(load)).then(([inven
         append(entry, "p", facts.filter(Boolean).join(" · "));
       }
       const references = append(entry, "p", "");
-      link(references, "등록된 행", `https://github.com/J-nowcow/awesome-korean-agent-skills/blob/main/${row.row}`);
+      link(references, "카탈로그에 실린 위치", `https://github.com/J-nowcow/awesome-korean-agent-skills/blob/main/${row.row}`);
       if (example) {
         references.append(" · ");
         link(references, "과제와 실습 답변", `../?goal=${encodeURIComponent(example.goal)}#case-${encodeURIComponent(example.case)}`);
@@ -108,5 +108,5 @@ Promise.all(["inventory", "sources", "cases", "results"].map(load)).then(([inven
   render();
 }).catch(() => {
   form.hidden = true;
-  count.textContent = "화면에 기록을 불러오지 못했습니다. 아래 데이터 링크를 열어 확인할 수 있습니다.";
+  count.textContent = "평가 기록을 불러오지 못했습니다. 아래 링크에서 데이터를 열 수 있습니다.";
 });
