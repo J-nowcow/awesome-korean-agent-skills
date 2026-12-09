@@ -46,6 +46,7 @@
 | open-computer-use | GC/OC | 오픈소스 컴퓨터 사용 서비스, AI 에이전트용 | 영+한 | [open-computer-use](https://github.com/iFurySt/open-computer-use) |
 | obsidian-skills | CC/GC | Obsidian CLI 및 오픈 포맷 에이전트 스킬 | 영+한 | [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) |
 | parism | CC/GC | AI 에이전트용 쉘 출력 파서 | 영+한 | [parism](https://github.com/JinHo-von-Choi/parism) |
+| skill-scout | CC | 프로젝트에 맞는 스킬·플러그인·MCP를 찾아 원본 검증·비용 안내 후 승인받은 것만 설치하는 스킬 비서 (Claude 앱도 지원) | 한국어 | [skill-scout](https://github.com/5banjang/skill-scout) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
