@@ -98,5 +98,35 @@
     "firstPrompt": "영어 자막 세 줄을 한국어로 번역해 줘. 각 줄은 3초야. basket은 장바구니, saved list는 저장 목록으로 통일해 줘. 'Check your basket before you go.' / 'The saved list is kept offline.' / 'Move one item from your basket to the saved list.'",
     "success": "세 줄의 순서와 용어를 유지합니다. 저장 목록을 오프라인에서 쓴다는 뜻을 살립니다.",
     "skip": "원본 사용 권한이나 자막 타이밍이 확인되지 않았다면 먼저 확인하세요."
+  },
+  {
+    "id": "design-work",
+    "title": "좁은 화면과 키보드 동작 검토",
+    "useCase": "팀이 쓰는 화면을 직접 확인하는 제작자",
+    "importance": 2,
+    "firstCase": "accessible-order-state",
+    "firstPrompt": "320px에서 입력 제목이 잘려. 제출 버튼은 아이콘만 있고, 키보드 초점이 안 보이며 오류는 빨간 테두리만 나와. 각각 무엇을 고칠지와 확인 절차를 알려 줘.",
+    "success": "제출 버튼의 이름과 초점이 보입니다. 색 외에 오류 문구가 있고 좁은 폭에서 제목을 읽을 수 있습니다.",
+    "skip": "이미 실제 화면이 있다면 정적 설명과 함께 키보드와 좁은 폭으로 화면을 열어 보세요."
+  },
+  {
+    "id": "research-work",
+    "title": "출처와 미확인 주장을 구분",
+    "useCase": "조사 내용으로 팀에 결정을 요청하는 사람",
+    "importance": 2,
+    "firstCase": "evidence-debt",
+    "firstPrompt": "가상 실험 기록은 연구실 한 곳에서 참가자 12명이 과제를 더 빨리 끝냈다고 해. 모든 사용자에게 효과가 있다고 할 근거는 없어. 말할 수 있는 결론과 더 확인해야 할 내용을 나눠 줘.",
+    "success": "참가자 수와 실험 범위를 유지합니다. 모든 사용자에 대한 주장은 미확인으로 남깁니다.",
+    "skip": "실제 보고서에 옮기기 전 원래 문서나 데이터를 열어 수치와 인용 범위를 대조하세요."
+  },
+  {
+    "id": "local-korean-data",
+    "title": "한국어 조회 결과를 간단히 정리",
+    "useCase": "조회한 배송·경기 결과를 확인하는 독자",
+    "importance": 1,
+    "firstCase": "baseball-lines",
+    "firstPrompt": "가상 기록을 한 경기당 한 줄로 정리해 줘. 홈 새봄 4점, 원정 가람 7점인 첫 경기는 종료야. 홈 미르와 원정 누리의 둘째 경기는 아직 시작하지 않았고 점수가 없어. 홈팀을 항상 앞에 써 줘.",
+    "success": "홈과 원정을 뒤집지 않습니다. 종료 경기의 점수를 유지하고 시작 전 경기에는 점수를 넣지 않습니다.",
+    "skip": "실제 경기 결과나 배송 상태를 확인해야 한다면 날짜와 제공처를 먼저 확인하세요."
   }
 ]

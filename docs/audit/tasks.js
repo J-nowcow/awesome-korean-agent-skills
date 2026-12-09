@@ -50,7 +50,7 @@ function setUp([goals, cases, results, inventory]) {
   const initialGoal = new URLSearchParams(location.search).get("goal");
   if (testedGoals.some(goal => goal.id === initialGoal)) goalControl.value = initialGoal;
   const counts = inventory.counts;
-  const native = inventory.rows.filter(row => row.executionKind === "native_workflow").length;
+  const native = inventory.rows.filter(row => row.executionKind?.startsWith("native_")).length;
   coverage.textContent = `전체 ${inventory.rows.length}개 · 기준 충족 ${counts.useful || 0}개 · 일부 실습 ${counts.limited || 0}개 · 기준 미충족 ${counts.failed || 0}개 · 실행 보류 ${counts.blocked || 0}개 · 대기 ${counts.queued || 0}개 · 실제 도구로 재현한 과제 ${native}개`;
   coverage.hidden = false;
   Object.entries(tools).forEach(([code, name]) => { append(toolControl, "option", name).value = code; });
@@ -106,11 +106,13 @@ function setUp([goals, cases, results, inventory]) {
       const card = append(top.includes(example) ? candidateGroup : otherGroup, "article", undefined, "practice-card");
       append(card, "h4", row.name);
       card.id = `case-${example.case}`;
-      const status = record.executionKind === "native_workflow" && record.status === "useful"
+      const status = record.executionKind?.startsWith("native_") && record.status === "useful"
         ? "실제 도구로 재현" : statuses[record.status];
       append(card, "p", `${status} · ${needs[record.need]}`);
       detail(card, "관찰 결과", record.finding);
-      detail(card, "근거 범위", "같은 과제를 기본 모델과 공개 지침으로 한 번씩 비교");
+      detail(card, "근거 범위", record.executionKind === "native_artifact"
+        ? "격리 환경에서 실제 도구 사용 결과를 대조"
+        : "같은 과제를 기본 모델과 공개 지침으로 한 번씩 비교");
       detail(card, "사용 조건", record.limit);
       detail(card, "카탈로그에 적힌 도구", row.claimedTools.map(code => tools[code] || code).join(", ") || "미기재");
       detail(card, "실습 한국어", record.koreanSource ? "원문에 한국어 지침 확인" : "한국어 지침은 확인하지 않음");

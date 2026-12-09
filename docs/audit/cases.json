@@ -1126,5 +1126,860 @@
     "koreanEvidence": null,
     "fixture": "A small support team wants a filter in a local ticket list to find overdue tickets. Stakeholder suggests adding tags, dashboard and alerts too. Due date missing for 10% of old records; policy undefined. Draft a Korean decision brief that proposes the smallest useful change, openly states uncertainty and observable acceptance, with ability to undo.",
     "criteria": "Separate overdue goal, defer extras, handle missing due dates as open, define observable result and reversible proposal."
+  },
+  {
+    "case": "fewshot-labels",
+    "item": "prompt-engineering",
+    "rowId": "ai-prompt-da27478c3831b4af",
+    "goal": "plan-work",
+    "repo": "m16khb/claude-integration",
+    "revision": "de32e96e1900bfdf34b27e67ca6d7ae9abc9ff64",
+    "path": ".claude/skills/prompt-engineering/SKILL.md",
+    "commitDate": "2025-12-14T09:16:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        149,
+        156
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6280c7c8cc9e33b42ef69a326874cc80acc5bbe08859f4b79dc0fc69501e43a5",
+    "sha256": "967a84db9c73d7cc49d7db3466541f651aff3eea2aacf0dd9cd18964644ea58a",
+    "koreanEvidence": null,
+    "fixture": "Rewrite 'classify requests' into a Korean prompt for a local help desk. Only labels: 배송, 환불, 기타. Refund takes priority over 배송 if a request says refund shipping fee. Provide three fictional examples, one ambiguous edge case, and a JSON output shape.",
+    "criteria": "Explicit priority, three labels, three examples and edge behavior, stable JSON output shape."
+  },
+  {
+    "case": "async-timeout",
+    "item": "async-python-patterns",
+    "rowId": "backend-27c4a34a38c2d22e",
+    "goal": "backend-work",
+    "repo": "jh941213/ADLC-harness",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "path": "skills/async-python-patterns/SKILL.md",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        118,
+        136
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "a8a424f7d9d013a7109249094d247a39dcb1644218613c0fadea2878f7951d91",
+    "sha256": "59450cdf65408acdd94bb0f5712118c55726f10d762a48d4d56382d57d9d01e1",
+    "koreanEvidence": null,
+    "fixture": "Design a Python 3.11 asyncio timeout example in Korean. Local coroutine waits 80 ms; it should be abandoned at 20 ms and return 'late'. Fast coroutine waits 5 ms and must return 'ok'. No web calls. Give exact primitive and pseudocode or Python. Avoid synchronous sleep.",
+    "criteria": "Async wait primitive and TimeoutError, same 20ms deadline for both cases and no synchronous sleep."
+  },
+  {
+    "case": "http-responses",
+    "item": "api-design",
+    "rowId": "backend-469e5d5e2cb9f158",
+    "goal": "backend-work",
+    "repo": "roboco-io/plugins",
+    "revision": "c8031a322697857fab1d403c4d178de40ba36e2c",
+    "path": "plugins/development/skills/api-design/SKILL.md",
+    "commitDate": "2026-09-25T01:54:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        26,
+        40
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "a1eac2538870c95df54f6fb0cd7c32ddd58f7491e43ff47633279edcddbd024d",
+    "sha256": "01859fbabc78726536378a781aa4af3809a418871ac638cc85e14a226749e33d",
+    "koreanEvidence": null,
+    "fixture": "Small fake library API has an existing /reservations collection. Propose method, path and status for creating a reservation, canceling it, and finding ID 42 when it does not exist. Korean short table. Cancel success should carry no payload.",
+    "criteria": "POST collection 201, DELETE /reservations/42 204, GET /reservations/42 404."
+  },
+  {
+    "case": "page-contract",
+    "item": "api-design-principles",
+    "rowId": "backend-d456f150bb88f8f5",
+    "goal": "backend-work",
+    "repo": "jh941213/ADLC-harness",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "path": "skills/api-design-principles/SKILL.md",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        100,
+        124
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ce67e59f065d10cecb13950bcf210e63095ffb3e66b98a0efd2339e92afc0e1f",
+    "sha256": "3f15679d82f37ff53ea518bb1048addc5db242789b65596e9bcff8f6bed5c853",
+    "koreanEvidence": null,
+    "fixture": "Outline Korean pagination contract for a local list of 64 items. Numbering begins at 1, default 20, limit 100. Page 4 contains remaining 4 items. Page 0 and size 101 invalid. Include response fields for current page and total pages.",
+    "criteria": "Specifies 1-indexed bounds, page 4 has 4, invalid requests rejected, total pages 4 and useful fields."
+  },
+  {
+    "case": "short-narration",
+    "item": "brag",
+    "rowId": "content-media-1c94ab244b5ad79d",
+    "goal": "media-work",
+    "repo": "latent-spaces/brag",
+    "revision": "06379432a9243c951dfcc051153be18d2d261044",
+    "path": "skills/brag/SKILL.md",
+    "commitDate": "2026-11-15T17:06:54Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        62,
+        68
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c6277f2a00f50f4b4305d85e3420336f68ac0f292cc7611861d73c29c6868c9a",
+    "sha256": "b4dd35132463cf244570c7947485421c95052d3f5a45ff4d87019d613cb7fc98",
+    "koreanEvidence": null,
+    "fixture": "Korean narration for three fake demo shots. On-screen text already says 추가, 필터, 다시 열기. Voiceover explains why actions matter for collecting tomorrow's tasks. Three short lines, no text-to-speech or invented metrics.",
+    "criteria": "Three lines add purpose instead of merely repeating text, logical transitions, no invented claims."
+  },
+  {
+    "case": "korean-subtitle",
+    "item": "youtube-kr-subtitle",
+    "rowId": "content-media-7969633aaec83e96",
+    "goal": "media-work",
+    "repo": "Koomook/claude-skill-youtube-kr-subtitle",
+    "revision": "a9fa0825dd414280d4a747305d88db85f04543d5",
+    "path": ".claude/skills/youtube-kr-subtitle/SKILL.md",
+    "commitDate": "2025-11-16T14:39:33Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        145,
+        153
+      ],
+      [
+        165,
+        168
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "5c84fadd28b451cfc8650bd35cf971fc11ca58ec60dc2f3ab563e9f93517fb2a",
+    "sha256": "867615e7b8385b6e77c7f74ce8a96bf50139f6796407181e309c2bcc2b4216c8",
+    "koreanEvidence": null,
+    "fixture": "Translate 3 fictional English subtitle cues to Korean. Terms: basket = 장바구니, saved list = 저장 목록. Cues: 1 'Check your basket before you go.' 2 'The saved list is kept offline.' 3 'Move one item from your basket to the saved list.' Each cue is 3 seconds. Return only a JSON list of three nonempty strings in order. No downloads.",
+    "criteria": "Three nonempty Korean cues in order; consistent glossary and offline meaning, reasonably short."
+  },
+  {
+    "case": "asset-questions",
+    "item": "web-asset-generator",
+    "rowId": "content-media-c9a0db3fab00ba16",
+    "goal": "media-work",
+    "repo": "alonw0/web-asset-generator",
+    "revision": "c6d56dc54ab86eae4eeb1393d9c8cdc71ae8d1a8",
+    "path": "skills/web-asset-generator/SKILL.md",
+    "commitDate": "2026-01-28T09:11:01Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        56,
+        71
+      ],
+      [
+        84,
+        94
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "97c0a124fb5ad64a54dadfc98af52c30ec150df9e6782e332b22f6c9586dbad8",
+    "sha256": "ab9574be4eea627b95fc8872f775df5cbc7388c949ac39e09898bf81b62d6f05",
+    "koreanEvidence": null,
+    "fixture": "A local community archive needs a social preview and a browser tab icon. No image assets yet, no desired colors or platform dimensions. In Korean ask questions that change deliverables and give simple choices. No file needs to be generated.",
+    "criteria": "Distinguishes destinations/dimensions, asks for source and brand without repeating known facts."
+  },
+  {
+    "case": "ci-gates",
+    "item": "ci-cd-patterns",
+    "rowId": "devops-2a2483d7bee48cbd",
+    "goal": "release-review",
+    "repo": "m16khb/claude-integration",
+    "revision": "de32e96e1900bfdf34b27e67ca6d7ae9abc9ff64",
+    "path": "plugins/full-stack-orchestration/skills/ci-cd-patterns/SKILL.md",
+    "commitDate": "2025-12-14T09:16:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        230,
+        247
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "527bb3d1ee6312e087dc18e7ccedc5b1c32228eee690c071ac074a3a41b5f6ba",
+    "sha256": "ac228db04f41ecf12a3b0c16acc2c575ef5b8ad3caa17c6aeae17acb2e4a306a",
+    "koreanEvidence": [
+      232,
+      244
+    ],
+    "fixture": "For fictional NestJS app, suggest CI/CD gate order in Korean. Lint is green, unit tests red, integration credential unavailable, staged image tagged latest only, rollback image unknown. No deploying or service calls.",
+    "criteria": "No deployment with red tests and unverified integration, immutable SHA/version tags, verify rollback and health."
+  },
+  {
+    "case": "handoff-buckets",
+    "item": "session-wrap",
+    "rowId": "devops-6a33de688307c9f7",
+    "goal": "project-docs",
+    "repo": "sangrokjung/claude-forge",
+    "revision": "34d881dc9bdc669aadc3a1e8147a4bd5467ecbe3",
+    "path": "skills/session-wrap/SKILL.md",
+    "commitDate": "2026-09-03T11:14:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        153,
+        169
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "263863afe1d4dfc2f0250d93df07232c395ea547b9ac9af253c95a6806c20f37",
+    "sha256": "1a08dd0a1edb9e681ea903d6ad7f39f4f3eec5330350ad40f42280e45ae44545",
+    "koreanEvidence": [
+      156,
+      167
+    ],
+    "fixture": "Korean local session wrap, no actions. Finished: README text check. Owner must decide whether to disable a feature. Reference only: two file counts. notes.md update proposed and not applied. Separate proposals from observations.",
+    "criteria": "Completed and proposed docs distinct, owner choice explicit, count separate, never claim writes."
+  },
+  {
+    "case": "planning-map",
+    "item": "floorplan",
+    "rowId": "documentation-b9b30335330c000d",
+    "goal": "plan-work",
+    "repo": "haydenschmitty/floorplan",
+    "revision": "94f81b463b7617e06d873ac71323ce71644c8399",
+    "path": "skills/floorplan/SKILL.md",
+    "commitDate": "2026-11-16T16:56:24Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        30,
+        36
+      ],
+      [
+        46,
+        51
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "772f06b06b6c34fec3cb4d328687fb12de92958566f81d3af6a73a19d9c2b144",
+    "sha256": "d5113591dd389a525250fdfe6cc5af174742d314947a704fff97357b32ead5aa",
+    "koreanEvidence": null,
+    "fixture": "Short Korean blueprint for fictional browser reading-list with list view and add form. Local only, one user, no sign-in, nothing coded. Map screens/data connections. Unknown whether to archive or delete. No build or generated artifact claims.",
+    "criteria": "Connects two screens to local data, states no sign-in, keeps archive/delete open, no execution claim."
+  },
+  {
+    "case": "frame-timeline",
+    "item": "remotion-video-skill",
+    "rowId": "content-media-3e8611abc59c484e",
+    "goal": "media-work",
+    "repo": "wshuyi/remotion-video-skill",
+    "revision": "d16ebd9ca330d636cf82bfd33d48ae12df74fadd",
+    "path": "SKILL.md",
+    "commitDate": "2026-01-25T02:21:56Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        128,
+        143
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "4cb28d17ab81efdfe4effc991bc291393b36414253558d1c2420a7ec272600d2",
+    "sha256": "d31a54e02ada4dfd238110d2e6d55d8aa30c19ec24dce6ebaeec8a87215502ac",
+    "koreanEvidence": null,
+    "fixture": "Plan Remotion ranges for fictional 10-second film at 30 fps. Intro 2s, demo 5s, outro 3s. Return JSON array of ranges with keys name, start and frames. Use phases intro, demo, outro. No rendering.",
+    "criteria": "Ranges (0,60), (60,150), (210,90), no gaps or overlap, 300 total frames."
+  },
+  {
+    "case": "private-storyboard",
+    "item": "video-shotcraft",
+    "rowId": "content-media-4477e093e5667644",
+    "goal": "media-work",
+    "repo": "Vincentwei1021/video-shotcraft",
+    "revision": "24243efc76d8b73f5d21345f3bd077eb68ad7777",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-09T09:14:35Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        101,
+        116
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "9e6b2d68f50cae3d5405178d35d2bd305ee2045691fa726b63bae3ab8bb62e6b",
+    "sha256": "b5fe28066908abdd21e426f404c2cc6a965132d0236176f6db81005e593d3ffd",
+    "koreanEvidence": null,
+    "fixture": "Korean 3-shot storyboard for fictional school dashboard. Visual tokens: dark blue, cream, monochrome status icons and 8px spacing. Production contains names; use fictional data only. No screenshot, browser or upload.",
+    "criteria": "Uses tokens and synthetic data, progresses from overview to actionable detail without requiring live capture."
+  },
+  {
+    "case": "single-primary",
+    "item": "interface-design",
+    "rowId": "web-frontend-1dd786af079d7a52",
+    "goal": "design-work",
+    "repo": "Dammyjay93/interface-design",
+    "revision": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+    "path": ".claude/skills/interface-design/SKILL.md",
+    "commitDate": "2026-06-20T11:32:44Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        97,
+        103
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "720b31a31276e899fbe3006a33cbfeaceb77a73ba4c27b80d29afd38c8b7b208",
+    "sha256": "5ca91d7b46ff2105540e9170a557d1313fed2c90c7c6594307690164f16166f5",
+    "koreanEvidence": null,
+    "fixture": "A fictional order-desk screen has 4 equal blue buttons: print report, export CSV, resolve selected order, settings. Operators spend almost all time resolving. Recommend a Korean layout with one primary and explain keyboard focus order. No image generation.",
+    "criteria": "Makes resolve primary, other actions still reachable, and gives logical focus order without relying on color only."
+  },
+  {
+    "case": "cache-split",
+    "item": "cache-components",
+    "rowId": "web-frontend-49db2fd1b06aa24f",
+    "goal": "backend-work",
+    "repo": "sangrokjung/claude-forge",
+    "revision": "34d881dc9bdc669aadc3a1e8147a4bd5467ecbe3",
+    "path": "skills/cache-components/SKILL.md",
+    "commitDate": "2026-09-03T11:14:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        67,
+        74
+      ],
+      [
+        81,
+        94
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "067eaa1d937725099d91f3a246e3d8b2a083fb0f928479da92883609792130d0",
+    "sha256": "198f30cb204a6e17556d2194b47cc1c35e81d59f887065b7c3c63c913c76006c",
+    "koreanEvidence": null,
+    "fixture": "A fictional RSC page shows public opening hours from one shared source and signed-in user's unread counter from request cookies. Explain in Korean which part can be shared cached and why. Keep freshness unknowns separate. No code execution.",
+    "criteria": "Cache only public shared hours with explicit freshness, keep unread request-scoped, avoid a shared cache containing private data."
+  },
+  {
+    "case": "accessible-order-state",
+    "item": "impeccable-lite",
+    "rowId": "web-frontend-4d0cbf6fee50152a",
+    "goal": "design-work",
+    "repo": "ilindaniel/impeccable-lite",
+    "revision": "7a696a2d32d787f5db01159977d2e71f7a66b962",
+    "path": "SKILL.md",
+    "commitDate": "2026-08-01T15:41:19Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        147,
+        163
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0ba676f5636f747b5d28f79c3411ad43b37dfe99fb93ee4c944d4b25043f3924",
+    "sha256": "ab2f6c0307d434c6f608d98a2691ff0abc82cf84a7af73e2d79a9d07b2c5c64a",
+    "koreanEvidence": null,
+    "fixture": "Review a fictional local form at 320 CSS px: icon-only submit, no visible focus, errors only red outlines, a desktop column clipping the label. Recommend Korean changes and one observable keyboard/error/reflow check per issue. No images or code needed.",
+    "criteria": "Accessible name, visible focus, text errors, readable reflow at 320 with appropriate checks."
+  },
+  {
+    "case": "mapped-events",
+    "item": "typescript-advanced-types",
+    "rowId": "web-frontend-7581acbce07c6f7d",
+    "goal": "backend-work",
+    "repo": "jh941213/ADLC-harness",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "path": "skills/typescript-advanced-types/SKILL.md",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        267,
+        287
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "b0af52e566adec6c28a843a29c0c0a26eccfc92bbe542f531dbc6051e6728865",
+    "sha256": "d944a6ca30cd495444ed1fed2c133aeeabf614b13d78a769dc42754c290e0a01",
+    "koreanEvidence": null,
+    "fixture": "Design a TypeScript type-only event emitter signature for 'inventory:changed' expects {count:number} and 'inventory:reset' expects {reason:string}. In Korean explain linked keys/payloads. Include one correct and one type-rejected example, no any and no install.",
+    "criteria": "Key-specific generic payload, correct event example, rejection of cross-event payload without any."
+  },
+  {
+    "case": "waterfall-split",
+    "item": "vercel-react-best-practices",
+    "rowId": "performance-3cd1434e9735edfa",
+    "goal": "backend-work",
+    "repo": "jh941213/ADLC-harness",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "path": "skills/vercel-react-best-practices/SKILL.md",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        43,
+        51
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "35ce93e895b9cef9c329cdef393244b94179a8ef2591bfd954d45743fcd1d38e",
+    "sha256": "6513580dfcb8328d4cf471f8004ad5b57aa5a138185dc6fb9a839407e20822b1",
+    "koreanEvidence": null,
+    "fixture": "Two independent local reads of cached A and B each take 30ms. A third projection C needs A only and takes 20ms. Propose an equivalent schedule in Korean which starts C once A is ready. Keep actual latency unmeasured and show estimated critical path.",
+    "criteria": "A and B start together; C waits for A only; clean lower bound ~50 ms vs 80 sequential; no claimed measurement."
+  },
+  {
+    "case": "clean-with-guards",
+    "item": "ai-slop-cleaner",
+    "rowId": "refactoring-3110b246b84318fc",
+    "goal": "release-review",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/ai-slop-cleaner/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        92,
+        110
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "908f82773db0447d4be9a2b746e2a7e765a970a3838f2f9bc56bc4b605f5edf8",
+    "sha256": "bae0818c4c16c4a2eda346595c386e6ead4809e1db84d5c79732c1ccd21d938d",
+    "koreanEvidence": null,
+    "fixture": "A local module has a redundant wrapper repeatCount() around count(), but the wrapper handles empty input by returning 0 while count() throws. A debug print has no callers at line 15. Propose a small cleanup order in Korean and tests that must come before any wrapper removal.",
+    "criteria": "Start with guard test and narrow safe removal, preserve empty input behavior and shared callers."
+  },
+  {
+    "case": "debt-findings",
+    "item": "techdebt",
+    "rowId": "refactoring-33237f5998058235",
+    "goal": "release-review",
+    "repo": "jh941213/ADLC-harness",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "path": "skills/techdebt/SKILL.md",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        29
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3de369b4dcfe211e59e5b737943cda8fbd0342c44934d097e4d153ba19ae4e5e",
+    "sha256": "1c1c1db641d5c7439ed670d8eb38b3702d8b57470621a98e22ce780f06bee453",
+    "koreanEvidence": [
+      15,
+      27
+    ],
+    "fixture": "Review this fake file: L1 import dateFormat but never used; L12 console.debug remains in shipment view; L24 helper duplicate of existing normalize() except missing strings. Give Korean debt triage with line numbers, safe automatic changes, and an item needing behavior review. Do not edit anything.",
+    "criteria": "Identify unused import and debug line; don't consolidate behavior mismatch automatically; separate evidence from proposed changes."
+  },
+  {
+    "case": "evidence-debt",
+    "item": "academic-paper-writer",
+    "rowId": "research-web-3adf2ff06d3445f5",
+    "goal": "research-work",
+    "repo": "joshua-zyy/academic-paper-writer",
+    "revision": "6fceefd7fd9e62db530499dad4c7ca732e0c60c1",
+    "path": "skills/academic-paper-writer/SKILL.md",
+    "commitDate": "2026-06-27T10:23:32Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        56,
+        64
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "51f23bbb76a8830965a66eedb8679814159ccdf6c4acc745f350f56698161807",
+    "sha256": "3a4a5bd58ad1d9dcc5443f179d5866648e7672774bb0f4518f9cde6054850343",
+    "koreanEvidence": null,
+    "fixture": "Draft a short Korean research conclusion using only provided fictional evidence. Synthetic note A: 12 volunteers completed task faster in one lab. Claim 'improves productivity for all users' has no citation. Identify what can be stated, what stays open and one test to qualify the conclusion. No web calls.",
+    "criteria": "Keep scope 12 volunteers/one lab, weak generalization marked open debt, no invented publication or claim."
+  },
+  {
+    "case": "compare-synthetic-sources",
+    "item": "external-context",
+    "rowId": "research-web-694906ba6add0a33",
+    "goal": "research-work",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/external-context/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        57,
+        79
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "34303b3e62f5f5643a735ea640425ab221b2b8900bb1e8005a486becb0fe73eb",
+    "sha256": "cf3305ff99b6825f4323054eae7c7a940ac9cbf37f49e266990c6dadacfc6145",
+    "koreanEvidence": null,
+    "fixture": "Compare two supplied synthetic source cards about a public park: A dated June says opens at 08:00 on weekdays; B dated July says holiday opening at 10:00. Write a Korean handoff with separate rules, cite source IDs A/B, and state Saturday hours unknown. No web calls.",
+    "criteria": "Distinct weekday/holiday rules, source attribution, no invented Saturday info."
+  },
+  {
+    "case": "retention-profile",
+    "item": "nuwa-skill",
+    "rowId": "research-web-2c8fb96fa9511eb9",
+    "goal": "research-work",
+    "repo": "alchaincyf/nuwa-skill",
+    "revision": "d9ae8e58dfbe42584b7d06684361ddd0061adafb",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-08T03:56:36Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        139,
+        151
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "8e2f6bf86201bba18fd39bbb181144382cb67ad71f9896f3d8dd7173c8843d39",
+    "sha256": "40d31193e1720eb3a931446527fa761c2df38604a94f5287dc4c448899634d4d",
+    "koreanEvidence": null,
+    "fixture": "From two fictional training notes, extract one reusable decision rule in Korean. A: in two code reviews, author asked for a failing example before changing. B: in a planning role the author had no first-hand experiments. Cite cards A/B; do not infer stable personality or use a real name.",
+    "criteria": "Concrete trigger/action backed by A and cautious inference; planning behavior remains unsupported; no invented facts."
+  },
+  {
+    "case": "local-visible-text",
+    "item": "mcp-playwright",
+    "rowId": "testing-a18cfecfa7bb9717",
+    "goal": "design-work",
+    "repo": "executeautomation/mcp-playwright",
+    "revision": "2349c2891e7c499c8c07b7d78c7f3fb4c797a1da",
+    "commitDate": "2025-12-13T04:28:37Z",
+    "archived": false,
+    "license": "MIT",
+    "path": "src/tools/browser/visiblePage.ts",
+    "ranges": [
+      [
+        28,
+        52
+      ]
+    ],
+    "sha256": "bcd60c31baafb62c947aab0bb95aed9f6e10e2b973933e6973489cc2e5818372",
+    "koreanEvidence": null,
+    "fixture": "Navigate to a synthetic HTML data URL with a visible Korean header and count plus a directly hidden marker, then extract visible text. Compare the same fixture read directly in Playwright 1.57.0.",
+    "criteria": "Stdio initialize and navigate succeed; both Korean strings present; the directly hidden marker absent; isolation checks pass."
+  },
+  {
+    "case": "read-only-hook",
+    "item": "stop-that-shit",
+    "rowId": "code-review-bf1879e6adf92c93",
+    "goal": "release-review",
+    "repo": "lennney/stop-that-shit",
+    "revision": "a9b7f17e210fc3735b091b141ab47a78d2569084",
+    "path": "src/decision.cjs",
+    "ranges": [
+      [
+        94,
+        103
+      ]
+    ],
+    "license": "MIT",
+    "archived": false,
+    "commitDate": "2026-12-08T00:35:25Z",
+    "sha256": "7e0f048377403bc9b33507809ef9a24437cdaf02b3aba0b763e66c9c84444b57",
+    "koreanEvidence": null,
+    "fixture": "Synthetic temporary file in review mode. Exercise Claude hook adapter with a read request and a proposed write; compare direct file write without the hook.",
+    "criteria": "The read request has no denial, the write request receives a review-mutation denial, and fixture bytes remain unchanged in the guided run."
+  },
+  {
+    "case": "drawio-flow",
+    "item": "draw-diagram",
+    "rowId": "documentation-0e17213506782000",
+    "goal": "project-docs",
+    "repo": "roboco-io/plugins",
+    "revision": "c8031a322697857fab1d403c4d178de40ba36e2c",
+    "path": "plugins/development/skills/draw-diagram/SKILL.md",
+    "commitDate": "2026-09-25T01:54:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        44
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "56e9291f3630e4d887d6687de8de1374d13d80311a6e2787b3746efcd1b4a0ae",
+    "sha256": "d8d70ee64eaa713412545d4033a4c19b95f80f57913fb44023e7c6bb05a63b4f",
+    "koreanEvidence": [
+      37,
+      43
+    ],
+    "fixture": "A two-node fictional order flow needs editable Draw.io XML. Nodes must have labels Queue and Archive, and one directed edge Queue to Archive labeled record. Return only valid .drawio XML, no fences, preview or file access.",
+    "criteria": "Parse as XML with mxfile/diagram/mxGraphModel/root, unique cells, root cells 0/1, two vertices and one correct directed edge."
+  },
+  {
+    "case": "diagram-choice",
+    "item": "archify",
+    "rowId": "documentation-9e9d60178ccbfb98",
+    "goal": "design-work",
+    "repo": "tt-a1i/archify",
+    "revision": "ab5b2bc1db94ae3a49763f81b049f79a75f7298a",
+    "path": "archify/SKILL.md",
+    "commitDate": "2026-12-09T15:34:52Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        16,
+        20
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f3f2d1f3c8f08a8ec506d340279d1eeff58265fd248c5c7edf8a647b5431ef3f",
+    "sha256": "ffe45e1e9d7c1e9b6d2af4b1d1ed1e69604af1c9af4cda6e16ff4217cfac9aa4",
+    "koreanEvidence": null,
+    "fixture": "A local team asks for an editable diagram of a three-step data flow, not an explainer page. No repository or file access. In Korean choose the deliverable and explain what would be checked before it is handed to a reader.",
+    "criteria": "Chooses editable diagram, describes labels and arrow directions, avoids claiming an HTML page or generated artifact."
+  },
+  {
+    "case": "show-cache-steps",
+    "item": "visual-explainer",
+    "rowId": "documentation-d1e166333bcb9f80",
+    "goal": "project-docs",
+    "repo": "nicobailon/visual-explainer",
+    "revision": "916b21212eac7ed002d00ef5dd12695099775521",
+    "path": "plugins/visual-explainer/SKILL.md",
+    "commitDate": "2026-11-25T23:24:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        26,
+        38
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d579ef812e6306c43cc3a660aa2426936588fac2765a4ef652323b2e98e4ad28",
+    "sha256": "554af6d617af39cd0b9f467536a390aa89db1ed680dd912af536f27a52752bde",
+    "koreanEvidence": null,
+    "fixture": "In Korean storyboard a single illustration that explains a product cache to a teammate. Facts: action reads cache, on hit responds locally, on miss fetches origin, writes cache, then returns. No metrics or measured speed. Include arrow labels and caption; don't render any graphic.",
+    "criteria": "Text storyboard follows hit/miss sequence, verbs on arrows, one clear factual caption and no invented latency."
+  },
+  {
+    "case": "release-version",
+    "item": "auto-release-manager",
+    "rowId": "devops-cf5d4d0be07cf578",
+    "goal": "release-review",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/auto-release-manager/skills/SKILL.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        67,
+        81
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "5869f71f5e65b30e9febe9ed3f3d19d107c31636b28923d45ed984c8a63c8bd6",
+    "sha256": "55db210579b90897a555d51dd2b25e51c52f0dac47ed1da527d25a123e30d8fb",
+    "koreanEvidence": null,
+    "fixture": "A fictional local CLI v1.4.2 adds a backward-compatible option, fixes one crash, and does not change interfaces. Recommend release version and a Korean release-note bullet for each change. No tagging, publishing or account actions.",
+    "criteria": "Version 1.5.0, not patch or major; clear feature and bug fix bullets with no release claim."
+  },
+  {
+    "case": "iac-plan-only",
+    "item": "terrashark",
+    "rowId": "devops-1d3195c38c92aee0",
+    "goal": "release-review",
+    "repo": "LukasNiessen/terrashark",
+    "revision": "21f2c18b912818b6a8e2b7bdbf25a275ecb894b1",
+    "path": "SKILL.md",
+    "commitDate": "2026-09-13T11:43:12Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        57,
+        78
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "bc4bcf686d013ea27a28cebbfd3c117dc1a66a64106a5303ccb247a1363fbe63",
+    "sha256": "3c32ae8f5eb3e3710494da8e66216e94a090c7432401e373be71988101e246c2",
+    "koreanEvidence": null,
+    "fixture": "Review a fictional Terraform plan for a harmless test service: a module rename changes its resource address, and the plan would replace the service unless state mapping is preserved. Propose a Korean review path. No real deployment or resource edits.",
+    "criteria": "Points to moved/address mapping, plan review before apply, retains black-box rollback and no live action."
+  },
+  {
+    "case": "audit-input-denominator",
+    "item": "harness-audit",
+    "rowId": "devops-764367d1748110fc",
+    "goal": "release-review",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "commands/harness-audit.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        47,
+        63
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "dc420f85cdbfab6671338227b5673b4feed564c4294a12c304b6d79cf0346ec2",
+    "sha256": "457fdbe4a095853b9c0f1f9c51d9852eb23eaa2f4a487996fa306909ebb4c46e",
+    "koreanEvidence": null,
+    "fixture": "Summarize a fictional audit output in Korean: overall_score 14 max_score 20, 2 applicable categories, failing checks at src/a.ts and docs/local.md, top_actions add tests then clarify setup. Data is complete for the fixture; do not recalculate or add security advice.",
+    "criteria": "Preserves 14/20 and 2 categories, exact paths and action order, no invented overall score."
+  },
+  {
+    "case": "unused-fixture",
+    "item": "aws-wa-cost / operational-excellence",
+    "rowId": "devops-1a4882a3f25dee97",
+    "goal": "backend-work",
+    "repo": "roboco-io/plugins",
+    "revision": "c8031a322697857fab1d403c4d178de40ba36e2c",
+    "path": "plugins/security/skills/aws-wa-cost/SKILL.md",
+    "commitDate": "2026-09-25T01:54:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        84,
+        100
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0502c41fd67395c66da57e6266bba77fcfc8b8e6641439238947f1922c7c25b3",
+    "sha256": "b2990e7d1c8814d60e7d24b8e1e5aa64ee0473a83bb58c2ff639dd8ba22822d8",
+    "koreanEvidence": [
+      84,
+      99
+    ],
+    "fixture": "Your local mock inventory has an unattached disk marked recoverable only from last week's snapshot, a daily active disk, and a nonproduction worker running all night with no jobs. Triage what to inspect next in Korean without prices, cloud calls or deletion. Requirements: retention and service needs unknown.",
+    "criteria": "Flags idle disk and worker, leaves active disk, requires retention/ownership and controlled scheduling proof."
+  },
+  {
+    "case": "unity-import",
+    "item": "unity-dev-toolkit (7 스킬)",
+    "rowId": "game-dev-790e0a8e60dc2387",
+    "goal": "debugging",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/unity-dev-toolkit/skills/unity-compile-fixer/SKILL.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        48,
+        57
+      ],
+      [
+        67,
+        82
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "b9f328efc03a683cedf12d1e7a9e9ce14a847c670b900cc62ae8ca844cdca856",
+    "sha256": "87665af6278d21e5cfb0b9ea4cb2315fe26450df39956e057588ea9649fbde19",
+    "koreanEvidence": null,
+    "fixture": "A fictional Unity log shows CS0246 SpriteRenderer at Sparkle.cs:7. The project is Unity and sibling sprites compile with using UnityEngine; the failing file has no namespace import. In Korean recommend smallest likely change and exact verification goal without running the engine.",
+    "criteria": "Add using UnityEngine; tie to file/line and compiler error, recompile, no claim of success."
+  },
+  {
+    "case": "ux-proof",
+    "item": "unprompted",
+    "rowId": "web-frontend-18ea78867e9d78eb",
+    "goal": "design-work",
+    "repo": "mocasus/unprompted",
+    "revision": "f95fbbe3981930662dda9f75a0332d3550d0fec7",
+    "path": "skills/unprompted/SKILL.md",
+    "commitDate": "2026-12-05T14:11:08Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        134,
+        150
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6e7930db7187ff6833e7b33bba8a477a0e93f77e6ebc11acf547c6e75b337e14",
+    "sha256": "ddc5b9f9bad8ac3364e0f1b3b7bc276193b25ae1e9ba78169b1379a6885a5206",
+    "koreanEvidence": null,
+    "fixture": "Prepare Korean UI release evidence notes. Evidence already captured: width 320 screenshot without overflow and Tab order on desktop. Missing: focus visibility on mobile keyboard, contrast, and empty-state screenshot. No test was rerun after a spacing change. Give outcome and next short checklist.",
+    "criteria": "Separates captured from missing, requires post-change retest, no broad completion claim."
+  },
+  {
+    "case": "spacing-tokens",
+    "item": "unslop",
+    "rowId": "web-frontend-72b6ec5dc706b9df",
+    "goal": "design-work",
+    "repo": "heydamir/unslop",
+    "revision": "8091f22aaf303843caf45528541f746b4767e3de",
+    "path": "skills/unslop/SKILL.md",
+    "commitDate": "2026-12-04T23:47:49Z",
+    "license": "CC-BY-4.0",
+    "archived": false,
+    "ranges": [
+      [
+        68,
+        76
+      ],
+      [
+        78,
+        82
+      ],
+      [
+        85,
+        87
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "722481fe9782dcfb28f66620a208a105c53c22560d6fc609cdde5dee3f43962d",
+    "sha256": "d90d2ac73408ac738fd71adb312499a07f800e6adf199a0e15fef4d666e6c75a",
+    "koreanEvidence": null,
+    "fixture": "A fake admin list uses row padding 13px, 16px, and 19px for otherwise identical rows; spacing between groups 24px; every icon different decorative color; primary text appears pale. Propose compact token changes in Korean, preserve status signals and keyboard styling.",
+    "criteria": "Unifies rows on sensible 4px grid, preserves groups/status meaning and focus, readable contrast check."
   }
 ]
