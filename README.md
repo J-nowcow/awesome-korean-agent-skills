@@ -16,13 +16,13 @@ GitHub Actions가 스킬 탐색, 링크 검사, 주간 추천을 자동으로 �
 
 ## 이 주의 스킬
 
-> 매주 한국어 지원, 유지보수 현황, 실용성을 기준으로 자동 선정합니다. 최근 업데이트: 2026-12-07
+> 가상 과제의 기준을 충족한 항목에서 고릅니다. 최근 자동 업데이트: 2026-12-07
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| 📦 Korea Agent Map | — | 한국 서비스별 AI 에이전트 활용 현황을 파악할 수 있는 유용한 가이드이며, 다양한 에이전트 스킬 순위를 제공하여 실용성이 높습니다. 한국어 지원이 잘 되어 있어 접근성이 좋습니다. | [Korea Agent Map](https://koreaagentmap.com) |
-| 🔧 reverse-engineer-anything | CX | 앱의 기능을 분석하고 추론하는 데 도움을 주는 실용적인 스킬입니다. 한국어 안내가 제공되어 한국 사용자에게 유용하며, 보안 분야의 깊이 있는 분석을 가능하게 합니다. | [REA](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
-| 🔧 Claude-BugHunter | CC | 버그 헌팅 및 레드팀 작업을 위한 Claude 코드 스킬 번들로, 보안 전문가에게 실질적인 도움을 줄 수 있습니다. 다양한 보안 관련 작업을 지원하는 실용적인 스킬입니다. | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
+| 🔧 frontend-code-review | CC | 완료 건수에 대기 상태가 포함된 오류를 찾고 문제 줄과 긴급도를 표시했습니다. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=release-review#case-frontend-count) |
+| 🔧 test-generator | CC | 기본 답변과 같은 배송비 테스트 값 6개로 경계값 오류를 잡았습니다. 처음이라면 기본 프롬프트부터 써 보세요. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/tasks/boundary-tests.html) |
+| ⚡ fluent-korean | CC | 장애 공지 초안에서 함수명과 로그 이름을 유지하고 확인 예정 2건을 복구 완료로 바꾸지 않았습니다. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=approval-report#case-fluent-incident) |
 
 ---
 

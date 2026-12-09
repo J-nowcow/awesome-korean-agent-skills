@@ -16,13 +16,13 @@ GitHub Actions automates skill discovery, link checks, and weekly picks. [How it
 
 ## Skill of the Week
 
-> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-12-07
+> Picks come from entries that met a practice task's criteria. Last automated update: 2026-12-07
 
 | Skill | Tools | Why Recommended? | Link |
 |------|:---:|---------|------|
-| 📦 Korea Agent Map | — | This is a useful guide for understanding the status of AI agent utilization by Korean services, offering high practicality with daily rankings of various agent skills. Good Korean support enhances accessibility. | [Korea Agent Map](https://koreaagentmap.com) |
-| 🔧 reverse-engineer-anything | CX | This is a practical skill that helps analyze and infer application functionalities. With Korean guidance provided, it is useful for Korean users and enables in-depth analysis in the security domain. | [REA](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
-| 🔧 Claude-BugHunter | CC | This is a Claude code skill bundle for bug hunting and red teaming, offering practical assistance to security professionals. It's a practical skill supporting various security-related tasks. | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
+| 🔧 frontend-code-review | CC | It found a display that counted pending orders as completed and identified the line and severity. | [Practice](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=release-review#case-frontend-count) |
+| 🔧 test-generator | CC | It found the shipping boundary error with the same six test values as the plain prompt. Start with that prompt for this case. | [Practice](https://j-nowcow.github.io/awesome-korean-agent-skills/tasks/boundary-tests.html) |
+| ⚡ fluent-korean | CC | Its Korean incident draft kept the exact function and log names and left two planned checks pending. | [Practice](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=approval-report#case-fluent-incident) |
 
 ---
 

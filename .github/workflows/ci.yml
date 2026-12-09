@@ -14,6 +14,7 @@ on:
       - "docs/sitemap.xml"
       - "docs/index.html"
       - ".github/scripts/catalog-rows.awk"
+      - ".github/scripts/pick-weekly.mjs"
       - ".github/workflows/ci.yml"
 
 jobs:
@@ -54,7 +55,7 @@ jobs:
           set -euo pipefail
 
           if ! git diff --name-only "origin/$BASE_REF...HEAD" \
-            | grep -E '^(audit/|seo/|docs/(audit/|tasks/|sitemap\.xml))' > /dev/null; then
+            | grep -E '^(audit/|seo/|docs/(audit/|tasks/|sitemap\.xml)|\.github/scripts/pick-weekly\.mjs)' > /dev/null; then
             echo "Audit and guide snapshot unchanged."
             exit 0
           fi
@@ -63,6 +64,7 @@ jobs:
           python3 seo/generate.py --check
           node --check docs/audit/tasks.js
           node --check docs/audit/catalog.js
+          node .github/scripts/pick-weekly.mjs --preview-eligible > /dev/null
 
           preview_dir="$(mktemp -d)"
           ln -s "$PWD/docs" "$preview_dir/awesome-korean-agent-skills"

@@ -202,6 +202,25 @@ function getPreviousRepos(history) {
   return repos;
 }
 
+function evaluatedCandidates(skills) {
+  const key = (category, name, url) => JSON.stringify([category, name, url]);
+  const { rows } = JSON.parse(readFile('docs/audit/inventory.json'));
+  const { records } = JSON.parse(readFile('docs/audit/results.json'));
+  const outcomes = new Map(records.map(record => [record.case, record]));
+  const passed = new Map();
+  for (const row of rows) {
+    const observation = outcomes.get(row.evidence);
+    if (row.status !== 'useful' || observation?.status !== 'useful') continue;
+    for (const url of row.registeredUrls) {
+      passed.set(key(row.category, row.name, url), observation.finding);
+    }
+  }
+  return skills.flatMap(skill => {
+    const finding = passed.get(key(skill.category, skill.name, skill.repoUrl));
+    return finding ? [{ ...skill, finding }] : [];
+  });
+}
+
 // ── 3. Call Gemini API ─────────────────────────────────────────────────────
 
 async function callAnthropic(candidates) {
@@ -209,7 +228,10 @@ async function callAnthropic(candidates) {
   if (!apiKey) throw new Error('GEMINI_API_KEY 환경변수 필요');
 
   const candidateList = candidates
-    .map((s, i) => `${i}: name="${s.name}", category="${s.category}", type="${s.type}", tools="${s.tools}", description="${s.description}", repo="${s.repoId}"`)
+    .map((s, i) => JSON.stringify({
+      index: i, name: s.name, category: s.category, type: s.type, tools: s.tools,
+      repo: s.repoId, observed: s.finding,
+    }))
     .join('\n');
 
   const prompt = `당신은 한국어 AI 에이전트 스킬 큐레이터입니다.
@@ -218,7 +240,7 @@ async function callAnthropic(candidates) {
 선정 기준:
 1. 다양한 카테고리에서 고르게 선택 (같은 category 중복 최소화)
 2. 한국어 지원이 좋은 것 우선
-3. 실용성이 높은 것 우선
+3. 추천 이유는 observed에 기록한 실습에서 확인한 기능으로 한정
 4. 다양한 type (🤖 Agent, 🔧 Skill, 📦 Framework 등) 혼합 권장
 
 후보 목록:
@@ -258,7 +280,7 @@ function updateReadme(picks, dateStr) {
 
   // Update date in the blockquote
   readme = readme.replace(
-    /(최근 업데이트:\s*)\d{4}-\d{2}-\d{2}/,
+    /(최근 (?:자동 )?업데이트:\s*)\d{4}-\d{2}-\d{2}/,
     `$1${dateStr}`
   );
 
@@ -295,7 +317,7 @@ function updateReadmeEn(picks, dateStr) {
 
   // Update date in the blockquote
   readme = readme.replace(
-    /(Last updated:\s*)\d{4}-\d{2}-\d{2}/,
+    /(Last (?:automated )?update(?:d)?:\s*)\d{4}-\d{2}-\d{2}/,
     `$1${dateStr}`
   );
 
@@ -332,29 +354,28 @@ function appendHistory(history, dateStr, picks) {
 // ── main ──────────────────────────────────────────────────────────────────────
 
 async function main() {
+  const eligible = evaluatedCandidates(extractAllSkills());
+  if (process.argv.includes('--preview-eligible')) {
+    console.log(JSON.stringify(eligible));
+    return;
+  }
   const dateStr = today();
   console.log(`[pick-weekly] Running for ${dateStr}`);
-
-  // 1. Extract all skills
-  let allSkills = extractAllSkills();
-  console.log(`[pick-weekly] Extracted ${allSkills.length} skills from categories/`);
+  console.log(`[pick-weekly] ${eligible.length} current rows passed a practice case`);
 
   // 2. Load history and filter
-  let history = loadHistory();
-  let previousRepos = getPreviousRepos(history);
-  let candidates = allSkills.filter(s => !previousRepos.has(s.repoId));
+  const history = loadHistory();
+  const previousRepos = getPreviousRepos(history);
+  let candidates = eligible.filter(s => !previousRepos.has(s.repoId));
   console.log(`[pick-weekly] Candidates after filtering previous picks: ${candidates.length}`);
 
-  // Edge case: pool too small → reset history
   if (candidates.length < 3) {
-    console.warn('[pick-weekly] Candidate pool < 3. Resetting history and picking from all skills.');
-    history = { picks: [] };
-    saveHistory(history);
-    candidates = allSkills;
+    console.warn('[pick-weekly] Candidate pool < 3. Allowing previously picked eligible rows.');
+    candidates = eligible;
   }
 
-  if (candidates.length === 0) {
-    throw new Error('No candidate skills found. Check categories/ directory.');
+  if (candidates.length < 3) {
+    throw new Error('Fewer than three current rows passed a practice case.');
   }
 
   // 3. Call Gemini API
