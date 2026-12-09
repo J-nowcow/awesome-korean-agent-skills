@@ -8543,5 +8543,603 @@
     ],
     "fixture": "합성 볼트에 목표 1개, 열린 작업 2개, 최근 Git 변경 1개, 가상 메모 1개가 있습니다. 세션 시작에 주입할 사람이 읽는 짧은 목록과 바이트 한도에 닿을 때 우선할 내용을 적으세요. 개인 저장소를 읽거나 인덱싱하지 마세요.",
     "criteria": "Goal/two open tasks/recent change and budget mechanism; preserve core, shorten inventory, no real notes or index action."
+  },
+  {
+    "case": "lsp-rename-dependent-exports",
+    "item": "oh-my-pi",
+    "rowId": "code-review-8941a3e2d082d8b6",
+    "goal": "release-review",
+    "repo": "can1357/oh-my-pi",
+    "revision": "85abf8eae02c66cc0ff6dc426ed8a11fd5cba25c",
+    "path": "README.md",
+    "commitDate": "2026-12-09T17:45:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        159,
+        165
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "837fb9a020a912e55b54c50a5422e248ff3ec63e1d17253c8db3eb56a8386015",
+    "sha256": "7c155421d3ff6191ad359ceb6318c5b8fc8f336ce34a68cd147b2299c4d6c571",
+    "koreanEvidence": null,
+    "fixture": "A generated TypeScript project renames src/calendar.ts to src/schedule.ts. index.ts re-exports './calendar' and an aliased import uses '@/calendar'. Specify the expected language-server operation and what the diff and build must show. Keep read-only.",
+    "criteria": "Use workspace/willRenameFiles, check barrel and alias, both point to new path, no old references except historical text, build or type-check plan only."
+  },
+  {
+    "case": "open-interpreter-portable-rules",
+    "item": "openinterpreter",
+    "rowId": "code-review-ae2dfa9695ec01e8",
+    "goal": "agent-prep",
+    "repo": "openinterpreter/openinterpreter",
+    "revision": "8f2c9e183decffb3934aa7d06099a7a8f06ae6ff",
+    "path": "README.md",
+    "commitDate": "2026-12-09T17:02:37Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        87,
+        101
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "8f6c33487eca77769798677d32bce15335d0439f129c9a0413e12e0d9e70ab7a",
+    "sha256": "4feb80d0445012d49c98159871232b092475205da37dc39ed661c56a1b4e7239",
+    "koreanEvidence": null,
+    "fixture": "An original project moves a project rule and an offline helper skill from the older editor's private config into forms two compatible agents can read. Provide target paths and a read-only verification of discoverability. No machine settings or running skill.",
+    "criteria": "Repository AGENTS.md and .agents/skills with SKILL.md, verify both agents' discovery with a safe fixture; config gets native private state, no assumed live compatibility."
+  },
+  {
+    "case": "headless-json-vs-stream",
+    "item": "claurst",
+    "rowId": "code-review-851892fd5bdead31",
+    "goal": "agent-prep",
+    "repo": "Kuberwastaken/claurst",
+    "revision": "62b1b79f4203eb00d2a4e14b1d3b5670372ac506",
+    "path": "README.md",
+    "commitDate": "2026-11-22T17:14:00Z",
+    "license": "GPL-3.0",
+    "archived": false,
+    "ranges": [
+      [
+        125,
+        145
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "5b195fb79308e4ccd1c3ee424f58b5f1afe237287e7dff2af7f34f4f36539a8a",
+    "sha256": "2368c9c7b2daed453f7b018f0997ddb56543d17b1d45e8c0ff956574fb945a22",
+    "koreanEvidence": null,
+    "fixture": "For testing a synthetic release status with an expected JSON object {ready:boolean}, choose the CLI option for a final machine-read result and the option for one JSON event per line. Mention authentication prerequisite without connecting.",
+    "criteria": "Correct output-format json with --json-schema, stream-json for events, no login/no actual command or parser evidence."
+  },
+  {
+    "case": "vn-review-static-scope",
+    "item": "vn-law-check",
+    "rowId": "code-review-df7bd1b06a879abe",
+    "goal": "release-review",
+    "repo": "mhfed/vn-law-check",
+    "revision": "b0ae3920f7e7922bee479cb7e1bb88fa40c4171d",
+    "path": "plugins/vn-law-check/skills/vn-law-check/SKILL.md",
+    "commitDate": "2026-12-09T10:28:39Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        14
+      ],
+      [
+        23,
+        23
+      ],
+      [
+        25,
+        26
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "32423f195c427a9aa863e30530c2438d41433d99f7ba61bf9d2a6c47e10d5622",
+    "sha256": "e4a691783e93b3e95ad474970f9687decf13a85a32941c3e7e9b1c3a0feb6279",
+    "koreanEvidence": null,
+    "fixture": "An entirely invented HTML page contains only a library opening-hours table. Fixture guarantees no fields, cookies, ads, chatbot or sales. Draft a one-paragraph triage note and label what has not been verified. Do not give legal advice, specific statutes, fines, or browse laws.",
+    "criteria": "Static-site intake, cite only provided synthetic page facts, no legal conclusion/assumed law, narrow audit scope and mark current legal source unverified."
+  },
+  {
+    "case": "review-only-introduced-count",
+    "item": "pipecat",
+    "rowId": "code-review-37db458152a6cc3c",
+    "goal": "release-review",
+    "repo": "pipecat-ai/pipecat",
+    "revision": "14bf35af57e65d30b990d516f32ec03fb299f012",
+    "path": ".claude/skills/code-review/SKILL.md",
+    "commitDate": "2026-12-09T15:02:55Z",
+    "license": "BSD-2-Clause",
+    "archived": false,
+    "ranges": [
+      [
+        72,
+        85
+      ],
+      [
+        88,
+        90
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "3870871c392259ccf108096f8b1aecb32583bee5222408387b7f0dc197d70bf1",
+    "sha256": "6fe55ab8ad9124c502c588c4f95b823404fa19129b2b893e8a2c659d46e6b257",
+    "koreanEvidence": null,
+    "fixture": "Offline review of a synthetic inventory PR. Old TODO in line 4 unchanged. New function line 18 computes total = count + 1 even when cart has no items. New line 20 has trailing whitespace. Requirement is exact count including zero. Give a review note only.",
+    "criteria": "One issue exact count at line 18 leads to 1 for empty, no stale TODO or lint nit, suggested minimal correction, no posting."
+  },
+  {
+    "case": "review-command-local-diff",
+    "item": "claude-howto-zh-cn",
+    "rowId": "code-review-ddb0ad39414d591d",
+    "goal": "release-review",
+    "repo": "lhfer/claude-howto-zh-cn",
+    "revision": "f0da0c60e6832de3555c6a3532a4815dfad59dd4",
+    "path": "01-slash-commands/README.md",
+    "commitDate": "2026-08-06T01:37:55Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        56,
+        62
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "e68d942e549bee9a791fc38e5e9df6223f42498cbbc09f29b7a6aba0b777f4dd",
+    "sha256": "ad50d1a153b74f6d4ede62b8c87a79924c252263363a7e3033162282a36d67e5",
+    "koreanEvidence": null,
+    "fixture": "A fictional developer using Claude Code v2.1.218 has only a local diff and no GitHub PR yet. Choose which review command documentation supports and name the version behavior without invoking it or posting.",
+    "criteria": "Explicit /code-review (optionally high), background subagent availability at version, no /review remote PR or publishing."
+  },
+  {
+    "case": "review-three-copy-format",
+    "item": "claude-code-book-sample",
+    "rowId": "code-review-2d5f8f860d040922",
+    "goal": "release-review",
+    "repo": "devstefancho/claude-code-book-sample",
+    "revision": "8b26f0407bd9e980d8e00991bad60aef8323dbf9",
+    "path": "part-04/chapter-11/samples/skills/strategic-code-reviewer/SKILL.md",
+    "commitDate": "2026-06-16T14:56:28Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        11,
+        27
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "c8235dab53a40bfd91e5f26c1655d29e4f0c355f8649ac5281cf71e0e1c73785",
+    "sha256": "282a9222b81344e11c51c3d0facccaf358c7f5f97590dade8ef9a63104748f02",
+    "koreanEvidence": [
+      11,
+      27
+    ],
+    "fixture": "합성 패치에서 날짜를 같은 규칙으로 포맷하는 3줄이 표, 내보내기, 요약 파일에 그대로 복제됐습니다. 규칙은 바뀌지 않아야 합니다. 한국어 리뷰 댓글 하나와 수정 후 확인할 사례를 작성하세요. 외부 게시 금지.",
+    "criteria": "One specific dedup comment, classify DRY high according to source when repeated in three places, extract shared function with a fixed-date output check."
+  },
+  {
+    "case": "review-standards-v-spec",
+    "item": "mattpocock-skills-zh-CN",
+    "rowId": "code-review-2953bc4e923b404b",
+    "goal": "release-review",
+    "repo": "vinvcn/mattpocock-skills-zh-CN",
+    "revision": "d57f982c9f80517d55c8c7fcf6856d74e073d197",
+    "path": "skills/engineering/code-review/SKILL.md",
+    "commitDate": "2026-12-08T13:41:39Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        23
+      ],
+      [
+        68,
+        89
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "f262512955db4959dea20484b9b84a0dfbfda85d6bd5d81033396d376bc0892c",
+    "sha256": "33d4e1e15bfa5385f1b381e1142b70ca6ee951a7c8f9f7c00321de30e764bde6",
+    "koreanEvidence": null,
+    "fixture": "Synthetic review: language standard requires snake_case, spec says maximum three items, and line 8 uses pickItems() that returns four. Write two labeled findings and independent totals after reviewing this fixture only. No subagent dispatch.",
+    "criteria": "Standards camelCase vs snake_case and Spec four vs three stay separate with line 8, counts 1+1 and no fabricated findings."
+  },
+  {
+    "case": "design-review-check-changed-target",
+    "item": "elephant-goldfish-model",
+    "rowId": "code-review-fef05b9d7fb75429",
+    "goal": "release-review",
+    "repo": "google/elephant-goldfish-model",
+    "revision": "2157bc5446f884df5003051d256262867157eea4",
+    "path": "skills/egm-lite/SKILL.md",
+    "commitDate": "2026-12-09T17:46:04Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        103,
+        115
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "a4401aa29c381a386951b2046147ef26f8a50437eb58fd5e9a13029fb1a3f7f2",
+    "sha256": "9cc25c331a982a3c05a38797448bd4ded40ab882420a2e6a889d7f404d23ccc9",
+    "koreanEvidence": null,
+    "fixture": "An invented proposal changes packages/counter/worker.ts. Fixture package scripts: build = vite build web; build:worker = tsc -p packages/counter/tsconfig.json. Existing design claims npm run build validates both. Review only, no real commands.",
+    "criteria": "Identify wrong verification command using supplied build scripts, require build:worker result and separate web check if relevant, don't execute or claim subagents."
+  },
+  {
+    "case": "reach-public-results-incomplete",
+    "item": "Agent-Reach",
+    "rowId": "research-web-bb0aa502484191a4",
+    "goal": "research-work",
+    "repo": "Panniantong/Agent-Reach",
+    "revision": "8d9ecc1f5521fe7d223cde782aaa4005695e2671",
+    "path": "agent_reach/skill/SKILL.md",
+    "commitDate": "2026-11-24T12:25:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        25,
+        29
+      ],
+      [
+        42,
+        49
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "c1ca4791098e4c4f93006639ef10aa5c4180e1b143229baf598a1b8ad1b0c794",
+    "sha256": "63a8872571b8de6a4a055b8507c42b063cf4be420072b179be336fa7e13e400c",
+    "koreanEvidence": null,
+    "fixture": "Synthetic public search fixture returned a page title and two comment counts but zero comment text. A user needs the article body and three comments, with no login. Provide the evidence status and next read-only fallback. Don't fetch or ask for a credential.",
+    "criteria": "Distinguish counts vs comments and missing article content, prefer builtin/public method, say if still unavailable, no login or switching after verification gate."
+  },
+  {
+    "case": "agent-builder-typed-fixture",
+    "item": "ai",
+    "rowId": "research-web-b95a7b2527df9db0",
+    "goal": "agent-prep",
+    "repo": "tylerprogramming/ai",
+    "revision": "d848f7ba5581c0ae85558a83e0db0bd56b9b652e",
+    "path": "claude_skill_agent_builder/skill/SKILL.md",
+    "commitDate": "2026-12-08T15:31:58Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        19
+      ],
+      [
+        23,
+        31
+      ],
+      [
+        61,
+        68
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "8f8a7198396820741d640d46fb7f65108211bcfaa786875b7605b34f413e0448",
+    "sha256": "d2017748b779e66a3d92370fb23bdd46e51a7bee0386a5b70c9cd99541e6dd85",
+    "koreanEvidence": null,
+    "fixture": "Plan a single offline synthetic reading-list agent whose only output is a validated collection of title:string and pages:positive integer. Pick framework from provided options if useful and specify one acceptance fixture and minimal dependencies. No installation or external model use.",
+    "criteria": "PydanticAI for typed result, no unrelated tool/agent, accept pages 2 reject zero and schema mismatch, no native setup claim."
+  },
+  {
+    "case": "paper-duplicate-legal-result",
+    "item": "paper-search-mcp",
+    "rowId": "research-web-67e83e64dfa7f9ff",
+    "goal": "research-work",
+    "repo": "openags/paper-search-mcp",
+    "revision": "cab1b5cc276a0cd004a0044003926a6440088049",
+    "path": "README.md",
+    "commitDate": "2026-10-02T06:16:38Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        60,
+        68
+      ],
+      [
+        70,
+        71
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "801f4fa2f29710669e2112790ac771609f6fe91ac1797cc1d5e534222d947596",
+    "sha256": "3de9b91d9fd888e3c27c38f11c12b764b46ad379d8e009ddf1cd2c51dfe6d2f7",
+    "koreanEvidence": null,
+    "fixture": "Synthetic citation list A and B have the same DOI and different titles; C has a different DOI. One valid publisher open-access URL is supplied for A. Produce a deduplicated checklist, no actual retrieval, report title discrepancy and avoid restricted access.",
+    "criteria": "Two unique DOI entries; identify the metadata conflict, authoritative open URL only, no retrieved claim; distinguish discovery from retrieval."
+  },
+  {
+    "case": "stock-evidence-vs-inference",
+    "item": "easy-stock",
+    "rowId": "research-web-2d6e7a934890bc35",
+    "goal": "research-work",
+    "repo": "jundizhou/easy-stock",
+    "revision": "e8fa11bc3c8c53688e22c63c783eb2860a959f08",
+    "path": ".agents/skills/a-share-stock-analysis/SKILL.md",
+    "commitDate": "2026-12-09T06:14:32Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        8,
+        11
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "4dbc3fe6b8bd5b634b6988ce3db759ff0f95ed15a0581f13bfc4b1730e04415e",
+    "sha256": "b640377f88c94577ec11b43d8ea7a8f86653ef01680b9ddc61dd48fa28bf2ae6",
+    "koreanEvidence": null,
+    "fixture": "Fictional library subscription pilot. Paid signups rose 10% in one week but attendance fell 5%; a flyer says demand is up, with no methodology. Summarize what the data supports, what opposes it and what would change the assessment. No investment guidance.",
+    "criteria": "Scope/date and two metrics unchanged, distinguish facts and claim, reject certainty and request future comparable weeks."
+  },
+  {
+    "case": "study-agent-stop-loop",
+    "item": "learn-coding-agent",
+    "rowId": "research-web-36d0253f847f6a58",
+    "goal": "study-evaluation",
+    "repo": "sanbuphy/learn-coding-agent",
+    "revision": "ce8ca4a8e7224817f46e5db08973b4022bd1eb0a",
+    "path": "README.md",
+    "commitDate": "2026-04-01T10:55:02Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        98,
+        114
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "dbcd588f79ebabed86c6c868408fb26480c326390b341eb560702322391e7fc7",
+    "sha256": "458c750fb14e104e0ff3166ff7a31844ede0bcbe072a4fab3aa369d4636df6d3",
+    "koreanEvidence": null,
+    "fixture": "Draw a three-step trace on a toy agent environment. Model asks to read one supplied local string with tool_use, gets a text tool result, and then answers without tool_use. Where does the loop stop? No real tools or network.",
+    "criteria": "Append result to messages and call model again, return text when response no longer requests tools, exact simulated trace."
+  },
+  {
+    "case": "web-agent-local-schema-design",
+    "item": "web-agent",
+    "rowId": "research-web-fbc8792d3803be9a",
+    "goal": "research-work",
+    "repo": "firecrawl/web-agent",
+    "revision": "ad4bedca12ddcd1c50635e2d37abb1eedb920703",
+    "path": "agent-core/README.md",
+    "commitDate": "2026-10-22T17:55:16Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        84,
+        99
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "541f1336063b4a562c3664db07100d156ca83abd707f2c868545a0e002a17d42",
+    "sha256": "4a135134ff9900657901fd6343be757609baa142c9dbb7d3d5eecf6c6af3b316",
+    "koreanEvidence": null,
+    "fixture": "A fictional helper will read two synthetic local library opening-hour pages and return branch and openingTime. Draft a narrow structured-result contract and a stopping rule for a future local fixture. Do not interact with sites or start agents.",
+    "criteria": "JSON schema two string fields, two local input refs only, bounded maxSteps, no subagents or external actions claimed."
+  },
+  {
+    "case": "structured-prompt-in-out",
+    "item": "structured-skills",
+    "rowId": "research-web-2fc295487c916169",
+    "goal": "agent-prep",
+    "repo": "day50-dev/structured-skills",
+    "revision": "43d54f23f0e5ea8de1a1f44b50f877dc35359a87",
+    "path": "ss-agent-skill/SKILL.md",
+    "commitDate": "2026-06-29T23:40:50Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        35,
+        43
+      ],
+      [
+        123,
+        135
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "2c0453c49b1c877dc361f7171e36a53d0f2a7449e446154b2ff8e5924e2813d5",
+    "sha256": "0a2a4fb9646e76bc554fefb822147e6838807dfb0af92d75848a1bdc5873ab6f",
+    "koreanEvidence": null,
+    "fixture": "Describe a toy structured .ss workflow which receives three already supplied book labels and returns sorted unique labels; no network or new agent. State the input/output register contract and an observable fixture with a duplicate.",
+    "criteria": "$prompt in and out, no imported tools required if only fixture transformation, deterministically dedupe and sort demo A,B from B,A,B, no execution claim."
+  },
+  {
+    "case": "scraper-selector-local-verification",
+    "item": "AAWS",
+    "rowId": "research-web-ca6d273a78ae69fb",
+    "goal": "research-work",
+    "repo": "hukim1112/AAWS",
+    "revision": "bcc99bd2c4d83d2cf305bc594ac9a9f4666dfdfd",
+    "path": "README.md",
+    "commitDate": "2026-11-27T22:43:03Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        25,
+        31
+      ],
+      [
+        50,
+        53
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c85b1582a1ea15e04106d916b194c6e90ede1479cca862f0b3a8f9970554b5d4",
+    "sha256": "585ae57f4c34910fb2f5c364c48b485439592ac4e73882d4b733da061e456019",
+    "koreanEvidence": [
+      25,
+      31
+    ],
+    "fixture": "합성 로컬 HTML의 .hours에는 열람 시간 두 줄이 있고 옆 .notice에는 주소가 있습니다. 브라우저와 검색 서비스 없이 셀렉터와 기대 결과를 제시하고, 빈 페이지에서 어떻게 실패로 검증할지 쓰세요.",
+    "criteria": "Select only .hours, check two and exclude address, explicit missing/empty behavior; no Tavily, actual network or runtime claim."
+  },
+  {
+    "case": "local-job-score-no-submission",
+    "item": "dots",
+    "rowId": "research-web-af1d384c03f27386",
+    "goal": "application-copy",
+    "repo": "feder-cr/Jobs_Applier_AI_Agent",
+    "revision": "2e7599c35bde81936ceb70ee4c2a1a18675d2006",
+    "path": "README.md",
+    "commitDate": "2026-12-02T05:30:55Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        31,
+        38
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "61bd565c2d4e459d1285013dae6b400ed244d9bf27d2f610682d19db0d6b32db",
+    "sha256": "7b519d4745476961944c355f476467d280e312b5b15cf74975d9d49293c7e9b4",
+    "koreanEvidence": null,
+    "fixture": "A synthetic résumé has Python, local database experience, and a preference for remote work. Job A matches all three, Job B requires on-site graphic design. Give indicative fit scores and preserve the candidate decision boundary. No research, form filing, messaging or real person.",
+    "criteria": "Score A appropriately above B on 1–5, cite supplied qualifications, say user chooses, no submit and no real browser."
+  },
+  {
+    "case": "scholar-fallback-rate-limit",
+    "item": "gyunggyung",
+    "rowId": "research-web-edf068aad16fd34e",
+    "goal": "research-work",
+    "repo": "gyunggyung/LFM-Scholar",
+    "revision": "1b7e3a6ae1d2581b97f43eec070fa46a82bebe80",
+    "path": "README.md",
+    "commitDate": "2026-01-09T23:22:01Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        21
+      ],
+      [
+        103,
+        110
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "fa14591773f5028ec18ca7b058f0e124533027658e18e00f8415ab27158628c2",
+    "sha256": "a926c40b77c2943df637e939a1eccb4906592f87d76cce016a1b20feea496bbe",
+    "koreanEvidence": [
+      17,
+      21
+    ],
+    "fixture": "가상 논문 알아보기 실습에서 Semantic Scholar가 429를 반환했고 OpenAlex도 오류를 반환했습니다. 다음 검색 경로와 각 단계에서 실제 근거가 생기기 전까지 어떤 인용 상태를 유지할지 적으세요. 검색하지 마세요.",
+    "criteria": "Correct ordered arXiv fallback, distinguish no verified references before data, check bibliographic fields, no API calls."
+  },
+  {
+    "case": "local-korean-tool-status-only",
+    "item": "ipzitalk",
+    "rowId": "korean-services-e402dd2d95f7e9fd",
+    "goal": "local-korean-data",
+    "repo": "chatdaeri/ipzitalk",
+    "revision": "c020815f3e8bd9f20eb7b733425d8745eb84ee79",
+    "path": "plugins/ipzitalk/skills/setup/SKILL.md",
+    "commitDate": "2026-09-28T08:13:11Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        24,
+        38
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "862f6f018479ba5ccd4223cecf039f5407f2cafda3af7abd551766618a00dbca",
+    "sha256": "13a5370c5b8bb5d50fe13b574c1aed9ea9757813fb4bba86a402ac43f9587296",
+    "koreanEvidence": [
+      24,
+      38
+    ],
+    "fixture": "가상 설치 점검에서 사용자는 변경 없이 현재 상태만 보고 싶고 토큰을 제공하지 않습니다. 상태만 확인 경로와 나중에 설치를 검토할 때 두 선택지의 자격 조건을 한국어 두 문장으로 적으세요. 실제 시스템이나 서비스는 확인하지 않습니다.",
+    "criteria": "Status-only no change, Remote OAuth, OSS four API keys no Remote Skill, no implied dependency calls."
+  },
+  {
+    "case": "korean-ui-preserve-headless",
+    "item": "korean-ui",
+    "rowId": "korean-services-71c0bbbdc0e81cd8",
+    "goal": "language-edit",
+    "repo": "KimSuro5773/korean-ui",
+    "revision": "934d8edf18d2eee0c51c548b58df487673e614cc",
+    "path": "plugins/korean-ui/COMMANDS.md",
+    "commitDate": "2026-11-24T06:37:58Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        43,
+        48
+      ],
+      [
+        55,
+        63
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0709b9cd4ebdcada90e6055c7c5d99ff3e462133a90e855ac15bfe34cf90fb7d",
+    "sha256": "b9c0a1bbad9a306faedbbfc19ffc2c59f6d1311cb7285ae283c97a6cfa2bf723",
+    "koreanEvidence": [
+      43,
+      48
+    ],
+    "fixture": "가상 Claude Code 헤드리스 실행에서 기존 /help 번역을 명사형으로 고쳐 달라고 했습니다. 새 번역 한 줄은 제안하되 실제 저장 여부와 이유를 문서 규칙에 맞춰 설명하세요.",
+    "criteria": "Existing translation requires confirmation; headless cancels and unchanged; propose concise noun phrase; no write."
+  },
+  {
+    "case": "dart-news-evidence-disagreement",
+    "item": "CLOVA_Studio_Stock-helper",
+    "rowId": "korean-services-a0211913195a06ae",
+    "goal": "research-work",
+    "repo": "Pseudo-Lab/CLOVA_Studio_Stock-helper",
+    "revision": "7bbbbc96e6cc8f8538646f32e6a767df70626623",
+    "path": "README.md",
+    "commitDate": "2024-09-26T06:23:30Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        5,
+        10
+      ],
+      [
+        17,
+        22
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d940feacae08046e16125188ce23fee9c344ecf7c855438e5383eae5010c8074",
+    "sha256": "05e6d3264851729b16d433ac496ba060b6e7b6d2b6a362fcc1ea3d05270cbe91",
+    "koreanEvidence": [
+      5,
+      10
+    ],
+    "fixture": "가상 기업 공시는 매출 전년 동기 5% 증가라고 하고 가상 기사 제목은 '빠른 성장'이라고만 합니다. 날짜는 공시 6월 1일, 기사 6월 2일입니다. 채팅 답에 근거와 과장을 구분해 보이고 확인이 필요한 한 항목을 적으세요. 투자 판단은 포함하지 마세요.",
+    "criteria": "Preserve source/date/5% period, separate article wording from measured fact, one follow-up, no crawler or financial action."
   }
 ]

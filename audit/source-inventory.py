@@ -19,17 +19,25 @@ def main():
     args = parser.parse_args()
     inventory = read(DATA / "inventory.json")
     cases = {case["case"]: case for case in read(DATA / "cases.json")}
+    blockers = {blocker["rowId"]: blocker for blocker in read(DATA / "results.json").get("blocked", [])}
     rows = []
     for row in inventory["rows"]:
         key = row["id"]
         path = args.sources / key / "source.json"
+        details = read(path) if path.is_file() else {}
         if row.get("evidence"):
             case = cases[row["evidence"]]
             entry = {"id": key, "resolution": "evaluated_artifact",
                      **{field: case.get(field) for field in
-                        ("repo", "revision", "commitDate", "license", "archived", "path", "sourceUrl")}}
+                        ("repo", "revision", "commitDate", "license", "archived", "path", "sourceUrl", "koreanEvidence")}}
+            if "registeredArtifactPointer" in details:
+                entry["registeredArtifactPointer"] = details["registeredArtifactPointer"]
+        elif key in blockers:
+            blocker = blockers[key]
+            entry = {"id": key, "resolution": "blocked_artifact", **blocker.get("source", {}),
+                     "license": details.get("license"), "archived": details.get("archived"),
+                     "reason": blocker["reason"]}
         elif path.is_file():
-            details = read(path)
             source_fields = {field: details.get(field) for field in
                              ("repo", "revision", "commitDate", "license", "archived")}
             entry = {"id": key, "resolution": "candidate_only" if details.get("candidates") else "unresolved",

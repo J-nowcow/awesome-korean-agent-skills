@@ -135,6 +135,20 @@ def build():
     return f'{header},\n  "rows": [\n{row_lines}\n  ],\n  "queue": [\n{queue_lines}\n  ]\n}}\n'
 
 
+def verify_source_coverage(snapshot):
+    inventory = json.loads(snapshot)["rows"]
+    sources = json.loads((OUT / "sources.json").read_text())
+    entries = sources["rows"]
+    if sources["rowCount"] != len(inventory) or [e["id"] for e in entries] != [r["id"] for r in inventory]:
+        raise SystemExit("Source preflight does not cover the active catalog in inventory order")
+    for row, source in zip(inventory, entries):
+        if row["status"] == "queued":
+            continue
+        expected = "blocked_artifact" if row["status"] == "blocked" else "evaluated_artifact"
+        if source.get("resolution") != expected:
+            raise SystemExit(f"Source resolution differs for {row['id']}; rebuild the source preflight")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
@@ -144,5 +158,6 @@ if __name__ == "__main__":
     if args.check:
         if destination.read_text() != snapshot:
             raise SystemExit("Catalog snapshot drifted; run python3 audit/inventory.py and review the diff")
+        verify_source_coverage(snapshot)
     else:
         destination.write_text(snapshot)

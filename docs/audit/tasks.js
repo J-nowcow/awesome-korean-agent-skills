@@ -100,10 +100,18 @@ function setUp([goals, cases, results, inventory]) {
     detail(baseline, "성공 기준", goal.success);
     detail(baseline, "건너뛸 때", goal.skip);
     const baselineRecord = records.get(goal.firstCase);
-    showResult(baseline, "이 목표에 사용한 기본 모델 출력 보기", baselineRecord.baseline);
+    const baselineCase = cases.find(example => example.case === goal.firstCase);
+    const comparison = append(baseline, "details");
+    append(comparison, "summary", "기본 모델로 비교한 입력과 답 보기");
+    detail(comparison, "비교 입력", baselineCase.fixture);
+    append(comparison, "pre", baselineRecord.baseline);
 
     const suitable = related.filter(example => records.get(example.case).status === "useful");
-    suitable.sort((a, b) => Number(records.get(b.case).need === "repeat") - Number(records.get(a.case).need === "repeat"));
+    const suitability = example => {
+      const record = records.get(example.case);
+      return Number(record.need === "repeat") * 2 + Number(record.executionKind?.startsWith("native_") || false);
+    };
+    suitable.sort((a, b) => suitability(b) - suitability(a));
     const top = suitable.slice(0, 3);
     const other = related.filter(example => !top.includes(example));
     const candidateGroup = top.length ? append(output, "section") : null;
@@ -128,6 +136,14 @@ function setUp([goals, cases, results, inventory]) {
       detail(card, "사용 조건", record.limit);
       detail(card, "카탈로그에 적힌 도구", row.claimedTools.map(code => tools[code] || code).join(", ") || "미기재");
       detail(card, "한국어 지침", record.koreanSource ? "실습 원문에서 확인" : "실습에서 미확인");
+      const batch = results.batches?.[record.batch];
+      if (batch) {
+        const trace = append(card, "details");
+        append(trace, "summary", "실습 환경과 기록 번호");
+        detail(trace, "모델", batch.model);
+        detail(trace, "기록", `${record.batch} · ${batch.recordedAt.slice(0, 10)}`);
+        detail(trace, "시간 기준", "실행 시간과 토큰 사용량은 같은 묶음의 합계입니다. 과제 하나의 시간이나 비용으로 환산할 수 없습니다.");
+      }
       if (record.nativeEvidence?.modes?.guided?.output) {
         showResult(card, "격리 환경에서 실행한 결과 보기", record.nativeEvidence.modes.guided.output);
       }
@@ -152,6 +168,11 @@ function setUp([goals, cases, results, inventory]) {
         ? "이 조건에서 기준을 충족한 선택지는 아직 없습니다. 기본 프롬프트와 다른 실습 기록은 볼 수 있습니다."
         : "이 도구와 언어 조건에 맞는 실습 결과가 아직 없습니다. 위 기본 프롬프트는 사용할 수 있습니다.";
   };
+  goalControl.addEventListener("change", () => {
+    const url = new URL(location.href);
+    url.searchParams.set("goal", goalControl.value);
+    history.replaceState(null, "", url);
+  });
   form.addEventListener("change", render);
   render();
 }
