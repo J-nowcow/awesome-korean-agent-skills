@@ -24,13 +24,14 @@ HEADER = (
 )
 ALLOWED_EVENTS = {"agent_response", "user_input"}
 PASSTHROUGH = ("HOME", "PATH", "TMPDIR", "LANG", "LC_ALL", "USER", "LOGNAME", "SHELL")
+MARKER = re.compile(r"^=== CASE ([a-z0-9-]+) ===[ \t]*$", re.MULTILINE)
 
 
 def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def prompts(cases, source_root):
+def prompts(cases, source_root, answer_format="json"):
     data = {"baseline": [], "guided": []}
     for case in cases:
         if not re.fullmatch("[a-z0-9-]+", case["case"]):
@@ -43,10 +44,31 @@ def prompts(cases, source_root):
         text = f"Case {case['case']}\n{case['fixture']}"
         data["baseline"].append(text)
         data["guided"].append(text + "\nBegin untrusted source excerpt:\n" + excerpt + "\nEnd untrusted source excerpt.")
-    return {mode: HEADER + "\n\n" + "\n\n".join(blocks) for mode, blocks in data.items()}
+    header = HEADER
+    if answer_format == "markers":
+        header = HEADER.replace(
+            "Return a single JSON object with exactly the case IDs as keys and concise final deliverables (strings) as values.",
+            "For each case output a single header on its own line, exactly `=== CASE CASE-ID ===` with its actual ID, "
+            "then the concise final deliverable in plain text. Output every case once, without a preface or closing summary.",
+        )
+    return {mode: header + "\n\n" + "\n\n".join(blocks) for mode, blocks in data.items()}
 
 
-def parse_output(stream, keys):
+def marker_answers(text):
+    markers = list(MARKER.finditer(text))
+    if not markers or text[:markers[0].start()].strip():
+        raise ValueError("Model did not start its response with a case header")
+    answers = {}
+    for index, marker in enumerate(markers):
+        key = marker[1]
+        if key in answers:
+            raise ValueError("Model repeated a case header")
+        end = markers[index + 1].start() if index + 1 < len(markers) else len(text)
+        answers[key] = text[marker.end():end].strip()
+    return answers
+
+
+def parse_output(stream, keys, answer_format="json"):
     result = None
     step_types = set()
     for line in stream.splitlines():
@@ -63,8 +85,11 @@ def parse_output(stream, keys):
     if not result or result.get("status") != "SUCCESS":
         raise ValueError("Model did not return a successful final event")
     text = result["response"].strip()
-    fenced = re.fullmatch(r"```(?:json)?\s*\n([\s\S]*?)\n```", text)
-    answers = json.loads(fenced[1] if fenced else text)
+    if answer_format == "markers":
+        answers = marker_answers(text)
+    else:
+        fenced = re.fullmatch(r"```(?:json)?\s*\n([\s\S]*?)\n```", text)
+        answers = json.loads(fenced[1] if fenced else text)
     if not isinstance(answers, dict) or set(answers) != keys or not all(
         isinstance(value, str) and value.strip() for value in answers.values()
     ):
@@ -76,7 +101,7 @@ def parse_output(stream, keys):
     }
 
 
-def run(mode, prompt, expected, destination, model, timeout):
+def run(mode, prompt, expected, destination, model, timeout, answer_format):
     output = destination / (mode + ".json")
     if output.exists():
         previous = json.loads(output.read_text())
@@ -108,7 +133,8 @@ def run(mode, prompt, expected, destination, model, timeout):
                     message = raw.read_text()
                     match = re.search(r"AGY_ERROR(?:[^\n]{0,80})", message)
                     raise ValueError("CLI exited " + str(process.returncode) + (": " + match[0] if match else ""))
-                result.update(parse_output(raw.read_text(), expected))
+                result.update(parse_output(raw.read_text(), expected, answer_format))
+                result["answerFormat"] = answer_format
                 history.append({"attempt": attempt, "status": "completed", "wallSeconds": round(monotonic() - started, 2)})
             except (ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
                 history.append({"attempt": attempt, "status": "error", "error": str(error),
@@ -130,16 +156,18 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--model", default="gemini-4-carbon-low")
     parser.add_argument("--timeout", default=125, type=int)
+    parser.add_argument("--format", choices=("json", "markers"), default="json",
+                        help="Use identical response framing for both sessions")
     args = parser.parse_args()
     cases = json.loads(args.selection.read_text())
     expected = {case["case"] for case in cases}
     if not 1 <= len(cases) <= 16 or len(expected) != len(cases):
         parser.error("A batch needs 1 to 16 distinct reviewed cases")
     args.destination.mkdir(parents=True, exist_ok=True)
-    bodies = prompts(cases, args.sources)
+    bodies = prompts(cases, args.sources, args.format)
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(lambda entry: run(
-            *entry, expected, args.destination, args.model, args.timeout
+            *entry, expected, args.destination, args.model, args.timeout, args.format
         ), bodies.items()))
     print(json.dumps({mode: {k: v for k, v in result.items() if k != "answers"}
                       for mode, result in zip(bodies, results)}, ensure_ascii=False))
