@@ -16,13 +16,13 @@ GitHub Actions가 스킬 탐색, 링크 검사, 주간 추천을 자동으로 �
 
 ## 이 주의 스킬
 
-> 가상 과제의 기준을 충족한 항목에서 고릅니다. 최근 자동 업데이트: 2026-12-07
+> 가상 과제에서 성공 기준을 충족한 항목을 고릅니다. 최근 자동 업데이트: 2026-12-07
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| 🔧 frontend-code-review | CC | 완료 건수에 대기 상태가 포함된 오류를 찾고 문제 줄과 긴급도를 표시했습니다. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=release-review#case-frontend-count) |
-| 🔧 test-generator | CC | 기본 답변과 같은 배송비 테스트 값 6개로 경계값 오류를 잡았습니다. 처음이라면 기본 프롬프트부터 써 보세요. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/tasks/boundary-tests.html) |
-| ⚡ fluent-korean | CC | 장애 공지 초안에서 함수명과 로그 이름을 유지하고 확인 예정 2건을 복구 완료로 바꾸지 않았습니다. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=approval-report#case-fluent-incident) |
+| 🔧 frontend-code-review | CC | 대기 주문을 완료로 세는 오류를 찾았습니다. 문제가 생긴 줄과 긴급도도 표시했습니다. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=release-review#case-frontend-count) |
+| 🔧 test-generator | CC | 기본 답변과 같은 배송비 테스트 값 6개로 경계값 오류를 잡았습니다. 처음 해보는 과제라면 기본 프롬프트부터 써 보세요. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/tasks/boundary-tests.html) |
+| ⚡ fluent-korean | CC | 장애 공지 초안에서 함수명과 로그 이름을 유지했습니다. 확인 예정 2건도 예정 상태로 적었습니다. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=approval-report#case-fluent-incident) |
 
 ---
 
