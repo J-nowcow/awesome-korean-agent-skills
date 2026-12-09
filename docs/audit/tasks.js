@@ -6,7 +6,7 @@ const goalControl = form.elements.goal;
 const toolControl = form.elements.agent;
 const koreanControl = form.elements.korean;
 const tools = { CC: "Claude Code", CX: "Codex", GC: "Gemini CLI", CR: "Cursor", OC: "OpenCode" };
-const levels = ["낮음", "일상", "반복 업무", "중요 업무"];
+const levels = ["영향 적음", "전달과 편의", "재작업 방지", "큰 오류 방지"];
 const statuses = {
   useful: "텍스트 실습 기준 충족",
   failed: "실습 기준 미충족",

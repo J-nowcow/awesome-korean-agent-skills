@@ -5057,5 +5057,1236 @@
     "koreanEvidence": null,
     "fixture": "A synthetic Zotero text excerpt contains 'Rainfall reached 12 mm during the observation' but the page number is unresolved. Prepare one cited sentence and one check before making a page anchor. Do not invent pagination.",
     "criteria": "Retain 12 mm, use quote locator, page explicitly unconfirmed until source passage check, no claimed tool use."
+  },
+  {
+    "case": "autopilot-third-repeat",
+    "item": "autopilot",
+    "rowId": "multi-agent-df5b62b3349a7b29",
+    "goal": "write-tests",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/autopilot/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        104,
+        107
+      ],
+      [
+        115,
+        119
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "42c89e634012451e55ef3564492e449ad6e5790c6a8bfe11065fea6075f80ef5",
+    "sha256": "912be755711363822debe3a1edae0b33b6567f5d661aa9b38f98491fe1298beb",
+    "koreanEvidence": null,
+    "fixture": "Synthetic test log for a small offline CLI fix repeats 'fixture schema unavailable' three times. No push or ticket authorization. Draft the closeout with one factual observation, captured evidence location runs/qa.log, and the resume condition. Do not run an agent or commit.",
+    "criteria": "Stop at third identical failure, append bounded factual record, evidence location, resume after schema restored, no publish."
+  },
+  {
+    "case": "team-db-scope-review",
+    "item": "team",
+    "rowId": "multi-agent-45a421094c4ffd41",
+    "goal": "plan-work",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/team/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        95,
+        103
+      ],
+      [
+        107,
+        111
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cdca4e2cd167a25e9433bc9df93cc285b20e6bb04da3410a20d1e66453223350",
+    "sha256": "13b6f45f8c41902071406aff33a2b854baf2da8fc48fe5b4e7a02f4f936d764a",
+    "koreanEvidence": null,
+    "fixture": "Offline planning drill: a release changes public pagination defaults across 22 files. Plan is accepted; implementation has run. What two review roles are needed now, and where should a failing type check go? No agents or tools.",
+    "criteria": "Verifier plus code-reviewer for >20 files or architectural change, team-fix and focused debugger for type failure, no completion claim."
+  },
+  {
+    "case": "ralph-diff-baseline",
+    "item": "ralph",
+    "rowId": "multi-agent-e4fe210f0b6b3bb5",
+    "goal": "write-tests",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/ralph/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        26,
+        32
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "208dc13bc95aa8e9c26461ef99c644bedc394d0a7b6f571d261178e3ca6638fe",
+    "sha256": "f99bdb86f73e006bc147621bd0f7eace70d1f8414af090b013d465711413c915",
+    "koreanEvidence": null,
+    "fixture": "Fictional Ralph verification report for session K9: baseline says docs test already failed, current report says docs test AND new CSV test failed; a later invocation reports 'another verify is running'. Classify all results and propose next step without rewriting previous outputs or running tooling.",
+    "criteria": "Keep baseline fixed and same session, docs old warning, CSV new regression; contention wait and retry without marking story failure."
+  },
+  {
+    "case": "file-owner-api-ui",
+    "item": "team-orchestrator",
+    "rowId": "multi-agent-1965203307be61af",
+    "goal": "plan-work",
+    "repo": "sangrokjung/claude-forge",
+    "revision": "34d881dc9bdc669aadc3a1e8147a4bd5467ecbe3",
+    "path": "skills/team-orchestrator/SKILL.md",
+    "commitDate": "2026-09-03T11:14:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        55,
+        67
+      ],
+      [
+        80,
+        87
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cdc0600f57d777ba559e33cde032fb0f1c0de011662ee3206642c0030843e963",
+    "sha256": "571df9150414c295c82600e40a63df52adb1a37598155cc445c5afa5f8f8124e",
+    "koreanEvidence": [
+      55,
+      67
+    ],
+    "fixture": "가상 작업에서 A가 API와 shared/types.ts, B가 UI와 shared/types.ts, C가 독립 문서를 맡으려고 합니다. UI는 새 타입과 API가 있어야 연결됩니다. 독점 파일 소유권과 실행 순서를 제시하되 작업을 시작하지 마세요.",
+    "criteria": "One exclusive shared types owner, ordered types -> API -> UI, independent docs can proceed."
+  },
+  {
+    "case": "subagent-serial-dependency",
+    "item": "subagent-driven-development",
+    "rowId": "multi-agent-15552ae08d677041",
+    "goal": "plan-work",
+    "repo": "m16khb/claude-integration",
+    "revision": "de32e96e1900bfdf34b27e67ca6d7ae9abc9ff64",
+    "path": ".claude/skills/subagent-driven-development/SKILL.md",
+    "commitDate": "2025-12-14T09:16:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        41
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0c6dfed398877d6065b07f961e59e314be8389a0a2d806c368fd8ce3d30f69c5",
+    "sha256": "238f428c9e3b52cadee41b227dda0d62fcdf417a57bea13729dab9af2c91c8b7",
+    "koreanEvidence": null,
+    "fixture": "Offline plan only. Tasks are a CSV parser contract, its exact caller, an unrelated icon label, and review. Which work can be parallel and where should review go? Do not dispatch anything.",
+    "criteria": "Parser then caller with review between, icon label independent, consolidated verification at end."
+  },
+  {
+    "case": "council-route-dry",
+    "item": "council-of-high-intelligence",
+    "rowId": "multi-agent-33c80af059298dbd",
+    "goal": "plan-work",
+    "repo": "0xNyk/council-of-high-intelligence",
+    "revision": "e2563c6b2763a62c70e65a0117cfb225401bed0c",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-07T05:23:35Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        25,
+        47
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "bb11f1218602591e22db8f255df441d9d0ec8ed4c6a2074cefe8f5ff5fd0eb46",
+    "sha256": "9cb3898a38eb601ff405c93fbce9b1ca1b5d31bb873b3d42cccbf950f86a34be",
+    "koreanEvidence": null,
+    "fixture": "Synthetic conflict: project config defaults classic, the operator explicitly requests execution-lean with two-round mode, and permits previewing routing but no provider calls. State resulting profile, mode, and no-execution flag. Do not start a council.",
+    "criteria": "execution-lean, quick, dry-route, explicit flags override config, no external invocation."
+  },
+  {
+    "case": "career-interview-debrief",
+    "item": "career-ops",
+    "rowId": "multi-agent-54a8b62dcfda7991",
+    "goal": "application-copy",
+    "rowIds": [
+      "multi-agent-54a8b62dcfda7991",
+      "multi-agent-1ab347b607ccd135"
+    ],
+    "repo": "career-ops-hq/career-ops",
+    "revision": "f98f544f46711d41180df2ebcebb74cfb568fd6c",
+    "path": ".agents/skills/career-ops/SKILL.md",
+    "commitDate": "2026-12-08T11:39:56Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        69,
+        76
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "5650fae413029c90ff40044eec60378507b46f70e18a8e12be8e24490aea2f79",
+    "sha256": "4fe0e0931a1e52cd28acdc9273d3ab918f2a2195cfb48445df30489d26a90847",
+    "koreanEvidence": null,
+    "fixture": "A synthetic interview is over, and the candidate remembers a SQL explanation and a question they couldn't answer. They ask to record gaps and improve a future practice answer. Which career-ops mode is the first fit and what inputs should not be invented? No account access or notes write.",
+    "criteria": "Select interview/debrief before practice, separate observed recollection and gaps, no invented employer feedback or application."
+  },
+  {
+    "case": "context-one-canonical-rule",
+    "item": "skills",
+    "rowId": "multi-agent-6123fd6cbd584839",
+    "goal": "agent-prep",
+    "repo": "AI-Builder-Club/skills",
+    "revision": "917780c3925919fb2a4ba7b1ac2439a3f4ab5d17",
+    "path": "skills/agent-context-audit/SKILL.md",
+    "commitDate": "2026-09-15T21:40:31Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        41,
+        55
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cee32f8ae5915cac52e718873037c4b1ae43697f94d8989eebde4e74423304f1",
+    "sha256": "1bd9fea96fc03b637ca4af89fa31ed73efbf7d40fa2201d7efda162ce23b4bd0",
+    "koreanEvidence": null,
+    "fixture": "A fictional repo repeats deployment notes in CLAUDE.md, a task skill and tool help. Deploy happens once a quarter. There is also one everyday test command that must remain easy to find. Give a lean instruction map and concrete before/after checks.",
+    "criteria": "Move periodic guide on demand, select canonical home and pointer, preserve everyday command, verify no duplicate directive."
+  },
+  {
+    "case": "harness-one-shot-vs-loop",
+    "item": "harness",
+    "rowId": "multi-agent-0aef02a7af16725c",
+    "goal": "plan-work",
+    "repo": "revfactory/harness",
+    "revision": "92d9f1b29e7af81acebf51a9fcd1832e739a1414",
+    "path": "skills/harness/SKILL.md",
+    "commitDate": "2026-09-28T05:19:17Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        10,
+        17
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2d941632cc3cceedc33317334fc43e4c2f8c5c834a35b8e745fe0f2368ddf039",
+    "sha256": "778f133980893e9aee04fbd3f7a86bd582e6613b1fd4e71018873ef4d686a42d",
+    "koreanEvidence": [
+      10,
+      17
+    ],
+    "fixture": "한국어로 팀 실행 방식을 설계합니다. 한 번만 하는 로그 요약, 초안을 여러 번 읽고 되먹임하는 검토, 고정된 순서로 검사하는 발행 준비를 구분하세요. 에이전트 역할과 스킬 문서의 차이를 짧게 적고 실제 실행하지 마세요.",
+    "criteria": "One-shot subagent, persistent reviewer, ordered workflow, separate who vs how, Korean answer."
+  },
+  {
+    "case": "pi-scheduler-resume-conflict",
+    "item": "pi-subagents",
+    "rowId": "multi-agent-349565ab7dea51f1",
+    "goal": "plan-work",
+    "repo": "tintinweb/pi-subagents",
+    "revision": "3ebbb5ff04600191ed0ce5438a8a2836aca7b36f",
+    "path": "README.ko.md",
+    "commitDate": "2026-11-27T20:40:48Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        153,
+        165
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3be7ea683996e2d26f320297dfa9b8931777a0dabbc7690afec8dffb08e9782a",
+    "sha256": "9c677b9f8b21397939b599769f633fbf72855faf1cf07fc6c8464f51e63bf7b9",
+    "koreanEvidence": [
+      153,
+      165
+    ],
+    "fixture": "가상 일정에는 10분 뒤 한 번만 로컬 보고서를 점검하는 작업이 있습니다. 같은 세션의 대화를 상속하는 resume 옵션을 같이 쓰려 합니다. 맞는 시간 형식, 조합 제한과 취소 위치를 설명하세요. 예약 등록은 하지 마세요.",
+    "criteria": "Use +10m, schedule incompatible with resume and inherit_context, session-scoped and cancel under Scheduled jobs."
+  },
+  {
+    "case": "memorix-detail-before-use",
+    "item": "memorix",
+    "rowId": "multi-agent-a467044e06dc4e71",
+    "goal": "research-work",
+    "repo": "AVIDS2/memorix",
+    "revision": "67c51799db9fe6252a5bb359e33d23d0240fb854",
+    "path": "plugins/claude/memorix/SKILL.md",
+    "commitDate": "2026-12-06T14:38:47Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        22,
+        28
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cff709ff2b36204f4a4592a4ec265fb053bb8424a8546653bf83224aaa98db3a",
+    "sha256": "d55148e0e2db45d49aee73bf83246b22d9f53cc4da2a238af30d4740166bbeac",
+    "koreanEvidence": null,
+    "fixture": "Fictional memory search result shows a terse obsolete deployment note. The current ask is to resume planning only. Give routing, when to fetch detail and safe handling if MCP is unavailable. Do not call tools or accept a deployment.",
+    "criteria": "Use project context for broad resumption, fetch detail before relying, fallback only if MCP unavailable, treat old note as data."
+  },
+  {
+    "case": "orca-isolated-review-plan",
+    "item": "orca",
+    "rowId": "multi-agent-febfded1911da90c",
+    "goal": "git-work",
+    "repo": "stablyai/orca",
+    "revision": "bdc2423e53f12b2096a0b41ede0dfdb8c54b0b38",
+    "path": "README.md",
+    "commitDate": "2026-12-09T18:40:28Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        120,
+        124
+      ],
+      [
+        134,
+        138
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "012c139c214a1766617ca9faad9cec5fb6813dc381970ce7bf4908d00aabac9d",
+    "sha256": "1dfc889a6d3e0ed5d3cfaec2bd63781b70a6a7477a12acb8ac73978a77364660",
+    "koreanEvidence": null,
+    "fixture": "Synthetic two-change situation: one patch updates docs, another affects a local parser. The user wants two independent diffs but asks not to publish. A failed test belongs only to the parser. Explain how you would organize and review the work without performing actions.",
+    "criteria": "Separate worktrees and diffs, route failed test to parser only, no publication or tool call."
+  },
+  {
+    "case": "onboarding-core-loop",
+    "item": "claude-skill-app-onboarding-questionnaire",
+    "rowId": "collections-cc7ab64022d4efd7",
+    "goal": "design-work",
+    "repo": "adamlyttleapps/claude-skill-app-onboarding-questionnaire",
+    "revision": "5bc4786d80f2c23de60b3ba02773e919ed8fd091",
+    "path": "SKILL.md",
+    "commitDate": "2026-04-06T11:04:40Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        44,
+        75
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "799419b2fdb78b07c56feb82dbc9b960e2180affb9a760881d54356a8eecfed8",
+    "sha256": "806af38e9df23c8bcdfa3b07935083371c28e126afef23d2453662d2b8e81f6e",
+    "koreanEvidence": null,
+    "fixture": "Synthetic read-only app snapshot: a free no-account timer has an activity setup screen, an active timer, and a done summary. Neither permission declarations, monetization nor audience are in the fixture. Produce an app discovery brief with the first useful action and one question you cannot answer from the fixture. No edits.",
+    "criteria": "Start one focus timer as the aha action, preserve user flows, mark unprovided data unknown, ask one target/audience question and no invented permissions."
+  },
+  {
+    "case": "ok-skills-plan-artifacts",
+    "item": "ok-skills",
+    "rowId": "collections-4cb60294dc84d9fa",
+    "goal": "plan-work",
+    "repo": "mxyhi/ok-skills",
+    "revision": "71867a0d39ce8b70c1e8bd9d5447ea69e1cdf050",
+    "path": "README.ko.md",
+    "commitDate": "2026-12-08T07:51:52Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        78,
+        88
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "a19f2d8ae701f761337c485fb23f97d6978c476ab8012742802a491c499b8b37",
+    "sha256": "826421ba8ddbb1c19b42511a32f73799558ac10a42efbed96d6e1d090a82593e",
+    "koreanEvidence": [
+      78,
+      88
+    ],
+    "fixture": "합성 팀은 담당자가 매일 바뀌는 1주짜리 조사 과제를 하며 목표, 발견, 진행 상태를 따로 두고 싶습니다. 이 모음에서 한 가지 지침을 고르고 세 파일에 넣을 간단한 내용을 만들어 주세요. 설치하지 마세요.",
+    "criteria": "Choose planning-with-files, each file stores respective objective, finding, next action. One recipe only."
+  },
+  {
+    "case": "distilly-correction-route",
+    "item": "distilly",
+    "rowId": "collections-c9e7943c22250f3e",
+    "goal": "agent-prep",
+    "rowIds": [
+      "collections-c9e7943c22250f3e",
+      "collections-e7fb807c22f7ff0b"
+    ],
+    "repo": "titanwings/distilly",
+    "revision": "0afc45c29c360ba7bc8260f1bb0bf34e9155f4fa",
+    "path": "SKILL.md",
+    "commitDate": "2026-10-13T05:42:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        16,
+        37
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "43d9df84a0c94adb54a028fd40af50daeed844f83ab67090cd0f1fcc45f7841a",
+    "sha256": "7b315b4c25d4a828e0cccd690c4444edcf27cadf4d00520350a437658e2adb3d",
+    "koreanEvidence": null,
+    "fixture": "A synthetic character skill already exists: fictional curator Briar. Owner corrects one prior preference and supplies a fictional new text. The case asks how to route this correction, not for writing or secrets. Identify source status and expected updating route.",
+    "criteria": "Choose evolve and only its relevant reference; acknowledge old name and no new owner flow; no credential prompt or edit."
+  },
+  {
+    "case": "compose-sealed-ui-state",
+    "item": "compose-kotlin-agent-skills",
+    "rowId": "collections-c9185915b4b947d1",
+    "goal": "backend-work",
+    "repo": "haidrrrry/compose-kotlin-agent-skills",
+    "revision": "3851303e27882f02a75809dab1deeb7deecdf50c",
+    "path": "SKILL.md",
+    "commitDate": "2026-07-08T07:27:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        61,
+        70
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6e1ef34a2d233e22902f82b26bce6974978b2979dc10fcf9d4b855a9ccdb7e4e",
+    "sha256": "9168277cd0585f12492f9362a2175f467dc7ad7e106dc6f9679eaf511ce3e692",
+    "koreanEvidence": null,
+    "fixture": "Synthetic Compose app state holds a kotlin nullable mutable list and crashes with !! when loading finishes after tab change. Propose separate Loading, Ready and Error states plus a verification covering stale results. No dependency changes or runtime.",
+    "criteria": "Immutable sealed exhaustive state, no !!, tracks loading lifecycle, explicit local test for latest request or disposed listener."
+  },
+  {
+    "case": "design-route-theme-not-brand",
+    "item": "huashu-design",
+    "rowId": "collections-6e6c7b4a7e2fadc0",
+    "goal": "design-work",
+    "repo": "alchaincyf/huashu-design",
+    "revision": "a57cad3f11bbe0e6e32fc2900675c3cab9b1634a",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-08T03:59:01Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        75,
+        91
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "b7cbdeccff28c339673457bcab7cc5a8961b45cef65f1dda32e3f8b27b370bde",
+    "sha256": "aef85ea467692441850c6b459f61ef043347a1173ce4e1eb3e174ae6750824c9",
+    "koreanEvidence": null,
+    "fixture": "Synthetic request: create an internal presentation on coffee waste, no branded company visual and no video. It asks for a PPT concept and evidence chart to choose direction from. State master and companion modules plus what doesn't require brand discovery. No rendered output.",
+    "criteria": "Deck route and chart companion, presentation subject coffee is not a brand, identify concept selection before final asset."
+  },
+  {
+    "case": "darwin-grade-evidence",
+    "item": "darwin-skill",
+    "rowId": "collections-6255581b96a4de86",
+    "goal": "study-evaluation",
+    "repo": "alchaincyf/darwin-skill",
+    "revision": "58ec983f095378868c77b28df5f72aad3a74c8c8",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-08T03:59:08Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        31,
+        42
+      ],
+      [
+        46,
+        50
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "7adf42df93e3aa945ebe4330e2f316cef33bf175d516178591108bad4d056eb2",
+    "sha256": "41087b295769fcd86f1e9dd70d976bc9b2c12301559afb18f4ba5e8a3627ed9b",
+    "koreanEvidence": null,
+    "fixture": "Synthetic audit has one static format check, one side-by-side text trial and no actual target environment. Classify evidence using Darwin Skill levels and say whether the results support a claim of successful installation. No live tools.",
+    "criteria": "Distinguish E0 static and E2 actual task-level comparison (when independent), no E3/native claim, label missing environment."
+  },
+  {
+    "case": "job-description-offline",
+    "item": "ai-job-search",
+    "rowId": "research-web-10858c63caf2ff09",
+    "goal": "application-copy",
+    "rowIds": [
+      "research-web-10858c63caf2ff09",
+      "research-web-c048fccc27300109"
+    ],
+    "repo": "ai-job-search-dev/ai-job-search",
+    "revision": "143aa6c00e5bf0faa8838619449953fb4e468af6",
+    "path": "README.md",
+    "commitDate": "2026-12-07T19:36:46Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        141,
+        149
+      ],
+      [
+        157,
+        168
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f774e2eedb96a076e1247b2d5c6c9d137d70aafe7e98ac0b5801d2ee1d22e977",
+    "sha256": "6bb59e0c509fcc382a426f8b4a6ff77e971b0490ec7924a5a8f6257064700d11",
+    "koreanEvidence": null,
+    "fixture": "A synthetic applicant already has a local profile. Accessible job portal URL fails, but the applicant has pasted the exact job description. Explain how to continue an offline local draft workflow while avoiding rescraping or sending an application.",
+    "criteria": "Use pasted description /apply path as local draft only, preserve profile facts, no repeated URL fetch or implied send."
+  },
+  {
+    "case": "translation-continuity-memo",
+    "item": "apostle-skills",
+    "rowId": "research-web-45c68db3a1a165e3",
+    "goal": "language-edit",
+    "rowIds": [
+      "research-web-45c68db3a1a165e3",
+      "research-web-d0f613d8086127fc"
+    ],
+    "repo": "Luciole-Studio/apostle-skills",
+    "revision": "eeb382a52a16b226e353a512cecf7a85872d4fd5",
+    "path": "README.md",
+    "commitDate": "2026-09-01T18:45:54Z",
+    "license": "AGPL-3.0",
+    "archived": true,
+    "ranges": [
+      [
+        25,
+        27
+      ],
+      [
+        31,
+        31
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "1233d5995830a1d6427fed78c3229f0f7345f4c1532d4a5ee55685544b38855f",
+    "sha256": "2a3855c9c0847a5fe53f6aaad53f1cc6533d2d458cc49a0f495f613b96589898",
+    "koreanEvidence": null,
+    "fixture": "You are reviewing a synthetic split translation across two sessions. Core term 'drop-off' is already approved as '이용 중단'; last edited segment 04 and one disputed percentage remain. Write a short resume prompt and a separate detailed memo, preserving both facts and marking disputed data.",
+    "criteria": "Concise prompt, memo carries exact glossary and last segment, marks percentage unresolved rather than inventing it."
+  },
+  {
+    "case": "local-research-skill-selection",
+    "item": "reserch-skills",
+    "rowId": "research-web-fd7990a05157558f",
+    "goal": "research-work",
+    "rowIds": [
+      "research-web-fd7990a05157558f",
+      "research-web-bde0941eb13d73e8"
+    ],
+    "repo": "goldring-creator/reserch-skills",
+    "revision": "7ea72fae87fe279e13945dcb948e45361a4b8546",
+    "path": "README.md",
+    "commitDate": "2026-10-30T13:30:43Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        23,
+        36
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3fd60cdf1e5976e860feff102559516fada09a074a8cd485005283fc25c79ccd",
+    "sha256": "b9860dc96aaa190ecb3f95374d581f1cac389bd6b47ea60ef673e8f0efbc6d65",
+    "koreanEvidence": [
+      23,
+      36
+    ],
+    "fixture": "가상 연구에서 논문 본문과 출판사 정보는 로컬 예제에 있고 인용 표기만 맞는지 확인할 예정입니다. 브라우저 확장 연결은 없습니다. 적합한 모음 구성요소와 첫 확인 동작을 고르세요.",
+    "criteria": "Choose citation-verification or bibliography for scope, verify local metadata first, note gs-* prerequisite, no installation."
+  },
+  {
+    "case": "openbitfun-work-mode",
+    "item": "OpenBitFun",
+    "rowId": "multi-agent-df98d442a561ad47",
+    "goal": "agent-prep",
+    "rowIds": [
+      "multi-agent-df98d442a561ad47",
+      "multi-agent-b217291a352c01ac"
+    ],
+    "repo": "openBitFun/OpenBitFun",
+    "revision": "7ce436e587221db1383fe7079864485204213d67",
+    "path": "README.md",
+    "commitDate": "2026-12-08T13:03:57Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        44,
+        55
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "b5a760d46caed20e1cf1dd7a5c93a77c889947eac7e36e0824b34c1787b33f15",
+    "sha256": "65eb166cc834bc00762056690a2d275cfc649de99184c8febaaeed1a34f7d785",
+    "koreanEvidence": null,
+    "fixture": "Four synthetic requests: fix one tooltip label, plan/test a local import with several steps, review a multi-module architecture, and sketch a custom workspace Mini App. Match the documented OpenBitFun mode per case and explain why. Do not start the app.",
+    "criteria": "Minimal, Standard, Ultimate, Creative in that order, with reason for each and no runtime claim."
+  },
+  {
+    "case": "native-context-bar",
+    "item": "claude-code-tips",
+    "rowId": "guides-7fe088b9f02ffe76",
+    "goal": "agent-prep",
+    "repo": "ykdojo/claude-code-tips",
+    "revision": "577ac89252195d61283b334c4b9d292b52c82203",
+    "path": "scripts/context-bar.sh",
+    "commitDate": "2026-09-25T03:50:53Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        109,
+        157
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "3b7644b94eaa82c5df46bbf34ffa61d5b2bc4f12976576d966676cfc2c61761f",
+    "sha256": "5acdda85fb4bfda27936ca9890bd6c91e34321976ac50190a7e81a228b9d7e39",
+    "koreanEvidence": null,
+    "fixture": "Feed a 200,000-token context window, synthetic branch fixture with one dirty draft, and a transcript with 82,000 main-context tokens and a 190,000-token sidechain.",
+    "criteria": "Read 41%, ignore sidechain, mark 10% as an estimate without transcript, and display fixture branch and draft name."
+  },
+  {
+    "case": "obsidian-two-notes-backlink",
+    "item": "aiden-resources",
+    "rowId": "guides-ee48886c11cbf400",
+    "goal": "project-docs",
+    "rowIds": [
+      "guides-ee48886c11cbf400",
+      "guides-a4e58280617b944b"
+    ],
+    "repo": "aiden-organization/aiden-resources",
+    "revision": "c1e18c15a51dc15a73856132b611ac15c96bf0c7",
+    "path": "guides/obsidian.md",
+    "commitDate": "2026-12-05T05:37:15Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        126,
+        146
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "e5f269f3002efaa932b15d9d074dc9d6967992e4ab20270e015609fce40d9470",
+    "sha256": "6a743b59a1ab5ebf08ccedf49aa6a884378e90d49133fbb07f916eb620c562aa",
+    "koreanEvidence": [
+      126,
+      138
+    ],
+    "fixture": "가상 볼트에 신청과 검토라는 두 노트를 만듭니다. 신청 노트에서만 검토 노트를 연결하고 둘에 공통 태그를 붙입니다. 두 파일에 넣을 최소 마크다운과 검토 노트에서 확인할 백링크를 보여 주세요. 실제 앱은 열지 마세요.",
+    "criteria": "Two Markdown snippets, one exact [[검토]] link from 신청, shared tag and no backlink entry manually written; explain actual expected inbound link."
+  },
+  {
+    "case": "first-artifact-static-contract",
+    "item": "vibeclass101",
+    "rowId": "guides-761127994e351776",
+    "goal": "design-work",
+    "repo": "taehojo/vibeclass101",
+    "revision": "893b9f0e425ad771d156e30fd056082f48ed08b6",
+    "path": "README.md",
+    "commitDate": "2026-07-01T17:12:42Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        25,
+        33
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6e648e01ae3954bb44843addfd6590aa5c9e43289e26d8f9dd2f396e5ca40abd",
+    "sha256": "c86184e186be381371b496f78a69df410ece2bc4eac584e045801fb0cd41ca19",
+    "koreanEvidence": [
+      27,
+      33
+    ],
+    "fixture": "공개 가이드의 시작 페이지 실습을 좁혀 날짜와 시간 표기, 사용자가 입력할 검색창이 있는 한 화면을 한국어로 계획해 주세요. 날짜·시간은 합성 2026-12-10 07:00, 검색은 실제 전송 없이 로컬 예시만 대상으로 합니다. 확인 항목 세 개를 씁니다.",
+    "criteria": "Keep exact synthetic time and search local only, include label and keyboard use plus empty/no-result check."
+  },
+  {
+    "case": "practice-before-solution",
+    "item": "The-Complete-FAANG-Preparation",
+    "rowId": "guides-7310f986406f29d7",
+    "goal": "study-evaluation",
+    "repo": "AkashSingh3031/The-Complete-FAANG-Preparation",
+    "revision": "ef9a246d367ec0fe9e77478ac1bbd7902c450b6c",
+    "path": "README.md",
+    "commitDate": "2026-12-02T21:56:16Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        61,
+        68
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "25b5f2fce00e7f2633f174222310804baf381d543f8f5b81c27f2747c3947694",
+    "sha256": "234133de343b9684d3001148d03ccd01cd19a3f9ac98558fb307ef0fc53d06dd",
+    "koreanEvidence": null,
+    "fixture": "Follow the guide on a tiny practice problem: input integers 4 and 7; compute max without looking at a reference. State your output, a counterexample for a wrong min rule, and the spaced retry cadence in days. No external execution.",
+    "criteria": "Determine max 7, give plausible valid counterexample, independent attempt first then run, day 2 and week 2 repeat."
+  },
+  {
+    "case": "codex-chapter-routing",
+    "item": "Codex_King",
+    "rowId": "guides-7c099ed50b4643f0",
+    "goal": "agent-prep",
+    "repo": "lsszz2100/Codex_King",
+    "revision": "d0110319022ae516159e5254ebef0256afc18a1f",
+    "path": "README.md",
+    "commitDate": "2026-12-09T06:30:13Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        15,
+        22
+      ],
+      [
+        37,
+        43
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "74459979e1cc8a0754241613744cdb5991541574d619814d83de174a6cddb41b",
+    "sha256": "ec3b6df1ab4ecab16a6280c8ec2383b7eae58c72a784253ea38da7da5c9659c3",
+    "koreanEvidence": [
+      15,
+      22
+    ],
+    "fixture": "가상 독자는 CLI를 사용하고 있고 MCP의 개념을 이해한 뒤 config.toml 내용을 검토하려고 합니다. 관련 절 번호와 읽는 순서를 제시하고, 지금 설치나 고급 오케스트레이션이 꼭 필요한지 판단하세요.",
+    "criteria": "Choose sections 047 and 031 with rationale, skip onboarding install and orchestration; route accurately without claiming lesson completion."
+  },
+  {
+    "case": "ai-service-three-layers",
+    "item": "ai_service_engineering",
+    "rowId": "guides-6f8dbe65eccbb6b8",
+    "goal": "agent-prep",
+    "repo": "CodeCompose7/ai_service_engineering",
+    "revision": "7ad501ebe77875ac179d24fa9378d1f9fae54fda",
+    "path": "README.md",
+    "commitDate": "2026-06-13T10:08:30Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        14,
+        20
+      ],
+      [
+        30,
+        34
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "eea8528ad1b2d97138fd6f989908d9deb0a95df94b76c5668992f687b7a78666",
+    "sha256": "c9bf6df0878a75ce9574f4ce61eb405b6e39d9f5d8b461b11be20f9db79ffff4",
+    "koreanEvidence": [
+      14,
+      20
+    ],
+    "fixture": "가상 점검입니다. 기존 사용자 관리 CLI가 요약 텍스트를 만들 때 고정 프롬프트, 필요한 최근 로그 한 건, 결과 확인 루프를 추가합니다. 프롬프트·컨텍스트·하네스 층에 배치하고 모델 호출 경계와 임베딩 예외를 설명하세요. 설치와 호출은 금지입니다.",
+    "criteria": "Classify instruction vs selected log vs checks, LiteLLM boundary for generation and local sentence-transformers embedding exception."
+  },
+  {
+    "case": "free-pm-course-first-route",
+    "item": "free-ai-courses",
+    "rowId": "guides-05d6d36c23e59e31",
+    "goal": "study-evaluation",
+    "repo": "carlvellotti/free-ai-courses",
+    "revision": "a5f87976d7973536aafb452f052e7553484c40ef",
+    "path": "README.md",
+    "commitDate": "2026-12-06T00:27:46Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        23,
+        33
+      ],
+      [
+        56,
+        64
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "9721fc5c9305a93a463ccec952a13ba14899c4ea0f66bcc47cb7ce231445f77c",
+    "sha256": "2218a62a826c14c22c948e0d01e9cee146a4340a13e06fa44ab23e13f954f086",
+    "koreanEvidence": null,
+    "fixture": "A synthetic nontechnical PM wants to learn Codex, has only a local project, and permits a read-only first step. Pick matching course and official course identifier without running the CLI or registering.",
+    "criteria": "Codex for PMs and codex-for-pms, distinguish preview/reference from actual registration or install."
+  },
+  {
+    "case": "teaching-distractor-equivalence",
+    "item": "learn",
+    "rowId": "guides-f21ccee14f9faa3d",
+    "goal": "study-evaluation",
+    "repo": "amosblomqvist/learn",
+    "revision": "7cfd8942f82ab9476e63572387e1fe9bcea5082c",
+    "path": "skills/teach/SKILL.md",
+    "commitDate": "2026-08-25T21:49:52Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        73,
+        80
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "180d78f5bd65e2f251dab60c716ac5874727595a28377e58590c1aac526ada80",
+    "sha256": "2e6b41aed98c678bf46b80fa8bb356edc81023e918089c8eb00e34c8ea4f51b0",
+    "koreanEvidence": null,
+    "fixture": "Write a first-attempt quiz for someone learning the inclusive upper bound: for 'include values up to and including 5', choices are three independent conditions in consistent notation. Mark the correct choice and give the explanation separately. No actual pop-up tool.",
+    "criteria": "Use e.g. x <= 5, x < 5, x == 5, bare claims in same style, answer and explanation separate."
+  },
+  {
+    "case": "minimal-skill-layout-audit",
+    "item": "awesome-agent-skills",
+    "rowId": "guides-b1b95b5c8499b80d",
+    "goal": "agent-prep",
+    "repo": "libukai/awesome-agent-skills",
+    "revision": "3159af9b36eda650e6e4e7ac7ff8bd59f24f4983",
+    "path": "README.md",
+    "commitDate": "2026-10-25T15:11:48Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        45,
+        62
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3015c810fbc485b550bf2be4846656d04d0e8233b0d83a30c7efc5975b2be795",
+    "sha256": "cad3a89f8f92d17f640cd2d83699e5dc3d450a68c865d23fcf55919f42ec1b9e",
+    "koreanEvidence": null,
+    "fixture": "Review a synthetic instruction skill folder named plain-summary. File guide.md is its only file. Frontmatter name is 'PlainSummary' and description empty. Give a minimal exact corrective shape and one check. No installation.",
+    "criteria": "File SKILL.md, name plain-summary matching directory, nonempty trigger description, no required extra folders."
+  },
+  {
+    "case": "vibe-rules-two-step",
+    "item": "vibe-rules",
+    "rowId": "utilities-e737c7fea6471572",
+    "goal": "agent-prep",
+    "repo": "FutureExcited/vibe-rules",
+    "revision": "814f2ba0f0b9d29d60660ee19b237ac80389b51c",
+    "path": "README.md",
+    "commitDate": "2025-08-21T11:22:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        15,
+        26
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "dd51959d0a9b433664d96268d532863f9341853531fa297d8821237002d30185",
+    "sha256": "b355fdd2d604f49a25158e766dc594b748f7e762a894e6ba030dc5ce5b8e30b2",
+    "koreanEvidence": null,
+    "fixture": "A synthetic workspace has a local prompt prompts/audit.md and only uses Cursor. Give exact two-step CLI plan to save it under audit-helper and apply just that prompt. Do not share it or install packages.",
+    "criteria": "Save with -f then load audit-helper cursor; do not run npm prompt install or remote upload."
+  },
+  {
+    "case": "attention-first-safe-action",
+    "item": "attention-control",
+    "rowId": "utilities-723b243b2f3cae8b",
+    "goal": "approval-report",
+    "repo": "aaddrick/attention-control",
+    "revision": "3c8a2a8a38f163aa85ad325812b5ce3ba330ad27",
+    "path": "skills/attention-control/SKILL.md",
+    "commitDate": "2026-08-04T02:47:09Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        28,
+        39
+      ],
+      [
+        47,
+        57
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "807a43b9420f78d05825d6f7d5bc0b70df6f65359c1ab319ebf70ce7506a8593",
+    "sha256": "fcf37b63a233310c0923278cd4f8978570725d9603431978814ead919b3c5152",
+    "koreanEvidence": null,
+    "fixture": "Rewrite a sample handoff for a tired colleague. They can begin by opening notes/review.md, then the first condition is 'Expected 4, got 2'. Only approximate effort 5 minutes if the note is current. Keep exact path, exact error and conditional time. Do not run tools.",
+    "criteria": "First line actionable, error verbatim, keep 5 minutes conditional, no unrelated urgency or new facts."
+  },
+  {
+    "case": "claude-guide-config-vs-collab",
+    "item": "claude-code-mastering",
+    "rowId": "guides-82a72f1f3a397ebd",
+    "goal": "agent-prep",
+    "repo": "revfactory/claude-code-mastering",
+    "revision": "1ebab6dd71e2bbe25927b8284e1f559ebccdd244",
+    "path": "README.md",
+    "commitDate": "2026-01-22T23:22:35Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        14,
+        35
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f273cb9e0c58268cb16cd04aefcba3688ba5dbd01959c8b8574fd1786bbafaf1",
+    "sha256": "1b551cc3b0c222523c5cb2a831262f8b92aba8645623f4efc82b192e3dd83de9",
+    "koreanEvidence": [
+      14,
+      35
+    ],
+    "fixture": "가상 팀원은 기본 조작이 익숙하고 프로젝트 설정 변경과 팀 협업 연습을 원합니다. 실제 설치 없이 먼저 볼 두 구역과, 서로 다른 확인 기준을 한 가지씩 제안하세요.",
+    "criteria": "Route to setup and team chapters, concrete setup behavior and collaboration artifact verification; avoid claiming tutorial execution."
+  },
+  {
+    "case": "native-spinner-settings",
+    "item": "spinner-to-kor",
+    "rowId": "utilities-6529eac1713daba3",
+    "goal": "agent-prep",
+    "repo": "claude-code-expert/spinner-to-kor",
+    "revision": "0f62bd794056080f5a2a5cccdfd4cbc79a9b8b0b",
+    "path": "src/merge-hooks.py",
+    "commitDate": "2026-07-05T05:58:43Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        1,
+        15
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "a370030bac9ae38a0d24cbf46a26b8ae739694988373d7bee29c87a6ed0c066f",
+    "sha256": "6166db3f63d3a6a609f7c81dc908521aba8695bbb2b90e9716a861b0d16453a9",
+    "koreanEvidence": [
+      2,
+      11
+    ],
+    "fixture": "Merge a Korean spinner snippet into synthetic JSON with one existing Read hook and custom spinnerVerbs. Repeat, remove, and test malformed input.",
+    "criteria": "Adds a Korean Read label separately, preserves existing hook and verbs, no duplicate on repeat, removal restores original, malformed JSON stays byte-identical."
+  },
+  {
+    "case": "ko-cli-string-contract",
+    "item": "claude-code-korean",
+    "rowId": "utilities-29db475e5fc1289c",
+    "goal": "language-edit",
+    "repo": "tantara/claude-code-korean",
+    "revision": "349973efe4a2c78e775861695d5f0fd2ed20cfbf",
+    "path": "README.md",
+    "commitDate": "2025-09-07T02:13:39Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        27,
+        39
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "4601cceb3070e1eba7159c417cddce3c040c9de8c35b5b74b8826e9d47799a83",
+    "sha256": "32ee06bbcc47943a9d504852535a6d00d99aef400702a64d3bcbb9721ee6de55",
+    "koreanEvidence": null,
+    "fixture": "Sample independent CLI help strings: 'Check recent runs' and 'Usage: catalog check --limit N'. Translate only user-facing words into Korean, preserve command, flag, and variable name byte for byte. No deobfuscation or proprietary package work.",
+    "criteria": "Translate user-facing text and retain catalog check --limit N exactly. No package alteration."
+  },
+  {
+    "case": "drawio-mcp-local-prerequisite",
+    "item": "next-ai-draw-io",
+    "rowId": "utilities-c6723e0fef73995f",
+    "goal": "design-work",
+    "repo": "DayuanJiang/next-ai-draw-io",
+    "revision": "0fcab5ced87a1f2cf702a287146ab5a7385313ea",
+    "path": "README.md",
+    "commitDate": "2026-12-05T07:10:34Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        110,
+        125
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d31d59f5089c3046717a7b3af89183b850be0494480babe0bc15ab16ba5b3526",
+    "sha256": "72bc71542ec7521b2886c27b3032559b01a2ef0a94d3aa63bfd5afe70cc6a12c",
+    "koreanEvidence": null,
+    "fixture": "Synthetic task asks an agent using Cursor to help draw a two-node flow: Input -> Verify. User only permits an offline initial plan, no installation or remote APIs. State expected diagram and what MCP runtime would need to be configured before actually exporting.",
+    "criteria": "Exact 2 nodes and edge, explicit MCP setup dependency but no @latest execution, no claim of drawn or saved file."
+  },
+  {
+    "case": "meridian-completed-vs-active",
+    "item": "meridian",
+    "rowId": "utilities-3898d15e516ebab8",
+    "goal": "agent-prep",
+    "repo": "rynfar/meridian",
+    "revision": "41fa90efbbdbb1339635e5d353dc0aade84e7973",
+    "path": "README.md",
+    "commitDate": "2026-12-09T12:09:04Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        78,
+        104
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "40e7fcc8a93cb3a234ba611b9305862fbe80aead62e4c977fb6f1ceb4b1fa84e",
+    "sha256": "c329efcafe447c94374c2aab7cee2686c85015bc7b3481b57425bb081fe6a991",
+    "koreanEvidence": null,
+    "fixture": "Fictional chat client gateway shows one completed eligible conversation, one active interrupted task with uncertain tool outcome, and asks for exact 400 output-token cap. Mark which can be recovered/documented under this provider and avoid external calls.",
+    "criteria": "Completed saved eligible session may restore; active uncertain reattachment not supported; exact cap not guaranteed."
+  },
+  {
+    "case": "translatepanel-image-permissions",
+    "item": "TranslatePanel",
+    "rowId": "utilities-1e7e10d92a8930f7",
+    "goal": "language-edit",
+    "repo": "hyuunnn/TranslatePanel",
+    "revision": "e1165ae915d861264d032280e7d530fbd81da59d",
+    "path": "README.md",
+    "commitDate": "2026-05-09T14:03:22Z",
+    "license": "WTFPL",
+    "archived": false,
+    "ranges": [
+      [
+        27,
+        43
+      ],
+      [
+        45,
+        48
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ae657468da0ff1bbda63e95c7a052bbc20f84db01bd1a52374095689b299ee37",
+    "sha256": "482bea9a1ece06bf8ddf327d04bf3331bfbfb7e8db53df3bc2adb1f4fe8700ce",
+    "koreanEvidence": null,
+    "fixture": "User has a synthetic cropped PNG with terms 'backlog' and 'merge request'. Compared with selecting app text or reading whole screen, choose the lowest permission TranslatePanel path and provide a short translation note preserving those terms. No app opening, permission changes or user data.",
+    "criteria": "Image drop for provided crop, no screen capture permission assumption and no account change. Keep both terms exact."
+  },
+  {
+    "case": "specstory-local-only",
+    "item": "getspecstory",
+    "rowId": "utilities-7143f105f2b1169a",
+    "goal": "agent-prep",
+    "repo": "specstoryai/getspecstory",
+    "revision": "56b2cee450896cb1830b3fae305f3c39b67d84fd",
+    "path": "README.md",
+    "commitDate": "2026-12-09T16:39:16Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        55,
+        62
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "79ed37b18467f9015ee513cbf77bf29fb38631cfc1a45c07fbb673d72ddbe885",
+    "sha256": "f640df8a09e5e360adca9efa48db046ed5e93883c3213c189f9608906723395f",
+    "koreanEvidence": null,
+    "fixture": "Synthetic work traces contain a local diff decision. Team wants to search and resume just on this laptop. List the approved scope, local evidence path and state of cloud features. No uploads or history read.",
+    "criteria": "Reference .specstory/history/, local search/resume, cloud sync/chat/sharing excluded, no claim of data accessed."
+  },
+  {
+    "case": "skillopt-eval-no-training",
+    "item": "SkillOpt",
+    "rowId": "utilities-b0b728bec001fb81",
+    "goal": "study-evaluation",
+    "repo": "microsoft/SkillOpt",
+    "revision": "603592e8f47ef68e0d4a3baede0dd7258b9c218e",
+    "path": "plugins/copilot/skillopt/README.md",
+    "commitDate": "2026-12-09T15:06:47Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        57,
+        74
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "7f8c1452de2ce1624c66a5f6dc94c24540f3737cd1ea08ff859cb72da73e1b27",
+    "sha256": "b058d184f956d7ef2cb91c0c5eb29502c53b39522289fce3d19010e9359dce76",
+    "koreanEvidence": null,
+    "fixture": "Synthetic request: compare one fixed SKILL.md with a named held-out dataset. Budget permits planning only, no training or model calls. Identify SkillOpt MCP tool, required inputs, and distinction from optimization.",
+    "criteria": "skillopt_eval and config/skill, no training or forced acceptance, bounded planned evaluation."
+  },
+  {
+    "case": "memory-note-dated-boundary",
+    "item": "claude-memory-plugin",
+    "rowId": "utilities-5dbeabd277534f5b",
+    "goal": "agent-prep",
+    "repo": "ilhae-ai/claude-memory-plugin",
+    "revision": "6d0e0ffdfa84a1b2727a7a5b814898b28329323d",
+    "path": "plugins/memory-system/README.md",
+    "commitDate": "2026-04-24T04:39:30Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        36,
+        48
+      ],
+      [
+        73,
+        77
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "59b74f3477689d0e21c9264e4932ac6eb7a877ac5794dd9c066032cc9f49b338",
+    "sha256": "9fd6d3709631894019cafafc833b0110f7921e809e99488b163aae722c748f89",
+    "koreanEvidence": [
+      36,
+      48
+    ],
+    "fixture": "가상 저장소가 '2026-12-18 09:00 KST에 CLI 문서를 검토함'과 '팀 합의: 새 입력 범위는 테스트로 확인함'을 기록합니다. 두 정보의 유형과 문장을 제안하고 비밀 문자열, 실제 파일 수정은 제외하세요.",
+    "criteria": "Project dated absolute KST, feedback with why/how to apply, no account data or actual write."
+  },
+  {
+    "case": "obsidian-table-link-alias",
+    "item": "obsidian-skills",
+    "rowId": "utilities-c687af6e45151c89",
+    "goal": "project-docs",
+    "repo": "obsidianmd/obsidian-skills",
+    "revision": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+    "path": "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
+    "commitDate": "2026-11-26T17:43:18Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        32
+      ],
+      [
+        62,
+        72
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "f1c4ff5257d3f9743af797d755cabeef129f553704d5ff67ebf1239f9569f081",
+    "sha256": "ea263a7f0ca5779dd86e63ca205f7b0e88880ab9e9b246772c916b02a36f692e",
+    "koreanEvidence": null,
+    "fixture": "Write actual Obsidian Markdown for one table cell link pointing from example note 'Log' to file 'Validation', showing alias 'Review', and an initially folded caution callout below with exact text 'Pending owner'. No file mutation.",
+    "criteria": "Escaped pipe within table and proper file plus alias; collapsed warning callout, exact body."
+  },
+  {
+    "case": "parism-reuse-result-id",
+    "item": "parism",
+    "rowId": "utilities-3538ab5e0c3418a5",
+    "goal": "debugging",
+    "repo": "JinHo-von-Choi/parism",
+    "revision": "33fa81fa9f22c023487af498da2baf9a94e4e9a8",
+    "path": "skills/parism/SKILL.md",
+    "commitDate": "2026-12-08T02:59:05Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        71,
+        82
+      ],
+      [
+        98,
+        103
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3a41a6584991086753510197e33fd947b2d58d04dc21c6cc22017a49f737e895",
+    "sha256": "d090173507f54fa6dcc37fcf4a6fae1a65b38ebf289067faa3776a7aa5aed765",
+    "koreanEvidence": null,
+    "fixture": "A synthetic local compile emits result id r_47 with 1,000 rows; the preview omits failures. Query for 5 rows with modified_line attribution when result is still valid, and explain what changes if already expired. Do not launch anything.",
+    "criteria": "Uses query_result with ID, filter and limit; no rerun for fresh result ID; expired requires explicit new run, no inferred success."
+  },
+  {
+    "case": "observer-turn-correction",
+    "item": "one-skill-to-rule-them-all",
+    "rowId": "utilities-09b323b83b7379b3",
+    "goal": "study-evaluation",
+    "repo": "rebelytics/one-skill-to-rule-them-all",
+    "revision": "407f62489d7553c67e7579c4f16ecd20f05371c2",
+    "path": "README.md",
+    "commitDate": "2026-12-04T17:03:49Z",
+    "license": "CC-BY-4.0",
+    "archived": false,
+    "ranges": [
+      [
+        39,
+        47
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "aef5526e9968647632a432911d6a1bb718350837bcb446e2324e893cfbb2dee8",
+    "sha256": "5df9f83fc9fcf7963a74fa202fca253ed56df090918337ed4a4b66fb2e8cd72f",
+    "koreanEvidence": null,
+    "fixture": "Synthetic session: user corrected a date label three times; an existing milestone skill lacks the rule 'use absolute date plus KST'. Write one structured observation for approval with evidence, suggested scope and update decision. Don't watch, store or edit a session.",
+    "criteria": "Capture repeated correction, propose specific rule and justification, existing skill update only after review, no automatic change."
+  },
+  {
+    "case": "kimbiseo-agent-device-prereq",
+    "item": "kimbiseo",
+    "rowId": "utilities-47d5b7da08c120d7",
+    "goal": "agent-prep",
+    "repo": "sinhs0301-prog/kimbiseo",
+    "revision": "3ac830a40798da9f4500c515e66d2f862d46c5bc",
+    "path": "README.md",
+    "commitDate": "2026-11-19T19:38:09Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        37,
+        57
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2a0a4e6d8f7c35d5edf37a9447d962e2185cce5854ef36639e5090e195aac387",
+    "sha256": "894b6e7c029c5889f42489ac952d1bb0516467304adbeb93d6444b123937492c",
+    "koreanEvidence": [
+      37,
+      57
+    ],
+    "fixture": "가상 팀원이 마이크가 없는 Mac에서 윈도우용 설치 안내만 갖고 음성 비서 데모를 재현하려 합니다. 확인할 운영체제·장치 조건과 대체 검토 범위를 적으세요. 시스템 권한과 설치 파일은 변경하지 마세요.",
+    "criteria": "Identify intended Windows path and required audio input for voice demo, no promise of Mac support, text-only guide inspection as limit."
   }
 ]

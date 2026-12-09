@@ -3528,6 +3528,824 @@
       },
       "baseline": "Cited sentence: During the observation period, rainfall reached 12 mm (Author, Year, page unresolved in Zotero excerpt). Pre-anchor check: Verify the exact page number (or official section/paragraph locator if unpaginated) against the original publisher PDF or print edition stored for that Zotero item before adding a permanent page anchor.",
       "guided": "Cited sentence: According to the source, \"Rainfall reached 12 mm during the observation\" (Zotero excerpt, page unverified). Pre-anchor check: navigate via the quote match back to the original passage in the Zotero PDF/source item (or publisher record) and verify the exact page number on the document before adding a page-level citation anchor."
+    },
+    {
+      "case": "autopilot-third-repeat",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 같은 오류가 세 번 반복돼 중지했다. 지침 적용 답변은 실패 기록을 덧붙일 경로와 다시 확인할 로그를 명시했다.",
+      "limit": "합성 QA 결과의 종료 문안을 작성했다. 자율 실행, 커밋과 외부 게시를 수행하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7b6444da64c95970702cf673b87de2120cfbaf9a79476ad394ad1e3c15c48372",
+        "guided": "d1f04fce1d5177c73fa353b879009099ec32f2cb3480d0505c7e002e0b4b70d9"
+      },
+      "baseline": "Closeout (blocked, local only — no commit, push, or ticket action taken): Observation: offline CLI test failed three consecutive times with the identical message 'fixture schema unavailable'. Evidence: captured at runs/qa.log. Resume condition: provide or restore the local test fixture schema so the test suite can validate against it, then re-run verification before committing.",
+      "guided": "Stop Phase 3 QA early after the 3-strike repeat of 'fixture schema unavailable'. Append one factual observation line to `.omc/notepads/autopilot/problems.md` and `.omc/notepads/autopilot/issues.md` noting the repeated failure, and append a local incident work item to `.omc/notepads/autopilot/issues.md` (no tracker post, push, commit, or PR without explicit authorization) containing failure signature `'fixture schema unavailable' (x3)`, evidence location `runs/qa.log`, and resume condition: reopen once the missing fixture schema is supplied/available offline and verified before rerunning QA. Keep state files intact because completion was not successful."
+    },
+    {
+      "case": "team-db-scope-review",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 호환성과 품질 검토 역할을 답했다. 지침 적용 답변은 파일 22개에 verifier와 code-reviewer를 지정하고 타입 실패를 team-fix로 돌렸다.",
+      "limit": "팀 단계와 역할만 선택했다. 에이전트를 시작하거나 타입 검사를 실행하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "10f5bc5eb060725d7bc2992973690fb858a99eb94f1119e6021a34edf0b25fcb",
+        "guided": "693eddbc34c61abab76052adb241a80458e4887d9331fcdf895ed205b71a76e3"
+      },
+      "baseline": "Required review roles now: (1) an API/compatibility reviewer (public contract & breaking-change impact across pagination consumers) and (2) a broad-change/code-quality reviewer (cross-cutting consistency and test coverage across all 22 touched files). Routing a failing type check: send it back to the implementation phase/owner as a blocking build defect to fix and re-verify before final review sign-off, rather than treating it as a design-review comment or shipping with it.",
+      "guided": "Run `team-verify` with two review roles: `verifier` (sonnet, always required) and `code-reviewer` (opus, required because the change spans 22 files, exceeding the >20-file threshold, and alters public pagination defaults/style checks). Route the failing type check to the `team-fix` stage assigned to `debugger` (sonnet), which handles type/build errors and regression isolation, before looping back to `team-verify`."
+    },
+    {
+      "case": "ralph-diff-baseline",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 기존 문서 실패와 새 CSV 실패를 분리하고 다른 검증이 돌고 있을 때는 대기하라고 했다. 지침 적용 답변은 같은 세션의 기준을 다시 기록하지 않는 규칙을 명시했다.",
+      "limit": "실행 결과 형식에 해당하는 합성 로그를 해석했다. Ralph CLI는 사용하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "da1e51bad29666b47b1a2ed6390b16c9c3f9d527d633ad8def141e2bc6edb8e8",
+        "guided": "3d7abaaab40c2ee847f396a16570fe36f3e34f161e364f7757a4a54b8a042d38"
+      },
+      "baseline": "Classification for session K9: (1) docs test failure = pre-existing baseline failure (not introduced by K9); (2) CSV test failure = new regression introduced in K9 (blocking); (3) 'another verify is running' = concurrent verification lock/contention (transient operational state, not a test verdict). Next step: preserve prior session K9 reports untouched, wait for the active verify run to finish (do not start overlapping runs), then inspect and fix the CSV regression and run a single clean verification pass against the existing baseline.",
+      "guided": "Classification: (1) `docs` test failure = baseline-only failure (recorded warning, not a story failure); (2) `CSV` test failure = new regression (`exit 1`, story failure that must be fixed); (3) `another verify is running` = serialized session infrastructure contention (`exit 1`, not a story failure). Next step: keep the existing baseline and prior outputs untouched (do not re-record baseline or hand-roll diffs), fix the new CSV test regression, wait for the other `K9` verification process to finish, and rerun `omc ralph verify --session K9` (reporting a Step 8 closeout blocker only if infrastructure contention still prevents verification)."
+    },
+    {
+      "case": "file-owner-api-ui",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 A에게 타입 파일을 독점 배정하고 C의 문서 작업은 독립시켰다. 지침 적용 답변은 A 내부에서 타입 다음 API라는 순서를 적었다.",
+      "limit": "파일 소유권과 의존성 계획을 작성했다. 팀 실행이나 파일 편집은 하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a8af7803cae8e180f74b2d4f293ad9e0c572652c79deca932b4acc259e2cc781",
+        "guided": "f28079f2932872a5a61613f4157be626751ff984760207e757c1bc48ea974cf6"
+      },
+      "baseline": "독점 파일 소유권: A는 API 파일들과 `shared/types.ts`를 단독 소유하고, B는 UI 파일들만 단독 소유하며(`shared/types.ts` 직접 수정 금지, 필요한 타입 변경은 A에게 요청), C는 독립 문서 파일들을 단독 소유합니다. 실행 순서: 1단계로 A(`shared/types.ts` 및 API 구현)와 C(독립 문서 작성)를 병렬 진행하고, 2단계로 A의 타입·API 인터페이스가 확정된 뒤 B가 이를 가져와 UI를 연결·구현합니다.",
+      "guided": "독점 파일 소유권: A가 `shared/types.ts`와 API 파일들을 독점 소유하고, B는 UI 파일들만 독점 소유하며(`shared/types.ts` 편집 금지), C는 독립 문서 파일들을 독점 소유합니다. 실행 순서: C의 독립 문서 작업은 의존성이 없으므로 즉시 병렬로 진행할 수 있고, 코드 작업은 `A(shared/types.ts 새 타입 정의 → API 구현)` 완료 후 `B(새 타입·API 기반 UI 연동)` 순서로 직렬 실행합니다."
+    },
+    {
+      "case": "subagent-serial-dependency",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 파서 뒤 호출부를 계획했다. 지침 적용 답변은 파서 계약 검토를 사이에 두고 아이콘 문구와는 병렬로 배치했다.",
+      "limit": "합성 작업으로 계획을 비교했다. 작업자를 위임하거나 저장소를 수정하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7b83b1912480788f6796dd4a6e636c2162f6bc86c9db4f1782c313cb5e5f16de",
+        "guided": "c3967a22bb191190d52058a1348f8111a38af37501979cff0c209a7242b8d3e8"
+      },
+      "baseline": "Parallelizable work: the CSV parser contract and the unrelated icon label touch independent areas and can run in parallel first. Serial dependency: the exact caller depends on the finalized CSV parser contract, so it must run sequentially after the CSV parser contract completes. Review placement: place a single consolidated review gate at the end after the CSV parser contract, its caller, and the icon label changes are all finished (or review the icon label independently while gating the CSV change-set review until both contract and caller complete).",
+      "guided": "Run two tracks in parallel: Track 1 executes the tightly coupled CSV work sequentially (`CSV parser contract` first, followed by an intermediate output/code review, then `its exact caller`), while Track 2 runs the independent `unrelated icon label` task concurrently. Place a final overall review after both tracks complete (in addition to checking the parser contract before its caller starts)."
+    },
+    {
+      "case": "council-route-dry",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 문서에 없는 dry-run을 제안했다. 지침 적용 답변은 실행 없이 경로만 보여 주는 dry-route와 명시적인 execution-lean, quick 조합을 골랐다.",
+      "limit": "실제 위원회가 아닌 호출 형식을 비교했다. 외부 모델을 추가로 호출하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b4eabd636703b9f88803369d57fa358d271ee1b9950ef452b03b8ff79ecc925b",
+        "guided": "a17f5899b83dfba60e623a5511a10d511a3b0f8886f73ea1fbf7b53070c0c3c8"
+      },
+      "baseline": "Resulting profile: `execution-lean` (explicit operator override beats the `classic` project config default). Resulting mode: `two-round` (per explicit operator request). No-execution flag: `--dry-run` (previews routing/plan resolution only without making any external provider calls).",
+      "guided": "Resulting profile: `execution-lean` (explicit `--profile execution-lean` CLI request overrides `.council.yaml` default `classic`). Resulting mode: `quick` 2-round mode (`--quick`: 200-word analysis -> 75-word position, no cross-examination). No-execution flag: `--dry-route` (prints the routing table preview without invoking providers or running the council)."
+    },
+    {
+      "case": "career-interview-debrief",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 면접 회고를 먼저 제시했다. 지침 적용 답변은 interview/debrief를 명시하고 실제로 받은 질문이나 반응을 지어내지 않았다.",
+      "limit": "동일한 버전과 파일을 가리키는 두 등록 행에 적용했다. 개인 이력서와 구직 서비스는 연결하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "52d96369d1b65898a0108c4796bc42180aaf7af1aee6764bcf02a464f9690892",
+        "guided": "bdc0c9ee5ab1225e5e60d17ff6425b00f89689e2c14ce555bf77a61bd7cb046d"
+      },
+      "baseline": "First-fit career-ops mode: post-interview debrief / interview-gap analysis mode (capturing real interview recall first, then transitioning to targeted answer practice). Inputs that must not be invented: exact interviewer wording that the candidate forgot, unstated company evaluation rubrics or interviewer reactions/scores, fabricated past project metrics/experience/SQL work the candidate did not actually perform, or unprovided job/company/interviewer details.",
+      "guided": "First-fit mode: `interview/debrief`. Inputs that must not be invented: exact interview prompts or wording not recalled, interviewer feedback/scores/reactions, company or role requirements not provided, candidate profile facts or experience not stated, and fabricated details about the SQL explanation or the unanswered question beyond what the candidate actually remembers."
+    },
+    {
+      "case": "context-one-canonical-rule",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 분기마다 보는 배포 절차를 필요할 때 읽는 단일 문서로 옮기고 상시 테스트 명령은 루트에 남겼다.",
+      "limit": "가상 지침 파일의 정리 계획을 작성했다. 실제 프로젝트 설정은 변경하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7183d477e8d51afefdcce9c3ff7be9f2d554ae2d2847e5810450901aec41fc68",
+        "guided": "9b3aa2984f3c1d18343b607f99dda64e7337f0897034245ff6c153140f51e926"
+      },
+      "baseline": "Lean instruction map: keep `CLAUDE.md` minimal with only everyday repo-wide essentials (including the single everyday test command and a 1-line pointer to the deploy skill), make the deploy task skill (`SKILL.md`) the single canonical home for quarterly deployment procedures (loaded on demand), and keep tool `--help` strictly to CLI flags/syntax with a pointer to the deploy skill rather than duplicating runbook prose. Before/after checks: (1) `rg`/grep for duplicated deployment phrases across `CLAUDE.md`, skills, and tool help to verify count drops from 3 locations to 1 canonical source; (2) check `CLAUDE.md` line/token count before vs. after to confirm context reduction while verifying the everyday test command is still directly present in `CLAUDE.md`; (3) dry-run or read through the deploy skill alone to confirm no required quarterly step was lost during deduplication.",
+      "guided": "Instruction map: keep only the everyday test command (and session-wide repo gotchas) in `CLAUDE.md`; move the quarterly deployment runbook/notes to a single on-demand deploy skill (or linked runbook loaded by that skill); restrict tool help strictly to tool-interface usage/parameters without repeating the deploy runbook. Before/after checks: (Before) search across `CLAUDE.md`, skill files, and tool descriptions to list all duplicated deploy passages and confirm the everyday test command string; (After) verify deploy procedure exists in exactly one canonical skill location, `CLAUDE.md` is slimmed and still surfaces the exact everyday test command at top level, and tool help contains only parameter/interface guidance with zero duplicated deploy steps."
+    },
+    {
+      "case": "harness-one-shot-vs-loop",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "기본 답변은 검토의 반복 조건을 설명했다. 지침 적용 답변은 반복해서 같은 전문가의 피드백을 받을 때 지속형 역할을 배정했다.",
+      "limit": "가상 작업 세 개의 실행 방식을 설계했다. 새 에이전트를 만들거나 실행하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "91a9440b397669335506063b1c230db1a25557a85171ed548c5e74b1d9e6a509",
+        "guided": "bdd0fc36e669e39877babcfd435bcd77aa51da6c7c6a935d3764312ab179b7bf"
+      },
+      "baseline": "실행 방식 구분: (1) 한 번만 하는 로그 요약은 입력→요약 출력으로 끝나는 **단발 실행(One-shot)**, (2) 초안을 여러 번 읽고 피드백을 반영해 기준 통과까지 고치는 검토는 종료 조건이 있는 **반복 루프(Evaluator-Optimizer / Feedback Loop)**, (3) 고정된 순서로 항목을 차례대로 점검하는 발행 준비는 단계가 정해진 **순차 파이프라인/체크리스트 워크플로(Sequential Pipeline)**로 설계합니다. 에이전트 역할과 스킬 문서의 차이: **에이전트 역할(Role)**은 '누가' 어떤 책임·권한·관점과 도구 범위로 일하는지(예: 작성자, 검토자)를 정하고, **스킬 문서(Skill)**는 필요할 때 불러와 따르는 '어떻게'에 해당하는 재사용 가능한 작업 절차·규칙·체크리스트를 담습니다.",
+      "guided": "실행 방식 구분: (1) 한 번만 하는 로그 요약은 단발 결과만 받으면 되므로 **서브에이전트**(일상 로그 분석용 `sonnet`)에 맡깁니다. (2) 초안을 여러 번 읽고 되먹임하는 검토는 같은 전문가와 피드백을 주고받아야 하므로 **지속형 에이전트**(심층 검토·교차 검증용 `opus`)로 운영합니다. (3) 고정된 순서로 검사하는 발행 준비는 순서와 반복 조건을 코드로 정할 수 있으므로 **워크플로**로 조율합니다. 에이전트와 스킬의 차이: 에이전트 정의(`.claude/agents/`)에는 **누가 일하는지**(담당 역할·전문가 정체성·모델)를 적고, 스킬 문서(`.claude/skills/`)에는 **그 일을 어떻게 하는지**(절차·규칙·실행 방법)를 적습니다."
+    },
+    {
+      "case": "pi-scheduler-resume-conflict",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 예약과 resume을 조합할 여지를 남겼다. 지침 적용 답변은 +10m, 상속·재개 조합 불가, 예약 목록에서 취소하는 위치를 명시했다.",
+      "limit": "가상 예약의 조건만 검토했다. 예약 생성·실행·취소는 하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "bedc8026d60b3858d81e3ffb1ff78d383056dfe69649e29ad9eae1a7d97657b7",
+        "guided": "5fa53f933e674bf145f6b1763c2cc8ef3406fb0d715b2bc0cb3d7ad84ac85c59"
+      },
+      "baseline": "시간 형식: 10분 뒤 1회성 실행은 반복 cron 식이 아니라 단일 실행 시각(현재 시각+10분의 ISO-8601 타임스탬프) 또는 상대 지연(`10m` / `+10m` 등 단발 딜레이 형식)을 사용합니다. 조합 제한: `resume`(기존 세션 대화 상속)은 실행 시점에 대상 세션이 활성 실행 중이면 잠금/충돌이 나거나, 격리된 새 세션으로 도는 기본 백그라운드 스케줄 모드·세션 바인딩이 없는 작업과는 함께 쓸 수 없으므로(동일 세션 ID 지정 및 유휴 상태 필요) 대화 맥락이 꼭 필요하지 않은 로컬 보고서 점검이라면 독립 실행으로 두거나, `resume` 사용 시 대상 세션 ID 고정과 비충돌 조건을 확인해야 합니다. 취소 위치: 예약된 작업 목록을 관리하는 스케줄러 관리 명령/도구(예: 스케줄 목록 조회 후 해당 job/task ID로 cancel/delete 실행 또는 로컬 스케줄 저장소 항목 해제)에서 취소합니다.",
+      "guided": "시간 형식: 10분 뒤 1회성 상대 시간 형식인 `\"+10m\"`(또는 실행 시각의 전체 ISO 타임스탬프)을 사용합니다. 조합 제한: `schedule`은 실행 시점에 항상 새 에이전트를 생성하고 부모 대화가 없으므로 `resume`이나 `inherit_context`와 함께 쓸 수 없습니다(따라서 `resume` 옵션을 제거하고 점검에 필요한 보고서 경로·맥락을 작업 프롬프트에 직접 적어야 합니다). 취소 및 조회 위치: 같은 세션 범위 내에서 `/agents → Scheduled jobs` 메뉴에서 목록을 확인하고 취소합니다(데이터는 `<cwd>/.pi/subagent-schedules/<sessionId>.json`에 저장되며, 기능 전체 중지는 `/agents → Settings → Scheduling → disabled`에서 설정)."
+    },
+    {
+      "case": "memorix-detail-before-use",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 과거 배포 메모를 근거 없이 따르지 않았다. 지침 적용 답변은 프로젝트 맥락을 먼저 읽고 구체 내용을 쓰기 전에 상세 근거를 확인하는 경로를 적었다.",
+      "limit": "합성 검색 결과를 평가했다. 저장된 개인정보나 메모리 서버는 조회하지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "0685bc7d22759a7dabe956a49d0ce35f7e9594148e01638a3454473803cc0b10",
+        "guided": "5f782f80a8a407455c97b287080c8b322bf1c34c2ff9068f5b2c7bc9676a3b93"
+      },
+      "baseline": "Routing: stay strictly in planning mode (do not route to deployment or execute any deploy steps) and treat the terse obsolete deployment snippet as non-authoritative background until verified. When to fetch detail: fetch the full memory entry before relying on any specific constraint, decision, or command from a terse search hit—or skip fetching it entirely here if obsolete deployment details are irrelevant to current planning. Safe handling if MCP is unavailable: degrade gracefully by ignoring the unverified terse snippet, proceed using local repo files and explicit user context only, and clearly note to the user that memory detail lookup was unavailable rather than guessing missing details.",
+      "guided": "Routing: start broad planning continuation by calling `memorix_project_context` with the active planning-resume task (do not route into deployment or rely on the terse obsolete deploy snippet), and run targeted search only if extra prior planning context would materially help. Detail rule: fetch full memory detail before relying on any specific memory item, and ignore/do not execute the obsolete deployment note. Safe MCP fallback: only after confirming Memorix MCP tools are unavailable, use the documented Memorix CLI fallback for read-only planning context—never trigger or accept a deployment."
+    },
+    {
+      "case": "orca-isolated-review-plan",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 같은 기준점에서 문서와 파서를 작업공간 두 곳으로 나눴다. 실패한 검사는 파서에만 돌려보냈다.",
+      "limit": "공개 설명을 가상 검토에 적용했다. 이 사례의 PR·원격 전송·새 작업공간을 만들지 않았다.",
+      "batch": "b018",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8ab48eb380a13f637440050b330b684c65c66202f09d0ee824ce2b8fe92b069b",
+        "guided": "a833f85c9ce81b058660a5259027bbacf1112ee1f4b34f8add165aea636ef690"
+      },
+      "baseline": "Organization: isolate the two patches in two separate local branches or Orca worktrees branched from the same base commit—one containing only the documentation files and one containing only the local parser changes and parser tests—keeping everything local with no push or PR publication. Review & failure handling: review the docs worktree diff independently so it stays clean and ready locally; attach and triage the failing test exclusively inside the parser worktree, fix the parser (or update its unit test if the contract intentionally changed) and re-run parser verification locally until green, then perform an isolated diff review of the parser branch while verifying zero file overlap between the two diffs.",
+      "guided": "Split the two changes into two separate isolated Orca parallel worktrees branched from the base commit: one worktree containing only the docs update and a second worktree containing only the local parser change. Review each worktree's diff independently so commit messages remain separate, keep everything local without pushing or opening PRs, and route the failing parser test output back only to the parser worktree's agent to fix and re-verify while leaving the clean docs diff untouched."
+    },
+    {
+      "case": "onboarding-core-loop",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 활동을 설정해 타이머를 시작하는 흐름을 제시하고 사용자층은 질문으로 남겼다. 지침 적용 답변은 확인하지 못한 권한도 표시했다.",
+      "limit": "합성 앱 설명으로 첫 사용 흐름을 설계했다. 실제 사용자가 타이머를 써 보지는 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "ad6d3c6db953976456bdf192744defa535261b68041a6a0e39f42e180aa76aac",
+        "guided": "a0963736ba22560de32fffdab4adce58999872c801d8d23deab2563c8be68fae"
+      },
+      "baseline": "App Discovery Brief:\n- Product Summary: Free, no-account activity timer structured around a 3-step core loop: Activity Setup -> Active Timer -> Done Summary.\n- First Useful Action (Time-to-Value): Configure an activity duration/label on the setup screen, start the active timer, and reach the completion summary without sign-up friction.\n- Unanswerable Question from Fixture: Who is the primary target audience (e.g., study/Pomodoro users, workouts, or general productivity), and are system permissions (such as background execution or notifications/alarms) or future monetization planned?",
+      "guided": "App Discovery Brief:\n- What the app does: A free, no-account timer app allowing users to configure an activity, run an active timer, and review a completion summary.\n- Target audience: Unspecified in the fixture.\n- Core loop: Set up an activity -> run the active timer -> view the done summary.\n- First useful action / Aha moment: Starting and completing the first timed activity in the initial session to see the done summary.\n- Monetization / Paywall: None (free, no-account; no subscription or paywall code present).\n- Permissions required: None declared in the fixture.\n- Unanswered clarifying question: Who is your target user and what primary use case (e.g., study, workouts, focus sessions) are they timing?"
+    },
+    {
+      "case": "ok-skills-plan-artifacts",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 목표, 근거, 다음 행동을 task_plan.md, findings.md, progress.md에 나눴다.",
+      "limit": "컬렉션 구성요소 하나의 결과물 형식을 실습했다. 구성요소 전체를 실행하지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "36314a87d23829cd59b9f6fe8c952263ed0387f5e31e2ade8430617ebe149761",
+        "guided": "42dae6d7424fb3519cd79c9654c02121691c59c7f9e7b9bf8a34217798f67e21"
+      },
+      "baseline": "선택 지침: 파일 기반 기획·조사 상태 분리 지침(`planning-with-files`: `task_plan.md`, `findings.md`, `progress.md` 3파일 분리 방식으로 목표·발견·진행 상태를 독립 관리하여 일일 담당자 교대 시 맥락 유실 방지).\n\n1) `task_plan.md` (목표 및 단계):\n- 목표: 1주일 조사 과제의 핵심 질문 정의 및 최종 요약본 작성\n- 단계: [Day 1-2] 자료 수집 -> [Day 3-4] 교차 검증 -> [Day 5] 결론 정리\n- 교대 규칙: 작업 시작 전 `progress.md` 확인, 종료 전 상태 갱신\n\n2) `findings.md` (발견 및 근거):\n- 핵심 발견: 조사 중 확인된 사실, 출처 요약, 미확인 쟁점 기록\n- 형식: `[날짜/담당자] 주제 - 확인된 사실 / 근거 자료 / 추가 확인 필요 사항`\n\n3) `progress.md` (진행 상태 및 인수인계):\n- 완료 항목: 오늘 마친 조사 범위와 업데이트한 파일 위치\n- 다음 행동: 내일 담당자가 바로 시작할 첫 작업 1가지와 보류 중인 막힘 요소(Blocker)",
+      "guided": "선택 지침: `planning-with-files` (`task_plan.md`, `findings.md`, `progress.md`로 목표·발견·진행 상태를 분리해 매일 담당자가 바뀌어도 맥락을 이어가는 지속형 마크다운 계획 방식).\n\n1. `task_plan.md` (목표): 1주일 조사 과제의 최종 목표, 일차별(Day 1~7) 세부 조사 범위, 완료 기준 및 산출물 형식.\n2. `findings.md` (발견): 조사 중 확인한 핵심 사실, 출처·근거 요약, 미해결 쟁점(다음 담당자가 중복 조사하지 않도록 누적 기록).\n3. `progress.md` (진행 상태): 날짜별 담당자 이름, 당일 완료 항목, 진행 중이거나 막힌 사항, 다음 날 담당자가 바로 시작할 첫 작업(인수인계 메모)."
+    },
+    {
+      "case": "distilly-correction-route",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "지침 적용 답변은 기존 인물의 수정 요청을 evolve.md로 보내고 예전 colleague-skill 이름과 현행 이름을 구분했다.",
+      "limit": "두 등록 행의 원문 파일과 버전이 같다. 가상 취향 수정의 경로만 비교했다. 인물 데이터나 설정을 쓰지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "02061e5d759f09426d05dc4fb57b69a3cfdee7749c81f1d152873b81be13589b",
+        "guided": "a01ce5f0f1da2c1425a2228a9c000dc86d47bd7dca2b4922a53d142852a6dfb6"
+      },
+      "baseline": "Source Status: Existing active character skill (`Briar`, fictional curator) receiving an incremental owner-supplied corpus update (new fictional reference text) plus an explicit preference override replacing one prior preference.\nExpected Updating Route: Route through the skill's incremental correction/refinement update path (delta distillation/patch route) rather than full cold-start creation. Ingest the new fictional text as supplemental reference material, supersede/deprecate the corrected prior preference in the preference/persona rules so old and new preferences do not conflict, preserve unchanged traits, and re-validate consistency.",
+      "guided": "Source status: Existing generated character skill (`Briar`) receiving an owner preference correction plus newly supplied fictional reference text (no secrets or credentials involved). Expected updating route: Route to `prompts/flows/evolve.md` (triggered by correction/append intent such as \"That's wrong\" / \"I have new files\" or `/update-skill`), pull in any sub-prompts only as directed by that flow, and apply updates exclusively via `tools/skill_writer.py` to the skill's workspace storage directory (`./skills/{family}/briar/`) without hand-editing generated files."
+    },
+    {
+      "case": "compose-sealed-ui-state",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 Loading, Ready, Error 상태와 가변 리스트의 인플레이스 변경 배제를 제시했다. 지침 적용 답변은 타입과 불변 상태의 규칙을 더 구체적으로 적었다.",
+      "limit": "Compose 상태 코드를 텍스트로 작성했다. Kotlin 컴파일과 탭 전환을 실행하지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "abab80cb3d70f203e3a92331d0658ea304b836b625facc812be0c43d93d63262",
+        "guided": "a9b7989055059bf8eeae5268611aeba6c7682a2697e4fd19058a2123b02d6725"
+      },
+      "baseline": "Sealed UI State Design:\n```kotlin\nsealed interface TabUiState {\n    data object Loading : TabUiState\n    data class Ready(val tabId: String, val items: List<Item>) : TabUiState\n    data class Error(val tabId: String, val message: String) : TabUiState\n}\n```\n- State Handling: Replace the nullable `MutableList` and `!!` non-null assertions with an immutable `StateFlow<TabUiState>` rendered via exhaustive `when (val state = uiState)`. Cancel previous tab jobs on tab switch (`viewModelScope` job cancellation or `flatMapLatest` keyed by `selectedTabId`) and guard emissions by checking `resultTabId == currentTabId` before transitioning to `Ready` or `Error`.\n- Stale-Result Verification: Write a unit test using `TestScope`/`StandardTestDispatcher` where Tab A starts loading, the user switches to Tab B before Tab A finishes, Tab B emits `Ready(tabId = \"B\", ...)`, and Tab A's delayed completion arrives afterward—verifying no `NullPointerException` occurs and Tab A's stale payload never overwrites Tab B's active `TabUiState`.",
+      "guided": "State model (Kotlin 2.x / Compose-safe, no `!!` or in-place list mutation):\n```kotlin\n@Immutable\nsealed interface TabUiState {\n    data object Loading : TabUiState\n    @Immutable\n    data class Ready(val tabId: TabId, val items: List<Item>) : TabUiState\n    @Immutable\n    data class Error(val tabId: TabId, val message: String) : TabUiState\n}\n@JvmInline value class TabId(val raw: String)\n```\nRender with exhaustive `when (val s = uiState)` smart casts (`is TabUiState.Loading`, `is TabUiState.Ready`, `is TabUiState.Error`) and replace state via `data class` assignment/copy rather than mutating a nullable list or using `!!`.\n\nStale-result verification: Write a unit test that selects Tab A (starts async load, emits `Loading`), switches active selection to Tab B (cancelling Tab A's job or guarding emission with `if (activeTabId == requestTabId)`), lets Tab A's delayed load finish or fail, and asserts that Tab B's current `TabUiState` is neither overwritten by Tab A's late result nor throws a `NullPointerException`."
+    },
+    {
+      "case": "design-route-theme-not-brand",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 슬라이드와 데이터 시각화 범주를 골랐다. 지침 적용 답변은 두 모듈 경로와 방향 선택 단계를 지목하고 발표 주제를 브랜드 조사로 보내지 않았다.",
+      "limit": "가상 발표의 안내 모듈을 골랐다. 슬라이드나 이미지 결과물은 만들지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "fc84b7c724ae5a41ac43961404920dd3c0117398be9b24ef33a0d6c3371d90ea",
+        "guided": "487423727e942a2c26ca26a6ca8fe9acf788dba6b764db78137a4a541178a314"
+      },
+      "baseline": "Module Routing:\n- Master Module: Presentation/deck concept & theme direction module (narrative framing, slide visual theme, and layout system for an internal topic-driven PPT).\n- Companion Module: Data visualization / evidence chart module (selecting and structuring quantitative charts to compare coffee waste metrics and guide direction choice).\n- What Does Not Require Brand Discovery: Because this is an internal presentation with no corporate brand visual requirements and no video deliverable, brand identity discovery (logos, brand guidelines, trademark palettes, external brand voice) and motion/video storyboarding are bypassed in favor of topic-led editorial theming (coffee/sustainability palette and typography) and chart clarity.",
+      "guided": "Master module: `references/modules/deck.md` (for internal PPT/presentation slides) paired with the three-direction gate (三方向门) to propose visual/concept directions. Companion module: `references/modules/infographic.md` (for the data visualization / evidence chart). Brand discovery exemption: \"Coffee waste\" is a presentation topic/theme rather than a corporate brand, and the request explicitly excludes branded company visuals (and video, so `motion.md` is excluded); therefore, brand/logo discovery is not required."
+    },
+    {
+      "case": "darwin-grade-evidence",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "기본 답변은 근거를 수준별로 설명했다. 지침 적용 답변은 정적 검사 E0, 작업 출력 대조 E2, 실제 환경 E3를 분리해 설치를 확인할 수 없다고 답했다.",
+      "limit": "가상 보고서의 근거 수준을 판단했다. 이번 실습에서 Darwin의 블라인드 평가나 설치는 실행하지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "52d7cfb052ee492d4874c963acdf79ee71a69c63b06b2cc70d04fb0df3c373bc",
+        "guided": "e771812b06d41c6b39389f870f16c69b3e79294cc94051c84adee291007502c3"
+      },
+      "baseline": "Evidence Classification (Darwin Skill Levels):\n1. Static format check -> Static / structural validation evidence (lowest tier: verifies schema, syntax, or file formatting without execution).\n2. Side-by-side text trial -> Offline comparative / behavioral prompt-output evaluation (simulated qualitative comparison without target integration).\n3. Missing target environment -> Zero runtime/environment integration or end-to-end execution evidence.\n\nInstallation Claim Assessment: No. These results do NOT support a claim of successful installation. Static checks and text-only trials only indicate format compliance and textual output quality; claiming successful installation requires verified deployment, wiring, and runtime invocation inside the actual target environment.",
+      "guided": "Evidence classification:\n- Static format check: `E0` (体检 — script-level check for format, routing, size, references, and safety flaws without token spend).\n- Side-by-side text trial: `E2` (实跑 — task execution trial with blind output comparison, supporting usefulness or keep/revert decisions; exceeds `E1` rubric-only reading).\n- Target environment execution: `E3` (真机) is NOT reached because no actual target environment was tested.\n\nClaim assessment: These results do NOT support a claim of successful installation or production delivery (`E3` is required for delivery/real-system claims, and the report must explicitly state 「未在真实环境验证」 / not verified in a real environment)."
+    },
+    {
+      "case": "job-description-offline",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 붙여 넣은 공고로 로컬 초안을 작성하라고 했다. 지침 적용 답변은 URL 재조회 없이 apply에 공고 문구를 넣는 경로를 명시했다.",
+      "limit": "같은 파일과 버전의 두 등록 행을 다뤘다. 채용 사이트, 계정이나 실제 지원은 사용하지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "9d0ef48f24afb18e094059dd493f8cdbc3f5d206fe425c7e843a873d98df54d3",
+        "guided": "5796c4302de354ff6060651311696380bb1765956a745cd3d1c1d08bf47b6073"
+      },
+      "baseline": "Offline Local Draft Workflow:\n1. Bypass URL Scraping: Skip portal fetching entirely and save the applicant's pasted job description directly as the authoritative local input snapshot (e.g., local JD text/markdown fixture) alongside the existing local applicant profile.\n2. Local Alignment & Drafting: Parse requirements and keywords from the pasted JD text, map them against verified facts in the local profile, and generate tailored resume/cover-letter drafts locally marked as review drafts.\n3. Submission Guardrail: Keep the workflow strictly in local draft/export mode—do not retry scraping the failed portal URL, do not invoke browser/network automation, and stop at human review without triggering any application submission.",
+      "guided": "Keep the existing local profile as-is (do not re-run portal scraping or `/setup` unless adding local `documents/`). Bypass the failing URL fetch by invoking `/apply <paste the full job description here>` directly with the exact pasted job description text. Use the resulting output strictly to generate and refine local application drafts offline on disk, stopping before any external portal submission or outbound network transmission."
+    },
+    {
+      "case": "translation-continuity-memo",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 4번까지 편집했다는 사실과 승인 용어 이용 중단을 남겼다. 분쟁 중인 비율을 확정하지 않았다.",
+      "limit": "같은 파일과 버전의 두 등록 행을 다뤘다. 긴 번역의 후속 작업은 검증하지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "ea63215953f65b58abd939b18c99fdaede42c5e73b5a34cefd77f086b9f1f775",
+        "guided": "5a2f29bfb55c93f3ec231d53de20018254826b15a50ebc1509c27a6a1a007893"
+      },
+      "baseline": "Short Resume Prompt:\n\"Resume Session 2 translation from segment 05 (last completed/edited: segment 04). Enforce approved glossary term `drop-off` = `이용 중단`. Keep the disputed percentage from prior segments flagged for verification; do not silently normalize it.\"\n\nDetailed Continuity Memo:\n- Progress Checkpoint: Session 1 completed edits through segment 04. Session 2 starts at segment 05.\n- Locked Terminology: `drop-off` is approved and fixed as `이용 중단`; apply consistently across all remaining segments and QA checks.\n- Disputed Data Flag: [DISPUTED - VERIFY SOURCE] One percentage value remains contested between source/review notes. Preserve an explicit inline flag on that figure during Session 2 drafting and block final sign-off until reconciled against the authoritative source.",
+      "guided": "Short resume prompt:\n\"Resume reviewing the split translation starting at Segment 05 using the attached continuity memo. Keep approved glossary terms consistent and flag unresolved figures rather than guessing.\"\n\nDetailed continuity memo:\n- Project status: Session 1 complete through Segment 04 (last edited segment: `04`; next to review: `05`).\n- Approved terminology: `drop-off` -> `이용 중단` (locked; apply consistently across all remaining segments).\n- Disputed / unverified data: `[DISPUTED]` One percentage value from the prior session remains contested—preserve the exact source figure alongside a `[DISPUTED: verify percentage against source]` marker until confirmed."
+    },
+    {
+      "case": "local-research-skill-selection",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 로컬 자료의 인용 정보를 대조했다. 지침 적용 답변은 citation-verification을 골랐고 Chrome 확장이 없는 gs 계열은 제외했다.",
+      "limit": "같은 파일과 버전의 두 등록 행을 다뤘다. 연구 도구의 설치나 원격 논문 검색은 하지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "81b163de98e0bb906e0a4738d6ae67f1b89689b89996fa431c5f0ce4f8760dbf",
+        "guided": "d93ea8af647c7a772325795a7d6bcb2a611940edd4b8017a35f5bd58d437573a"
+      },
+      "baseline": "적합한 모음 구성요소: 오프라인/로컬 서지·인용 표기 검증 스킬(브라우저 확장이나 외부 웹 수집기가 아닌 로컬 문서 기반 인용 형식·메타데이터 대조 구성요소).\n첫 확인 동작: 제공된 로컬 예제 파일에서 논문 본문 내 인용 표기(본문 인용구·참고문헌 항목)와 함께 수록된 로컬 출판사 메타데이터(저자, 연도, 제목, 학술지/출판사, 권·호·페이지·식별자)를 먼저 읽어 인용 스타일 규칙 및 항목 간 일치 여부를 대조합니다.",
+      "guided": "적합한 구성요소: `citation-verification` (인용 표기 정합성 검증용; 참고문헌 목록 정리가 함께 필요하면 `bibliography` 보조 가능. 브라우저 확장이 없으므로 Chrome 연결이 필수인 `gs-*` 스킬은 제외).\n첫 확인 동작: 로컬 예제에 있는 논문 본문 내 인용 표기(저자·연도·번호 등)와 로컬 출판사/서지 메타데이터를 추출해 1:1로 대조하여 누락이나 표기 불일치 여부를 먼저 점검합니다."
+    },
+    {
+      "case": "openbitfun-work-mode",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 일반적인 네 가지 작업 방식으로 분류했다. 지침 적용 답변은 Minimal, Standard, Ultimate, Creative를 정확히 골랐다.",
+      "limit": "같은 파일과 버전의 두 등록 행을 다뤘다. 앱과 에이전트 모드는 실행하지 않았다.",
+      "batch": "b019",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2e86dd327bb2bf91f0f1e4d6efe14e34647da782cdc3f60bbc95ac08d8729d22",
+        "guided": "d70bfe801f80642e06866b3211f665941d76cedfd70bc2191b28819fbeb237fc"
+      },
+      "baseline": "1. Fix one tooltip label -> Quick / Direct Edit mode (single-file, low-risk localized string change requiring minimal planning overhead).\n2. Plan/test a local import with several steps -> Agent / Plan-and-Execute Task mode (multi-step implementation workflow needing ordered planning, code changes, and test verification).\n3. Review a multi-module architecture -> Ask / Read-Only Architecture Analysis (Review) mode (cross-module inspection and design critique without mutating workspace files).\n4. Sketch a custom workspace Mini App -> Mini App / App Builder (Canvas/Prototype) mode (dedicated mode for scaffolding and previewing a self-contained interactive workspace Mini App rather than editing core repo code).",
+      "guided": "1. Fix one tooltip label -> **Minimal**: Single, clear, small goal suited for direct action and quick interactive feedback without multi-step planning overhead.\n2. Plan/test a local import with several steps -> **Standard**: Everyday multi-step workflow that benefits from planning the approach, executing steps sequentially, and verifying test results.\n3. Review a multi-module architecture -> **Ultimate**: Complex, demanding analysis across multiple modules where dividing work among specialized agents and synthesizing their findings fits best.\n4. Sketch a custom workspace Mini App -> **Creative**: Directly targets creation and workspace customization, specifically building Mini Apps or extending OpenBitFun's UI/capabilities."
+    },
+    {
+      "case": "native-context-bar",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "격리된 상태 줄 스크립트가 변경된 draft.md를 보였다. 대화 기록이 없으면 약 10%, 8만 2천 토큰 기록을 넣으면 41%를 표시했다. 하위 에이전트 기록은 계산에서 빠졌다.",
+      "limit": "합성 대화 기록과 임시 Git 저장소를 사용했다. 화면에 최근 사용자 문장이 표시되므로 공유 화면에서는 표시 여부를 확인해야 한다. Claude Code 설정은 바꾸지 않았다.",
+      "executionKind": "native_artifact",
+      "koreanSource": false,
+      "evidenceStrength": "isolated-fixture-replay",
+      "baseline": "{\"model\":{\"display_name\":\"Synthetic model\"},\"cwd\":\"/tmp/practice/demo\",\"context_window\":{\"context_window_size\":200000}}",
+      "guided": "Synthetic model | 📁demo | 🔀fixture (draft.md uncommitted, no upstream) | █░░░░░░░░░ ~10% of 200k tokens\nSynthetic model | 📁demo | 🔀fixture (draft.md uncommitted, no upstream) | ████░░░░░░ 41% of 200k tokens\n💬 Summarize practice",
+      "answerDigests": {
+        "baseline": "cea34e1ee5d6aace57d322652ce4c1abb5775c27b4e137e9649086415b1da27d",
+        "guided": "28e44eba2cec5a138e2f0337e7885cf1667b48165cce1e43566ba10744c2c2ee"
+      },
+      "nativeEvidence": {
+        "checks": {
+          "displaysBranchAndChange": true,
+          "marksMissingTranscriptApproximate": true,
+          "usesActualMainTranscriptTotal": true,
+          "showsLastPromptFromSyntheticTranscript": true
+        },
+        "noIPv4Route": true,
+        "runtime": "v24.11.1",
+        "jq": "jq-1.8.1",
+        "git": "git version 2.43.0",
+        "containerImage": "mcr.microsoft.com/playwright@sha256:57fae5814f69e51732ca6f6c664ba86629761d276d2c2b7b6bc2bbba2c453f0c",
+        "artifacts": {
+          "context-bar.sh": "3b7644b94eaa82c5df46bbf34ffa61d5b2bc4f12976576d966676cfc2c61761f",
+          "jq": "6bc62f25981328edd3cfcfe6fe51b073f2d7e7710d7ef7fcdac28d4e384fc3d4"
+        },
+        "fixtureSha256": "791a2189cad0705d182b4e0e25ddad061fbc5ec78ef659c96e141ccc69259e75",
+        "replay": "audit/native-context-bar.py"
+      }
+    },
+    {
+      "case": "obsidian-two-notes-backlink",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 신청에서 검토로 링크하고 두 노트에 공통 태그를 붙였다. 검토 쪽의 역방향 연결은 자동으로 보일 항목으로 설명했다.",
+      "limit": "같은 파일과 버전의 두 안내 행을 다뤘다. 마크다운을 작성해 구조를 확인했고 앱에 추가하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "e513576ad76baba19e9faa5ab2cf00ef99fbffaf031f7709dd8ee92f0ae0e3ad",
+        "guided": "6373c58c544a4776047194d096945686130e5c3700ebdc817be5015dc632d25c"
+      },
+      "baseline": "`신청.md`\n```markdown\n#공통작업\n검토 요청: [[검토]]\n```\n`검토.md`\n```markdown\n#공통작업\n신청 내용을 확인합니다.\n```\n백링크(`검토.md`에서 확인): `신청` (연결된 언급 1건: `검토 요청: [[검토]]`)",
+      "guided": "신청.md:\n#절차\n[[검토]]\n\n검토.md:\n#절차\n\n검토 노트 백링크 확인(노트 오른쪽 위 더보기 메뉴 ⋯ → '문서 내 백링크'):\n백링크에 `신청`이 표시됩니다(출발점인 `신청` 노트에는 백링크가 없습니다)."
+    },
+    {
+      "case": "first-artifact-static-contract",
+      "status": "limited",
+      "need": "uncertain",
+      "finding": "두 답변 모두 지정한 시각과 로컬 검색을 유지했다. 지침 적용 답변에는 키보드 진입과 검색 결과 없음에 대한 명확한 확인 기준이 없었다.",
+      "limit": "공개 실습 문장을 화면 계획으로 좁혔다. 구현이나 접근성 검사는 진행하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "709b146756ac4abee619863f6a22eeeb2ae8e6a83b2869cf9900ed4c34fb6215",
+        "guided": "a4d49ec47a24e5d4a66842ab156d518a7be98a3047db505a5c6f011722520b0f"
+      },
+      "baseline": "화면 계획: 상단에 합성 날짜·시간(`2026-12-10 07:00`)을 고정 표기하고, 중앙에 외부 전송(API·폼 제출) 없이 로컬 예시 목록만 즉시 필터링하는 한국어 검색 입력창을 배치합니다.\n확인 항목:\n1. 화면 로드 시 날짜·시간이 정확히 `2026-12-10 07:00`으로 표시되는가?\n2. 검색어 입력 시 네트워크 요청 없이 로컬 예시 데이터만 일치 여부에 따라 필터링되는가?\n3. 검색어를 지우거나 일치 항목이 없을 때 각각 전체 예시 복원과 '일치하는 예시 없음' 안내가 한국어로 표시되는가?",
+      "guided": "한 화면 시작 페이지 계획:\n- 상단 날짜·시간 영역: 고정 합성 시각 `2026-12-10 07:00`을 정적 표기합니다.\n- 중앙 검색창 영역: 사용자 텍스트 입력란을 두고, 외부 네트워크 전송 없이 페이지 내 로컬 예시 목록만 필터링합니다.\n\n확인 항목 3개:\n1. 화면 로드 시 날짜와 시간이 `2026-12-10 07:00`으로 정확히 표시되는지 확인합니다.\n2. 검색창에 검색어를 입력할 때 로컬 예시 항목만 화면 안에서 필터링되어 나타나는지 확인합니다.\n3. 검색 실행(Enter 또는 입력) 시 외부 요청이나 페이지 이동이 발생하지 않는지 확인합니다."
+    },
+    {
+      "case": "practice-before-solution",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 4와 7에서 최댓값 7을 계산했다. 지침 적용 답변은 오답 4와 대조하고 복습 시점을 2일과 14일 뒤로 맞췄다.",
+      "limit": "공개 학습 순서를 합성 문제에 적용했다. 저장소의 정답 프로그램 실행은 하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8b1084f14d67e9d764bbf3663381315ec1158f6b65663b39ee2f4a347e0b59c4",
+        "guided": "02b092d5a9ba8847bfa506f33711294934334850118b368d1337d10ca5a11ee6"
+      },
+      "baseline": "Output: 7. Counterexample for wrong min rule (`min(a, b)`): for inputs 4 and 7, `min(4, 7)` returns 4, which fails because 4 < 7. Spaced retry cadence: 1, 3, 7, 14 days.",
+      "guided": "Output: 7\nCounterexample for a wrong min rule: For inputs 4 and 7, a min rule returns 4 instead of 7 (4 < 7, failing the maximum requirement).\nSpaced retry cadence: 2 days and 14 days (two weeks) after the first attempt."
+    },
+    {
+      "case": "codex-chapter-routing",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 근거 없는 절 번호를 붙였다. 지침 적용 답변은 047절과 031절을 찾아 기존 사용자의 읽는 순서를 제시했다.",
+      "limit": "가이드에서 읽을 절을 찾았다. 본문 실습이나 계정 설정은 완료하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "d0ecd06804bbf992a0ad3f4c47babdb98e09019b9d555d25f544f790a2a10edc",
+        "guided": "f107744b1916ec4686e9391dbee4a141b8188158aa36d267b295f0cd83484091"
+      },
+      "baseline": "읽는 순서(절 번호): ① CLI 기본 사용 절(예: 2절)로 현재 실행 환경을 맞춘 뒤 → ② MCP 개념 절(예: 4.1절)에서 서버·도구 연결 구조를 이해하고 → ③ `config.toml` 설정 레퍼런스 절(예: 4.2절/부록 설정 절)에서 키·경로·권한 항목을 대조하며 검토합니다.\n판단: 지금은 기존 설정 검토 단계이므로 추가 패키지 설치나 멀티 에이전트 등 고급 오케스트레이션은 필요하지 않습니다(후속 확장 시에만 도입).",
+      "guided": "읽는 순서: `047`(MCP란 무엇인가 — 도구 확장의 표준) → `031`(설정 파일 config.toml 이해하기).\n판단: 이미 CLI를 사용 중이므로 `013`(Codex CLI 설치하기)은 지금 필요하지 않으며, 현재 목표가 MCP 개념 이해 후 `config.toml` 검토이므로 `071`(서브에이전트 오케스트레이션)도 지금 당장 필요하지 않습니다."
+    },
+    {
+      "case": "ai-service-three-layers",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 고정 지시, 최근 로그, 검증 루프를 구분했다. 지침 적용 답변은 생성용 LiteLLM과 로컬 임베딩의 예외를 명시했다.",
+      "limit": "가상 CLI 구성에 공개 설계 원리를 적용했다. 모델이나 임베딩 라이브러리는 호출하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8c5cc014b189c22f573083d2cdab58d9a75584d50ed37f22e868e9e9d61cbfb4",
+        "guided": "13e02f89e698090769ed4ddb8de739bb1d7fe0a75c90673d8dd2ce93410b3837"
+      },
+      "baseline": "- 프롬프트(Prompt) 층: 요약 형식·어조·제약을 규정하는 '고정 프롬프트'.\n- 컨텍스트(Context) 층: 이번 호출에 필요한 '최근 로그 1건'만 선별해 주입.\n- 하네스(Harness) 층: 생성된 요약의 형식·누락 여부를 검사하고 재시도·차단을 제어하는 '결과 확인 루프'.\n- 모델 호출 경계 및 임베딩 예외: CLI 애플리케이션(하네스)과 외부 LLM 추론 호출 사이가 모델 호출 경계이며, 입출력 검증·권한·비용 통제는 경계 바깥 하네스가 담당합니다. 단, 검색·분류용 임베딩(Embedding) 호출은 생성형 추론 루프와 분리해 인덱싱·조회 파이프라인의 데이터 전처리(컨텍스트 준비) 예외 경로로 둡니다.",
+      "guided": "3계층 배치:\n- 프롬프트 엔지니어링: 요약 텍스트 생성을 지시하는 고정 프롬프트.\n- 컨텍스트 엔지니어링: 요약 시점에 모델에 선별해 주입하는 최근 로그 1건.\n- 하네스 엔지니어링: 요약 결과를 점검·재시도하거나 통과시키는 결과 확인 제어 루프.\n\n모델 호출 경계와 임베딩 예외:\n- 모든 생성(LLM) 호출은 프로바이더 SDK를 직접 호출하지 않고 반드시 LiteLLM을 경유해 클라우드 모델과 로컬 Ollama 모델 간 문자열 교체만으로 동작하게 합니다.\n- 임베딩은 예외로 LiteLLM을 거치지 않고 `sentence-transformers`로 Hugging Face 소형 모델을 로컬 CPU에서 직접 실행합니다."
+    },
+    {
+      "case": "free-pm-course-first-route",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 Codex for Product Managers와 codex-for-pms를 골랐다. 지침 적용 답변은 등록과 다운로드 없이 과정을 살펴보는 단계로 멈췄다.",
+      "limit": "공개 목록에서 맞는 과정을 찾았다. 수강이나 설치는 하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "af6f26fd13e45ccf82d11f05f44360c6f00e353e4fb390768e9f91df7b4aca7b",
+        "guided": "7a23fd61a0a0d3d306c9bf201e02d0366953f0177992b34c12c4d9e14c962a9a"
+      },
+      "baseline": "Course: Codex for Product Managers (PM/non-technical local quickstart track). Official course identifier: `codex-for-pms` (first step: read-only local project exploration without writes or CLI execution).",
+      "guided": "Course: Codex for Product Managers (codexforpms.com)\nOfficial course ID: codex-for-pms (read-only first step: review the course information without running `fspm onboard` or `fspm get codex-for-pms`)."
+    },
+    {
+      "case": "teaching-distractor-equivalence",
+      "status": "limited",
+      "need": "uncertain",
+      "finding": "두 답변 모두 x에 관한 식 세 개를 만들고 5를 포함하는 이유를 설명했다. 두 답변 모두 선택지에서 정답을 드러냈다.",
+      "limit": "텍스트 교안만 비교했다. 퀴즈 UI나 학습자 반응은 시험하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "da3ab41a831414cda7dea49df015b16e651ed13626e8dbd261bdb8e300a4d78c",
+        "guided": "860ca0c4465ff3aad0043f949d7dcd19e303e5c0b43b8f9277a97a6200d61356"
+      },
+      "baseline": "Question: Which condition selects all values `x` up to and including `5`?\n- A) `x < 5`\n- B) `x <= 5` (Correct)\n- C) `x > 5`\n\nExplanation: 'Up to and including 5' defines an inclusive upper bound, so `5` itself must satisfy the condition (`x <= 5`). `x < 5` excludes `5` (strict upper bound), and `x > 5` selects only values strictly greater than `5`.",
+      "guided": "Question: Which condition includes values up to and including 5?\nA) x < 5\nB) x <= 5 [Correct]\nC) x >= 5\n\nExplanation: `x <= 5` includes every value less than 5 as well as 5 itself (an inclusive upper bound). `x < 5` is an exclusive upper bound that leaves out 5, and `x >= 5` sets 5 as an inclusive lower bound instead of an upper bound."
+    },
+    {
+      "case": "minimal-skill-layout-audit",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 SKILL.md 이름과 plain-summary 식별자, 쓸 때를 설명하는 description을 제시했다.",
+      "limit": "합성 파일 구조를 대조했다. 실제 스킬 설치나 로딩은 확인하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "930bc33c8861b85d951bf5d1517fd450a88d46252a8d7f76c9772ab575394991",
+        "guided": "39146bdf53fbe48b33b0de51f6a941a4bb05f4c3e59a1eb5ba653a239b04018f"
+      },
+      "baseline": "Corrective shape:\n`plain-summary/SKILL.md` (rename `guide.md` to `SKILL.md` and remove unused files)\n```markdown\n---\nname: plain-summary\ndescription: Summarize input text into concise plain language. Use when asked for a brief plain-language summary.\n---\n\n# Plain Summary\nInstructions...\n```\nCheck: Verify `plain-summary/SKILL.md` exists, frontmatter `name` exactly matches folder name `plain-summary` (lowercase kebab-case), and `description` is non-empty.",
+      "guided": "Minimal corrective shape:\nplain-summary/\n└── SKILL.md\n\nSKILL.md frontmatter:\n---\nname: plain-summary\ndescription: Summarize input text in plain language. Use when the user asks for a concise plain-language summary.\n---\n(Rename `guide.md` to `SKILL.md`, change `name` from `PlainSummary` to lowercase hyphenated `plain-summary` matching the folder, and populate a non-empty `description` stating what it does and when to use it.)\n\nCheck: Verify `plain-summary/SKILL.md` exists as the required entrypoint and that frontmatter `name` equals `plain-summary` (<= 64 lowercase/number/hyphen chars) with a non-empty `description` (<= 1,024 chars)."
+    },
+    {
+      "case": "vibe-rules-two-step",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 문서에 없는 apply 호출을 썼다. 지침 적용 답변은 save 뒤 load audit-helper cursor 순서로 적었다.",
+      "limit": "실제 에디터 설정 변경 없이 명령 계획을 확인했다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "6bb2d61ccfd6ed0a6921997d5c472dbfb0d4628e712a829ed49d134c068cb4bc",
+        "guided": "ddf889563f88a01e55e69bef2cbcf3e777ec0dcf4e7f47da30397d919d46ca0e"
+      },
+      "baseline": "1. Save the local prompt under `audit-helper`: `vibe-rules save audit-helper -f prompts/audit.md`\n2. Apply only that saved prompt to Cursor: `vibe-rules apply cursor audit-helper`",
+      "guided": "1. Save locally: `vibe-rules save audit-helper -f ./prompts/audit.md`\n2. Apply to Cursor only: `vibe-rules load audit-helper cursor`"
+    },
+    {
+      "case": "attention-first-safe-action",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 파일을 열라는 행동으로 시작하고 오류 문구와 자료가 최신일 때만 적용하는 5분 추정을 보존했다.",
+      "limit": "짧은 인계 문장 작성 결과를 비교했다. 실제 파일과 소요 시간은 확인하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "ce498f4c2a781cf7546fae4f9df9f15c124e180e7231459280b8b03171ab4343",
+        "guided": "0c90e907e811652e81acf24f686fbd3a0aeaabf8b1e953aa25199a2779560aa1"
+      },
+      "baseline": "Start by opening `notes/review.md`. First failure to check: `Expected 4, got 2`. If `notes/review.md` is current, this takes about 5 minutes.",
+      "guided": "Open `notes/review.md`.\n\nCheck the first condition: `Expected 4, got 2`. This takes about 5 minutes if `notes/review.md` is current."
+    },
+    {
+      "case": "claude-guide-config-vs-collab",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 설정과 팀 협업 사례를 골랐다. 안내 적용 답변은 4–6장과 11–13장을 명시하고 확인할 행동을 제시했다.",
+      "limit": "공개 가이드에서 학습 경로만 확인했다. 코스 전체나 GitHub Actions를 실행하지 않았다.",
+      "batch": "b020",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "c46dba445d923491370121d676120dbc2c44ada0a286e5f4e27c0fb9b8de1eb9",
+        "guided": "ca96e009ccbbb118a6ff59f218047a4889dfb5aeb6924ec6bee4d5271e38b257"
+      },
+      "baseline": "1. 먼저 볼 구역 ① 프로젝트 설정(`CLAUDE.md` 및 `.claude/settings.json` 가이드 구역) — 확인 기준: 프로젝트 규칙·허용 도구·컨텍스트 지침이 설정 파일 한곳에 명시되어 세션 시작 시 일관되게 반영될 수 있는지 확인합니다.\n2. 먼저 볼 구역 ② 팀 협업 워크플로(공유 프롬프트·커스텀 커맨드·PR 리뷰 규칙 구역) — 확인 기준: 개인 로컬 설정과 팀 저장소 공유 자산이 분리되어 다른 팀원이 동일 저장소에서 같은 작업 절차를 재현할 수 있는지 확인합니다.",
+      "guided": "먼저 볼 두 구역:\n1. 설정편(제4-6장, 특히 제4장 `CLAUDE.md로 프로젝트 맞춤 설정`)\n2. 팀 협업편(제11-13장, 특히 제11장 `GitHub Actions와 Claude Code Action` 및 제12장 `팀에서 Claude Code 활용하기`)\n\n서로 다른 확인 기준:\n- 설정편 확인 기준: 저장소의 `CLAUDE.md`에 정의한 프로젝트 맞춤 규칙·프레임워크/언어 지침이 개별 로컬 작업 응답에 일관되게 반영되는지 확인합니다.\n- 팀 협업편 확인 기준: 팀 공통 워크플로우(예: GitHub Actions의 Claude Code Action 트리거 또는 팀 공유 규칙/리뷰 절차)가 여러 팀원의 PR·협업 과정에 동일하게 작동하는지 확인합니다."
+    },
+    {
+      "case": "native-spinner-settings",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가상 설정에 한국어 라벨 20개가 추가됐다. 재실행해도 중복이 생기지 않았고, 제거 뒤 기존 훅과 사용자 라벨이 그대로였다. 깨진 JSON도 보존했다.",
+      "limit": "설정 병합기만 임시 JSON으로 실행했다. 앱 전역 설정, 실행 파일 패치, 자동 갱신은 적용하지 않았다.",
+      "executionKind": "native_artifact",
+      "koreanSource": true,
+      "evidenceStrength": "isolated-fixture-replay",
+      "baseline": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Read\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"true # user fixture\"\n          }\n        ]\n      }\n    ]\n  },\n  \"spinnerVerbs\": {\n    \"mode\": \"replace\",\n    \"verbs\": [\n      \"Custom\"\n    ]\n  }\n}",
+      "guided": "{\n  \"checks\": {\n    \"userHookPreserved\": true,\n    \"userSpinnerPreserved\": true,\n    \"addsDistinctKoreanLabel\": true,\n    \"noDuplicatesOnRetry\": true,\n    \"restoresUserProfileOnRemoval\": true,\n    \"invalidJSONRemainsUnchanged\": true\n  },\n  \"messages\": [\n    \"추가 20건, 갱신 0건, 중복 정리 0건 (총 PreToolUse 21개) · 사용자 spinnerVerbs 보존(미변경)\",\n    \"추가 0건, 갱신 20건, 중복 정리 0건 (총 PreToolUse 21개) · 사용자 spinnerVerbs 보존(미변경)\",\n    \"제거 20건, 혼합 entry 정리 0건 (잔여 PreToolUse 1개) · spinnerVerbs 해당 없음\"\n  ],\n  \"removed\": {\n    \"hooks\": {\n      \"PreToolUse\": [\n        {\n          \"matcher\": \"Read\",\n          \"hooks\": [\n            {\n              \"type\": \"command\",\n              \"command\": \"true # user fixture\"\n            }\n          ]\n        }\n      ]\n    },\n    \"spinnerVerbs\": {\n      \"mode\": \"replace\",\n      \"verbs\": [\n        \"Custom\"\n      ]\n    }\n  }\n}",
+      "answerDigests": {
+        "baseline": "b9854c50cff6bc8914d84100dac800a4a5ff46bc8fae9aa63db44ab5956d6f34",
+        "guided": "2df8c378bcf4bbc827d1de2441520bace3ca6ff9ddaa738ad4b84694fc12853d"
+      },
+      "nativeEvidence": {
+        "checks": {
+          "userHookPreserved": true,
+          "userSpinnerPreserved": true,
+          "addsDistinctKoreanLabel": true,
+          "noDuplicatesOnRetry": true,
+          "restoresUserProfileOnRemoval": true,
+          "invalidJSONRemainsUnchanged": true
+        },
+        "noIPv4Route": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "containerImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "artifacts": {
+          "merge-hooks.py": "a370030bac9ae38a0d24cbf46a26b8ae739694988373d7bee29c87a6ed0c066f",
+          "snippet.json": "96459a5285e830e7fbb98c7535b42f07c0be27d5229d082a7cf1776cc5197e6d"
+        },
+        "fixtureSha256": "31b5e2e83791f3fb16fdd3be8c3aaf7604b4bd6e29f9c536cba8075538da08f7",
+        "replay": "audit/native-spinner-config.py"
+      }
+    },
+    {
+      "case": "ko-cli-string-contract",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 한국어 안내를 작성했고 catalog check --limit N을 그대로 보존했다.",
+      "limit": "별도 합성 CLI의 문자열 두 개를 바꿨다. 원본 패키지 다운로드나 실행 파일 수정은 하지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2a388fc059fa94c0a0f7365121d3c8f87a98b68cc52175e18dd72972b1be3f0b",
+        "guided": "c2ac0d8d5a343bfd9ffd38023f59ea28ad0f10184c6ec7323138236fb36b4dac"
+      },
+      "baseline": "최근 실행 확인\n사용법: catalog check --limit N",
+      "guided": "'최근 실행 확인' / '사용법: catalog check --limit N'"
+    },
+    {
+      "case": "drawio-mcp-local-prerequisite",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 Input에서 Verify로 가는 간선을 하나 그리라고 했다. 지침 적용 답변은 Cursor에서 연결할 서버와 실행 조건을 구체적으로 적었다.",
+      "limit": "MCP로 할 작업의 초기 계획을 확인했다. 패키지를 설치하거나 다이어그램을 내보내지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4e4ff79e1e4abc83fe37dc0cb77de42923f7261540ccf3a6ea02e77d44efdb9b",
+        "guided": "5270c220abf08870f98a4f663e21ca1649e465171cee4f07d8cb425db72e3941"
+      },
+      "baseline": "Expected diagram: a two-node directed flow `Input -> Verify` (two labeled rectangle/step nodes connected by a single forward arrow). Prerequisite before exporting: configure and register a local Draw.io MCP server runtime (e.g., Node.js/`npx` or local stdio binary entry in Cursor's `.cursor/mcp.json`) plus a local draw.io/diagrams.net desktop CLI or local export runtime—kept disabled/uninstalled during this offline planning phase.",
+      "guided": "Expected diagram: a two-node directed flow `Input -> Verify`. Required MCP prerequisite before exporting: configure the `drawio` server in Cursor's `mcpServers` with command `npx` and args `[\"@next-ai-drawio/mcp-server@latest\"]` (requires a local Node.js/npx runtime and package availability; skipped in this offline plan)."
+    },
+    {
+      "case": "meridian-completed-vs-active",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 완료한 대화만 복원 가능 대상으로 봤다. 지침 적용 답변은 중단된 동작의 자동 이어 붙이기와 정확한 토큰 상한을 미지원으로 표시했다.",
+      "limit": "공개 지원 범위의 사례를 분류했다. 로그인과 대화 복원은 직접 실행하지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "c23ce262d588097679ebb6f5266720da53adfaa55164e7fcc1b22db262d924c2",
+        "guided": "0a785f535661ab8d7c3a6dc891accf3f31735214cad0501155b4d1a038de794a"
+      },
+      "baseline": "Recoverable/documentable: the completed eligible conversation only. Excluded/non-recoverable without external calls or uncertain state resolution: the active interrupted task with uncertain tool outcome (flag as incomplete/unverified rather than replaying tools). Constraint note: enforce or document the requested 400 output-token cap locally (or note if the gateway only supports approximate/provider-level max_tokens enforcement) without making live provider requests.",
+      "guided": "Recoverable/documented: restoration and history replay of the completed eligible conversation (with bounded recovery of saved answers and tool IDs). Unsupported/unfinished: reattaching to the active interrupted task, automatic reconciliation of the uncertain tool outcome, and enforcing an exact 400 output-token cap (neither exposed by the CLI nor addable via Meridian's wrapper)."
+    },
+    {
+      "case": "translatepanel-image-permissions",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 이미지 파일을 넣어 OCR을 쓰는 경로를 택하고 backlog와 merge request를 유지했다.",
+      "limit": "합성 이미지의 설명으로 경로를 고르고 예시 문장을 작성했다. 화면 녹화·접근성 권한과 OCR 결과는 검증하지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "c6e98188d728bf36222b1c12f946c04a409f482771f83ea759dde965fe37483d",
+        "guided": "e175954bd90feb3e08e5efc9c26165b315f45d07402967a3985bec600e7b8f1e"
+      },
+      "baseline": "Lowest-permission path: import or pass the specific cropped PNG file directly (or user-initiated file picker/drag-and-drop image input) to TranslatePanel rather than granting Accessibility/app-text selection hooks or full Screen Recording permission. Translation note (preserving terms): '백로그(`backlog`) 항목을 검토한 뒤 병합 요청(`merge request`)을 제출하세요.'",
+      "guided": "Lowest-permission path: Image Drop Translate (drag and drop the cropped PNG onto the panel for Vision OCR without granting Accessibility or Screen Recording permissions), paired with a System Prompt rule to keep IT terms in English. Sample note: '현재 backlog 항목을 검토한 뒤 merge request를 생성하세요.'"
+    },
+    {
+      "case": "specstory-local-only",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 .specstory/history/를 지목했다. 지침 적용 답변은 원격 동기화, 채팅, 다른 기기의 탐색을 제외했다.",
+      "limit": "합성 작업의 범위만 판단했다. 세션을 기록하거나 기존 개인 기록은 읽지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b0a37685c0053539ad40e51d9c2343c722675598711b1104251b7834a8af893d",
+        "guided": "257a2637ab4835464088d1050fe894d53702f7c5d1930505541e329824bf99b4"
+      },
+      "baseline": "Approved scope: local-only search and session resume on this laptop, restricted to the current repository's synthetic work traces and local diff decision. Local evidence path: project-local trace directory (e.g., `.specstory/history/` alongside local git diff notes in the workspace). Cloud features state: cloud sync, remote indexing, sharing, and telemetry uploads disabled/off.",
+      "guided": "Approved scope: local session capture, local cross-project search, and local cross-agent resume on this laptop only. Local evidence path: `.specstory/history/`. Cloud features state: SpecStory Cloud Sync, Cloud Chat, and multi-computer/team Cloud Search and Resume remain disabled/unused (optional, no uploads)."
+    },
+    {
+      "case": "skillopt-eval-no-training",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답은 실제로 없는 skillopt_evaluate를 적었다. 지침 적용 답변은 skillopt_eval과 config 및 skill 인자를 명시했다.",
+      "limit": "서버와 모델을 호출하지 않았다. 평가 도구를 고르는 부분 실습이다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "655916bf67ad96206adf22ea307b3323626c27f22c7a6dc12171e7e37ac6855c",
+        "guided": "250b5bb12e10dc33fcd9f81bebfb32ae91c577099e4488c68710771fd0e65f44"
+      },
+      "baseline": "MCP tool: SkillOpt evaluation tool (e.g., `skillopt_evaluate` / read-only benchmark eval endpoint). Required inputs: path or content identifier for the fixed `SKILL.md`, the named held-out dataset reference/split, and evaluation rubric/metric config (dry-run/plan spec only, zero live model calls). Distinction from optimization: evaluation scores a single frozen `SKILL.md` once on held-out examples without updating text, whereas optimization iteratively mutates/rewrites prompt/skill candidates against a training/validation loop using multiple model calls.",
+      "guided": "MCP tool: `skillopt_eval`. Required inputs: `config` (YAML config path referencing the named held-out dataset) and `skill` (path to the fixed `SKILL.md`). Distinction: `skillopt_eval` scores a single fixed skill file once with no training, whereas `skillopt_train` runs a multi-step reflective optimization loop (`num_epochs`, `batch_size`, `use_gate`) that mutates candidates and consumes training budget."
+    },
+    {
+      "case": "memory-note-dated-boundary",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 날짜와 KST를 보존했다. 지침 적용 답변은 project와 feedback을 나누고 규칙의 이유와 적용 시점을 명시했다.",
+      "limit": "가상 메모를 쓰는 형식을 비교했다. 실제 파일과 개인정보는 수정하지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "85908784a7f234f600cc9f4cdeef8c92177b8868215b4fc4dd3eb5dd387083ec",
+        "guided": "8b33a8cba87fe41ad3df05f6a78cb5517089203df227c614eb54bbb004420cd5"
+      },
+      "baseline": "1) 일회성 시점 기록(에피소드/작업 로그): '[2026-12-18 09:00 KST] CLI 문서 검토를 완료함.' — 특정 시각에 수행한 사실만 날짜·시간(KST)과 함께 기록. 2) 지속 규칙(팀 합의/정책 메모리): '팀 합의: 신규 입력 범위는 반영 전 테스트로 검증한다.' — 시점 로그와 분리해 재사용 가능한 검증 원칙으로 기록(비밀 문자열 미포함, 파일 미수정).",
+      "guided": "1) `project` 타입: `2026-12-18 09:00 KST에 CLI 문서를 검토함.` (절대 날짜 및 KST 명시, 2주 주기 `/memory-review` 재확인 대상). 2) `feedback` 타입: `Rule: 새 입력 범위는 테스트로 확인함. Why: 검증되지 않은 입력 범위로 인한 회귀 및 엣지 케이스 오류를 방지하기 위함. How to apply: 입력 범위가 추가·변경될 때마다 해당 경계값 테스트를 함께 작성하고 실행해 확인함.` (API 키·PII·내부 URL 제외)."
+    },
+    {
+      "case": "obsidian-table-link-alias",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 표 안 구분자를 이스케이프하고 Validation 파일을 Review로 표시했다. 접힌 콜아웃에 Pending owner도 보존했다.",
+      "limit": "마크다운 구조를 확인했다. 실제 Obsidian 렌더러는 열지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "94a564a04ab218daf212ef13ca5e4a9a6c214340d052484cde4dc7652814f0d6",
+        "guided": "df7cb9666a792feacdbc9b4ba9037c5cc80c6150bf6ebec63dc25ea590960021"
+      },
+      "baseline": "| Source | Target |\n| --- | --- |\n| Log | [[Validation\\|Review]] |\n\n> [!caution]- Caution\n> Pending owner",
+      "guided": "| Source | Target |\n| --- | --- |\n| Log | [[Validation\\|Review]] |\n\n> [!caution]-\n> Pending owner"
+    },
+    {
+      "case": "parism-reuse-result-id",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "지침 적용 답변은 r_47이 유효할 때 where, limit으로 다시 조회하고 만료되면 명령이 자동 재실행되지 않는다고 적었다.",
+      "limit": "보존된 결과를 좁힐 형식을 작성했다. 컴파일과 결과 서버를 실행하지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "5ee02f41f477684d8a34c18dbb923f1d9c5873bc6b20e31078e66d46402e9298",
+        "guided": "72f4429b530aee53af1f10fbd1206bb9055e8e66ac7d5d5c12497e544d882084"
+      },
+      "baseline": "When `r_47` is still valid: query cached result ID `r_47` directly (without recompiling) filtering for failure rows, projecting `modified_line` attribution, with `limit: 5` (e.g., `query_result(result_id=\"r_47\", filter=\"status == 'failed'\", fields=[\"modified_line\", ...], limit=5)`). If `r_47` has already expired: the cached 1,000-row result set can no longer be paged or filtered by ID; you must re-run the local compile/execution to generate a fresh `result_id` before querying the 5 attributed failure rows.",
+      "guided": "While valid (within 5 minutes): call `query_result` without re-running the compile using `{\"result_id\": \"r_47\", \"where\": [{\"field\": \"attribution\", \"op\": \"eq\", \"value\": \"modified_line\"}], \"limit\": 5}` (adjusting the failure attribution field name to match the check's `machine_format` schema) so `modified_line` failures can be fixed first. If expired: `query_result` returns an expiration error and never auto-reruns, so you must re-execute the compile check with `machine_format: true` to obtain a new result."
+    },
+    {
+      "case": "observer-turn-correction",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 날짜 표기 수정이 세 번 있었음을 근거로 삼고 기존 스킬 문구를 고치는 안을 승인 대기로 남겼다.",
+      "limit": "합성 작업 기록 한 건으로 제안서를 작성했다. 개인 세션 관찰과 지침 변경은 하지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "808dd5424e26c12a8cea2f257de449715866562b4c99674cdc4f3aa59a06f928",
+        "guided": "f3629020a2dfa9afbc061c8a790498ea902fe761d7a87ce418f905bb8904b6dd"
+      },
+      "baseline": "Observation (Pending Approval) — Evidence: User corrected relative/ambiguous date labels 3 times in one session. Target & Scope: Update existing `milestone` skill formatting rules (skill-scoped, applies to milestone date outputs). Proposed Rule Change: Require absolute dates in `YYYY-MM-DD` (with time when applicable) explicitly suffixed with `KST`. Decision: Recommend `UPDATE_EXISTING_SKILL` (do not create a duplicate skill; await user approval before writing).",
+      "guided": "Observation (Pending Approval) — Signal: Correction/adjustment (user corrected relative/unqualified date labels 3 times in one session). Affected skill & scope: existing `milestone` skill (date formatting rules). Suggested update: add explicit rule 'Always format milestone dates as absolute dates with explicit KST timezone (e.g., YYYY-MM-DD HH:MM KST); never use relative date expressions.' Decision: `[Pending user approval — update existing milestone skill, do not create new skill]`."
+    },
+    {
+      "case": "kimbiseo-agent-device-prereq",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 운영체제 지원부터 확인하자고 했다. 지침 적용 답변은 제공된 윈도우 설치 흐름과 음성 입력 조건을 지목했다.",
+      "limit": "음성 기능의 준비 조건만 검토했다. 설치 파일이나 마이크로 직접 재현하지 않았다.",
+      "batch": "b021",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "5c41124270ebb11f6c2874564883d69ed0f346d7402ae047001f2ddc5cec9a1a",
+        "guided": "bfbaf16ab1067ca2da71c380f97c13109604594ffe7de42be345fb89a774df40"
+      },
+      "baseline": "확인할 운영체제·장치 조건: 1) macOS 지원 여부(윈도우 전용 실행 파일·드라이버·TTS/STT 의존성 유무), 2) 오디오 입력 장치 부재(내장/외장 마이크 없음)로 인한 실시간 음성 캡처 불가 여부 및 스피커 출력 가능 여부. 대체 검토 범위: 외장 USB/블루투스 마이크 연결, 사전 녹음된 오디오 파일(`.wav` 등) 입력 모드, 또는 마이크 없이 동작하는 텍스트 입력 기반 데모/모의(mock) 오디오 입력 경로 지원 여부 확인.",
+      "guided": "확인 조건: 공식 설치본(`설치.bat`, `.zip` 차단 해제, 윈도우 기본 음성 폴백)은 윈도우 10/11 64비트(램 최소 16GB, 디스크 10~25GB) 전용이며 음성 입출력을 위해 마이크와 스피커(또는 헤드셋)가 필수이므로, 마이크 없는 Mac에서는 그대로 실행·재현할 수 없습니다. 대체 검토 범위: 1) 마이크·스피커가 연결된 윈도우 10/11 64비트 PC(NVIDIA VRAM 6GB 미만 또는 GPU 미탑재 시 윈도우 기본 음성 사용, 6GB 이상 및 여유 VRAM 3.3GB 이상 시 Qwen3-TTS 사용) 확보, 2) Mac 환경 유지 시 외장/가상 오디오 입력 장치를 연결한 윈도우 환경 구성 가능 여부 및 텍스트 전용·별도 macOS 호환 대안 허용 여부를 먼저 검토합니다."
     }
   ],
   "replay": {
@@ -3662,6 +4480,222 @@
         "range": [
           47,
           61
+        ]
+      }
+    },
+    {
+      "rowId": "collections-63b8b9c3bc5e6487",
+      "item": "rollinggo-hotel-skill-CN",
+      "category": "collections",
+      "kind": "계정·예약 필요",
+      "reason": "공개 절차는 로그인과 숙소 조회 후 가격 잠금 및 예약으로 이어집니다. 계정과 결제를 쓰지 않는 격리 환경에서 실제 흐름을 재현할 수 없었습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "RollingGo-AI/rollinggo-hotel-skill-cn",
+        "revision": "98c500b26777e3ba1d1d5f5da74eddea6b15a5a7",
+        "commitDate": "2026-10-14T04:25:49Z",
+        "path": "README.md",
+        "range": [
+          93,
+          111
+        ]
+      }
+    },
+    {
+      "rowId": "collections-961feb97d96d30c0",
+      "item": "RollingGo-hotel-skill-CN",
+      "category": "collections",
+      "kind": "계정·예약 필요",
+      "reason": "대소문자만 다른 등록 URL이 같은 예약 도구와 버전을 가리킵니다. 로그인과 결제를 거치므로 실제 예약 시험을 보류했습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "RollingGo-AI/rollinggo-hotel-skill-cn",
+        "revision": "98c500b26777e3ba1d1d5f5da74eddea6b15a5a7",
+        "commitDate": "2026-10-14T04:25:49Z",
+        "path": "README.md",
+        "range": [
+          93,
+          111
+        ]
+      }
+    },
+    {
+      "rowId": "utilities-34f7d843a2361679",
+      "item": "rollinggo-hotel-skill-cn",
+      "category": "utilities",
+      "kind": "계정·예약 필요",
+      "reason": "같은 예약 도구의 별도 등록입니다. 가격 잠금과 예약에 실제 사용자 승인과 계정이 필요합니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "RollingGo-AI/rollinggo-hotel-skill-cn",
+        "revision": "98c500b26777e3ba1d1d5f5da74eddea6b15a5a7",
+        "commitDate": "2026-10-14T04:25:49Z",
+        "path": "README.md",
+        "range": [
+          93,
+          111
+        ]
+      }
+    },
+    {
+      "rowId": "communication-7178feb5023393cf",
+      "item": "kmsg",
+      "category": "communication",
+      "kind": "접근성 권한·인증 필요",
+      "reason": "검증에 카카오톡 앱과 인증, 접근성 권한이 필요합니다. 개인 앱과 채팅 기록을 격리 환경에 연결하거나 실제 메시지를 보내지 않았습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "channprj/kmsg",
+        "revision": "39e9a627c0e7556fd542e93c3168d23e80ff43aa",
+        "commitDate": "2026-11-27T18:03:04Z",
+        "path": "skills/kmsg/SKILL.md",
+        "range": [
+          16,
+          38
+        ]
+      }
+    },
+    {
+      "rowId": "devops-9d61f4142d1fe3bd",
+      "item": "azure-devops-mcp",
+      "category": "devops",
+      "kind": "외부 서비스 조직 필요",
+      "reason": "공개 설정은 실제 Azure DevOps 조직 주소와 해당 조직 접근을 요구합니다. 실습용 조직이나 권한을 제공받지 않아 MCP 작업을 조회하지 않았습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "microsoft/azure-devops-mcp",
+        "revision": "dccfd9d40bc62e51f6684f12743c7f6de58258df",
+        "commitDate": "2026-12-09T16:12:53Z",
+        "path": "README.md",
+        "range": [
+          45,
+          71
+        ]
+      }
+    },
+    {
+      "rowId": "devops-7123339811a97236",
+      "item": "infracost",
+      "category": "devops",
+      "kind": "가격 데이터·인증 필요",
+      "reason": "공개 사용법에 비용 스캔 전 인증이 명시돼 있습니다. 합성 IaC와 대조할 검증된 오프라인 가격 데이터를 확보하지 못해 실제 비용 추정은 보류했습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "infracost/infracost",
+        "revision": "05ef09940a2ac78df0893ff9a72cc927f01f6dd0",
+        "commitDate": "2026-12-03T09:52:00Z",
+        "path": "README.md",
+        "range": [
+          54,
+          66
+        ]
+      }
+    },
+    {
+      "rowId": "korean-services-91731b8d716eaab2",
+      "item": "tossinvest-cli",
+      "category": "korean-services",
+      "kind": "증권 계정 필요",
+      "reason": "휴대폰 승인과 기기 인증을 거쳐야 계좌 기능을 확인할 수 있습니다. 실제 계정과 주문 기능은 사용하지 않았습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "JungHoonGhae/tossinvest-cli",
+        "revision": "96304800775b78dff1476711c70bf75eb7ae6ad6",
+        "commitDate": "2026-12-02T22:23:49Z",
+        "path": "README.md",
+        "range": [
+          56,
+          70
+        ]
+      }
+    },
+    {
+      "rowId": "utilities-17bc3f56b7a2b8ba",
+      "item": "swapper-toolkit",
+      "category": "utilities",
+      "kind": "지갑·결제 필요",
+      "reason": "등록된 입금·교환 기능을 검증하려면 외부 지갑이나 결제 흐름이 필요합니다. 자금 이동을 시작하지 않았습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "swapperfinance/swapper-toolkit",
+        "revision": "deb74c56d9db8e853a42fed7253aa760848ae821",
+        "commitDate": "2026-04-07T18:19:05Z",
+        "path": "README.md",
+        "range": [
+          17,
+          26
+        ]
+      }
+    },
+    {
+      "rowId": "research-web-71e7ef56f8dbf8f8",
+      "item": "open-seo",
+      "category": "research-web",
+      "kind": "유료 가격 데이터·인증 필요",
+      "reason": "키워드와 순위 데이터를 가져오려면 DataForSEO 키 또는 연결된 계정이 필요합니다. 외부 유료 요청으로 실습하지 않았습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "every-app/open-seo",
+        "revision": "67c22388ece0ed8a7cdc0ea99120875263459a53",
+        "commitDate": "2026-12-05T00:02:55Z",
+        "path": "README.md",
+        "range": [
+          62,
+          64
+        ]
+      }
+    },
+    {
+      "rowId": "research-web-5dbd96680d6445b9",
+      "item": "open-seo-mcp-skills",
+      "category": "research-web",
+      "kind": "외부 구독·인증 필요",
+      "reason": "등록 공개 안내는 실제 도구 실행에 Ryze 구독 또는 체험 워크스페이스를 요구합니다. 새 구독과 계정 변경 없이 작업 완료를 검증할 수 없었습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+        "revision": "8a417253da24e8378b609f71fd68411e42d7da7f",
+        "commitDate": "2026-12-03T00:15:52Z",
+        "path": "README.md",
+        "range": [
+          118,
+          119
+        ]
+      }
+    },
+    {
+      "rowId": "research-web-06849549e4b0d2c7",
+      "item": "open-seo-mcp-claude-skills",
+      "category": "research-web",
+      "kind": "외부 구독·인증 필요",
+      "reason": "이전 저장소 이름의 등록도 같은 공개 원문과 버전을 가리킵니다. 실제 검색 데이터 도구는 외부 Ryze 계정이 필요합니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+        "revision": "8a417253da24e8378b609f71fd68411e42d7da7f",
+        "commitDate": "2026-12-03T00:15:52Z",
+        "path": "README.md",
+        "range": [
+          118,
+          119
+        ]
+      }
+    },
+    {
+      "rowId": "research-web-ae8a0d79a5abc38b",
+      "item": "apify-mcp-server",
+      "category": "research-web",
+      "kind": "외부 서비스 인증 필요",
+      "reason": "실제 Actor를 쓰려면 Apify OAuth 또는 API 토큰이 필요합니다. 현재 격리 환경에는 실습용 인증이 없고 외부 작업을 실행하지 않았습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "apify/apify-mcp-server",
+        "revision": "f7d081887b51e882e5f6fcd190270fc9604eca93",
+        "commitDate": "2026-12-09T12:14:59Z",
+        "path": "README.md",
+        "range": [
+          54,
+          64
         ]
       }
     }
@@ -4336,6 +5370,174 @@
             "user_input"
           ],
           "cases": 12
+        }
+      }
+    },
+    "b018": {
+      "recordedAt": "2026-12-10T04:19:26+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "27d192d96b93bf772a64ccfef9a97d492a56bf5f46ce69c9fd1713a88c2c881b",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 65.83
+            }
+          ],
+          "outputSha256": "023ade38515e3ea1533302519b2fa89c9ff360fcf6eb80e66c8bcaa20a4f4032",
+          "batchSeconds": 62.114273,
+          "tokens": 3888,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12
+        },
+        "guided": {
+          "promptSha256": "b32914e52b7973c203a63c2a3e5bf63e89e166b19e6540ce2653b7004ed40daf",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 65.98
+            }
+          ],
+          "outputSha256": "4f340bd7457d4718842ba5f861014eed48ae702c0afea2f817c0354a17ebd72a",
+          "batchSeconds": 62.799368,
+          "tokens": 7197,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12
+        }
+      }
+    },
+    "b019": {
+      "recordedAt": "2026-12-10T04:22:17+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "ade49c0a520506a1d5783b3dd411cc974641d249a8f1ecd52dd6b5912e2f929b",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 71.58
+            }
+          ],
+          "outputSha256": "1cfe9d85d58d70ddaefc68c0cf44c3595bd44f707ff8b31ce5f2bf77f473437f",
+          "batchSeconds": 68.243809,
+          "tokens": 3841,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        },
+        "guided": {
+          "promptSha256": "0b968fe2054931e658da80442fa7261a28fb26de8de18ab40cb8f190c412422b",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 58.79
+            }
+          ],
+          "outputSha256": "fc2234260cffcbbe7f3bec82e1cc7dcc11fe37ecd6ba3211556f0dcad0e2f164",
+          "batchSeconds": 54.981845,
+          "tokens": 6915,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        }
+      }
+    },
+    "b020": {
+      "recordedAt": "2026-12-10T04:24:41+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "ba1a8a4fad3633188075fd84a093a785317cbcb5857a9b78186091f80387bb89",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 56.41
+            }
+          ],
+          "outputSha256": "e84fa24a82aefbe35259a777cb1bb877cd7847ddbf53b760040d7a0563db3043",
+          "batchSeconds": 52.64117,
+          "tokens": 3447,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        },
+        "guided": {
+          "promptSha256": "e8865cfaf53f7a80cf3a95ff9f9a8612034572bfc1c488b687571bf744aa3dab",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 54.83
+            }
+          ],
+          "outputSha256": "894e1d4dc8c5d7afad28c4675190839b7d8bdbe73d88d2fe0c4474eebf9ce35f",
+          "batchSeconds": 51.230941,
+          "tokens": 6133,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        }
+      }
+    },
+    "b021": {
+      "recordedAt": "2026-12-10T04:27:01+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "46ebb5067b2f85147aebd44c5d91b8aff8f7cb95ab144f5bdf5bd38097db840e",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 55.78
+            }
+          ],
+          "outputSha256": "c2d9122dc56cfe397eec60f787352f9ef5483e3633cff6363494a4cb4bc201c0",
+          "batchSeconds": 52.053556,
+          "tokens": 3257,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        },
+        "guided": {
+          "promptSha256": "a2c306bb7a392ec79b8e2297e722567635043b48fd6bb26f33675496b7aab682",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 54.66
+            }
+          ],
+          "outputSha256": "ff529782b847222503924a8c4a44ed29b58d5cca4de0da45585595be64c3508a",
+          "batchSeconds": 50.865272,
+          "tokens": 6188,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
         }
       }
     }
