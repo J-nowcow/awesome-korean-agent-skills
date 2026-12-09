@@ -20,6 +20,25 @@ PRIORITY = ["code-review", "testing", "office-docs", "korean-writing", "debuggin
             "project-init", "git-workflow", "documentation", "guides", "utilities"]
 
 
+def artifact_kind(category, section, name, description):
+    if category == "guides":
+        if "데이터셋" in description:
+            return "dataset"
+        if "큐레이션 디렉토리" in description:
+            return "collection"
+        return "guide"
+    kind = KINDS.get(section, REPO_KINDS.get(category, "utility"))
+    if kind in {"framework", "collection"}:
+        return kind
+    if re.search(r"(?:\bmcp\b|MCP 서버)", name + " " + description, re.I):
+        return "mcp"
+    if category == "frameworks" and "프레임워크" in description and section == "Agents":
+        return "framework"
+    if category == "collections" and re.search(r"스킬 (?:모음|컬렉션|라이브러리|스택)", description):
+        return "collection"
+    return kind
+
+
 def parse_rows():
     seen = Counter()
     for path in sorted((ROOT / "categories").glob("*.md")):
@@ -41,11 +60,7 @@ def parse_rows():
             data = dict(zip(fields, cells))
             name = data.get("이름") or LINK.sub(r"\1", data["레포"])
             links = list(dict.fromkeys(match[2] for match in LINK.finditer(row)))
-            kind = KINDS.get(section, REPO_KINDS.get(category, "utility"))
-            if kind not in {"guide", "framework", "collection"} and re.search(
-                r"(?:\bmcp\b|MCP 서버)", name + " " + data.get("설명", ""), re.I
-            ):
-                kind = "mcp"
+            kind = artifact_kind(category, section, name, data.get("설명", ""))
             key = json.dumps([category, section, name, links], ensure_ascii=False)
             digest = hashlib.sha256(key.encode()).hexdigest()[:16]
             seen[digest] += 1

@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 from pathlib import PurePosixPath
+import re
 import subprocess
 import tarfile
 from uuid import uuid4
@@ -11,7 +12,7 @@ IMAGE = "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4
 GIT_IMAGE = "mcr.microsoft.com/playwright@sha256:57fae5814f69e51732ca6f6c664ba86629761d276d2c2b7b6bc2bbba2c453f0c"
 
 
-def run_fixture(label, artifacts, driver, *, with_git=False):
+def run_fixture(label, artifacts, driver, *, with_git=False, derived_image=None):
     payload = io.BytesIO()
     digests = {}
     with tarfile.open(fileobj=payload, mode="w") as archive:
@@ -34,6 +35,10 @@ def run_fixture(label, artifacts, driver, *, with_git=False):
     docker = ["docker", "--context", "desktop-linux"]
     name = f"catalog-{label}-" + uuid4().hex[:12]
     image, python = (GIT_IMAGE, "/usr/bin/python3") if with_git else (IMAGE, "/usr/local/bin/python")
+    if derived_image:
+        if with_git or not re.fullmatch(r"sha256:[a-f0-9]{64}", derived_image):
+            raise ValueError("Expected the local ID of a derived Python image")
+        image = derived_image
     cmd = [
         *docker, "run", "--rm", "--name", name, "--pull", "never", "-i",
         "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges=true",

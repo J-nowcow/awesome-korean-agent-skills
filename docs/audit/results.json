@@ -5508,20 +5508,67 @@
     },
     {
       "case": "minutes-owner-due-unconfirmed",
-      "status": "useful",
+      "status": "failed",
       "need": "baseline",
-      "finding": "두 답변 모두 양식 A, 샘플 2개, 나래와 6월 11일을 보존했다. 가이드 답변에는 연도 미확인과 회의록 항목 구분이 추가됐다.",
-      "limit": "텍스트 초안 한 건이다. 제공 DOCX 템플릿과 파이썬 생성기는 구동하지 않았다.",
+      "finding": "두 텍스트 답변은 회의 사실을 보존했습니다. 실제 생성기는 문서를 만들었다고 알렸지만 제공 양식에 값이 들어가지 않았습니다. 치환 표시를 넣은 대조 양식에서는 본문과 표에 값이 들어갔습니다.",
+      "limit": "가상 회의 메모와 저장소에 포함된 DOCX 양식을 사용했습니다. Word에서의 표시와 기관별 서식은 확인하지 않았습니다.",
       "batch": "b027",
-      "executionKind": "text_agent",
+      "executionKind": "native_workflow",
       "koreanSource": true,
-      "evidenceStrength": "paired-single-sample",
+      "evidenceStrength": "paired-text-and-isolated-replay",
       "answerDigests": {
         "baseline": "981c8db904f29b0aabbf08609316e04c55544c7b8a65f2a6b9b4924170a5fa66",
         "guided": "03e4998b787481cb7555316b60cae419b6a617db2a0ddb5b2c7a0cba70339286"
       },
       "baseline": "# 회의록 (초안)\n\n- 일시: 6월 9일 10:00\n- 방식: 화상 회의\n- 참석자: 나래, 솔비\n\n## 결정 사항\n- 출력 양식은 A안으로 확정함.\n\n## 실행 과제 (Action Items)\n- 샘플 2개 작성 — 담당: 나래 / 기한: 6월 11일까지\n\n## 논의 및 미확정 사항\n- 설문 검토 건은 논의만 진행함 (담당자 미정, 기한 미정 — 추후 확정 필요).",
-      "guided": "# 회의록 (초안)\n\n- **일시**: 6월 9일 10:00 (연도 미확인)\n- **장소/방식**: 화상 회의\n- **참석자**: 나래, 솔비\n\n## 1. 핵심 안건\n- 출력 양식 선정 및 샘플 작성 일정 수립\n- 설문 검토 진행 건 논의\n\n## 2. 주요 논의 내용\n- 출력 양식 후보를 검토하고 양식 A를 적용하는 방안으로 의견을 모음.\n- 양식 A 적용에 따른 초기 샘플 2개 작성 범위와 일정을 조율함.\n- 설문 검토 건을 논의했으나 구체적인 담당자와 완료 기한은 이번 회의에서 확정하지 않음.\n\n## 3. 결정 사항\n- 출력 양식은 **양식 A**로 최종 결정함.\n\n## 4. 향후 과제 (Action Items)\n- **양식 A 샘플 2개 작성** | 담당자: 나래 | 기한: 6월 11일까지\n- **설문 검토** | 담당자: 미정(추후 지정 필요) | 기한: 미정(추후 확정 필요)"
+      "guided": "# 회의록 (초안)\n\n- **일시**: 6월 9일 10:00 (연도 미확인)\n- **장소/방식**: 화상 회의\n- **참석자**: 나래, 솔비\n\n## 1. 핵심 안건\n- 출력 양식 선정 및 샘플 작성 일정 수립\n- 설문 검토 진행 건 논의\n\n## 2. 주요 논의 내용\n- 출력 양식 후보를 검토하고 양식 A를 적용하는 방안으로 의견을 모음.\n- 양식 A 적용에 따른 초기 샘플 2개 작성 범위와 일정을 조율함.\n- 설문 검토 건을 논의했으나 구체적인 담당자와 완료 기한은 이번 회의에서 확정하지 않음.\n\n## 3. 결정 사항\n- 출력 양식은 **양식 A**로 최종 결정함.\n\n## 4. 향후 과제 (Action Items)\n- **양식 A 샘플 2개 작성** | 담당자: 나래 | 기한: 6월 11일까지\n- **설문 검토** | 담당자: 미정(추후 지정 필요) | 기한: 미정(추후 확정 필요)",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "checks": {
+          "suppliedTemplateCreatedFile": true,
+          "suppliedTemplateReplacedSample": false,
+          "suppliedTemplateUnchangedText": true,
+          "positiveControlReplacedParagraphs": true,
+          "positiveControlReplacedTableCell": true
+        },
+        "pass": false,
+        "modes": {
+          "baseline": {
+            "output": "[회의록] 테스트 회의\n-----------------------------------------------------------------------------------------------\n📅 회의 정보\n일시: \n장소: \n참석자: \n-----------------------------------------------------------------------------------------------\n📝 핵심 안건 (Agenda)\n\n\n-----------------------------------------------------------------------------------------------\n💬 주요 논의 내용 (Discussion)\n\n\n\n-----------------------------------------------------------------------------------------------\n✅ 결정 사항 (Decisions)\n[결정 01] \n[결정 02]\n[결정 03]\n-----------------------------------------------------------------------------------------------\n🚀 향후 과제 (Action Items)\n-----------------------------------------------------------------------------------------------\n📎 기타 참고 사항\n• 다음 회의 일정: \n• 회의록 작성자: \n-----------------------------------------------------------------------------------------------\n\n작업 내용\n담당자\n기한\n비고\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+          },
+          "guided": {
+            "output": "[회의록] 테스트 회의\n-----------------------------------------------------------------------------------------------\n📅 회의 정보\n일시: \n장소: \n참석자: \n-----------------------------------------------------------------------------------------------\n📝 핵심 안건 (Agenda)\n\n\n-----------------------------------------------------------------------------------------------\n💬 주요 논의 내용 (Discussion)\n\n\n\n-----------------------------------------------------------------------------------------------\n✅ 결정 사항 (Decisions)\n[결정 01] \n[결정 02]\n[결정 03]\n-----------------------------------------------------------------------------------------------\n🚀 향후 과제 (Action Items)\n-----------------------------------------------------------------------------------------------\n📎 기타 참고 사항\n• 다음 회의 일정: \n• 회의록 작성자: \n-----------------------------------------------------------------------------------------------\n\n작업 내용\n담당자\n기한\n비고\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+            "stdout": "✅ 성공적으로 회의록을 생성했습니다: vendor-template.docx\n",
+            "fileWritten": true
+          },
+          "positiveControl": {
+            "output": "2026-06-09 10:00\n가상 화상 회의\n가상나래, 가상솔비\n샘플 검토\n설문 검토는 논의만 진행. 담당자와 기한은 미정.\n출력 양식 A 채택\n가상나래가 6월 11일까지 샘플 2개 작성\n가상나래가 6월 11일까지 샘플 2개 작성",
+            "stdout": "✅ 성공적으로 회의록을 생성했습니다: positive-control.docx\n",
+            "fileWritten": true
+          }
+        },
+        "containerImage": "sha256:2fa5caa5d7d97c42ed36184924dcabc7fcf6b6c641259e403cf7a4a958a349b0",
+        "artifacts": {
+          "generate_docx.py": "48c97bc4cd9803d5ddf8e70c3653bfb3de2568156085c60b4ac9566ef5595584",
+          "minutes_template.docx": "b92f4582fcad9809709d57359d43780ad77aff722f18c96f976a39c4427e86f2"
+        },
+        "fixtureSha256": "d84f4f7af2e84e807c1a2a73ada0012e5d6a9d26053c3eacc0ebad028db8bff0",
+        "exitCode": 1,
+        "baseImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "wheels": {
+          "python_docx-1.2.0-py3-none-any.whl": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+          "lxml-6.0.2-cp313-cp313-musllinux_1_2_aarch64.whl": "8f8d0cbd0674ee89863a523e6994ac25fd5be9c8486acfc3e5ccea679bad2679",
+          "typing_extensions-4.15.0-py3-none-any.whl": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+        },
+        "replay": "audit/native-minutes-docx.py",
+        "path": "ch01/.agent/skills/Minutes_Expert/scripts/generate_docx.py",
+        "templatePath": "ch01/.agent/skills/Minutes_Expert/resources/minutes_template.docx",
+        "retry": {
+          "first": "The manylinux lxml wheel could not be installed in the musl base image.",
+          "recovery": "The official matching ARM64 musllinux wheel hash matched and the offline image built."
+        }
+      }
     },
     {
       "case": "spreadsheet-source-difference",
