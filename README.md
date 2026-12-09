@@ -1,36 +1,28 @@
-<p align="center">
-  <img src="docs/mascot.svg" width="200" alt="Awesome Korean Agent Skills Mascot"/>
-</p>
-
 # Awesome Korean Agent Skills
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![CC0](https://img.shields.io/badge/license-CC0-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](contributing.md)
-[![🤖 Agent-Maintained](https://img.shields.io/badge/maintained_by-AI_Agent-blueviolet)](docs/how-it-works.md)
+<img align="right" src="docs/mascot.webp" width="168" height="168" alt="색인 카드를 든 로봇"/>
 
-> 한국어 AI 코딩 에이전트 스킬 · 에이전트 · 룰 · 훅을 **기능별**로 모은 큐레이션
+한국어를 지원하는 AI 코딩 에이전트 스킬, 에이전트, 룰, 훅을 기능별로 모았습니다.
 
-> 🤖 **이 레포는 100% AI 에이전트가 자동으로 운영합니다.**
-> 스킬 발견 · 분류 · 추가 · 링크 검증 · 주간 추천까지 모두 자동화되어 있습니다.
-> 사람은 감독만 합니다. [어떻게 돌아가는지 보기 →](docs/how-it-works.md)
+[개발 스킬](#개발-스킬) · [일상과 업무](#일상--업무-스킬) · [종합 레포](#종합-레포)
 
-[English](README.en.md)
+[English](README.en.md) · [웹에서 둘러보기](https://j-nowcow.github.io/awesome-korean-agent-skills/) · [기여하기](contributing.md)
 
-여러 레포에 흩어진 한국어 스킬을 **같은 기능끼리** 모아서 한눈에 비교할 수 있습니다.
-"코드 리뷰 자동화하고 싶다" → 해당 카테고리로 가서 도구와 출처를 보고 골라 쓰세요.
+GitHub Actions가 스킬 탐색, 링크 검사, 주간 추천을 자동으로 처리합니다. [운영 방식](docs/how-it-works.md) · [CC0 라이선스](LICENSE) · [Awesome](https://awesome.re)
+
+[할 일로 찾기](https://j-nowcow.github.io/awesome-korean-agent-skills/#practice)에서 PR 검토, 테스트 작성, 결재 보고서에 바로 쓸 프롬프트와 실습 결과를 볼 수 있습니다. [평가 방법과 기록](audit/README.md)
 
 ---
 
 ## 이 주의 스킬
 
-> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-09
+> 가상 과제에서 성공 기준을 충족한 항목을 고릅니다. 최근 자동 업데이트: 2026-12-07
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| 📦 Korea Agent Map | 한국 서비스별 AI 에이전트 할 일 가이드·활용 현황과 한국 MCP·에이전트 스킬 일간 순위 (웹사이트) | 한국 서비스별 AI 에이전트 활용 현황을 파악할 수 있는 유용한 가이드이며, 다양한 에이전트 스킬 순위를 제공하여 실용성이 높습니다. 한국어 지원이 잘 되어 있어 접근성이 좋습니다. | [Korea Agent Map](https://koreaagentmap.com) |
-| 🔧 reverse-engineer-anything | CX | 앱의 기능을 분석하고 추론하는 데 도움을 주는 실용적인 스킬입니다. 한국어 안내가 제공되어 한국 사용자에게 유용하며, 보안 분야의 깊이 있는 분석을 가능하게 합니다. | [REA](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
-| 🔧 Claude-BugHunter | CC | 버그 헌팅 및 레드팀 작업을 위한 Claude 코드 스킬 번들로, 보안 전문가에게 실질적인 도움을 줄 수 있습니다. 다양한 보안 관련 작업을 지원하는 실용적인 스킬입니다. | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
+| 🔧 frontend-code-review | CC | 대기 주문을 완료로 세는 오류를 찾았습니다. 문제가 생긴 줄과 긴급도도 표시했습니다. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=release-review#case-frontend-count) |
+| 🔧 test-generator | CC | 기본 답변과 같은 배송비 테스트 값 6개로 경계값 오류를 잡았습니다. 처음 해보는 과제라면 기본 프롬프트부터 써 보세요. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/tasks/boundary-tests.html) |
+| ⚡ fluent-korean | CC | 장애 공지 초안에서 함수명과 로그 이름을 유지했습니다. 확인 예정 2건도 예정 상태로 적었습니다. | [실습](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=approval-report#case-fluent-incident) |
 
 ---
 
@@ -193,13 +185,13 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 398
-    "GC" : 127
-    "CX" : 62
+    "CC" : 408
+    "GC" : 129
+    "CX" : 64
     "CP" : 26
-    "OC" : 61
-    "CR" : 9
-    "WS" : 10
+    "OC" : 63
+    "CR" : 10
+    "WS" : 11
 ```
 
 ### 언어 분포
@@ -207,9 +199,9 @@ pie showData
 ```mermaid
 pie showData
     title 한국어 호환성
-    "한국어" : 5
-    "영+한" : 6
-    "다국어(KO)" : 3
+    "한국어" : 98
+    "영+한" : 349
+    "다국어(KO)" : 48
 ```
 
 <!-- STATS:END -->
@@ -271,10 +263,10 @@ pie showData
 
 | 워크플로우 | 주기 | 역할 |
 |---|---|---|
-| skill-scout | 주 1회 | 신규 스킬 발견 · 분류 · 추가 |
+| skill-scout | 매일 및 매주 | 신규 스킬 발견 · 분류 · 추가 |
 | link-checker | 매일 | 죽은 링크 감지 · 제거 |
 | weekly-picks | 주 1회 | "이 주의 스킬" 로테이션 |
-| sync-counts | 매일 | 항목 수 · 날짜 동기화 |
+| sync-counts | 매일 | 항목 수와 통계 갱신 |
 
 자세한 동작 원리는 [여기](docs/how-it-works.md)에서 확인하세요.
 

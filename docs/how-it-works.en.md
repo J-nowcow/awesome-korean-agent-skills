@@ -8,7 +8,7 @@
 - 🔍 skill-scout (every Monday): Auto-discover new skills + classify + open PR
 - 🔗 link-checker (daily): Detect dead links + auto-remove
 - ⭐ weekly-picks (every Monday): Auto-rotate "Skill of the Week"
-- 📊 sync-counts (daily): Sync category item counts + date
+- 📊 sync-counts (daily): Update category item counts and statistics
 
 ## How It Works
 
@@ -28,7 +28,7 @@
 - Prevents duplicates with previous picks
 
 ### 4. Count Sync (sync-counts)
-- Updates README item counts and date daily
+- Updates README item counts and statistics daily
 
 ## Data Files
 | File | Purpose |

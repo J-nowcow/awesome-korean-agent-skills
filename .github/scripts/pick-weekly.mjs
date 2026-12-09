@@ -101,17 +101,6 @@ function parseTableRow(line) {
 }
 
 /**
- * Determines the column layout from the header row.
- * Standard: 이름 | 도구 | 설명 | 언어 | 레포
- * Frameworks: 레포 | Stars | 도구 | 규모 | 언어
- */
-function detectLayout(headerCells) {
-  const h = headerCells.map(c => c.toLowerCase());
-  if (h[0].includes('레포') || h[0].includes('repo')) return 'frameworks';
-  return 'standard';
-}
-
-/**
  * Extract a repo shortname and full URL from a markdown link cell like:
  *   [repo-name](https://github.com/org/repo/blob/main/...)
  * Returns { repoName, repoUrl, repoId } where repoId is "org/repo".
@@ -134,55 +123,39 @@ function extractSkillsFromFile(filePath) {
 
   const skills = [];
   let currentType = '';
-  let headerCells = null;
-  let layout = 'standard';
-  let inTable = false;
+  let header = [];
 
   for (const line of lines) {
-    // Section header → update type emoji
-    const sectionMatch = line.match(/^## ([\S]+)\s+(.*)/);
+    const sectionMatch = line.match(/^## (\S+)\s/);
     if (sectionMatch) {
-      // e.g. "## 🤖 Agents" or "## 🔧 Skills"
-      currentType = sectionMatch[1]; // emoji part
-      headerCells = null;
-      inTable = false;
+      currentType = sectionMatch[1];
+      header = [];
       continue;
     }
 
-    // If we haven't found a section header yet, check for top-level table
-    // (frameworks.md has a single top-level table with no section header)
     const cells = parseTableRow(line);
-    if (!cells) {
-      if (line.trim() === '') inTable = false;
+    if (!cells) continue;
+    if (cells[0] === '이름' || cells[0] === '레포') {
+      header = cells;
       continue;
     }
+    if (!header.length || cells.length !== header.length) continue;
 
-    if (!headerCells) {
-      // This is a header row
-      headerCells = cells;
-      layout = detectLayout(cells);
-      inTable = true;
-      continue;
-    }
+    const value = column => cells[header.indexOf(column)] || '';
+    const { repoName, repoUrl, repoId } = parseRepoCell(value('레포'));
+    if (!repoUrl) continue;
 
-    if (!inTable) continue;
-
-    // Data row
-    if (layout === 'standard') {
-      // 이름 | 도구 | 설명 | 언어 | 레포
-      const [name, tools, description, language, repoCell] = cells;
-      if (!name || !repoCell) continue;
-      const { repoName, repoUrl, repoId } = parseRepoCell(repoCell);
-      skills.push({ name, tools, description, language, repoName, repoUrl, repoId, type: currentType || '🔧', category });
-    } else {
-      // frameworks layout: 레포 | Stars | 도구 | 규모 | 언어
-      const [repoCell, stars, tools, scale, language] = cells;
-      if (!repoCell) continue;
-      const { repoName, repoUrl, repoId } = parseRepoCell(repoCell);
-      const name = repoName;
-      const description = scale ? `${scale} — ${language}` : language || '';
-      skills.push({ name, tools, description, language: language || '', repoName, repoUrl, repoId, type: '📦', category });
-    }
+    skills.push({
+      name: value('이름') || repoName,
+      tools: value('도구'),
+      description: value('설명') || value('규모'),
+      language: value('언어'),
+      repoName,
+      repoUrl,
+      repoId,
+      type: value('이름') ? currentType || '🔧' : '📦',
+      category,
+    });
   }
 
   return skills;
@@ -229,6 +202,25 @@ function getPreviousRepos(history) {
   return repos;
 }
 
+function evaluatedCandidates(skills) {
+  const key = (category, name, url) => JSON.stringify([category, name, url]);
+  const { rows } = JSON.parse(readFile('docs/audit/inventory.json'));
+  const { records } = JSON.parse(readFile('docs/audit/results.json'));
+  const outcomes = new Map(records.map(record => [record.case, record]));
+  const passed = new Map();
+  for (const row of rows) {
+    const observation = outcomes.get(row.evidence);
+    if (row.status !== 'useful' || observation?.status !== 'useful') continue;
+    for (const url of row.registeredUrls) {
+      passed.set(key(row.category, row.name, url), observation);
+    }
+  }
+  return skills.flatMap(skill => {
+    const observation = passed.get(key(skill.category, skill.name, skill.repoUrl));
+    return observation ? [{ ...skill, finding: observation.finding, koreanSource: observation.koreanSource }] : [];
+  });
+}
+
 // ── 3. Call Gemini API ─────────────────────────────────────────────────────
 
 async function callAnthropic(candidates) {
@@ -236,7 +228,10 @@ async function callAnthropic(candidates) {
   if (!apiKey) throw new Error('GEMINI_API_KEY 환경변수 필요');
 
   const candidateList = candidates
-    .map((s, i) => `${i}: name="${s.name}", category="${s.category}", type="${s.type}", tools="${s.tools}", description="${s.description}", repo="${s.repoId}"`)
+    .map((s, i) => JSON.stringify({
+      index: i, name: s.name, category: s.category, type: s.type, tools: s.tools,
+      repo: s.repoId, declaredLanguage: s.language, koreanInstructionsObserved: s.koreanSource, observed: s.finding,
+    }))
     .join('\n');
 
   const prompt = `당신은 한국어 AI 에이전트 스킬 큐레이터입니다.
@@ -245,7 +240,7 @@ async function callAnthropic(candidates) {
 선정 기준:
 1. 다양한 카테고리에서 고르게 선택 (같은 category 중복 최소화)
 2. 한국어 지원이 좋은 것 우선
-3. 실용성이 높은 것 우선
+3. 추천 이유는 observed에 기록한 실습에서 확인한 기능으로 한정
 4. 다양한 type (🤖 Agent, 🔧 Skill, 📦 Framework 등) 혼합 권장
 
 후보 목록:
@@ -285,14 +280,14 @@ function updateReadme(picks, dateStr) {
 
   // Update date in the blockquote
   readme = readme.replace(
-    /(최근 업데이트:\s*)\d{4}-\d{2}-\d{2}/,
+    /(최근 (?:자동 )?업데이트:\s*)\d{4}-\d{2}-\d{2}/,
     `$1${dateStr}`
   );
 
   // Build new table rows
   const rows = picks.map(({ skill, reason }) => {
     const { type, name, tools, repoName, repoUrl } = skill;
-    return `| ${type} ${name} | ${tools} | ${reason} | [${repoName}](${repoUrl}) |`;
+    return `| ${type} ${name} | ${tools || '—'} | ${reason} | [${repoName}](${repoUrl}) |`;
   });
 
   // Replace data rows: find the table header + separator, then replace the next 3 lines
@@ -322,14 +317,14 @@ function updateReadmeEn(picks, dateStr) {
 
   // Update date in the blockquote
   readme = readme.replace(
-    /(Last updated:\s*)\d{4}-\d{2}-\d{2}/,
+    /(Last (?:automated )?update(?:d)?:\s*)\d{4}-\d{2}-\d{2}/,
     `$1${dateStr}`
   );
 
   // Build new table rows with English reasons
   const rows = picks.map(({ skill, reasonEn }) => {
     const { type, name, tools, repoName, repoUrl } = skill;
-    return `| ${type} ${name} | ${tools} | ${reasonEn} | [${repoName}](${repoUrl}) |`;
+    return `| ${type} ${name} | ${tools || '—'} | ${reasonEn} | [${repoName}](${repoUrl}) |`;
   });
 
   // Replace data rows
@@ -359,29 +354,28 @@ function appendHistory(history, dateStr, picks) {
 // ── main ──────────────────────────────────────────────────────────────────────
 
 async function main() {
+  const eligible = evaluatedCandidates(extractAllSkills());
+  if (process.argv.includes('--preview-eligible')) {
+    console.log(JSON.stringify(eligible));
+    return;
+  }
   const dateStr = today();
   console.log(`[pick-weekly] Running for ${dateStr}`);
-
-  // 1. Extract all skills
-  let allSkills = extractAllSkills();
-  console.log(`[pick-weekly] Extracted ${allSkills.length} skills from categories/`);
+  console.log(`[pick-weekly] ${eligible.length} current rows passed a practice case`);
 
   // 2. Load history and filter
-  let history = loadHistory();
-  let previousRepos = getPreviousRepos(history);
-  let candidates = allSkills.filter(s => !previousRepos.has(s.repoId));
+  const history = loadHistory();
+  const previousRepos = getPreviousRepos(history);
+  let candidates = eligible.filter(s => !previousRepos.has(s.repoId));
   console.log(`[pick-weekly] Candidates after filtering previous picks: ${candidates.length}`);
 
-  // Edge case: pool too small → reset history
   if (candidates.length < 3) {
-    console.warn('[pick-weekly] Candidate pool < 3. Resetting history and picking from all skills.');
-    history = { picks: [] };
-    saveHistory(history);
-    candidates = allSkills;
+    console.warn('[pick-weekly] Candidate pool < 3. Allowing previously picked eligible rows.');
+    candidates = eligible;
   }
 
-  if (candidates.length === 0) {
-    throw new Error('No candidate skills found. Check categories/ directory.');
+  if (candidates.length < 3) {
+    throw new Error('Fewer than three current rows passed a practice case.');
   }
 
   // 3. Call Gemini API

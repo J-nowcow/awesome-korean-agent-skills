@@ -1,24 +1,70 @@
-<p align="center">
-  <img src="docs/mascot.svg" width="200" alt="Awesome Korean Agent Skills Mascot"/>
-</p>
-
 # Awesome Korean Agent Skills
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![CC0](https://img.shields.io/badge/license-CC0-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](contributing.md)
-[![🤖 Agent-Maintained](https://img.shields.io/badge/maintained_by-AI_Agent-blueviolet)](docs/how-it-works.en.md)
+<img align="right" src="docs/mascot.webp" width="168" height="168" alt="Robot holding index cards"/>
 
-> A curated collection of Korean AI coding agent skills, agents, rules, and hooks — organized **by function**
+Browse AI coding agent skills, agents, rules, and hooks with Korean support, organized by function.
 
-> 🤖 **This repo is 100% maintained by AI agents.**
-> Skill discovery, classification, addition, link validation, and weekly picks are all automated.
-> Humans only supervise. [See how it works →](docs/how-it-works.en.md)
+[Development](#development-skills) · [Daily & Productivity](#daily--productivity-skills) · [Comprehensive Repos](#comprehensive-repos)
 
-English | [한국어](README.md)
+[한국어](README.md) · [Browse the website](https://j-nowcow.github.io/awesome-korean-agent-skills/) · [Contribute](contributing.md)
 
-Korean-language skills scattered across many repos, gathered **by function** so you can compare them at a glance.
-"I want to automate code reviews" → Go to the relevant category, check the tools and sources, and pick what works for you.
+GitHub Actions automates skill discovery, link checks, and weekly picks. [How it works](docs/how-it-works.en.md) · [CC0 license](LICENSE) · [Awesome](https://awesome.re)
+
+[Start with a task](https://j-nowcow.github.io/awesome-korean-agent-skills/#practice) to try a prompt for PR review, writing tests, or drafting an approval memo. [Practice audit and results](audit/README.md)
+
+---
+
+## Skill of the Week
+
+> Picks come from entries that met a practice task's criteria. Last automated update: 2026-12-07
+
+| Skill | Tools | Why Recommended? | Link |
+|------|:---:|---------|------|
+| 🔧 frontend-code-review | CC | It found a display that counted pending orders as completed and identified the line and severity. | [Practice](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=release-review#case-frontend-count) |
+| 🔧 test-generator | CC | It found the shipping boundary error with the same six test values as the plain prompt. Start with that prompt for this case. | [Practice](https://j-nowcow.github.io/awesome-korean-agent-skills/tasks/boundary-tests.html) |
+| ⚡ fluent-korean | CC | Its Korean incident draft kept the exact function and log names and left two planned checks pending. | [Practice](https://j-nowcow.github.io/awesome-korean-agent-skills/?goal=approval-report#case-fluent-incident) |
+
+---
+
+## Development Skills
+
+| Category | Description | Items |
+|----------|------|:-------:|
+| [Code Review](categories/code-review.md) | Code quality, security, maintainability review | 22+ |
+| [Testing & TDD](categories/testing.md) | Test-driven development, E2E, coverage | 11+ |
+| [Security Audit](categories/security.md) | OWASP, AWS Well-Architected, secret detection | 10+ |
+| [Project Initialization](categories/project-init.md) | Framework scaffolding, spec & plan setup | 24+ |
+| [Debugging & Build Errors](categories/debugging.md) | Root cause analysis, language-specific build resolvers | 11+ |
+| [Documentation](categories/documentation.md) | Technical doc generation, Korean docs, code maps | 22+ |
+| [Git & Workflow](categories/git-workflow.md) | Commits, PRs, worktrees, branching strategies | 27+ |
+| [Refactoring & Code Cleanup](categories/refactoring.md) | Dead code removal, tech debt, simplification | 5+ |
+| [Multi-Agent Orchestration](categories/multi-agent.md) | Parallel & sequential agent coordination automation | 50+ |
+| [AI & Prompt Engineering](categories/ai-prompt.md) | Prompt optimization, cross-model collaboration, self-learning | 9+ |
+| [Web Frontend](categories/web-frontend.md) | React, Next.js, Tailwind, UI/UX | 21+ |
+| [Backend](categories/backend.md) | NestJS, FastAPI, API design, DB | 8+ |
+| [Performance Optimization](categories/performance.md) | Profiling, caching, bundle size | 5+ |
+| [Game Development](categories/game-dev.md) | Unity, Blender, C# | 13+ |
+| [DevOps & Deployment](categories/devops.md) | CI/CD, releases, monitoring, session management | 17+ |
+
+## Daily & Productivity Skills
+
+| Category | Description | Items |
+|----------|------|:-------:|
+| [Korean Life Services](categories/korean-services.md) | SRT/KTX, parcel tracking, lotto, KBO, KakaoTalk | 13+ |
+| [Communication](categories/communication.md) | Email & Slack triage, notification settings | 3+ |
+| [Content & Media](categories/content-media.md) | Card news, image generation, YouTube subtitles | 34+ |
+| [Writing & Korean Language](categories/korean-writing.md) | AI style transfer, spell checking, technical docs | 12+ |
+| [Office & Documents](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 16+ |
+| [Research & Web](categories/research-web.md) | Web search, scraping, Markdown conversion | 35+ |
+
+## Comprehensive Repos
+
+| Category | Description |
+|----------|------|
+| [Frameworks (All-in-One)](categories/frameworks.md) | Install once to set up agents, skills, and hooks all at once |
+| [Comprehensive Skill Collections](categories/collections.md) | Skills from multiple domains gathered in a single repo |
+| [Guides & Tutorials](categories/guides.md) | Skill usage guides, Claude Code guides, learning resources |
+| [Utility Tools](categories/utilities.md) | Rule conversion & management tools, Korean language support tools |
 
 ---
 
@@ -78,71 +124,16 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 
 ---
 
-## Skill of the Week
-
-> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-12-07
-
-| Skill | Tools | Why Recommended? | Link |
-|------|:---:|---------|------|
-| 📦 Korea Agent Map | 한국 서비스별 AI 에이전트 할 일 가이드·활용 현황과 한국 MCP·에이전트 스킬 일간 순위 (웹사이트) | This is a useful guide for understanding the status of AI agent utilization by Korean services, offering high practicality with daily rankings of various agent skills. Good Korean support enhances accessibility. | [Korea Agent Map](https://koreaagentmap.com) |
-| 🔧 reverse-engineer-anything | CX | This is a practical skill that helps analyze and infer application functionalities. With Korean guidance provided, it is useful for Korean users and enables in-depth analysis in the security domain. | [REA](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
-| 🔧 Claude-BugHunter | CC | This is a Claude code skill bundle for bug hunting and red teaming, offering practical assistance to security professionals. It's a practical skill supporting various security-related tasks. | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
-
----
-
-## Development Skills
-
-| Category | Description | Items |
-|----------|------|:-------:|
-| [Code Review](categories/code-review.md) | Code quality, security, maintainability review | 22+ |
-| [Testing & TDD](categories/testing.md) | Test-driven development, E2E, coverage | 11+ |
-| [Security Audit](categories/security.md) | OWASP, AWS Well-Architected, secret detection | 10+ |
-| [Project Initialization](categories/project-init.md) | Framework scaffolding, spec & plan setup | 24+ |
-| [Debugging & Build Errors](categories/debugging.md) | Root cause analysis, language-specific build resolvers | 11+ |
-| [Documentation](categories/documentation.md) | Technical doc generation, Korean docs, code maps | 22+ |
-| [Git & Workflow](categories/git-workflow.md) | Commits, PRs, worktrees, branching strategies | 27+ |
-| [Refactoring & Code Cleanup](categories/refactoring.md) | Dead code removal, tech debt, simplification | 5+ |
-| [Multi-Agent Orchestration](categories/multi-agent.md) | Parallel & sequential agent coordination automation | 50+ |
-| [AI & Prompt Engineering](categories/ai-prompt.md) | Prompt optimization, cross-model collaboration, self-learning | 9+ |
-| [Web Frontend](categories/web-frontend.md) | React, Next.js, Tailwind, UI/UX | 21+ |
-| [Backend](categories/backend.md) | NestJS, FastAPI, API design, DB | 8+ |
-| [Performance Optimization](categories/performance.md) | Profiling, caching, bundle size | 5+ |
-| [Game Development](categories/game-dev.md) | Unity, Blender, C# | 13+ |
-| [DevOps & Deployment](categories/devops.md) | CI/CD, releases, monitoring, session management | 17+ |
-
-## Daily & Productivity Skills
-
-| Category | Description | Items |
-|----------|------|:-------:|
-| [Korean Life Services](categories/korean-services.md) | SRT/KTX, parcel tracking, lotto, KBO, KakaoTalk | 13+ |
-| [Communication](categories/communication.md) | Email & Slack triage, notification settings | 3+ |
-| [Content & Marketing](categories/content-marketing.md) | Card news, design prompts, image generation | 4+ |
-| [Writing & Korean Language](categories/korean-writing.md) | AI style transfer, spell checking, technical docs | 12+ |
-| [Media](categories/media.md) | YouTube subtitles, image processing | 2+ |
-| [Office & Documents](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 16+ |
-| [Research & Web](categories/research-web.md) | Web search, scraping, Markdown conversion | 35+ |
-
-## Comprehensive Repos
-
-| Category | Description |
-|----------|------|
-| [Frameworks (All-in-One)](categories/frameworks.md) | Install once to set up agents, skills, and hooks all at once |
-| [Comprehensive Skill Collections](categories/collections.md) | Skills from multiple domains gathered in a single repo |
-| [Guides & Tutorials](categories/guides.md) | Skill usage guides, Claude Code guides, learning resources |
-| [Utility Tools](categories/utilities.md) | Rule conversion & management tools, Korean language support tools |
-
----
-
 ## 🤖 Automation
 
 This repo is automatically maintained by GitHub Actions-based AI agents.
 
 | Workflow | Schedule | Role |
 |---|---|---|
-| skill-scout | Weekly | Discover · classify · add new skills |
+| skill-scout | Daily and weekly | Discover · classify · add new skills |
 | link-checker | Daily | Detect · remove dead links |
 | weekly-picks | Weekly | Rotate "Skill of the Week" |
-| sync-counts | Daily | Sync item counts · date |
+| sync-counts | Daily | Update item counts and statistics |
 
 See [here](docs/how-it-works.en.md) for detailed operation principles.
 
