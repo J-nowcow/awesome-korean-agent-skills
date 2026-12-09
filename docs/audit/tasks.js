@@ -43,7 +43,13 @@ function showResult(parent, label, result) {
 
 function setUp([goals, cases, results, inventory]) {
   const records = new Map(results.records.map(record => [record.case, record]));
-  const rows = new Map(inventory.rows.filter(row => row.evidence).map(row => [row.evidence, row]));
+  const rows = new Map();
+  for (const row of inventory.rows.filter(row => row.evidence)) {
+    const existing = rows.get(row.evidence);
+    rows.set(row.evidence, existing
+      ? {...existing, claimedTools: [...new Set([...existing.claimedTools, ...row.claimedTools])]}
+      : row);
+  }
 
   const testedGoals = goals.filter(goal => records.has(goal.firstCase));
   testedGoals.forEach(goal => { append(goalControl, "option", goal.title).value = goal.id; });
@@ -120,7 +126,8 @@ function setUp([goals, cases, results, inventory]) {
         showResult(card, "격리 환경에서 실행한 결과 보기", record.nativeEvidence.modes.guided.output);
       }
       const references = append(card, "p", undefined, "practice-links");
-      link(references, "실습에 사용한 원문", `https://github.com/${example.repo}/blob/${example.revision}/${example.path}#L${example.ranges[0][0]}`);
+      const source = example.sourceUrl || `https://github.com/${example.repo}/blob/${example.revision}/${example.path}#L${example.ranges[0][0]}`;
+      if (new URL(source).protocol === "https:") link(references, "실습에 사용한 원문", source);
       showResult(card, "실습 입력과 성공 기준 보기 (영어)", `${example.fixture}\n\n${example.criteria}`);
       showResult(card, "관찰한 결과 보기", record.guided);
     }

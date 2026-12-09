@@ -42,7 +42,9 @@ def parse_rows():
             name = data.get("이름") or LINK.sub(r"\1", data["레포"])
             links = list(dict.fromkeys(match[2] for match in LINK.finditer(row)))
             kind = KINDS.get(section, REPO_KINDS.get(category, "utility"))
-            if re.search(r"(?:\bmcp\b|MCP 서버)", name + " " + data.get("설명", ""), re.I):
+            if kind not in {"guide", "framework", "collection"} and re.search(
+                r"(?:\bmcp\b|MCP 서버)", name + " " + data.get("설명", ""), re.I
+            ):
                 kind = "mcp"
             key = json.dumps([category, section, name, links], ensure_ascii=False)
             digest = hashlib.sha256(key.encode()).hexdigest()[:16]
@@ -74,18 +76,20 @@ def build():
     if len(answers) != len(evidence["records"]) or set(answers) != {case["case"] for case in cases}:
         raise ValueError("Results must cover each declared practice case exactly once")
     for case in cases:
+        row_ids = case.get("rowIds", [case["rowId"]]) if "rowId" in case else None
         matches = [
             row for row in rows if (
-                row["id"] == case["rowId"] if "rowId" in case else
+                row["id"] in row_ids if row_ids else
                 row["name"] == case["item"] and any(
                     url.startswith("https://github.com/" + case["repo"]) for url in row["registeredUrls"])
             )
         ]
-        if len(matches) != 1 or "evidence" in matches[0]:
-            raise ValueError(f"Expected one catalog row for case {case['case']}")
-        matches[0]["evidence"] = case["case"]
-        matches[0]["status"] = answers[case["case"]]["status"]
-        matches[0]["executionKind"] = answers[case["case"]].get("executionKind", "text_agent")
+        if len(matches) != (len(row_ids) if row_ids else 1) or any("evidence" in row for row in matches):
+            raise ValueError(f"Invalid catalog coverage for case {case['case']}")
+        for row in matches:
+            row["evidence"] = case["case"]
+            row["status"] = answers[case["case"]]["status"]
+            row["executionKind"] = answers[case["case"]].get("executionKind", "text_agent")
 
     for blocked in evidence.get("blocked", []):
         matches = [row for row in rows if row["name"] == blocked["item"] and
