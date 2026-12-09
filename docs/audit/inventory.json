@@ -4,8 +4,8 @@
   "counts": {
     "blocked": 25,
     "failed": 9,
-    "limited": 210,
-    "useful": 258
+    "limited": 211,
+    "useful": 257
   },
   "rows": [
     {"id": "ai-prompt-e8ec8c9478a8bc35", "category": "ai-prompt", "type": "skill", "sectionKind": "skill", "name": "ask", "row": "categories/ai-prompt.md#L15", "registeredUrls": ["https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/ask"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "evidence": "omc-ask-routing", "status": "failed", "executionKind": "text_agent"},
@@ -170,7 +170,7 @@
     {"id": "devops-7123339811a97236", "category": "devops", "type": "command", "sectionKind": "command", "name": "infracost", "row": "categories/devops.md#L29", "registeredUrls": ["https://github.com/infracost/infracost"], "claimedTools": ["CC", "GC"], "claimedLanguage": "en-ko", "status": "blocked", "blocker": "공개 사용법에 비용 스캔 전 인증이 명시돼 있습니다. 합성 IaC와 대조할 검증된 오프라인 가격 데이터를 확보하지 못해 실제 비용 추정은 보류했습니다."},
     {"id": "devops-9d61f4142d1fe3bd", "category": "devops", "type": "mcp", "sectionKind": "command", "name": "azure-devops-mcp", "row": "categories/devops.md#L30", "registeredUrls": ["https://github.com/microsoft/azure-devops-mcp"], "claimedTools": [], "claimedLanguage": "en-ko", "status": "blocked", "blocker": "공개 설정은 실제 Azure DevOps 조직 주소와 해당 조직 접근을 요구합니다. 실습용 조직이나 권한을 제공받지 않아 MCP 작업을 조회하지 않았습니다."},
     {"id": "devops-a1b74552f817040e", "category": "devops", "type": "hook", "sectionKind": "hook", "name": "hook-session-summary", "row": "categories/devops.md#L35", "registeredUrls": ["https://github.com/Dev-GOM/claude-code-marketplace/tree/main/plugins/hook-session-summary"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "evidence": "native-session-summary", "status": "useful", "executionKind": "native_artifact"},
-    {"id": "devops-6849d0a31badf274", "category": "devops", "type": "hook", "sectionKind": "hook", "name": "hook-sound-notifications", "row": "categories/devops.md#L36", "registeredUrls": ["https://github.com/Dev-GOM/claude-code-marketplace/tree/main/plugins/hook-sound-notifications"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "evidence": "notification-hook-config-offline-plan", "status": "useful", "executionKind": "text_agent"},
+    {"id": "devops-6849d0a31badf274", "category": "devops", "type": "hook", "sectionKind": "hook", "name": "hook-sound-notifications", "row": "categories/devops.md#L36", "registeredUrls": ["https://github.com/Dev-GOM/claude-code-marketplace/tree/main/plugins/hook-sound-notifications"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "evidence": "notification-hook-config-offline-plan", "status": "limited", "executionKind": "native_workflow"},
     {"id": "devops-609e11f29569754e", "category": "devops", "type": "hook", "sectionKind": "hook", "name": "hook-complexity-monitor", "row": "categories/devops.md#L37", "registeredUrls": ["https://github.com/Dev-GOM/claude-code-marketplace/tree/main/plugins/hook-complexity-monitor"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "evidence": "native-complexity-resolution", "status": "useful", "executionKind": "native_artifact"},
     {"id": "devops-1a4882a3f25dee97", "category": "devops", "type": "hook", "sectionKind": "hook", "name": "aws-wa-cost / operational-excellence", "row": "categories/devops.md#L38", "registeredUrls": ["https://github.com/roboco-io/plugins/tree/main/plugins/security/skills"], "claimedTools": ["CC"], "claimedLanguage": "ko", "evidence": "unused-fixture", "status": "limited", "executionKind": "text_agent"},
     {"id": "devops-f01701050daf1e62", "category": "devops", "type": "agent", "sectionKind": "agent", "name": "notiflex-platform", "row": "categories/devops.md#L44", "registeredUrls": ["https://github.com/sysnet4admin/notiflex-platform"], "claimedTools": ["CC"], "claimedLanguage": "en-ko", "evidence": "infra-context-owners-separate", "status": "useful", "executionKind": "text_agent"},

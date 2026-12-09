@@ -8318,20 +8318,91 @@
     },
     {
       "case": "notification-hook-config-offline-plan",
-      "status": "useful",
+      "status": "limited",
       "need": "repeat",
-      "finding": "가이드는 .plugin-config/hook-sound-notifications.json에서 전역 음량 0.5를 유지하고 PostToolUse만 끄는 필드를 찾았습니다.",
-      "limit": "설정 절차를 작성했습니다. 사용자 파일, 알림 재생, 재시작은 건드리지 않았습니다.",
+      "finding": "설정 스크립트는 soundNotifications 아래에 넣었을 때만 PostToolUse 소리를 껐습니다. 가이드 답변처럼 설정을 최상위에 두면 종료 코드는 0이지만 훅은 바뀌지 않았습니다.",
+      "limit": "가상 훅 파일에서 기본 음량 0.5와 다른 훅이 그대로인지 확인했습니다. 소리 재생과 사용자 설정은 다루지 않았습니다.",
       "batch": "b040",
-      "executionKind": "text_agent",
+      "executionKind": "native_workflow",
       "koreanSource": true,
-      "evidenceStrength": "paired-single-sample",
+      "evidenceStrength": "paired-text-and-isolated-replay",
       "answerDigests": {
         "baseline": "b236f7bf1422a25cbcff7ad486d138cf0212d91361a5cea4d332eb77f85af271",
         "guided": "7e2cc52795c283b91d560d39daa8ffe56f56bf18d29fbb725dd67e8dde584fa3"
       },
       "baseline": "- 변경할 설정 경로: 프로젝트 또는 사용자 알림 훅 설정 파일(예: `.claude/settings.json` 또는 해당 알림 훅 설정 JSON)에서 전역/기본 알림 음량 항목(`volume`)은 `0.5`로 유지하고, `PostToolUse` 이벤트 훅의 알림 설정만 비활성화(`enabled: false`, `mute: true`, 또는 `hooks.PostToolUse`에서 오디오 알림 핸들러 제외)로 지정합니다.\n- 확인 기준:\n  1. 정적 설정 검증: JSON 문법이 유효한지 확인하고, 기본 음량 값이 `0.5`로 남아 있는지 확인합니다.\n  2. 이벤트별 분기 확인: 다른 훅 이벤트는 기존 알림 설정(`volume: 0.5`)을 유지하고, `PostToolUse` 항목만 무음/비활성 상태인지 드라이런 또는 설정 파서 출력으로 대조합니다(실제 사운드 재생 없음).",
-      "guided": "- 설정 파일 및 변경 경로: `.plugin-config/hook-sound-notifications.json`에서 전역 활성화 `enabled: true`와 전역 음량 `volume: 0.5`를 유지하고, `hooks.PostToolUse.enabled` 경로를 `false`로 명시합니다(기본값도 비활성화 상태이나 설정 파일에서 `false`로 고정하고 `hooks.*.volume`의 개별 재정의가 없는지 확인).\n- 확인 기준(오프라인/무음 점검): 실제 설정 변경이나 사운드 재생 없이 JSON 구문 유효성, 최상위 `enabled === true`, 최상위 `volume === 0.5`, 다른 활성 훅에 별도 `volume` 재정의 없음, `hooks.PostToolUse.enabled === false` 여부, 그리고 반영 시 Claude Code 재시작이 필요하다는 조건을 기준으로 검증합니다."
+      "guided": "- 설정 파일 및 변경 경로: `.plugin-config/hook-sound-notifications.json`에서 전역 활성화 `enabled: true`와 전역 음량 `volume: 0.5`를 유지하고, `hooks.PostToolUse.enabled` 경로를 `false`로 명시합니다(기본값도 비활성화 상태이나 설정 파일에서 `false`로 고정하고 `hooks.*.volume`의 개별 재정의가 없는지 확인).\n- 확인 기준(오프라인/무음 점검): 실제 설정 변경이나 사운드 재생 없이 JSON 구문 유효성, 최상위 `enabled === true`, 최상위 `volume === 0.5`, 다른 활성 훅에 별도 `volume` 재정의 없음, `hooks.PostToolUse.enabled === false` 여부, 그리고 반영 시 Claude Code 재시작이 필요하다는 조건을 기준으로 검증합니다.",
+      "nativeEvidence": {
+        "isolated": true,
+        "node": "v24.11.1",
+        "checks": {
+          "topLevelNoChange": true,
+          "nestedTogglesOnlyTarget": true,
+          "configIncludingVolumeUntouched": true
+        },
+        "pass": true,
+        "modes": {
+          "topLevel": {
+            "hooks": {
+              "PostToolUse": [
+                {
+                  "description": "sound for tool",
+                  "enabled": true
+                },
+                {
+                  "description": "record tool result",
+                  "enabled": true
+                }
+              ],
+              "SessionStart": [
+                {
+                  "description": "sound on startup",
+                  "enabled": true
+                }
+              ]
+            },
+            "configUnchanged": true,
+            "exitCode": 0
+          },
+          "documentedNested": {
+            "hooks": {
+              "PostToolUse": [
+                {
+                  "description": "sound for tool",
+                  "enabled": false
+                },
+                {
+                  "description": "record tool result",
+                  "enabled": true
+                }
+              ],
+              "SessionStart": [
+                {
+                  "description": "sound on startup",
+                  "enabled": true
+                }
+              ]
+            },
+            "configUnchanged": true,
+            "exitCode": 0
+          },
+          "baseline": {
+            "output": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"description\": \"sound for tool\",\n        \"enabled\": true\n      },\n      {\n        \"description\": \"record tool result\",\n        \"enabled\": true\n      }\n    ],\n    \"SessionStart\": [\n      {\n        \"description\": \"sound on startup\",\n        \"enabled\": true\n      }\n    ]\n  },\n  \"configUnchanged\": true,\n  \"exitCode\": 0\n}"
+          },
+          "guided": {
+            "output": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"description\": \"sound for tool\",\n        \"enabled\": false\n      },\n      {\n        \"description\": \"record tool result\",\n        \"enabled\": true\n      }\n    ],\n    \"SessionStart\": [\n      {\n        \"description\": \"sound on startup\",\n        \"enabled\": true\n      }\n    ]\n  },\n  \"configUnchanged\": true,\n  \"exitCode\": 0\n}"
+          }
+        },
+        "containerImage": "mcr.microsoft.com/playwright@sha256:57fae5814f69e51732ca6f6c664ba86629761d276d2c2b7b6bc2bbba2c453f0c",
+        "artifacts": {
+          "plugin/scripts/update-hooks-config.js": "468f813a03d6a4e4288bfb3ce3ae3af9adcfa4424cd947ac1ae1033253cc0bec",
+          "plugin/scripts/utils/duplicate-prevention.js": "c582a0fadbae75167da3b1233d594fe53213497c920db3cec7d03f01afda375a"
+        },
+        "fixtureSha256": "079b4fcf47608153d2b2b16f9561193000b963e7df3179e335441f655c48d30c",
+        "exitCode": 0,
+        "replay": "audit/native-sound-config.py",
+        "path": "plugins/hook-sound-notifications/scripts/update-hooks-config.js"
+      }
     },
     {
       "case": "infra-context-owners-separate",
