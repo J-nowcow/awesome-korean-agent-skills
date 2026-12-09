@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Build the row-level catalog snapshot and deterministic continuation queue."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs/audit"
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)]+)\)")
+KINDS = {"Agents": "agent", "Skills": "skill", "Commands": "command", "Hooks": "hook"}
+REPO_KINDS = {"guides": "guide", "frameworks": "framework", "collections": "collection"}
+LANGUAGE = {"한국어": "ko", "영+한": "en-ko", "다국어(KO)": "multi-ko", "영어": "en"}
+NEXT = ["frontend-code-review", "testing-patterns", "prd-to-onepager", "fluent-korean",
+        "note-organizer", "skill-scout", "you-check-i-build"]
+PRIORITY = ["code-review", "testing", "office-docs", "korean-writing", "debugging",
+            "project-init", "git-workflow", "documentation", "guides", "utilities"]
+
+
+def parse_rows():
+    seen = Counter()
+    for path in sorted((ROOT / "categories").glob("*.md")):
+        category = path.stem
+        section = ""
+        fields = []
+        for line_number, row in enumerate(path.read_text().splitlines(), 1):
+            if row.startswith("## "):
+                section = row.split()[-1]
+                fields = []
+            if not row.startswith("|") or re.fullmatch(r"\|[-: |]+\|\s*", row):
+                continue
+            cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", row)[1:-1]]
+            if cells[0] in {"이름", "레포"}:
+                fields = cells
+                continue
+            if len(fields) != len(cells):
+                raise ValueError(f"{path}:{line_number}: row does not match its header")
+            data = dict(zip(fields, cells))
+            name = data.get("이름") or LINK.sub(r"\1", data["레포"])
+            links = list(dict.fromkeys(match[2] for match in LINK.finditer(row)))
+            kind = KINDS.get(section, REPO_KINDS.get(category, "utility"))
+            if re.search(r"(?:\bmcp\b|MCP 서버)", name + " " + data.get("설명", ""), re.I):
+                kind = "mcp"
+            key = json.dumps([category, section, name, links], ensure_ascii=False)
+            digest = hashlib.sha256(key.encode()).hexdigest()[:16]
+            seen[digest] += 1
+            item_id = f"{category}-{digest}" + (f"-{seen[digest]}" if seen[digest] > 1 else "")
+            yield {
+                "id": item_id, "category": category, "type": kind,
+                "sectionKind": KINDS.get(section), "name": name,
+                "row": f"categories/{path.name}#L{line_number}",
+                "registeredUrls": links,
+                "claimedTools": [x.strip() for x in data.get("도구", "").split("/") if x.strip()],
+                "claimedLanguage": LANGUAGE.get(data.get("언어"), data.get("언어") or None),
+            }
+
+
+def build():
+    paths = sorted((ROOT / "categories").glob("*.md"))
+    rows = list(parse_rows())
+    awk = ROOT / ".github/scripts/catalog-rows.awk"
+    output = subprocess.check_output(
+        ["awk", "-f", awk, *paths], text=True
+    )
+    if len(rows) != len(output.splitlines()) or len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("Catalog snapshot does not cover each parsed row exactly once")
+
+    cases = json.loads((OUT / "cases.json").read_text())
+    evidence = json.loads((OUT / "results.json").read_text())
+    answers = {record["case"]: record for record in evidence["records"]}
+    if len(answers) != len(evidence["records"]) or set(answers) != {case["case"] for case in cases}:
+        raise ValueError("Results must cover each declared practice case exactly once")
+    for case in cases:
+        matches = [
+            row for row in rows if row["name"] == case["item"] and
+            any(url.startswith("https://github.com/" + case["repo"]) for url in row["registeredUrls"])
+        ]
+        if len(matches) != 1 or "evidence" in matches[0]:
+            raise ValueError(f"Expected one catalog row for case {case['case']}")
+        matches[0]["evidence"] = case["case"]
+        matches[0]["status"] = answers[case["case"]]["status"]
+
+    for blocked in evidence.get("blocked", []):
+        matches = [row for row in rows if row["name"] == blocked["item"] and
+                   row["category"] == blocked["category"]]
+        if len(matches) != 1 or "status" in matches[0]:
+            raise ValueError(f"Expected one unevaluated row for blocker {blocked['item']}")
+        matches[0]["status"] = "blocked"
+        matches[0]["blocker"] = blocked["reason"]
+    for row in rows:
+        row.setdefault("status", "queued")
+
+    def order(row):
+        category = row["category"]
+        next_rank = NEXT.index(row["name"]) if row["name"] in NEXT else len(NEXT)
+        family_rank = PRIORITY.index(category) if category in PRIORITY else len(PRIORITY)
+        return (next_rank, family_rank, category, row["id"])
+
+    queue = [row["id"] for row in sorted(rows, key=order) if row["status"] == "queued"]
+    output = {
+        "schemaVersion": 1,
+        "catalogSha256": hashlib.sha256(b"".join(
+            path.name.encode() + b"\0" + path.read_bytes() + b"\0" for path in paths
+        )).hexdigest(),
+        "counts": dict(sorted(Counter(row["status"] for row in rows).items())),
+    }
+    # Keep generated records diffable: one complete row per line.
+    header = json.dumps(output, ensure_ascii=False, indent=2).rstrip()[:-2]
+    row_lines = ",\n".join("    " + json.dumps(row, ensure_ascii=False) for row in rows)
+    queue_lines = ",\n".join("    " + json.dumps(item) for item in queue)
+    return f'{header},\n  "rows": [\n{row_lines}\n  ],\n  "queue": [\n{queue_lines}\n  ]\n}}\n'
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    destination = OUT / "inventory.json"
+    snapshot = build()
+    if args.check:
+        if destination.read_text() != snapshot:
+            raise SystemExit("Catalog snapshot drifted; run python3 audit/inventory.py and review the diff")
+    else:
+        destination.write_text(snapshot)

@@ -10,6 +10,8 @@
 
 GitHub Actions가 스킬 탐색, 링크 검사, 주간 추천을 자동으로 처리합니다. [운영 방식](docs/how-it-works.md) · [CC0 라이선스](LICENSE) · [Awesome](https://awesome.re)
 
+[할 일로 찾기](https://j-nowcow.github.io/awesome-korean-agent-skills/#practice)에서 PR 검토, 테스트 작성, 결재 보고서에 바로 쓸 프롬프트와 실습 결과를 볼 수 있습니다. [평가 방법과 기록](audit/README.md)
+
 ---
 
 ## 이 주의 스킬

@@ -10,6 +10,8 @@ Browse AI coding agent skills, agents, rules, and hooks with Korean support, org
 
 GitHub Actions automates skill discovery, link checks, and weekly picks. [How it works](docs/how-it-works.en.md) · [CC0 license](LICENSE) · [Awesome](https://awesome.re)
 
+[Start with a task](https://j-nowcow.github.io/awesome-korean-agent-skills/#practice) to try a prompt for PR review, writing tests, or drafting an approval memo. [Practice audit and results](audit/README.md)
+
 ---
 
 ## Skill of the Week

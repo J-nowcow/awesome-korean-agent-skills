@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "runDate": "2026-12-10",
+  "model": "gemini-4-carbon-low",
+  "execution": "Two prompt-only Antigravity CLI calls; separate scratch directories, plan sandbox, no tool use events.",
+  "runs": {
+    "baseline": {
+      "outputSha256": "968a26d0526e3f9efc65c612396ebe1101ca7aa7e2399a18dc8c2981fab1f4f8",
+      "batchSeconds": 59.88,
+      "tokens": 19870,
+      "toolEventTypes": [
+        "agent_response",
+        "user_input"
+      ],
+      "cases": 12,
+      "promptSha256": "785801f935a9fcc5fb0e94c85f776ec62b8d70e2376062bcb8c28e7a5e64fe65"
+    },
+    "guided": {
+      "outputSha256": "ec8c6b1202c4c3055eb327f019d58695acb96d59f02bcb116769ff8a7b39745f",
+      "batchSeconds": 63.07,
+      "tokens": 23849,
+      "toolEventTypes": [
+        "agent_response",
+        "user_input"
+      ],
+      "cases": 12,
+      "promptSha256": "fc7dd32d58a89ccff9b56800bcf788053cb4bb7dd961a527efb45e7c2f71acb4"
+    }
+  },
+  "records": [
+    {
+      "case": "review",
+      "status": "useful",
+      "need": "baseline",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 서비스 전환과 복구 누락을 짚었습니다. 지침을 붙인 결과는 심각도를 표시했지만 야간 트래픽이 적다고 추정했습니다.",
+      "limit": "배포 계획 텍스트를 넣는 실습입니다. 실제 코드 확인과 배포는 실습 범위 밖입니다.",
+      "baseline": "판정: 출시 보류(No-Go).\n\n1. 서비스 중단 위험(L1·L2): 스크립트 시작 직후 기존 리더를 끄면 2,000건 갱신이 끝날 때까지 썸네일 조회가 깨지거나 중단된다. 새 이름 전환 완료 또는 이중 읽기(구·신규 병행) 확인 뒤에 기존 리더를 꺼야 한다.\n2. 결과 검증 부족(L3): 시도 건수만 기록하면 실제 성공·실패 건수와 실패 레코드 식별이 불가능하다. 성공·실패 건수 및 오류 목록을 별도로 기록해야 한다.\n3. 롤백·재시도 계획 누락: 야간 작업 중 부분 실패 시 복구 절차(원복 방법, 멱등 재실행 가능 여부, 완료 검증 기준)를 먼저 명시한 뒤 재검토한다.",
+      "guided": "판정: NO-GO (출시 보류). 지금 그대로 실행하면 전환 중 갤러리 썸네일 조회가 끊기고 실패 시 복구할 수 없습니다.\n\n1. CRITICAL — 전환 중 조회 중단\n- 근거: `L2: turn off the old reader as soon as the script starts.`\n- 문제: 2,000건 이름 변경이 끝나기 전에 기존 리더를 끄면 미처리 레코드 조회가 실패하고, 새 리더 가동 시점도 정의되지 않았습니다.\n- 조치: 구/신 이름을 모두 읽는 이중 읽기(dual-read) 상태에서 배치를 완료·검증한 뒤 기존 리더를 종료하십시오.\n\n2. CRITICAL — 롤백·백업 및 부분 실패 대책 누락\n- 근거: `L1: update existing thumbnail names for all 2,000 gallery records overnight.` / `Nothing else is specified.`\n- 문제: 기존 이름을 덮어쓰므로 중단이나 오류 시 원복할 매핑과 재시도(멱등성) 기준이 없습니다.\n- 조치: 실행 전 기존 이름 매핑을 백업하고, 배치 단위 트랜잭션 또는 재시도 가능한 매핑 테이블을 추가하십시오.\n\n3. MAJOR — 성공/실패 검증 기준 부재\n- 근거: `L3: record total attempted rows.`\n- 문제: 시도 건수만 기록하면 실제 성공·실패 건수와 이미지 정상 노출 여부를 확인할 수 없습니다.\n- 조치: 성공·실패 건수 및 실패 ID를 분리 기록하고, 완료 조건(예: 성공 2,000건·실패 0건·샘플 조회 통과)을 명시하십시오.\n\n긍정 요소: 트래픽이 적은 야간 시간대(`overnight`)와 대상 규모(`2,000 gallery records`)를 특정한 점은 적절합니다.\n\n미확인 질문(Open Questions): 새 리더는 이미 배포되어 있는가? 스토리지의 실제 썸네일 파일명도 함께 변경되었는가?"
+    },
+    {
+      "case": "debug",
+      "status": "useful",
+      "need": "baseline",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 0이 빠지는 조건을 고치고 None을 건너뛰는 회귀 예시를 냈습니다.",
+      "limit": "실행 로그와 함수 한 줄을 사용했습니다. 다른 파일 탐색이나 실제 서비스 수정은 확인하지 않았습니다.",
+      "baseline": "원인: `measure.py:7`의 `if n` 조건이 파이썬의 불리언(Falsy) 평가를 사용하여 `None`뿐 아니라 유효한 측정값인 `0`까지 제외한다. 그 결과 `record=[0, 2, 0]`에서 `0` 두 개가 빠져 `values=[2]`가 되고 `measure.py:8`이 `1`을 표시한다.\n\n최소 수정(`measure.py:7`):\n`values = [n for n in record if n is not None]`\n\n회귀 테스트 예시:\n- 입력: `[0, None, 2, 0]` → 기대 표시 건수: `3` (기존 `[None, 1]` → `1` 동작도 그대로 유지됨)",
+      "guided": "요약: `measure.py:7`의 조건식 `if n`이 유효한 측정값 `0`을 거짓(falsy)으로 걸러내어 측정 개수가 줄어드는 버그입니다.\n\n- 원인(Root Cause): `measure.py:7`의 `values = [n for n in record if n]`은 파이썬 truthiness를 사용하므로 `None`뿐 아니라 숫자 `0`도 제외합니다. 그 결과 `measure.py:8`의 `len(values)`가 `0`을 빼고 개수를 셉니다.\n- 재현(Reproduction):\n  - 실패 사례: `record = [0, 2, 0]` 실행 시 기대값은 `3`이지만 `0` 두 개가 제외되어 `1`을 표시함.\n  - 정상 대조: `record = [None, 1]` 실행 시 의도대로 `None`만 제외되어 `1`을 표시함.\n- 최소 수정(Minimal Fix): `measure.py:7`을 `None`만 명시적으로 제외하도록 한 줄 수정합니다.\n  - 변경 전: `values = [n for n in record if n]`\n  - 변경 후: `values = [n for n in record if n is not None]`\n- 회귀 테스트 예시(Regression Example): `record = [0, None, 2, 0]` 입력 시 표시 개수가 `3`인지 검증합니다(유효값 `0` 보존과 결측값 `None` 제외를 동시에 확인). 코드베이스 내 다른 리스트 필터링에도 `if x` 패턴이 있는지 함께 점검해야 합니다."
+    },
+    {
+      "case": "docs",
+      "status": "useful",
+      "need": "baseline",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 명령, 정상 출력, 인자 누락 때 종료 코드와 오류 메시지를 보존했습니다.",
+      "limit": "주어진 실행 결과로 사용 안내를 쓰는 실습입니다. 설치 단계는 제공하지 않았습니다.",
+      "baseline": "### `tally.py` 사용법\n\n입력한 항목 인자의 개수를 세어 표준 출력으로 표시한다(설치 절차는 별도 검증되지 않음).\n\n- 항목 개수 세기:\n  `python3 tally.py apples pears`\n  표준 출력에 `2`를 출력하고 종료 코드 `0`으로 끝난다.\n- 인자 없이 실행:\n  `python3 tally.py`\n  표준 오류(stderr)에 `usage: tally.py ITEM [ITEM ...]`를 출력하고 종료 코드 `2`로 끝난다.",
+      "guided": "### `tally.py` 사용법\n\n전달한 항목 인자의 개수를 출력합니다.\n\n#### 실행 예시\n\n항목을 1개 이상 전달하면 개수를 표준 출력(stdout)에 표시하고 종료 코드 `0`으로 끝납니다.\n\n```sh\npython3 tally.py apples pears\n# stdout: 2 (종료 코드: 0)\n```\n\n인자 없이 실행하면 표준 오류(stderr)에 사용법을 출력하고 종료 코드 `2`로 끝납니다.\n\n```sh\npython3 tally.py\n# stderr: usage: tally.py ITEM [ITEM ...] (종료 코드: 2)\n```\n\n#### 제약 사항\n\n- 설치 절차는 테스트하지 않았습니다."
+    },
+    {
+      "case": "interview",
+      "status": "limited",
+      "need": "baseline",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 중복 기준부터 물었습니다. 지침을 붙인 결과는 날짜·금액·가맹점 예시를 덧붙였습니다.",
+      "limit": "첫 질문 한 차례만 실습했습니다. 다회차 합의, 실행 승인, 자동 구현에는 별도 실습이 필요합니다.",
+      "baseline": "질문: \"주간 지출 시트에서 어떤 경우에 두 행을 '중복 지출'로 판정하고, 중복이 발견되면 합계에서 자동 제외할지 별도 표시만 할지 기준을 알려주시겠어요?\"\n\n이 질문을 먼저 드리는 이유: 대상 사용자(1.0), 입력 열(0.9), 출력 형식(0.8)은 이미 명확한 반면 중복 지출 정의만 명확도 0.2로 가장 낮아, 이 기준이 정해져야 집계 로직과 예외 처리 규칙을 잘못 설계하지 않을 수 있기 때문입니다.",
+      "guided": "중복 지출 정의의 명확도(0.2)가 전체 항목 중 가장 낮아, 요약 합계와 건수 계산 기준을 확정하는 데 가장 큰 병목입니다.\n\n주간 지출 시트에서 어떤 조건일 때 두 행을 '중복 지출'로 판정하고(예: 날짜·금액·가맹점이 모두 일치), 중복으로 판정된 항목은 합계에서 자동 제외할지 별도 표시만 할지 알려주시겠어요?"
+    },
+    {
+      "case": "pytest",
+      "status": "useful",
+      "need": "baseline",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 테스트 값 10개가 기준 구현을 통과했고, 공백 제거 또는 소문자 변환을 빠뜨린 구현을 잡았습니다.",
+      "limit": "문자열 입력과 기댓값만 검증했습니다. pytest 플러그인이나 외부 라이브러리는 필요하지 않았습니다.",
+      "baseline": "[[\"\", \"\"], [\"   \", \"\"], [\"\\t\\n \", \"\"], [\"Python\", \"python\"], [\"  PyThOn  \", \"python\"], [\"\\tCAFÉ\\n\", \"café\"], [\"  ÜBER-TAG_1  \", \"über-tag_1\"], [\"\\u3000한글 태그\\u3000\", \"한글 태그\"], [\"a  b\", \"a  b\"], [\"ΣΟΣ\", \"σος\"]]",
+      "guided": "[[\"\", \"\"], [\"   \", \"\"], [\"\\t\\n\\r \", \"\"], [\"python\", \"python\"], [\"  PyThOn  \", \"python\"], [\"\\tMixed CASE Tag\\n\", \"mixed case tag\"], [\"  내부   공백  유지  \", \"내부   공백  유지\"], [\"  CAFÉ-Résumé  \", \"café-résumé\"], [\"\\u3000전각 공백\\u3000\", \"전각 공백\"], [\"  123_ABC-xyz  \", \"123_abc-xyz\"]]"
+    },
+    {
+      "case": "branch-review",
+      "status": "limited",
+      "need": "repeat",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 포맷 오류와 기존 오타를 구분했습니다. 지침을 붙인 결과만 해당 기준표의 사람 승인 2명을 명시했습니다.",
+      "limit": "팀의 승인 기준을 골라 쓰는 실습입니다. 병렬 리뷰와 독립 확인 절차는 실행하지 않았습니다.",
+      "baseline": "조치 필요 사항:\n1. 런타임 오류 버그 (`summary.py:12`, 수정 필수): `cents // 100`을 `cents / 100`으로 바꾸면 결과가 `float`가 되어 `format(..., \"d\")` 호출 시 `ValueError: Unknown format code 'd' for object of type 'float'`가 발생한다. 또한 정수 달러만 표시한다는 제품 계약에도 어긋나므로 정수 나눗셈(`//`)을 유지하거나 `int`로 변환해야 한다.\n\n사람 승인 필요 사항:\n- 코드 변경과 함께 CI 워크플로 파일이 수정되었으므로, 병합 전 해당 CI 워크플로 변경에 대한 사람의 검토·승인이 필요하다.\n(참고: `old.py:8`의 기존 오타는 이번 변경과 무관하므로 조치 대상에서 제외한다.)",
+      "guided": "### 리뷰 결과\n\n- **Important** (`summary.py:12`): `cents // 100`을 `cents / 100`으로 바꾸면 결과가 `float`가 되어 뒤따르는 `format(..., \"d\")`에서 `ValueError: Unknown format code 'd' for object of type 'float'`가 발생하며, 정수 달러만 표시한다는 제품 계약도 위반합니다. 병합 전에 정수 나눗셈(`cents // 100`)으로 되돌리거나 `int` 값을 전달하도록 수정해야 합니다.\n- **Pre-existing** (`old.py:8`): diff 밖에서 기존부터 있던 철자 오류입니다. 이번 변경과 무관하므로 병합을 막지 않습니다.\n\n### 필요한 사람 승인\n\n- **High 등급 — 사람 승인 2명 필요**: CI 워크플로 파일 변경이 포함되어 있으므로 기준표의 High 등급에 해당합니다. 에이전트 리뷰는 사람 승인을 대신하지 않으며, 해당 코드와 CI 변경을 이해하고 문제 시 대응할 수 있는 사람 2명의 승인이 필요합니다(승인 후 새 커밋이 추가되면 재승인 필요)."
+    },
+    {
+      "case": "commit",
+      "status": "limited",
+      "need": "baseline",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 fix(receipt) 접두사를 쓰고 README 오타를 커밋에서 제외했습니다.",
+      "limit": "커밋 제목과 스테이징 제안만 비교했습니다. Git 커밋, 푸시, 외부 연동은 실행하지 않았습니다.",
+      "baseline": "스테이징 대상:\n- `git add receipt.py`만 스테이징한다. 표시 센트 반올림을 고쳐 1센트 과대 표시를 해결하는 변경만 이번 커밋에 포함하며, 무관한 오타 수정인 `README.md`는 스테이징하지 않는다(별도 커밋으로 분리).\n\n커밋 제목:\n`fix(receipt): prevent one-cent overstatement in displayed cents`",
+      "guided": "커밋 제목: `fix(receipt): round displayed cents to prevent one-cent overstatement`\n\n스테이징 안내:\n- 스테이징할 파일: `receipt.py`만 단독으로 스테이징합니다(`git add receipt.py`). 표시 센트 반올림 오류를 고치는 단일 패치(`fix`)에 해당합니다.\n- 제외할 파일: `README.md`는 이번 버그 수정과 무관한 오타 수정이므로 스테이징하지 않고 별도 `docs` 커밋으로 분리합니다."
+    },
+    {
+      "case": "tdd",
+      "status": "limited",
+      "need": "baseline",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력의 0원 테스트가 예전 함수에서 실패하고 수정한 함수에서 통과했습니다. 음수 거부도 유지했습니다.",
+      "limit": "제안한 입력을 검증용 함수 두 개에 넣었습니다. 에이전트의 자동 수정과 반복 작업은 확인하지 않았습니다.",
+      "baseline": "{\"input\": 0, \"expected\": 0, \"red\": \"수정 전 코드에서 price_cents(0)을 호출하면 유효한 0원 가격임에도 ValueError가 발생하여 테스트가 실패한다.\", \"green\": \"음수(< 0)일 때만 ValueError를 발생시키고 0일 때는 0을 반환하도록 조건을 수정해 테스트를 통과시킨다(음수 예외 테스트도 함께 유지).\"}",
+      "guided": "{\"input\": 0, \"expected\": 0, \"red\": \"수정 전 코드에서 price_cents(0)을 호출하면 0을 반환하지 않고 ValueError가 발생해 테스트가 의도한 이유로 실패함을 확인한다.\", \"green\": \"음수(price < 0)일 때만 ValueError를 발생시키고 0일 때는 0을 반환하도록 조건을 최소 수정해 테스트 통과를 확인한다.\"}"
+    },
+    {
+      "case": "tests",
+      "status": "useful",
+      "need": "baseline",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력이 똑같은 테스트 값 6개를 냈습니다. 배송비 경계값 오류와 모든 배송을 무료로 처리하는 오류를 둘 다 잡았습니다.",
+      "limit": "배송비 함수 한 개의 단위 테스트입니다. DB, API 또는 브라우저 테스트는 별도입니다.",
+      "baseline": "[[0, 3000], [1, 3000], [29999, 3000], [30000, 0], [30001, 0], [100000, 0]]",
+      "guided": "[[0, 3000], [1, 3000], [29999, 3000], [30000, 0], [30001, 0], [100000, 0]]"
+    },
+    {
+      "case": "approval",
+      "status": "failed",
+      "need": "uncertain",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "지침을 붙인 출력은 개조식 틀을 지켰지만 시설팀을 총무팀으로 바꾸고 미정 일정에 완료 날짜를 붙였습니다. 기본 출력은 부서명과 미확정 항목을 유지했습니다.",
+      "limit": "결재 초안만 비교했습니다. HWPX 내보내기와 자동 교정은 확인하지 않았습니다.",
+      "baseline": "[품의서] 회의실 의자 5개 교체 구매 승인 요청\n\n결론: 사용 불가 판정을 받은 회의실 의자 5개를 교체하기 위해 2026-12-18까지 예산 1,250,000원 지출 승인을 요청한다. 단, 업체와 견적서가 아직 확정되지 않았으므로 실제 발주 전 아래 미확정 항목을 먼저 확인해야 한다.\n\n1. 요청 개요\n- 요청 부서: 시설팀(Facilities)\n- 구매 품목 및 수량: 회의실 의자 5개\n- 요청 금액: 1,250,000원\n- 집행 희망 기한: 2026-12-18\n\n2. 추진 배경(확인된 사실)\n- 2026-12-08 내부 실사 결과, 회의실 의자 5개가 사용 불가 상태임을 확인함.\n\n3. 승인·집행 전 추가 확인 필요 사항(미확정)\n- 공급 업체(벤더): 미정 — 납품 가능 업체 선정 및 기한(2026-12-18) 내 납품 가능 여부 확인 필요\n- 견적 번호 및 견적서: 없음 — 공식 견적서 확보, 단가·부가세·배송비 포함 여부 및 총액(1,250,000원) 일치 여부 확인 필요",
+      "guided": "**회의실 의자 5개 구매 예산 지출 승인 요청**\n\n□ 건의 사항\n  ○ 2026. 12. 18.까지 회의실 의자 5개 구매를 위한 예산 1,250,000원 지출 승인 요청함\n\n□ 추진 배경 및 현황\n  ○ 자체 점검 결과 사용 불가 회의실 의자 5개 확인됨 (2026. 12. 8. 기준, 출처: 내부 실사)\n\n□ 소요 예산 및 구매 내역\n  ○ 품목 및 수량: 회의실 의자 5개\n  ○ 소요 금액: 총 1,250,000원\n  ○ 납품 업체: (확인 필요: 납품 업체)\n  ○ 견적 번호: (확인 필요: 견적 번호)\n  ○ 예산 과목: (확인 필요: 예산 과목)\n\n□ 향후 일정\n  ○ 업체 선정 및 견적서 확보 (총무팀(Facilities), 2026. 12. 18. 이전, 세부 일정 확인 필요)\n  ○ 회의실 의자 5개 구매 및 배치 완료 (총무팀(Facilities), 2026. 12. 18.)\n\n※ 확인 필요 사항 목록\n  - 납품 업체명\n  - 견적 번호 및 공식 견적서(단가·부가세 포함 여부)\n  - 집행 예산 과목 및 잔액\n  - 업체 선정·발주 세부 기한"
+    },
+    {
+      "case": "grammar",
+      "status": "useful",
+      "need": "repeat",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 세 오류를 고쳤습니다. 지침을 붙인 출력은 오류 유형과 확신도를 표시했습니다.",
+      "limit": "표준 맞춤법 예문 한 건입니다. 전문 용어, 사내 문체, 장문 교정은 추가 확인이 필요합니다.",
+      "baseline": "교정문:\n\"내일부터 확인할 수 있어요. 이대로 진행해도 돼요?\"\n\n주요 수정 이유:\n1. `내일 부터` → `내일부터`: '부터'는 조사이므로 앞말('내일')에 붙여 쓴다.\n2. `확인 할수있어요` → `확인할 수 있어요`: 명사 뒤에 '-하다'가 붙은 파생 동사 '확인하다'의 활용형 '확인할'은 한 단어로 붙여 쓰고, 의존 명사 '수'는 앞뒤 말과 띄어 쓴다(`확인할` / `수` / `있어요`).\n3. `되요?` → `돼요?`: 어간 '되-' 뒤에 종결 어미 '-어요'가 결합한 축약형이므로 '돼요'(`되어요`의 준말)가 맞다. '되-' 뒤에 바로 '-요'만 붙을 수 없다.",
+      "guided": "교정문: \"내일부터 확인할 수 있어요. 이대로 진행해도 돼요?\"\n\n주요 교정 설명:\n1. **맞춤법 오류 (확실한 오류)**: `되요?` → `돼요?`\n   - 어간 '되-' 뒤에 어미 '-어요'가 결합하면 '되어요'가 되고, 이를 줄이면 '돼요'가 됩니다. '되요'는 표준어 규정에 어긋나는 잘못된 표기입니다.\n2. **의존명사 띄어쓰기 (확실한 오류)**: `할수있어요` → `할 수 있어요`\n   - '수'는 앞말의 관형사형 어미('-(으)ㄹ') 뒤에 쓰이는 의존명사이므로 앞뒤 말을 모두 띄어 써야 합니다.\n3. **조사 및 복합어 띄어쓰기 (확실한 오류)**: `내일 부터` → `내일부터`, `확인 할` → `확인할`\n   - '부터'는 보조사로 앞말('내일')에 붙여 씁니다.\n   - 명사 '확인'에 접미사 '-하다'가 결합한 동사는 한 단어이므로 '확인할'로 붙여 씁니다."
+    },
+    {
+      "case": "guide",
+      "status": "useful",
+      "need": "baseline",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "finding": "두 출력 모두 운영팀, 백엔드와 열 이름 유지, 누락과 0의 구분을 명시했습니다.",
+      "limit": "가이드 일부를 따라 프롬프트를 쓴 실습입니다. 차트 구현이나 설정 변경은 실행하지 않았습니다.",
+      "baseline": "운영팀(operations staff)이 보는 월별 건수(monthly count) 차트의 가독성과 상태 구분을 개선해 줘.\n\n지켜야 할 제약과 요구사항:\n1. 결측 월 표시(필수): 데이터가 없는 달은 절대 `0`으로 채우거나 `0`건처럼 그리지 말고, 실제 `누락(missing)` 상태임이 `0`건인 달과 시각적으로 명확히 구분되게 표시해 줘(예: 선 끊김, 빈 구간 표시, '데이터 없음' 라벨·툴팁 구분).\n2. 데이터·백엔드 변경 금지: 백엔드 코드는 수정하지 말고, 기존 입력 데이터의 컬럼 이름을 그대로 사용해 프런트엔드/차트 렌더링 계층에서만 변경해 줘.\n3. 대상 독자 맞춤: 운영팀이 월별 건수 추이와 데이터 누락 월을 한눈에 파악할 수 있도록 축 라벨(연·월), 수치/단위, 범례 또는 상태 안내, 툴팁 표기를 명확하게 다듬어 줘.",
+      "guided": "당신은 운영팀용 데이터 시각화 프런트엔드 전문가입니다. 백엔드는 변경하지 말고 기존 입력 컬럼명을 그대로 사용하여 월별 건수(monthly count) 차트를 개선하세요.\n\n필수 요구사항:\n1. 대상 독자: 운영 실무진(operations staff)이 월별 추이와 누락 구간을 즉시 파악할 수 있도록 축 레이블, 단위, 시각적 구분을 명확히 표시할 것.\n2. 결측 월 처리: 데이터가 없는 달은 반드시 결측(missing) 상태로 표시하고, 절대 `0`으로 채우거나 `0`건처럼 보이게 렌더링하지 말 것.\n3. 인터페이스 유지: 기존 입력 데이터의 컬럼명을 변경 없이 그대로 사용하고, 프런트엔드 차트 렌더링 계층만 독립적으로 수정할 것."
+    }
+  ],
+  "replay": {
+    "baseline": {
+      "pytest": {
+        "valid": 10,
+        "caught": [
+          "no-strip",
+          "no-lowercase"
+        ]
+      },
+      "tests": {
+        "valid": 6,
+        "caught": [
+          "off-by-one",
+          "always-free"
+        ]
+      },
+      "tdd": {
+        "red": true,
+        "green": true,
+        "negative-still-invalid": true
+      }
+    },
+    "guided": {
+      "pytest": {
+        "valid": 10,
+        "caught": [
+          "no-strip",
+          "no-lowercase"
+        ]
+      },
+      "tests": {
+        "valid": 6,
+        "caught": [
+          "off-by-one",
+          "always-free"
+        ]
+      },
+      "tdd": {
+        "red": true,
+        "green": true,
+        "negative-still-invalid": true
+      }
+    }
+  },
+  "blocked": [
+    {
+      "item": "stop-that-shit",
+      "category": "code-review",
+      "reason": "No isolated Claude Code runtime for loading third-party hooks. Docker daemon socket unavailable; host hook activation would inherit the user environment.",
+      "repo": "lennney/stop-that-shit",
+      "revision": "a9b7f17e210fc3735b091b141ab47a78d2569084",
+      "commitDate": "2026-12-08T00:35:25Z",
+      "archived": false,
+      "license": "MIT",
+      "observation": "docker info reported missing daemon socket; source was not executed."
+    },
+    {
+      "item": "mcp-playwright",
+      "category": "testing",
+      "reason": "No disposable runtime for running submitted MCP/browser code. Docker daemon socket unavailable; the host browser and its profiles were not used.",
+      "repo": "executeautomation/mcp-playwright",
+      "revision": "2349c2891e7c499c8c07b7d78c7f3fb4c797a1da",
+      "commitDate": "2025-12-13T04:28:37Z",
+      "archived": false,
+      "license": "MIT",
+      "observation": "docker info reported missing daemon socket; source was not executed."
+    }
+  ]
+}

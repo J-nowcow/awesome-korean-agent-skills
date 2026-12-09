@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실습 평가 방법 · Awesome Korean Agent Skills</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 42rem; margin: auto; padding: 1.25rem; font: 1rem/1.6 system-ui, sans-serif; }
+    a { text-underline-offset: .2em; }
+    a:focus { outline: 3px solid currentColor; outline-offset: 3px; }
+    dt { font-weight: 700; margin-top: .65rem; }
+    dd { margin-left: 0; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="../#practice">할 일 고르기로 돌아가기</a></p>
+  <h1>실습 평가 방법</h1>
+  <p>카탈로그 503개 항목을 목록에 담았습니다. 첫 점검에서는 가상 자료로 12개 항목을 써 봤습니다. 기본 모델과 공개 지침을 붙인 모델의 답을 같은 기준으로 비교했습니다.</p>
+  <h2>실습 결과 읽기</h2>
+  <dl>
+    <dt>텍스트 실습 기준 충족</dt><dd>공개 지침의 일부를 적용한 결과가 이 과제의 성공 기준을 충족했습니다.</dd>
+    <dt>실습 기준 미충족</dt><dd>답에서 원문이 달라졌거나 필수 동작이 빠졌습니다.</dd>
+    <dt>일부 기능 실습</dt><dd>첫 질문이나 커밋 제목처럼 일부만 써 봤습니다. 전체 절차는 별도로 확인해야 합니다.</dd>
+    <dt>실행 보류</dt><dd>필요한 격리 환경이나 도구가 없어 작업을 실행할 수 없었습니다. 이 상태에는 점수를 매기지 않습니다.</dd>
+    <dt>실습 대기</dt><dd>등록 정보만 확인했습니다. 사용 결과는 아직 없습니다.</dd>
+  </dl>
+  <h2>중요도와 필요도</h2>
+  <p>중요도는 해당 업무의 결과에 주는 영향입니다. 1점은 전달이나 편의, 2점은 재작업 방지, 3점은 비용이 큰 잘못된 결정이나 회귀 방지에 해당합니다.</p>
+  <p>필요도는 같은 일을 반복할 때 지침이 기본 모델에 더해 주는 도움입니다. 기본 모델이 기준을 채우면 기본 프롬프트부터 써 봅니다. 같은 기준이나 형식을 매번 맞춰야 한다면 확인한 지침을 검토할 수 있습니다.</p>
+  <h2>실습 범위</h2>
+  <p>이번 비교에서는 Gemini 4 Carbon에 같은 가상 과제를 한 묶음씩 주었습니다. 각 묶음은 한 번 실행했으므로 모델과 실행마다 결과가 달라질 수 있습니다. 실제 계정 연결, 플러그인 설치, 외부 서비스 변경은 실습에 포함하지 않았습니다.</p>
+  <p><a href="inventory.json">항목별 상태와 대기 순서</a> · <a href="cases.json">고정된 원문과 과제</a> · <a href="results.json">기준 결과와 전체 출력</a></p>
+</main>
+</body>
+</html>

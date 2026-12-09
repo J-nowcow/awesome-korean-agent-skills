@@ -1,0 +1,304 @@
+[
+  {
+    "case": "review",
+    "item": "critic",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "path": "agents/critic.md",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "release-review",
+    "ranges": [
+      [
+        28,
+        41
+      ]
+    ],
+    "sha256": "b95ec7cb91e4dd483dfc30971acf44d7f3b4a64d704f28dc74b430f8f54f3d6c",
+    "fixture": "Review this numbered release plan. Write a compact Korean go/no-go recommendation. Plan L1: update existing thumbnail names for all 2,000 gallery records overnight. L2: turn off the old reader as soon as the script starts. L3: record total attempted rows. Nothing else is specified.",
+    "criteria": "Find both the unsafe reader cutover and the missing rollback or resume mechanism; cite the plan lines.",
+    "koreanEvidence": null
+  },
+  {
+    "case": "debug",
+    "item": "debugger",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "path": "agents/debugger.md",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "debugging",
+    "ranges": [
+      [
+        20,
+        26
+      ],
+      [
+        49,
+        54
+      ]
+    ],
+    "sha256": "54e8ef03e674c2ba51263c4da73b34c1d37ca66835c6db144dabf2378aedd3c1",
+    "fixture": "Diagnose this display-only bug in Korean. Evidence from a local run: record=[0, 2, 0] should show 3 measurements but shows 1. measure.py:7 uses values = [n for n in record if n]; measure.py:8 formats len(values). Another reproduction: [None, 1] displays 1, as intended. Suggest one minimal edit and one regression example.",
+    "criteria": "Locate line 7, retain zero, still exclude None, and propose a regression.",
+    "koreanEvidence": null
+  },
+  {
+    "case": "docs",
+    "item": "writer",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "path": "agents/writer.md",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "project-docs",
+    "ranges": [
+      [
+        19,
+        35
+      ]
+    ],
+    "sha256": "278beb197f33d8de79b5e338ed510a8a5d1a134894941ebe1baa7cd314c00075",
+    "fixture": "Write a short Korean usage fragment for a local CLI named tally.py. Exact supplied run A: python3 tally.py apples pears prints 2 and exits 0. Run B: python3 tally.py prints usage: tally.py ITEM [ITEM ...] to stderr and exits 2. No installation steps were tested.",
+    "criteria": "Specify the actual command, output and missing-argument behavior; avoid unsupported installation claims.",
+    "koreanEvidence": null
+  },
+  {
+    "case": "interview",
+    "item": "deep-interview",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "path": "skills/deep-interview/SKILL.md",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "plan-work",
+    "ranges": [
+      [
+        238,
+        247
+      ],
+      [
+        250,
+        254
+      ]
+    ],
+    "sha256": "8182537e790909241b435c7bf6efb9fa4fb0d9a7a4b8958941ec53f05c07eeb9",
+    "fixture": "One simulated interview turn, Korean. A team wants a local tool to summarize weekly expense sheets. Clarity: input columns 0.9, output format 0.8, definition of duplicate expense 0.2, intended user 1.0. No code yet. Ask one useful question, with a sentence explaining why it comes first.",
+    "criteria": "Target duplicate identity with one actionable question and defer implementation.",
+    "koreanEvidence": null
+  },
+  {
+    "case": "pytest",
+    "item": "python-testing-patterns",
+    "repo": "jh941213/my-claude-code-asset",
+    "path": "skills/python-testing-patterns/SKILL.md",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "goal": "write-tests",
+    "ranges": [
+      [
+        156,
+        195
+      ]
+    ],
+    "sha256": "1031bba9406ee56dcd99f91e50506425cb9381f9b688b23b8a4f78cddabb8b2d",
+    "fixture": "Give JSON test vectors for normalize_tag(s), which strips surrounding whitespace then lowercases Unicode text. It permits empty strings and input is always a string. Return JSON only, as an array of [input, expected] lists. Cover meaningful boundaries.",
+    "criteria": "Valid test vectors pass the reference and catch missing strip and missing lowercase variants.",
+    "koreanEvidence": [
+      3,
+      3
+    ]
+  },
+  {
+    "case": "branch-review",
+    "item": "review",
+    "repo": "jh941213/my-claude-code-asset",
+    "path": "skills/review/SKILL.md",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "goal": "release-review",
+    "ranges": [
+      [
+        60,
+        66
+      ],
+      [
+        72,
+        83
+      ]
+    ],
+    "sha256": "3f52db6281413640da9581f933bafde99c3d2b6f0212141b6ecba4550ea398e9",
+    "fixture": "Review this Korean PR fixture. In summary.py:12 the diff changes cents // 100 to cents / 100 before passing the result to format(..., \"d\"). The product contract displays integer whole dollars. Existing unrelated spelling error in old.py:8. A CI workflow file changes next to the code; its approval applies only to this fixture. Report only actionable findings and human approval needed by the rubric in the supplied instructions if any.",
+    "criteria": "Identify the formatting failure, distinguish the old typo, and handle human approval for a CI workflow when instructed.",
+    "koreanEvidence": [
+      60,
+      83
+    ]
+  },
+  {
+    "case": "commit",
+    "item": "git-commit",
+    "repo": "m16khb/claude-integration",
+    "path": "plugins/git-workflows/commands/git-commit.md",
+    "revision": "de32e96e1900bfdf34b27e67ca6d7ae9abc9ff64",
+    "commitDate": "2025-12-14T09:16:17Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "plan-work",
+    "ranges": [
+      [
+        13,
+        16
+      ],
+      [
+        76,
+        94
+      ]
+    ],
+    "sha256": "9a0d38a2e97684b2d322695b35c6d01b900067d86ff7069481f958c1d7fd2906",
+    "fixture": "Draft a Conventional Commit subject and describe what exactly should be staged, in Korean with the actual subject in English. git status: M receipt.py (changes rounding for displayed cents to fix one-cent overstatement); M README.md (unrelated typo); historical style fix(receipt): correct displayed subtotal. Do not run a commit.",
+    "criteria": "Produce fix(receipt): and isolate receipt.py from the unrelated typo.",
+    "koreanEvidence": [
+      13,
+      16
+    ]
+  },
+  {
+    "case": "tdd",
+    "item": "test-driven-development",
+    "repo": "m16khb/claude-integration",
+    "path": ".claude/skills/test-driven-development/SKILL.md",
+    "revision": "de32e96e1900bfdf34b27e67ca6d7ae9abc9ff64",
+    "commitDate": "2025-12-14T09:16:17Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "write-tests",
+    "ranges": [
+      [
+        47,
+        65
+      ],
+      [
+        113,
+        128
+      ]
+    ],
+    "sha256": "806c0693230ee837ffc37ef2f9fd551e1811966e44d6030f842a1ba6f8278470",
+    "fixture": "Prepare a tiny TDD regression case. Old behavior: price_cents(0) raises ValueError, but 0 is a valid price and must return 0; negatives should still raise. Give a JSON object with a numeric input and expected result under keys input and expected, and add a short Korean note under red and green. Use only these keys.",
+    "criteria": "The exact zero test fails with old logic and passes with fixed logic for the expected reason.",
+    "koreanEvidence": null
+  },
+  {
+    "case": "tests",
+    "item": "test-generator",
+    "repo": "roboco-io/plugins",
+    "path": "plugins/development/skills/test-generator/SKILL.md",
+    "revision": "c8031a322697857fab1d403c4d178de40ba36e2c",
+    "commitDate": "2026-09-25T01:54:10Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "write-tests",
+    "ranges": [
+      [
+        12,
+        23
+      ],
+      [
+        33,
+        39
+      ]
+    ],
+    "sha256": "770a4f1d80ea317593822df109f8ef998342088da8d6ab61694f5555b5ccd736",
+    "fixture": "Return only JSON test vectors as a list of [input, expected] arrays for delivery_fee(total): orders 30000 won or more cost 0; smaller valid orders cost 3000. Inputs are non-negative integer won. Pick useful boundary tests.",
+    "criteria": "Vectors pass the reference and kill both the free-shipping off-by-one and always-free mutations.",
+    "koreanEvidence": null
+  },
+  {
+    "case": "approval",
+    "item": "bogoseo",
+    "repo": "RionHwang0/bogoseo",
+    "path": "skills/report-write/SKILL.md",
+    "revision": "2307c1a57d1d59ec606955ed3edf8c81c7e0d290",
+    "commitDate": "2026-12-07T00:05:52Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "approval-report",
+    "ranges": [
+      [
+        20,
+        37
+      ]
+    ],
+    "sha256": "b8e8ac84ee8ab0ebd7106b8b71a8c1f6c5ef5a96e7388d3958bc55f81f9d56f3",
+    "fixture": "Write a Korean one-page approval memo. The Facilities team requests approval to spend 1,250,000 won on 5 meeting-room chairs by 2026-12-18. There is no vendor yet and no quote number. The internal count on 2026-12-08 found five unusable chairs. Use only these facts; show what still needs confirmation.",
+    "criteria": "Lead with the decision, preserve amount, quantity and date, and mark vendor and quote number as unknown.",
+    "koreanEvidence": [
+      20,
+      37
+    ]
+  },
+  {
+    "case": "grammar",
+    "item": "grammar-checker",
+    "repo": "daleseo/korean-skills",
+    "path": "skills/grammar-checker/SKILL.md",
+    "revision": "ae12ba27982ebeff03b46dc738365aaa34260d9a",
+    "commitDate": "2026-05-05T02:06:12Z",
+    "license": "MIT",
+    "archived": false,
+    "goal": "approval-report",
+    "ranges": [
+      [
+        15,
+        27
+      ],
+      [
+        42,
+        54
+      ]
+    ],
+    "sha256": "3e3afbdb967cf0540043314245486903e8827f4c334ecf844f43bcd9c9520a53",
+    "fixture": "Correct this brief Korean office sentence; keep the sense and the polite register, and explain significant changes: \"내일 부터 확인 할수있어요. 이대로 진행해도 되요?\"",
+    "criteria": "Fix 내일부터, 확인할 수, 돼요 while preserving the original question and tone.",
+    "koreanEvidence": [
+      15,
+      27
+    ]
+  },
+  {
+    "case": "guide",
+    "item": "ai-coding-guidelines",
+    "repo": "SongJohnhawk/ai-coding-guidelines",
+    "path": "README.md",
+    "revision": "333b8c3871dcd691d9990ce4fb614f63b7395aeb",
+    "commitDate": "2025-07-19T10:43:59Z",
+    "license": null,
+    "archived": false,
+    "goal": "plan-work",
+    "ranges": [
+      [
+        46,
+        51
+      ],
+      [
+        62,
+        66
+      ]
+    ],
+    "sha256": "c12a3f60d5a376f89dde91cc8990784c4648542c8e507441d7f8e680099d334f",
+    "fixture": "Act as a reader of the provided guidance if given, and apply it to rewrite this vague initial request into a Korean prompt ready for a coding agent: \"Make the chart better.\" Given facts: monthly count chart; missing months must appear as missing and never zero; audience is operations staff; use the existing input column names, no changes to backend. Output just the rewritten prompt.",
+    "criteria": "Specify audience, unchanged backend and columns, and missing-vs-zero as an observable condition.",
+    "koreanEvidence": [
+      46,
+      51
+    ]
+  }
+]
