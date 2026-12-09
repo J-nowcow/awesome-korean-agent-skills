@@ -45,7 +45,7 @@ GUIDES = {
 
 STATUS = {
     "useful": "텍스트 실습 기준 충족",
-    "limited": "일부 기능 실습",
+    "limited": "일부 기준 충족",
     "failed": "실습 기준 미충족",
 }
 

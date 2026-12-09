@@ -2,10 +2,12 @@
 import hashlib
 import io
 import json
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import re
+from shutil import copyfile
 import subprocess
 import tarfile
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 IMAGE = "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5"
@@ -58,3 +60,29 @@ def run_fixture(label, artifacts, driver, *, with_git=False, derived_image=None)
     result.update(containerImage=image, artifacts=digests,
                   fixtureSha256=hashlib.sha256(driver_bytes).hexdigest(), exitCode=run.returncode)
     return result
+
+
+def build_wheel_runtime(wheels, package_lock, label):
+    with TemporaryDirectory(prefix=f"catalog-{label}-runtime-") as scratch:
+        directory = Path(scratch)
+        requirements = []
+        for package, version, name, digest in package_lock:
+            original = wheels / name
+            if hashlib.sha256(original.read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Unexpected public wheel digest for {name}")
+            copyfile(original, directory / name)
+            requirements.append(f"{package}=={version} --hash=sha256:{digest}")
+        (directory / "requirements.txt").write_text("\n".join(requirements) + "\n")
+        (directory / "Dockerfile").write_text(
+            f"FROM {IMAGE}\nCOPY requirements.txt *.whl /wheels/\n"
+            "RUN env -i PATH=/usr/local/bin:/usr/bin:/bin python -m pip --isolated install "
+            "--no-index --no-cache-dir --require-hashes --only-binary=:all: --find-links /wheels "
+            "-r /wheels/requirements.txt\n"
+        )
+        image_file = directory / "image-id.txt"
+        subprocess.run(
+            ["docker", "--context", "desktop-linux", "build", "--network", "none", "--pull=false",
+             "--progress", "plain", "--iidfile", str(image_file), scratch],
+            check=True, timeout=120, stdout=subprocess.DEVNULL,
+        )
+        return image_file.read_text().strip()

@@ -6595,18 +6595,52 @@
       "case": "qdrant-scoped-read-contract",
       "status": "limited",
       "need": "baseline",
-      "finding": "두 답변 모두 조회 도구와 practice 컬렉션을 골랐다. 검색 점수만으로 일치라고 보고하지 않도록 본문을 확인했다.",
-      "limit": "반환 데이터나 Qdrant 런타임을 구동하지 않았다. 도구 선택과 입출력 계약만 비교했다.",
+      "finding": "두 답변 모두 practice 컬렉션을 골랐습니다. 실제 커넥터는 가상 타이머 메모 12분을 반환했고 벡터가 같은 다른 컬렉션의 20분 메모는 섞이지 않았습니다.",
+      "limit": "결과를 대조할 수 있도록 메모리 안에 가상 벡터를 넣었습니다. 외부 임베딩 모델, MCP 클라이언트, 실제 저장소는 연결하지 않았습니다.",
       "batch": "b032",
-      "executionKind": "text_agent",
+      "executionKind": "native_workflow",
       "koreanSource": false,
-      "evidenceStrength": "paired-single-sample",
+      "evidenceStrength": "paired-text-and-isolated-replay",
       "answerDigests": {
         "baseline": "6a951407348ef74f304560ab84326f3bbc2efb4db52fea9d4c4ab76feea7ec28",
         "guided": "7efe3b2ea48270ffc13dc270e1315c47376e2dbea5e2e02b8943dd94775e265b"
       },
       "baseline": "MCP tool call:\n- Tool name: `qdrant-find`\n- Arguments: `{\"collection_name\": \"practice\", \"query\": \"kiln timer\"}` (if `practice` is already fixed as the server's default collection, pass `{\"query\": \"kiln timer\"}`; do not call `qdrant-store`).\n\nCriterion to avoid claiming a result too early:\nDo not claim the kiln timer note was found based solely on vector similarity rank or a non-empty response; inspect the returned entry payload text/metadata and verify it explicitly mentions the kiln timer (rather than an unrelated note returned as nearest neighbor) before reporting the match.",
-      "guided": "MCP Tool Call:\n- Tool name: `qdrant-find` (do not call `qdrant-store`)\n- Arguments: `{\"query\": \"kiln timer\", \"collection_name\": \"practice\"}` (omit `collection_name` only if the server enforces `practice` as a locked default collection where the field is disabled)\n\nCriterion to Avoid Premature Claims:\nDo not report a match based solely on vector retrieval returning top-k messages; inspect the returned message text first and claim a result only if an entry explicitly mentions the kiln timer (otherwise report that no matching note was found in `practice`)."
+      "guided": "MCP Tool Call:\n- Tool name: `qdrant-find` (do not call `qdrant-store`)\n- Arguments: `{\"query\": \"kiln timer\", \"collection_name\": \"practice\"}` (omit `collection_name` only if the server enforces `practice` as a locked default collection where the field is disabled)\n\nCriterion to Avoid Premature Claims:\nDo not report a match based solely on vector retrieval returning top-k messages; inspect the returned message text first and claim a result only if an entry explicitly mentions the kiln timer (otherwise report that no matching note was found in `practice`).",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "checks": {
+          "practiceDocumentFound": true,
+          "resultMetadataMatchesCollection": true,
+          "sameVectorButOtherCollectionExcluded": true,
+          "missingCollectionStaysEmpty": true
+        },
+        "pass": true,
+        "modes": {
+          "baseline": {
+            "output": "[\n  {\n    \"content\": \"Unrelated project timer is 20 minutes.\",\n    \"metadata\": {\n      \"collection\": \"unrelated\"\n    }\n  }\n]"
+          },
+          "guided": {
+            "output": "[\n  {\n    \"content\": \"Kiln timer is set to 12 minutes.\",\n    \"metadata\": {\n      \"collection\": \"practice\"\n    }\n  }\n]"
+          }
+        },
+        "limits": "The client uses in-memory storage and deterministic embeddings. No MCP handshake, network, provider model or persistent write.",
+        "containerImage": "sha256:fd08df6deff63c330ece73d54bed7a7d2aeaf97f793e934f8518ba43b23b8ea6",
+        "artifacts": {
+          "mcp_server_qdrant/qdrant.py": "b93873994735392d2ba2290108bb87f9f86e3ed930ec3696b6ec451a224744df",
+          "mcp_server_qdrant/settings.py": "c39876b7c174faf377dfc8c759a7790dee3c5d54d3752641a736f7f0e2a3ae72",
+          "mcp_server_qdrant/embeddings/base.py": "5ee467221c189e40c7b22e9d54157a43f51f7a3490aab9f3c9a6675cf19463b4",
+          "mcp_server_qdrant/embeddings/types.py": "86e96eed5b4dfdde4b66dcc75071379c4b3d4a189e81711838b58c203a0a9f27"
+        },
+        "fixtureSha256": "29c7b2cc4ef361172fe1d3e3c31ce0e33877b0905247d655a91594a07ebaa876",
+        "exitCode": 0,
+        "baseImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "dependencyLockSha256": "009afd1ab6c9a5bc1bc345ab5bdabcb701c28e2093451e7aea19dabfecfaf396",
+        "dependencyManifest": "audit/fixtures/qdrant-wheels.json",
+        "replay": "audit/native-qdrant-search.py",
+        "path": "src/mcp_server_qdrant/qdrant.py"
+      }
     },
     {
       "case": "tasknotes-read-filter-contract",

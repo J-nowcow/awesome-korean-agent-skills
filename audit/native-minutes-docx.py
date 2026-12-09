@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
 """Replay the pinned Minutes_Expert render using a public template and a positive control."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
-from shutil import copyfile
-import subprocess
-from tempfile import TemporaryDirectory
 
-from offline_python import IMAGE, run_fixture
+from offline_python import IMAGE, build_wheel_runtime, run_fixture
 
 SCRIPT_SHA = "48c97bc4cd9803d5ddf8e70c3653bfb3de2568156085c60b4ac9566ef5595584"
 TEMPLATE_SHA = "b92f4582fcad9809709d57359d43780ad77aff722f18c96f976a39c4427e86f2"
@@ -86,32 +82,6 @@ sys.exit(not passed)
 """
 
 
-def build_runtime(wheels):
-    with TemporaryDirectory(prefix="catalog-docx-runtime-") as scratch:
-        directory = Path(scratch)
-        requirements = []
-        for package, version, name, digest in WHEELS:
-            original = wheels / name
-            if hashlib.sha256(original.read_bytes()).hexdigest() != digest:
-                raise ValueError(f"Unexpected public wheel digest for {name}")
-            copyfile(original, directory / name)
-            requirements.append(f"{package}=={version} --hash=sha256:{digest}")
-        (directory / "requirements.txt").write_text("\n".join(requirements) + "\n")
-        (directory / "Dockerfile").write_text(
-            f"FROM {IMAGE}\nCOPY requirements.txt *.whl /wheels/\n"
-            "RUN env -i PATH=/usr/local/bin:/usr/bin:/bin python -m pip --isolated install "
-            "--no-index --no-cache-dir --require-hashes --only-binary=:all: --find-links /wheels "
-            "-r /wheels/requirements.txt\n"
-        )
-        image_file = directory / "image-id.txt"
-        subprocess.run(
-            ["docker", "--context", "desktop-linux", "build", "--network", "none", "--pull=false",
-             "--progress", "plain", "--iidfile", str(image_file), scratch],
-            check=True, timeout=120, stdout=subprocess.DEVNULL,
-        )
-        return image_file.read_text().strip()
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", type=Path, help="Pinned public generate_docx.py")
@@ -121,7 +91,7 @@ def main():
     outcome = run_fixture("minutes-docx", {
         "generate_docx.py": (args.script, SCRIPT_SHA),
         "minutes_template.docx": (args.template, TEMPLATE_SHA),
-    }, DRIVER, derived_image=build_runtime(args.wheels))
+    }, DRIVER, derived_image=build_wheel_runtime(args.wheels, WHEELS, "minutes-docx"))
     outcome.update(baseImage=IMAGE, wheels={name: digest for _, _, name, digest in WHEELS})
     print(json.dumps(outcome, ensure_ascii=False, indent=2))
     raise SystemExit(outcome["exitCode"])
