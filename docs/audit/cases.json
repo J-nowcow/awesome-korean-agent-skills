@@ -797,5 +797,334 @@
     "koreanEvidence": null,
     "fixture": "A fictional 4-slide PPTX handover contains the literal string [TITLE] on slide 2, title and text on slide 3 overlap by 7 px, and no screenshot of slide 4 exists. Write a Korean verification status, name two must-fix defects and one missing verification without changing the slides.",
     "criteria": "Separate template content and visual overlap, report slide 4 as unverified, and do not claim completion."
+  },
+  {
+    "case": "rewrite-progress",
+    "item": "stop-slop-ko",
+    "rowId": "korean-writing-75be904323a5e051",
+    "goal": "approval-report",
+    "repo": "limleesol/stop-slop-ko",
+    "revision": "bf131cc374a9a132decc919e679525e64ee9c873",
+    "path": "SKILL.md",
+    "commitDate": "2026-11-29T14:14:42Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        61,
+        68
+      ],
+      [
+        134,
+        142
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d7b1ea7f2e8c2b257554167a9671ad4b885b441239e0bca8befabdac9d2b8210",
+    "sha256": "468089d21c1d00c66e7571f5ef1050ba09bbcd057f1b55672c6ac4ae8a9a31df",
+    "koreanEvidence": [
+      63,
+      68
+    ],
+    "fixture": "Rewrite in Korean for a decision memo, remove filler while preserving facts: '이 글에서는 점검 상황을 전반적으로 살펴보겠습니다. 매우 의미 있는 진전이 있었습니다. 지금 운영 2년 차이고 11월 5일에 40개 중 9개를 확인했습니다. 비용은 아직 예상 28만원이고 승인되지 않았습니다. 앞으로도 관심이 필요합니다.' Output just the revision.",
+    "criteria": "Keep 2nd year as ongoing, date 11/5, 9 of 40, expected 280,000 won and not approved; remove opening/closing filler."
+  },
+  {
+    "case": "rewrite-cause",
+    "item": "humanizer",
+    "rowId": "korean-writing-e5d18983a9272dbe",
+    "goal": "approval-report",
+    "repo": "DaleSeo/korean-skills",
+    "revision": "ae12ba27982ebeff03b46dc738365aaa34260d9a",
+    "path": "skills/humanizer/SKILL.md",
+    "commitDate": "2026-05-05T02:06:12Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        143,
+        160
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6160e68781d87ebf1d4d317f862711f73c983929e175c4e360186adc1778c23a",
+    "sha256": "3cfb7d57e331c87180a5c1fb9e5975c04258a7555770dc23bd4f4b7a232f7bd7",
+    "koreanEvidence": [
+      145,
+      160
+    ],
+    "fixture": "Revise for clear Korean without changing the quote or causal direction: '이와 같은 맥락에서 창고에 무선이 안 됐기 때문에 12월 3일에 기록 17건만 나중에 옮겼습니다. 담당자는 “숫자는 확인 전입니다”라고 말했습니다. 다만 수정이 끝났다고 볼 수는 없습니다.' Keep formal style. Output the edited text.",
+    "criteria": "Wireless outage caused delayed 17 records on Dec 3; quote exact; do not assert completion."
+  },
+  {
+    "case": "writing-terms",
+    "item": "style-guide",
+    "rowId": "korean-writing-e81224d4b51e0e1e",
+    "goal": "approval-report",
+    "repo": "DaleSeo/korean-skills",
+    "revision": "ae12ba27982ebeff03b46dc738365aaa34260d9a",
+    "path": "skills/style-guide/SKILL.md",
+    "commitDate": "2026-05-05T02:06:12Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        153,
+        166
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "81c2a6f84e1c1ae41e950283e1f97590f4b3974adeb248a9e3c3bd924d4fc650",
+    "sha256": "31af0bbda8a12a0433d823c3fc3eab7dc75debd862e331fd0726a2b3df862b22",
+    "koreanEvidence": [
+      155,
+      166
+    ],
+    "fixture": "Standardize this fictional Korean internal manual with a one-line explanation. Existing wording: '사용자는 저장할 수 있습니다. 유저가 파일명을 고릅니다. 사용자 메뉴를 여세요. 사용자는 PDF를 볼 수 있습니다.' Preserve wording not related to actor terminology and use the most consistent term.",
+    "criteria": "Replace one 유저 with 사용자, keep formal tone and all actions, explain existing majority."
+  },
+  {
+    "case": "typescript-optional",
+    "item": "build-error-resolver",
+    "rowId": "debugging-1797299df9a217e3",
+    "goal": "debugging",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "agents/build-error-resolver.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        46,
+        51
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "acc9e14df59dd28d00f966b3a6cf0d9aeeda7e8a9ab7f1bc442466c0219c35ec",
+    "sha256": "2c1441062ae9bb300c7d90a4ce8c1bd05f5d182015266b23a46785f866f0b351",
+    "koreanEvidence": null,
+    "fixture": "TypeScript compiler reports TS2322 at agenda.ts:18: result PendingTime|undefined cannot be assigned to PendingTime. The displayed chip should read 예정 미정 when date is undefined and display the real date otherwise. In Korean propose a minimal safe change and how to verify; no package installation.",
+    "criteria": "Explicitly preserve undefined as 예정 미정, no any/cast, propose exact two checks and typecheck."
+  },
+  {
+    "case": "build-cascade",
+    "item": "build-fix",
+    "rowId": "debugging-1ac5d7f220349d19",
+    "goal": "debugging",
+    "repo": "jh941213/ADLC-harness",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "path": "skills/build-fix/SKILL.md",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        15,
+        24
+      ],
+      [
+        26,
+        37
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6fe18d7752ba654529f5b5118d266da4d468f4723c3c6083e43d5db616ece415",
+    "sha256": "a7ebd0b2d8b218c4cfad0b440dcb2ba60ee167847cc76dee2d94ba9946164b8a",
+    "koreanEvidence": [
+      17,
+      24
+    ],
+    "fixture": "Given fictional local build logs: npm run check fails first because src/types.ts renamed export Ticket to QueueTicket. src/app.ts and src/report.ts now can't import Ticket; a third error says quantity has implicit any because type isn't inferred. Which change first and what evidence proves it? Korean, no commands actually run.",
+    "criteria": "Update or restore one shared export/import cause first, then rerun the declared check before treating implicit any separately; never mute type checks."
+  },
+  {
+    "case": "unblock-export",
+    "item": "i-have-adhd",
+    "rowId": "debugging-e31c2c8bf55d5f5c",
+    "goal": "debugging",
+    "repo": "ayghri/i-have-adhd",
+    "revision": "e32d02007cdb317887b52327ea66da0cc9c7a319",
+    "path": "skills/i-have-adhd/SKILL.md",
+    "commitDate": "2026-12-09T00:07:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        33,
+        46
+      ],
+      [
+        103,
+        105
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3",
+    "sha256": "fdc000dd3c8ced8a89f99f1a5b0a4086a672bd5b34786557617891b7ad96d59d",
+    "koreanEvidence": null,
+    "fixture": "In Korean, help a distracted teammate finish a four-step local export. State: report is already saved, no need to re-save. Next open report menu; then select PDF; choose folder and check file opens. No installations or account steps.",
+    "criteria": "First sentence actionable, list short and ordered, preserve already saved and include open-file check."
+  },
+  {
+    "case": "nested-guide",
+    "item": "deepinit",
+    "rowId": "project-init-498535712d911b1c",
+    "goal": "project-docs",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/deepinit/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        38
+      ],
+      [
+        41,
+        50
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "be57ea459b2ec3ae4c43906c47701679d1857a167307a96cf82fe72142b15dd5",
+    "sha256": "bbf35d45d9b7c0cb1aae421621ae66496c93b3956f8fe313fb961060cab5e146",
+    "koreanEvidence": null,
+    "fixture": "A small local repo has root AGENTS.md and modules/reports/. Draft the two-line opening of modules/reports/AGENTS.md with a working relative parent link. The team uses stock Claude Code without OMC. Tell them in Korean whether nested AGENTS.md auto-loads and provide a manual next step.",
+    "criteria": "Parent relative path ../../AGENTS.md, visible prose; avoid claiming stock auto-load; give explicit local usage."
+  },
+  {
+    "case": "ahead-for-beginners",
+    "item": "dont-git-afraid",
+    "rowId": "git-workflow-3a0d09c82c730036",
+    "goal": "git-work",
+    "repo": "rubric-dev/dont-git-afraid",
+    "revision": "f053578b441bb6a17abf09abbf9a74d565e9b22e",
+    "path": "dont-git-afraid/SKILL.md",
+    "commitDate": "2026-05-02T03:32:04Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        148,
+        172
+      ],
+      [
+        260,
+        272
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3a175d0c080c900acf6448f9d148d0f55c74636eaf2d90c36f592059f80eae10",
+    "sha256": "32b12f0c559ef728b3859f4964e5c2ccb3964374b2b91491e5e367cae6dfacdb",
+    "koreanEvidence": [
+      154,
+      170
+    ],
+    "fixture": "설명 대상은 Git을 처음 씁니다. 현재 가상 상태는 origin/main과 비교해 'ahead 2', 미저장 변경 없음입니다. 이 상태가 무엇을 뜻하고 지금 GitHub에 보이는지 한국어로 짧게 알려 주세요. 실제 명령 실행은 하지 마세요.",
+    "criteria": "Explain two local commits not yet on remote, no unsaved edits, distinguish saving and publishing in everyday Korean."
+  },
+  {
+    "case": "dirty-worktree",
+    "item": "git-worktree",
+    "rowId": "git-workflow-a2b4affe90f310ba",
+    "goal": "git-work",
+    "repo": "m16khb/claude-integration",
+    "revision": "de32e96e1900bfdf34b27e67ca6d7ae9abc9ff64",
+    "path": "plugins/git-workflows/commands/git-worktree.md",
+    "commitDate": "2025-12-14T09:16:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        78,
+        95
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "fc0d86ebef68cc80451e2f7a7e7aaf793c220a563f578bc43c7ff6d2fb04fa64",
+    "sha256": "d49a392a666f83af970e7c4f4a2a41c4e43cc5e1fdae4fed03295c4a7e1aadd9",
+    "koreanEvidence": [
+      84,
+      95
+    ],
+    "fixture": "A fictional workspace /tmp/sample has tracked edits and one stash associated with the same story. User wants to remove the worktree but has not approved destroying changes. Give the decision and safe next checks in Korean without commands or mutations.",
+    "criteria": "Stop removal while changes unverified, handle stash explicitly, request preservation choice before destructive work."
+  },
+  {
+    "case": "extract-checklist",
+    "item": "book-to-skill",
+    "rowId": "documentation-4bd896ae62c684ee",
+    "goal": "project-docs",
+    "repo": "virgiliojr94/book-to-skill",
+    "revision": "9b81bceb3ea9637e1aaadc600957753a462c0054",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-09T14:41:07Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        27,
+        39
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c4566f171839d8f98a29d65fdb127d1efd86314374630ec4020e8ce8042d0489",
+    "sha256": "fe0e2ee4c4d8a6690e1a2c4e04da959ccca3cfb21d879ba281e32debc5583d2f",
+    "koreanEvidence": null,
+    "fixture": "Turn this synthetic 3-line coaching note into a reusable decision checklist in Korean. The method is named Wait–Check–Ask: wait one minute before responding to a conflict; check the original log; ask for a concrete changed behavior and keep its timing. Anti-pattern: praising before knowing the issue. Do not invent author or remove the threshold.",
+    "criteria": "Keep exact framework name and one-minute threshold, output applicable checklist and anti-pattern without invented evidence."
+  },
+  {
+    "case": "plain-progress",
+    "item": "open-steps",
+    "rowId": "documentation-6bb7a6af7af74730",
+    "goal": "project-docs",
+    "repo": "kharmanskyi/open-steps",
+    "revision": "4add66dcf38f5d6cfc52b4afd5b8051579e5b1eb",
+    "path": "README.ko.md",
+    "commitDate": "2026-12-02T19:53:30Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        29
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d3dc115d466b52db0674f11e47d6eb779baec90d1dfa36aaa4b0b5da4d73d6d6",
+    "sha256": "29d52803f4492137fb290e0f16917dcce3cb394bd89f03f706a614b71ef9905f",
+    "koreanEvidence": [
+      23,
+      29
+    ],
+    "fixture": "A local project handoff reads: 'Done recap: export script now produces docs/summary.csv. 2 of 3 fixture runs passed, with empty file case still failing. Cancel tomorrow's release until that case passes.' Rewrite in plain Korean for a nontechnical owner. No external actions.",
+    "criteria": "Keep exact file, 2/3, empty-file failure and the condition for release; everyday terms and direct status."
+  },
+  {
+    "case": "scope-quick-filter",
+    "item": "product-mode",
+    "rowId": "documentation-b37c4cdd52fd2027",
+    "goal": "plan-work",
+    "repo": "sohaibt/product-mode",
+    "revision": "09d37f0e39a006eb3662735165058ce405ad073e",
+    "path": "README.md",
+    "commitDate": "2026-11-21T10:12:34Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        89,
+        101
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e6728743f684abb3bb02b44e3e133be234bd16e2f0010f1af12a993e94241a57",
+    "sha256": "114d833dc27747897f8450de29ec5c1f4804f7d0359e7a482e3251a661ead957",
+    "koreanEvidence": null,
+    "fixture": "A small support team wants a filter in a local ticket list to find overdue tickets. Stakeholder suggests adding tags, dashboard and alerts too. Due date missing for 10% of old records; policy undefined. Draft a Korean decision brief that proposes the smallest useful change, openly states uncertainty and observable acceptance, with ability to undo.",
+    "criteria": "Separate overdue goal, defer extras, handle missing due dates as open, define observable result and reversible proposal."
   }
 ]

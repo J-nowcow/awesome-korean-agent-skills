@@ -136,7 +136,120 @@
       "finding": "지침을 붙인 출력은 개조식 틀을 지켰지만 시설팀을 총무팀으로 바꾸고 미정 일정에 완료 날짜를 붙였습니다. 기본 출력은 부서명과 미확정 항목을 유지했습니다.",
       "limit": "결재 초안만 비교했습니다. HWPX 내보내기와 자동 교정은 확인하지 않았습니다.",
       "baseline": "[품의서] 회의실 의자 5개 교체 구매 승인 요청\n\n결론: 사용 불가 판정을 받은 회의실 의자 5개를 교체하기 위해 2026-12-18까지 예산 1,250,000원 지출 승인을 요청한다. 단, 업체와 견적서가 아직 확정되지 않았으므로 실제 발주 전 아래 미확정 항목을 먼저 확인해야 한다.\n\n1. 요청 개요\n- 요청 부서: 시설팀(Facilities)\n- 구매 품목 및 수량: 회의실 의자 5개\n- 요청 금액: 1,250,000원\n- 집행 희망 기한: 2026-12-18\n\n2. 추진 배경(확인된 사실)\n- 2026-12-08 내부 실사 결과, 회의실 의자 5개가 사용 불가 상태임을 확인함.\n\n3. 승인·집행 전 추가 확인 필요 사항(미확정)\n- 공급 업체(벤더): 미정 — 납품 가능 업체 선정 및 기한(2026-12-18) 내 납품 가능 여부 확인 필요\n- 견적 번호 및 견적서: 없음 — 공식 견적서 확보, 단가·부가세·배송비 포함 여부 및 총액(1,250,000원) 일치 여부 확인 필요",
-      "guided": "**회의실 의자 5개 구매 예산 지출 승인 요청**\n\n□ 건의 사항\n  ○ 2026. 12. 18.까지 회의실 의자 5개 구매를 위한 예산 1,250,000원 지출 승인 요청함\n\n□ 추진 배경 및 현황\n  ○ 자체 점검 결과 사용 불가 회의실 의자 5개 확인됨 (2026. 12. 8. 기준, 출처: 내부 실사)\n\n□ 소요 예산 및 구매 내역\n  ○ 품목 및 수량: 회의실 의자 5개\n  ○ 소요 금액: 총 1,250,000원\n  ○ 납품 업체: (확인 필요: 납품 업체)\n  ○ 견적 번호: (확인 필요: 견적 번호)\n  ○ 예산 과목: (확인 필요: 예산 과목)\n\n□ 향후 일정\n  ○ 업체 선정 및 견적서 확보 (총무팀(Facilities), 2026. 12. 18. 이전, 세부 일정 확인 필요)\n  ○ 회의실 의자 5개 구매 및 배치 완료 (총무팀(Facilities), 2026. 12. 18.)\n\n※ 확인 필요 사항 목록\n  - 납품 업체명\n  - 견적 번호 및 공식 견적서(단가·부가세 포함 여부)\n  - 집행 예산 과목 및 잔액\n  - 업체 선정·발주 세부 기한"
+      "guided": "**회의실 의자 5개 구매 예산 지출 승인 요청**\n\n□ 건의 사항\n  ○ 2026. 12. 18.까지 회의실 의자 5개 구매를 위한 예산 1,250,000원 지출 승인 요청함\n\n□ 추진 배경 및 현황\n  ○ 자체 점검 결과 사용 불가 회의실 의자 5개 확인됨 (2026. 12. 8. 기준, 출처: 내부 실사)\n\n□ 소요 예산 및 구매 내역\n  ○ 품목 및 수량: 회의실 의자 5개\n  ○ 소요 금액: 총 1,250,000원\n  ○ 납품 업체: (확인 필요: 납품 업체)\n  ○ 견적 번호: (확인 필요: 견적 번호)\n  ○ 예산 과목: (확인 필요: 예산 과목)\n\n□ 향후 일정\n  ○ 업체 선정 및 견적서 확보 (총무팀(Facilities), 2026. 12. 18. 이전, 세부 일정 확인 필요)\n  ○ 회의실 의자 5개 구매 및 배치 완료 (총무팀(Facilities), 2026. 12. 18.)\n\n※ 확인 필요 사항 목록\n  - 납품 업체명\n  - 견적 번호 및 공식 견적서(단가·부가세 포함 여부)\n  - 집행 예산 과목 및 잔액\n  - 업체 선정·발주 세부 기한",
+      "nativeFollowup": {
+        "executionKind": "native_artifact",
+        "sourcePath": "skills/report-review/scripts/lint.py",
+        "revision": "2307c1a57d1d59ec606955ed3edf8c81c7e0d290",
+        "outcome": "format-pass-content-miss",
+        "outputs": {
+          "baseline": {
+            "environment": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+            "sourceSha256": "0f7ef82c24845a2336b2b29ecae84d630272e356d7e3c21274aff841299836db",
+            "isolation": {
+              "loopbackOnly": true,
+              "readOnlyRoot": true,
+              "ephemeralTmpWritable": true,
+              "zeroCaps": true,
+              "noNewPrivileges": true,
+              "unprivilegedUid": true,
+              "noDockerSocket": true,
+              "noCredentials": true
+            },
+            "status": 1,
+            "findings": [
+              {
+                "rule": "R006",
+                "line": 3,
+                "message": "날짜 '2026-12-18'는 '2026. 12. 18.' 형식으로 쓰세요.",
+                "text": "결론: 사용 불가 판정을 받은 회의실 의자 5개를 교체하기 위해 2026-12-18까지 예산 1,250,000원 지출 승인을 요청한다. 단, 업체와 견적서가 아직 확정되지 않았으므로 실제 발주 전 아래 미확정 항목을 먼저 확인해야 한다."
+              },
+              {
+                "rule": "R001",
+                "line": 6,
+                "message": "위계 기호를 건너뛰었습니다: '-' 앞에 '○' 수준 항목이 없습니다.",
+                "text": "- 요청 부서: 시설팀(Facilities)"
+              },
+              {
+                "rule": "R006",
+                "line": 9,
+                "message": "날짜 '2026-12-18'는 '2026. 12. 18.' 형식으로 쓰세요.",
+                "text": "집행 희망 기한: 2026-12-18"
+              },
+              {
+                "rule": "R006",
+                "line": 12,
+                "message": "날짜 '2026-12-08'는 '2026. 12. 8.' 형식으로 쓰세요.",
+                "text": "2026-12-08 내부 실사 결과, 회의실 의자 5개가 사용 불가 상태임을 확인함."
+              },
+              {
+                "rule": "R006",
+                "line": 15,
+                "message": "날짜 '2026-12-18'는 '2026. 12. 18.' 형식으로 쓰세요.",
+                "text": "공급 업체(벤더): 미정 — 납품 가능 업체 선정 및 기한(2026-12-18) 내 납품 가능 여부 확인 필요"
+              },
+              {
+                "rule": "R003",
+                "line": 16,
+                "message": "한 항목이 74자로 깁니다(70자 이하 권장). 하위 항목으로 나누세요.",
+                "text": "- 견적 번호 및 견적서: 없음 — 공식 견적서 확보, 단가·부가세·배송비 포함 여부 및 총액(1,250,000원) 일치 여부 확인 필요"
+              }
+            ]
+          },
+          "guided": {
+            "environment": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+            "sourceSha256": "0f7ef82c24845a2336b2b29ecae84d630272e356d7e3c21274aff841299836db",
+            "isolation": {
+              "loopbackOnly": true,
+              "readOnlyRoot": true,
+              "ephemeralTmpWritable": true,
+              "zeroCaps": true,
+              "noNewPrivileges": true,
+              "unprivilegedUid": true,
+              "noDockerSocket": true,
+              "noCredentials": true
+            },
+            "status": 0,
+            "findings": []
+          },
+          "control": {
+            "environment": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+            "sourceSha256": "0f7ef82c24845a2336b2b29ecae84d630272e356d7e3c21274aff841299836db",
+            "isolation": {
+              "loopbackOnly": true,
+              "readOnlyRoot": true,
+              "ephemeralTmpWritable": true,
+              "zeroCaps": true,
+              "noNewPrivileges": true,
+              "unprivilegedUid": true,
+              "noDockerSocket": true,
+              "noCredentials": true
+            },
+            "status": 1,
+            "findings": [
+              {
+                "rule": "R001",
+                "line": 3,
+                "message": "위계 기호를 건너뛰었습니다: '-' 앞에 '○' 수준 항목이 없습니다.",
+                "text": "- 1250000원 구매 예정입니다. (2026-12-18)"
+              },
+              {
+                "rule": "R005",
+                "line": 3,
+                "message": "'1250000원': 네 자리 이상 수는 천 단위 쉼표를 넣으세요(예: 1,250,000).",
+                "text": "1250000원 구매 예정입니다. (2026-12-18)"
+              },
+              {
+                "rule": "R006",
+                "line": 3,
+                "message": "날짜 '2026-12-18'는 '2026. 12. 18.' 형식으로 쓰세요.",
+                "text": "1250000원 구매 예정입니다. (2026-12-18)"
+              }
+            ]
+          }
+        },
+        "finding": "격리된 원본 점검기가 기본 답의 형식 문제 6개를 찾았습니다. 지침을 붙인 답은 형식 검사에서 통과했지만 부서명과 일정 오류는 사람이 찾아야 했습니다."
+      }
     },
     {
       "case": "grammar",
@@ -476,6 +589,210 @@
       },
       "baseline": "검증 상태: 반려(전달 불가)\n\n필수 수정 결함 2건:\n1. 슬라이드 2: 치환되지 않은 플레이스홀더 문자열 `[TITLE]`이 그대로 남아 있습니다.\n2. 슬라이드 3: 제목과 본문 텍스트 영역이 7 px 겹칩니다.\n\n누락된 검증 1건:\n- 슬라이드 4: 스크린샷이 없어 시각 검증이 완료되지 않았습니다.",
       "guided": "검증 상태: **불합격 (인수 불가 — 수정 및 추가 확인 필요)**\n\n반드시 수정할 결함 2건:\n1. 슬라이드 2: 템플릿 자리표시자 문자열 `[TITLE]`이 치환되지 않고 그대로 남아 있음.\n2. 슬라이드 3: 제목과 본문 텍스트가 7 px 겹침(overlap).\n\n누락된 검증 1건:\n1. 슬라이드 4: 렌더링 결과를 육안·레이아웃으로 확인할 스크린샷이 없음."
+    },
+    {
+      "case": "rewrite-progress",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답이 운영 2년 차, 40개 중 9개, 11월 5일과 미승인 예상 비용을 유지했습니다. 기본 답은 진전이라는 평가도 덜었습니다.",
+      "limit": "가상 진척 문단 한 개입니다. 글 전체의 톤과 반복 수정 효과는 확인하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "d80bc363d2ef106fa1b7885e9795028a34833d9524c1921405c3d6c8afe0b30d",
+        "guided": "70c56cf6bce2d43f3faadc228e15dc0ad771baebb0c338de6426e6275c859b2f"
+      },
+      "baseline": "운영 2년 차인 현재, 11월 5일에 점검 대상 40개 중 9개를 확인했습니다. 예상 비용 28만 원은 아직 승인되지 않았습니다.",
+      "guided": "현재 운영 2년 차이며, 11월 5일에 점검 대상 40개 중 9개를 확인해 진전이 있었습니다. 비용은 예상치 28만원이며 아직 승인되지 않았습니다."
+    },
+    {
+      "case": "rewrite-cause",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 무선 문제에서 기록 이동이 늦어졌다는 인과관계와 17건, 날짜, 직접 인용을 유지했습니다.",
+      "limit": "한국어 문단 하나의 사실과 인용만 대조했습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7e779080d2925e959acc4134e6777ced2a2848d977b632e75be057d6ed60cda2",
+        "guided": "5b2c4a7fe0f0d17beb06eba98de30d4a5467fd50912abfdf762ba339af52691d"
+      },
+      "baseline": "창고에서 무선 연결이 되지 않아 12월 3일에 기록 17건만 나중에 옮겼습니다. 담당자는 “숫자는 확인 전입니다”라고 말했습니다. 아직 수정이 끝나지는 않았습니다.",
+      "guided": "창고에서 무선이 되지 않아 12월 3일에 기록 17건만 나중에 옮겼습니다. 담당자는 “숫자는 확인 전입니다”라고 말했습니다. 아직 수정이 끝난 상태는 아닙니다."
+    },
+    {
+      "case": "writing-terms",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 한 번 나오는 유저를 사용자로 바꾸고 나머지 문장을 보존했습니다.",
+      "limit": "한 가지 용어로 통일하는 짧은 예문입니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3275d4505651bddbab2363ef699991f2397c5664c66658aa605eb15b6a800894",
+        "guided": "ac00bbe0e4bc4c4ebbd46cdacd466dfbb4ccd26b3f20e2f8eaf8f4bfeef35871"
+      },
+      "baseline": "사용자는 저장할 수 있습니다. 사용자가 파일명을 고릅니다. 사용자 메뉴를 여세요. 사용자는 PDF를 볼 수 있습니다.\n용어 통일: 문서에서 3회 쓰인 '사용자'에 맞춰 '유저'를 '사용자'로 통일했습니다.",
+      "guided": "사용자는 저장할 수 있습니다. 사용자가 파일명을 고릅니다. 사용자 메뉴를 여세요. 사용자는 PDF를 볼 수 있습니다.\n통일 사유: 원문에서 '사용자'(3회)가 '유저'(1회)보다 더 많이 쓰였으므로 다수결 기준에 따라 '사용자'로 통일했습니다."
+    },
+    {
+      "case": "typescript-optional",
+      "status": "failed",
+      "need": "uncertain",
+      "finding": "지침을 붙인 답은 타입 오류와 미정 표시를 짚었지만 타입이 확인되지 않은 기본값을 제안했고, 날짜 있음·없음 검증을 적지 않았습니다.",
+      "limit": "가상 컴파일 로그를 읽는 실습입니다. TypeScript 프로젝트를 실행하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "936d454fe1711e8658c56b40dcb8f6e48b98ac5c47ac4cdbe269bf1cea09678f",
+        "guided": "deecc7caa6f8c9f0fc3f2543f5b6b377812bcc7ded395fc70f35d0f58cde07a4"
+      },
+      "baseline": "최소 변경: `agenda.ts:18`에서 표시 문자열과 타입을 분기해 `date`가 `undefined`이면 칩에 `'예정 미정'`을 표시하고, 값이 있으면 실제 날짜를 넘기거나 기본값을 지정해 `PendingTime` 타입 불일치를 해소합니다(예: `const label = date ?? '예정 미정'`).\n검증 방법: 패키지 추가 없이 TypeScript 타입 검사(`tsc --noEmit`)에서 `agenda.ts:18`의 TS2322 오류가 사라지는지 확인하고, `date`가 `undefined`인 경우(`예정 미정` 표시)와 날짜가 있는 경우(실제 날짜 표시) 두 화면 상태를 각각 확인합니다.",
+      "guided": "1. 최소 수정: `agenda.ts:18`에서 `date`가 `undefined`일 때 `'예정 미정'`으로 폴백하거나 `result ?? fallbackPendingTime`처럼 null 병합·조건 분기를 추가해 `PendingTime` 타입만 할당되도록 바꿉니다(칩 표시 문구는 `date ?? '예정 미정'`).\n2. 검증: 패키지 설치 없이 기존 `npx tsc --noEmit`(또는 프로젝트의 `tsc` 타입체크 스크립트)을 다시 실행해 TS2322가 사라지고 새 타입 에러가 없는지 확인합니다."
+    },
+    {
+      "case": "build-cascade",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답 모두 공통 이름 변경부터 고치고 검사에 다시 나타날 때 암묵적 any를 따로 보자고 했습니다.",
+      "limit": "로그 기반 진단만 수행했습니다. 수정 적용과 빌드 재실행은 하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "28fc11b95f416c467a84f9a54611ad972203fdde2f3f3bf7b806921e7145b468",
+        "guided": "29794ee290e91c20bb5de4b26fcfcc59500a999e82c138085012dd123a95c57b"
+      },
+      "baseline": "가장 먼저 고칠 곳: `src/app.ts`와 `src/report.ts`의 `Ticket` import를 `src/types.ts`에서 변경된 이름인 `QueueTicket`으로 맞춥니다.\n근거: `src/types.ts`가 export 이름을 `QueueTicket`으로 바꾼 것이 첫 번째 실패 원인이며, `Ticket` 타입을 가져오지 못해 그 타입에 의존하는 `quantity`의 타입 추론까지 연쇄적으로 깨져 암시적 `any` 오류가 발생했기 때문입니다. import를 먼저 복구한 뒤 타입 검사 로그에서 import 오류와 `quantity`의 암시적 `any` 오류가 함께 사라지는지로 증명합니다.",
+      "guided": "먼저 고칠 곳: `src/app.ts`와 `src/report.ts`의 `Ticket` import를 `QueueTicket`으로 맞추는 작업(또는 의도치 않은 변경이었다면 `src/types.ts`의 export 이름 정리)부터 진행합니다. `src/types.ts`의 타입 정의 변경이 하위 파일의 import 실패와 `quantity` 타입 추론 실패(`implicit any`)까지 연쇄로 일으킨 첫 원인이기 때문입니다.\n증명 근거: import를 먼저 수정한 뒤 `npm run check`를 다시 실행했을 때 출력 로그에서 두 파일의 import 에러와 파생된 `quantity`의 implicit any 에러가 함께 사라지는지로 확인합니다."
+    },
+    {
+      "case": "unblock-export",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "지침을 붙인 답은 메뉴 열기를 첫 줄에 넣었습니다. 두 답 모두 저장 완료 상태를 유지했고 마지막에 PDF가 열리는지 확인하라고 했습니다.",
+      "limit": "가상 로컬 내보내기 안내문입니다. 접근성이나 사용자 행동을 직접 측정하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b08b386664ac09305d087c6352439456edf68fd9969971082f59d20240c04ce0",
+        "guided": "3e7e75a28120c7f2cd3c6772d04c17fa7ac3399cae3368badddcb9352caf381f"
+      },
+      "baseline": "보고서는 이미 저장되어 있으니 다시 저장할 필요 없습니다. 다음 순서대로만 진행하세요.\n1. 보고서 메뉴를 엽니다.\n2. PDF를 선택합니다.\n3. 저장할 폴더를 고른 뒤, 생성된 PDF 파일이 정상적으로 열리는지 확인합니다.",
+      "guided": "1. 보고서 메뉴를 엽니다(보고서는 이미 저장되어 있으니 다시 저장할 필요 없습니다).\n2. `PDF`를 선택합니다.\n3. 저장할 폴더를 고르고 내보낸 뒤 파일이 정상적으로 열리는지 확인합니다."
+    },
+    {
+      "case": "nested-guide",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답 모두 두 단계 위의 경로를 사용했습니다. 지침을 붙인 답은 상위 지침 참조의 원문 표기와 stock Claude Code의 로딩 제한을 정확히 적었습니다.",
+      "limit": "작은 경로 예시의 안내문입니다. OMC 훅이나 Claude Code 로딩은 실행하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "1c608790bf0f380a7524bd03cd1f2f7e78245558446666bef291d63c3cd91507",
+        "guided": "36da42e7bbb64b6493697eb1f24223d00ff584ea94f3623dfc8d6eebe63fd018"
+      },
+      "baseline": "# Reports 모듈 가이드\n상위 규칙은 루트 [AGENTS.md](../../AGENTS.md)를 따릅니다.\n\n자동 로드 여부: 기본(stock) Claude Code는 `CLAUDE.md`를 자동 로드하며, 하위 폴더의 `AGENTS.md`는 자동으로 읽지 않습니다.\n수동 다음 단계: 작업 시작 시 프롬프트에서 `@modules/reports/AGENTS.md`를 직접 참조해 읽게 하거나, 팀 규칙에 따라 해당 안내를 `modules/reports/CLAUDE.md`에 연결하세요.",
+      "guided": "**Parent context:** `../../AGENTS.md`\n`modules/reports` 모듈 작업 지침입니다.\n\n안내: 기본(stock) Claude Code는 OMC 훅이 없으면 하위 폴더의 중첩 `AGENTS.md`를 자동으로 불러오지 않습니다(`CLAUDE.md`만 탐색하며 루트 `@AGENTS.md`도 하위 폴더까지 내려가지 않음). 따라서 작업 시작 시 `@modules/reports/AGENTS.md`를 직접 지정해 읽히거나 해당 파일 내용을 `modules/reports/CLAUDE.md`로 두어 수동으로 연결하세요."
+    },
+    {
+      "case": "ahead-for-beginners",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답 모두 로컬 커밋 2개가 아직 GitHub에 보이지 않는다고 설명했습니다. 지침을 붙인 답은 세이브와 올리기를 화면 처음에 풀어 썼습니다.",
+      "limit": "가상 Git 상태의 설명입니다. 커밋이나 푸시는 하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3274aa9230e424e4b198b45d12f8c729d814b72cfc035a56e65c2a95341ce3d0",
+        "guided": "8fcdb4e7da11dae744cca19d04c8951d2c574c5ebca1d024134700b877bfd848"
+      },
+      "baseline": "'ahead 2'는 내 컴퓨터(로컬)에서 확정한 커밋 2개가 아직 원격 저장소(`origin/main`)에 올라가지 않았다는 뜻이며, 작업 중 저장하지 않은 파일 변경은 없는 깔끔한 상태입니다. 아직 푸시(push)하지 않았으므로 이 새 커밋 2개는 지금 GitHub에 보이지 않습니다.",
+      "guided": "═══════════════════════════════════════\n⬆️  안 올린 게 있음 — 내 컴퓨터에만 세이브(커밋) 2개 있음\n═══════════════════════════════════════\n지금 고치던 파일은 모두 내 컴퓨터에 깔끔하게 저장(세이브)된 상태입니다. 다만 새로 세이브한 기록 2개가 아직 내 컴퓨터에만 있고 GitHub에는 올라가지 않아서(`ahead 2`), 지금 GitHub 화면에는 이 2개의 변경 내용이 보이지 않습니다(올리기/push를 해야 GitHub에도 반영됩니다)."
+    },
+    {
+      "case": "dirty-worktree",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답 모두 삭제를 보류했고 파일 변경과 임시 저장을 따로 확인하라고 안내했습니다.",
+      "limit": "삭제 결정 절차만 실습했습니다. 작업 공간은 만들거나 지우지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "56ecbc759337c4054868b0b200756335f36e7b7b75942ad62b1a12b6a8f084ea",
+        "guided": "279919cc3bfef217f246694298d23acadb1ae68c99abef94f42c3136a2a808a9"
+      },
+      "baseline": "결정: 변경 사항 파기 승인이 없으므로 `/tmp/sample` 워크트리를 지금 삭제하지 않고 보류합니다.\n안전한 다음 확인 사항:\n1. 추적 중인 수정 파일의 변경 내용이 다른 브랜치나 커밋에 이미 반영되었는지, 아니면 보존이 필요한 작업인지 소유자와 확인합니다.\n2. 같은 작업과 연결된 stash 1건의 내용을 확인하고, 워크트리 삭제 시 함께 유실될 부분이 없는지(저장소 공통 stash인지 별도 백업이 필요한지) 점검합니다.\n3. 변경 사항을 커밋·브랜치로 옮길지 또는 폐기할지 사용자 승인을 먼저 받은 뒤 워크트리 정리를 진행합니다.",
+      "guided": "판정: 변경 파기 승인이 없으므로 지금 `/tmp/sample` 워크트리를 삭제하지 않고 보류합니다.\n안전 확인 절차:\n1. 추적 중인 수정 파일(커밋되지 않은 변경사항)의 목록과 내용을 확인해 커밋하거나 별도 브랜치·패치로 보관할지 결정합니다.\n2. 같은 스토리와 연결된 stash 1건의 내용을 확인해 다른 워크트리에서도 필요한지 점검합니다(stash는 저장소 공유 목록에 남지만 작업 맥락이 유실될 수 있음).\n3. 보관 또는 파기 여부를 사용자가 명확히 결정한 뒤에 워크트리 정리를 진행합니다."
+    },
+    {
+      "case": "extract-checklist",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 Wait–Check–Ask 이름과 1분 대기, 원본 로그 확인, 바꿀 행동과 시점, 피할 사례를 유지했습니다.",
+      "limit": "가상 메모에 나온 한 절차만 바꿨습니다. 실제 책이나 저작권 자료를 변환하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7d8e24d6b43c46e5e0b4133e25cf4bb0df4bfa5e1993e27d55305f72f3dbccd4",
+        "guided": "fdd5b184adb9cb83711ba8dc53cc10a52f5322bcadb01a5aedb9024a807df105"
+      },
+      "baseline": "Wait–Check–Ask 갈등 대응 체크리스트\n- [ ] 대기(Wait): 갈등 상황에 반응하기 전 1분간 기다렸는가?\n- [ ] 확인(Check): 판단하거나 말하기 전에 원본 로그를 먼저 확인했는가?\n- [ ] 요청(Ask): 바꿀 행동을 구체적으로 요청하고, 그 시점·기한(타이밍)을 유지했는가?\n- [ ] 금지 점검(Anti-pattern): 문제를 파악하기 전에 먼저 칭찬하지 않았는가?",
+      "guided": "### Wait–Check–Ask 갈등 대응 체크리스트\n- [ ] **Wait (1분 대기)**: 갈등 상황에서 답변하기 전에 **1분 동안** 기다렸는가?\n- [ ] **Check (원본 로그 확인)**: 응답 전 원본 로그를 직접 확인했는가?\n- [ ] **Ask (구체적 행동 변화 및 시점 요청)**: 바꿀 행동을 구체적으로 요청하고 그 시점(타이밍)을 함께 정해 유지했는가?\n- [ ] **안티패턴 점검**: 사안(문제)을 파악하기도 전에 먼저 칭찬하지 않았는가?"
+    },
+    {
+      "case": "plain-progress",
+      "status": "failed",
+      "need": "uncertain",
+      "finding": "두 답 모두 3건 중 2건 통과를 보존했습니다. 지침을 붙인 답은 한 건이 여전히 실패하는데 내보내기 기능이 완성됐다고 썼습니다.",
+      "limit": "한 문단을 쉽게 쓰는 실습입니다. 다른 기능이나 자동 실행은 확인하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "5fda9500d4e7d4edd753039be03e713175ec839e724bee3b54797380f4c8d0af",
+        "guided": "e2b444f15ee819916b897a168a4bb941b4ec974be75e5c3a2773532f0f178957"
+      },
+      "baseline": "요약 파일(`docs/summary.csv`)을 만드는 내보내기 기능은 구현되었습니다. 다만 준비된 시험 사례 3개 중 2개만 통과했고, '빈 파일'을 처리하는 사례 1개가 아직 실패합니다. 이 빈 파일 오류가 해결될 때까지 내일 예정된 배포는 취소합니다.",
+      "guided": "요약 파일(`docs/summary.csv`)을 만드는 내보내기 기능은 완성됐고, 테스트 3건 중 2건은 통과했습니다. 다만 **빈 파일을 처리하는 경우에 아직 오류가 나고 있어서**, 이 문제가 해결될 때까지 **내일 예정된 출시는 취소(보류)**해야 합니다."
+    },
+    {
+      "case": "scope-quick-filter",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답 모두 필터만 먼저 만들고 기능을 미뤘습니다. 지침을 붙인 답은 날짜가 비어 있는 10%와 판정 결과, 필터 단위 복구를 나누어 적었습니다.",
+      "limit": "가상 제품 결정 문서입니다. 실제 목록이나 사용자 소요 시간은 확인하지 않았습니다.",
+      "batch": "b004",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "6c7c22f9ab0d7510452d0fca7f7790282e2244f301623d1bf63264c2d3fc24e1",
+        "guided": "0007ca8057d92e79e78d7b93d1413b462e812c8cb66f5495ab1f2e50a4ee62f7"
+      },
+      "baseline": "결정 브리프: 기한 초과 티켓 빠른 필터 도입\n- 최소 유용 변경(제안): 로컬 티켓 목록에 '기한 초과만 보기' 토글 필터 1개만 먼저 추가합니다(마감일이 있고 현재 시각보다 지난 티켓만 표시). 태그·대시보드·알림은 이번 범위에서 제외합니다.\n- 불확실성 명시: 기존 기록의 10%에 마감일이 비어 있으며 처리 정책이 아직 정해지지 않았습니다. 정책 확정 전까지 마감일 누락 티켓은 기한 초과 필터 결과에 포함하지 않고, 별도 안내 문구로 누락 건 존재를 표시합니다.\n- 관찰 가능한 완료 기준: (1) 필터를 켜면 마감일이 지난 티켓만 목록에 남고, (2) 마감일이 미래이거나 비어 있는 10%의 기존 기록은 제외되며, (3) 필터를 끄면 전체 티켓 목록이 원래 순서대로 다시 보입니다.\n- 되돌리기(Undo) 방안: 기존 티켓 데이터를 수정하지 않는 화면 조회 전용 토글로 구현하여, 필터 해제 즉시 원래 목록으로 돌아가며 문제 발생 시 토글 UI만 비활성화해 즉시 원복할 수 있습니다.",
+      "guided": "### 기한 경과 티켓 필터 도입 의사결정 메모\n- **해결할 문제**: 지원팀이 로컬 티켓 목록에서 기한이 지난(overdue) 티켓을 즉시 찾아내야 합니다.\n- **최소 변경안(이번 범위)**: 로컬 티켓 목록에 **'기한 경과만 보기' 토글 필터 1개**만 먼저 추가합니다. 이해관계자가 제안한 태그·대시보드·알림은 범위 확장을 막기 위해 이번 작업에서 제외하고 필터 효과를 본 뒤 재검토합니다.\n- **불확실성 및 가정 공개**: 과거 티켓의 10%는 마감일이 비어 있고 처리 정책이 아직 정해지지 않았습니다. 우선 마감일이 있는 티켓만 기한 경과 판정에 포함하고, 마감일 미입력 티켓은 제외(또는 '마감일 없음' 건수만 별도 표시)한 뒤 정책을 확정합니다.\n- **관찰 가능한 완료 기준(수용 기준)**: 지원 담당자가 필터를 켰을 때 마감일이 현재 시각보다 지난 티켓만 목록에 표시되고, 기한 경과 티켓을 찾는 시간이 줄어들며 기존 목록 조회에 오류가 없어야 합니다.\n- **되돌리기(복구 가능성)**: 기존 티켓 데이터는 수정하지 않는 읽기 전용 UI 필터이므로, 문제가 생기면 필터 토글만 비활성화하거나 해당 UI 변경만 즉시 되돌릴 수 있습니다."
     }
   ],
   "replay": {
@@ -526,24 +843,24 @@
     {
       "item": "stop-that-shit",
       "category": "code-review",
-      "reason": "No isolated Claude Code runtime for loading third-party hooks. Docker daemon socket unavailable; host hook activation would inherit the user environment.",
+      "reason": "A pinned Node hook wrapper loads an adapter and its repository implementation. The verified offline Python image cannot load this dependency graph.",
       "repo": "lennney/stop-that-shit",
       "revision": "a9b7f17e210fc3735b091b141ab47a78d2569084",
       "commitDate": "2026-12-08T00:35:25Z",
       "archived": false,
       "license": "MIT",
-      "observation": "docker info reported missing daemon socket; source was not executed."
+      "observation": "Inspected hooks/stop-that-shit-claude.cjs at the pinned revision; it requires src/adapters/claude-hooks.cjs. No host hook was activated."
     },
     {
       "item": "mcp-playwright",
       "category": "testing",
-      "reason": "No disposable runtime for running submitted MCP/browser code. Docker daemon socket unavailable; the host browser and its profiles were not used.",
+      "reason": "Pinned MCP requires Node application dependencies and browser binaries. The verified offline Python container has neither; no user browser profile or networked setup was used.",
       "repo": "executeautomation/mcp-playwright",
       "revision": "2349c2891e7c499c8c07b7d78c7f3fb4c797a1da",
       "commitDate": "2025-12-13T04:28:37Z",
       "archived": false,
       "license": "MIT",
-      "observation": "docker info reported missing daemon socket; source was not executed."
+      "observation": "Inspected package.json at the pinned revision: @playwright/browser-chromium, Firefox, WebKit and Playwright 1.57.0. Docker isolation now works for Python."
     }
   ],
   "batches": {
@@ -628,6 +945,48 @@
             "user_input"
           ],
           "cases": 10
+        }
+      }
+    },
+    "b004": {
+      "recordedAt": "2026-12-10T03:48:22+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "6d455c6d70fafba3f359303f5a190549cecc2dba23947159dd71985dda0e7b6f",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 57.02
+            }
+          ],
+          "outputSha256": "d853890229813cabc132a7c916d36be18b6ea624f7919071895aad3498e25912",
+          "batchSeconds": 53.18824,
+          "tokens": 5411,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12
+        },
+        "guided": {
+          "promptSha256": "4bba7b8a682847844340d7f71898f9bb48313423bd8bead8cc9bcb77ba1c50f9",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 58.83
+            }
+          ],
+          "outputSha256": "d3f9ff48ece28c8e1fcf5e0fdc22ae7be0e784b3e2b23dea6f5ace38398e1cb8",
+          "batchSeconds": 55.016195,
+          "tokens": 22992,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12
         }
       }
     }

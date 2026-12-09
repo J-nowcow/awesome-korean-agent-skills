@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Awesome Korean Agent Skills - 한국어 AI 코딩 에이전트 스킬 모음</title>
-  <meta name="description" content="Claude Code, Gemini CLI, Codex 등에서 쓸 수 있는 한국어 스킬, 에이전트, 룰, 훅을 기능별로 찾아보세요.">
+  <title>Awesome Korean Agent Skills - 한국어 스킬 실습과 작업별 안내</title>
+  <meta name="description" content="PR 코드 리뷰, 경계값 테스트, 한국어 품의서에 바로 쓸 프롬프트를 찾고, 기본 답변과 공개 스킬 지침을 붙인 결과를 비교하세요.">
   <meta name="keywords" content="Claude Code 스킬, 클로드 코드 스킬, AI 코딩 스킬, agent skills, 한국어 스킬 모음, Gemini CLI 스킬, Codex 스킬, Cursor rules 한국어, vibe coding, 바이브코딩, 프롬프트 엔지니어링, awesome list, claude code skills korean, AI 에이전트 스킬, 코딩 에이전트">
   <meta name="author" content="J-nowcow">
   <link rel="canonical" href="https://j-nowcow.github.io/awesome-korean-agent-skills/">
@@ -12,16 +12,16 @@
   <link rel="icon" href="mascot.webp" type="image/webp">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Awesome Korean Agent Skills - 한국어 AI 코딩 에이전트 스킬 모음">
-  <meta property="og:description" content="Claude Code, Gemini CLI, Codex, Cursor 등 AI 코딩 도구의 한국어 스킬·에이전트·룰·훅을 기능별로 모은 큐레이션">
+  <meta property="og:title" content="Awesome Korean Agent Skills - 한국어 스킬 실습과 작업별 안내">
+  <meta property="og:description" content="PR 코드 리뷰, 경계값 테스트, 한국어 품의서에 바로 쓸 프롬프트를 찾고, 기본 답변과 공개 스킬 지침을 붙인 결과를 비교하세요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://j-nowcow.github.io/awesome-korean-agent-skills/">
   <meta property="og:locale" content="ko_KR">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Awesome Korean Agent Skills - 한국어 AI 코딩 에이전트 스킬 모음">
-  <meta name="twitter:description" content="Claude Code, Gemini CLI, Codex, Cursor 한국어 스킬을 기능별로 모은 큐레이션">
+  <meta name="twitter:title" content="Awesome Korean Agent Skills - 한국어 스킬 실습과 작업별 안내">
+  <meta name="twitter:description" content="PR 코드 리뷰, 경계값 테스트, 한국어 품의서에 바로 쓸 프롬프트를 찾고, 기본 답변과 공개 스킬 지침을 붙인 결과를 비교하세요.">
 
   <meta property="og:image" content="https://j-nowcow.github.io/awesome-korean-agent-skills/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "Awesome Korean Agent Skills",
-    "description": "한국어를 지원하는 AI 코딩 에이전트 스킬, 에이전트, 룰, 훅을 기능별로 모았습니다.",
+    "description": "PR 코드 리뷰, 경계값 테스트, 한국어 품의서에 바로 쓸 프롬프트를 찾고, 기본 답변과 공개 스킬 지침을 붙인 결과를 비교하세요.",
     "image": "https://j-nowcow.github.io/awesome-korean-agent-skills/og-image.png",
     "url": "https://github.com/J-nowcow/awesome-korean-agent-skills",
     "codeRepository": "https://github.com/J-nowcow/awesome-korean-agent-skills",
@@ -116,6 +116,11 @@
     }
     .practice { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
     .practice h2 { margin-top: 0; }
+    .guide-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; list-style: none; padding: 0; }
+    .guide-links a { display: inline-block; padding-block: .3rem; }
+    .practice-coverage { color: var(--muted); }
+    .other-practice { margin-block: 1rem; }
+    .other-practice > summary { padding-block: .4rem; }
     .practice-form:not([hidden]) {
       display: flex;
       flex-wrap: wrap;
@@ -149,7 +154,7 @@
       padding: clamp(.75rem, 3vw, 1.2rem);
       border-radius: .55rem;
     }
-    .practice-card h3 { margin: 0; }
+    .practice-card :is(h3, h4) { margin: 0; }
     .practice-card dt { font-weight: 650; margin-top: .5rem; }
     .practice-card dd { margin: 0; }
     .practice-card pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -178,6 +183,14 @@
     <section class="practice" id="practice" tabindex="-1" aria-labelledby="practice-title">
       <h2 id="practice-title">무엇을 하고 싶나요?</h2>
       <p>할 일을 고르면 복사할 프롬프트와 가상 자료로 진행한 실습 결과를 볼 수 있습니다.</p>
+      <nav aria-label="작업별 안내">
+        <ul class="guide-links">
+          <li><a href="tasks/pr-review.html">PR 코드 리뷰</a></li>
+          <li><a href="tasks/boundary-tests.html">경계값 테스트 작성</a></li>
+          <li><a href="tasks/approval-memo.html">한국어 품의서 작성</a></li>
+        </ul>
+      </nav>
+      <p id="practice-coverage" class="practice-coverage" hidden></p>
       <form id="practice-form" class="practice-form" hidden>
         <label for="goal">할 일 <select id="goal" name="goal"></select></label>
         <label for="agent">사용 도구 <select id="agent" name="agent"><option value="">전체 도구</option></select></label>

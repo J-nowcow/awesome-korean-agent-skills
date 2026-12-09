@@ -1,6 +1,7 @@
 const form = document.querySelector("#practice-form");
 const output = document.querySelector("#practice-output");
 const message = document.querySelector("#practice-status");
+const coverage = document.querySelector("#practice-coverage");
 const goalControl = form.elements.goal;
 const toolControl = form.elements.agent;
 const koreanControl = form.elements.korean;
@@ -44,11 +45,18 @@ function setUp([goals, cases, results, inventory]) {
   const records = new Map(results.records.map(record => [record.case, record]));
   const rows = new Map(inventory.rows.filter(row => row.evidence).map(row => [row.evidence, row]));
 
-  goals.forEach(goal => { append(goalControl, "option", goal.title).value = goal.id; });
+  const testedGoals = goals.filter(goal => records.has(goal.firstCase));
+  testedGoals.forEach(goal => { append(goalControl, "option", goal.title).value = goal.id; });
+  const initialGoal = new URLSearchParams(location.search).get("goal");
+  if (testedGoals.some(goal => goal.id === initialGoal)) goalControl.value = initialGoal;
+  const counts = inventory.counts;
+  const native = inventory.rows.filter(row => row.executionKind === "native_workflow").length;
+  coverage.textContent = `전체 ${inventory.rows.length}개 · 기준 충족 ${counts.useful || 0}개 · 일부 실습 ${counts.limited || 0}개 · 기준 미충족 ${counts.failed || 0}개 · 실행 보류 ${counts.blocked || 0}개 · 대기 ${counts.queued || 0}개 · 실제 도구로 재현한 과제 ${native}개`;
+  coverage.hidden = false;
   Object.entries(tools).forEach(([code, name]) => { append(toolControl, "option", name).value = code; });
   form.hidden = false;
   const render = () => {
-    const goal = goals.find(candidate => candidate.id === goalControl.value);
+    const goal = testedGoals.find(candidate => candidate.id === goalControl.value);
     const related = cases.filter(example => {
       const row = rows.get(example.case);
       const record = records.get(example.case);
@@ -84,27 +92,41 @@ function setUp([goals, cases, results, inventory]) {
     const baselineRecord = records.get(goal.firstCase);
     showResult(baseline, "같은 과제의 기본 모델 출력 보기", baselineRecord.baseline);
 
-    related.sort((a, b) => Number(records.get(a.case).status === "failed") - Number(records.get(b.case).status === "failed"));
-    for (const example of related) {
+    const suitable = related.filter(example => records.get(example.case).status === "useful");
+    suitable.sort((a, b) => Number(records.get(b.case).need === "repeat") - Number(records.get(a.case).need === "repeat"));
+    const top = suitable.slice(0, 3);
+    const other = related.filter(example => !top.includes(example));
+    const candidateGroup = top.length ? append(output, "section") : null;
+    if (candidateGroup) append(candidateGroup, "h3", "기준을 충족한 선택지");
+    const otherGroup = other.length ? append(output, "details", undefined, "other-practice") : null;
+    if (otherGroup) append(otherGroup, "summary", `다른 실습 기록 ${other.length}개 보기`);
+    for (const example of [...top, ...other]) {
       const row = rows.get(example.case);
       const record = records.get(example.case);
-      const card = append(output, "article", undefined, "practice-card");
-      append(card, "h3", row.name);
+      const card = append(top.includes(example) ? candidateGroup : otherGroup, "article", undefined, "practice-card");
+      append(card, "h4", row.name);
       card.id = `case-${example.case}`;
-      append(card, "p", `${statuses[record.status]} · ${needs[record.need]}`);
+      const status = record.executionKind === "native_workflow" && record.status === "useful"
+        ? "실제 도구로 재현" : statuses[record.status];
+      append(card, "p", `${status} · ${needs[record.need]}`);
       detail(card, "관찰 결과", record.finding);
       detail(card, "근거 범위", "같은 과제를 기본 모델과 공개 지침으로 한 번씩 비교");
       detail(card, "사용 조건", record.limit);
       detail(card, "카탈로그에 적힌 도구", row.claimedTools.map(code => tools[code] || code).join(", ") || "미기재");
       detail(card, "실습 한국어", record.koreanSource ? "원문에 한국어 지침 확인" : "한국어 지침은 확인하지 않음");
+      if (record.nativeEvidence?.modes?.guided?.output) {
+        showResult(card, "격리 환경에서 실행한 결과 보기", record.nativeEvidence.modes.guided.output);
+      }
       const references = append(card, "p", undefined, "practice-links");
       link(references, "실습에 사용한 원문", `https://github.com/${example.repo}/blob/${example.revision}/${example.path}#L${example.ranges[0][0]}`);
       showResult(card, "실습 입력과 성공 기준 보기 (영어)", `${example.fixture}\n\n${example.criteria}`);
       showResult(card, "관찰한 결과 보기", record.guided);
     }
-    message.textContent = related.length
-      ? `실습 기록 ${related.length}개. 도구 호환 정보는 카탈로그에서 가져왔습니다.`
-      : "이 도구와 언어 조건에 맞는 실습 결과가 아직 없습니다. 위 기본 프롬프트는 사용할 수 있습니다.";
+    message.textContent = top.length
+      ? `이 조건에서 기준을 충족한 선택지 ${top.length}개를 표시합니다. 도구 호환 정보는 카탈로그에서 가져왔습니다.`
+      : other.length
+        ? "이 조건에서 기준을 충족한 선택지는 아직 없습니다. 기본 프롬프트와 다른 실습 기록은 볼 수 있습니다."
+        : "이 도구와 언어 조건에 맞는 실습 결과가 아직 없습니다. 위 기본 프롬프트는 사용할 수 있습니다.";
   };
   form.addEventListener("change", render);
   render();
