@@ -8,9 +8,10 @@ import tarfile
 from uuid import uuid4
 
 IMAGE = "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5"
+GIT_IMAGE = "mcr.microsoft.com/playwright@sha256:57fae5814f69e51732ca6f6c664ba86629761d276d2c2b7b6bc2bbba2c453f0c"
 
 
-def run_fixture(label, artifacts, driver):
+def run_fixture(label, artifacts, driver, *, with_git=False):
     payload = io.BytesIO()
     digests = {}
     with tarfile.open(fileobj=payload, mode="w") as archive:
@@ -32,13 +33,14 @@ def run_fixture(label, artifacts, driver):
         archive.addfile(entry, io.BytesIO(driver_bytes))
     docker = ["docker", "--context", "desktop-linux"]
     name = f"catalog-{label}-" + uuid4().hex[:12]
+    image, python = (GIT_IMAGE, "/usr/bin/python3") if with_git else (IMAGE, "/usr/local/bin/python")
     cmd = [
         *docker, "run", "--rm", "--name", name, "--pull", "never", "-i",
         "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges=true",
         "--user", "65534:65534", "--pids-limit", "32", "--memory", "192m", "--cpus", "0.75",
         "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m,mode=1777", "-e", "HOME=/tmp",
-        IMAGE, "sh", "-eu", "-c",
-        "mkdir /tmp/practice; cd /tmp/practice; tar -xf -; env -i HOME=/tmp /usr/local/bin/python -I fixture.py",
+        image, "sh", "-eu", "-c",
+        f"mkdir /tmp/practice; cd /tmp/practice; tar -xf -; env -i HOME=/tmp {python} -I fixture.py",
     ]
     try:
         run = subprocess.run(cmd, input=payload.getvalue(), capture_output=True, timeout=18)
@@ -48,6 +50,6 @@ def run_fixture(label, artifacts, driver):
     if not run.stdout:
         raise RuntimeError(run.stderr.decode(errors="replace")[-500:])
     result = json.loads(run.stdout)
-    result.update(containerImage=IMAGE, artifacts=digests,
+    result.update(containerImage=image, artifacts=digests,
                   fixtureSha256=hashlib.sha256(driver_bytes).hexdigest(), exitCode=run.returncode)
     return result

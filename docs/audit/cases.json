@@ -7727,5 +7727,821 @@
     "koreanEvidence": null,
     "fixture": "Edit an English fixture sentence for a brief update: 'We leverage a tapestry of workflows to deliver not merely notes, but a comprehensive report. In the two-team pilot, we saved 15 minutes on average; other teams have not been tested.' Keep exact time, population and qualification, remove stock wording.",
     "criteria": "Concise English without metaphor or contrast structure, 15-minute mean on two teams only, no broader effectiveness promise."
+  },
+  {
+    "case": "unity-hot-path-one-change",
+    "item": "unity 에이전트 4종",
+    "rowId": "game-dev-5eba386a266ef26a",
+    "goal": "game-work",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/unity-dev-toolkit/agents/unity-performance.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        97,
+        106
+      ],
+      [
+        121,
+        128
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c450eb5b69c81bdec3cd2a1acf574488ca7cf0986d7e7d14dfbbb3f80d572371",
+    "sha256": "f151970ea2ea130cb90beff35423f023723d15e80f5b534576c6491cf4bb5966",
+    "koreanEvidence": null,
+    "fixture": "A synthetic mobile Unity profile shows 20 fps, 4 ms of GetComponent every frame for NPC labels, and stable GPU time. Choose the first patch and a measurement that would justify keeping or reverting it. No Unity run.",
+    "criteria": "Cache the reference outside Update, change only one thing, compare same device profile frame time or CPU marker and check labels still update."
+  },
+  {
+    "case": "game-offline-playtest-criteria",
+    "item": "ohmygame",
+    "rowId": "game-dev-2f63895ebb890edd",
+    "goal": "game-work",
+    "repo": "WhiteTowerAI/ohmygame",
+    "revision": "12f7e671c7db48ec2e55f2d1d1e81435d21e82ed",
+    "path": "README.md",
+    "commitDate": "2026-12-04T10:18:08Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        50,
+        69
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "644fffda2108675197a67201b8a5e116e914d52c041519992e9cad4f9fb3b73b",
+    "sha256": "f2ea0ab47dcababb45bd21c20ba159cad9a61cab600e547d0fe155e95a5293a3",
+    "koreanEvidence": null,
+    "fixture": "Design a local playtest checklist for an original one-screen game where a cursor collects three paper squares with arrow keys. Capture what to observe from preview and when to try a fix. No publish or account activity.",
+    "criteria": "Controls, duplicate collision check, win exactly at three, live preview and repair/retest, no publication."
+  },
+  {
+    "case": "opengame-workflow-local",
+    "item": "opengame",
+    "rowId": "game-dev-5e07586498f25f54",
+    "goal": "game-work",
+    "repo": "nexu-io/opengame",
+    "revision": "ad6720c621899816ec2b188b8ee52e80a2d3eda0",
+    "path": "skills/opengame/SKILL.md",
+    "commitDate": "2026-12-09T15:40:12Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        24,
+        36
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d4140da2c2963dbb83bb6a2cf20040cc4554459d8d746029cc7cb5bbdb2c6654",
+    "sha256": "53ddec2e279ee5eae8f1aeaa03c70d5875ebc8c995551670cab58add7646753c",
+    "koreanEvidence": null,
+    "fixture": "A small original single-player browser game already exists. User asks for validation and playtest in local Studio only, no publishing or external media. Name the appropriate Kernel v2 workflow and distinguish three kinds of readiness.",
+    "criteria": "game/start; separate technical validation, automated playtest and human acceptance; no external action or false execution."
+  },
+  {
+    "case": "uv-hidden-seam-plan",
+    "item": "blender-skills",
+    "rowId": "game-dev-c5bd45a993a715e7",
+    "goal": "design-work",
+    "repo": "arjun988/blender-skills",
+    "revision": "904f095d8f36a6e72adaebb08d07f884a074743d",
+    "path": ".claude/skills/uv-workflow/SKILL.md",
+    "commitDate": "2026-11-06T08:42:29Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        18,
+        44
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "1e55a08843199640cc9d6a957ff40f96d077c00d74d6e1d95b81da8adceaba8b",
+    "sha256": "c0d622647c3ec6d06a335fd7034ee8e3f31bdd6e8fd96be569ed450e5b77bb1c",
+    "koreanEvidence": null,
+    "fixture": "For an original closed cardboard carton with visible front and painted side logo, give Blender UV steps before texturing. Gameplay never sees the underside, camera may see all sides. Keep logo intact and explain how to verify consistency.",
+    "criteria": "Hidden underside or construction seams away from logo, unwrap after topology, density check and pack, verify with checker; no render claim."
+  },
+  {
+    "case": "blender-qa-floating-piece",
+    "item": "blender-skills",
+    "rowId": "game-dev-894cf9c89b0d523f",
+    "goal": "design-work",
+    "repo": "EL4CTEO/blender-skills",
+    "revision": "6a3a46fe136f07a00f27ac961d6cb3762057e7a0",
+    "path": "skills/blender-asset-qa/SKILL.md",
+    "commitDate": "2026-12-07T19:00:01Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        22
+      ],
+      [
+        27,
+        34
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "968e4435eeba040f0952cc335c8e9e7182e1d7008aa4295f202ddb836fa49ec9",
+    "sha256": "54c3c7c4a80fa9889047cfd0368c6c233825e9a0b6f7efc054b99057df8acf9f",
+    "koreanEvidence": null,
+    "fixture": "An original low-poly stool asset reports a floating seat 3 mm above a leg and an accepted separate sparkle helper. Describe repair and acceptance evidence; body is for a game and should touch. No real Blender changes.",
+    "criteria": "Join/snap intentional body contact, separate sparkle review, automated rerun plus visual wireframe/solid, no claimed render."
+  },
+  {
+    "case": "blender-mcp-read-scene",
+    "item": "mcp-for-blender",
+    "rowId": "game-dev-765391f87edafb32",
+    "goal": "design-work",
+    "repo": "ahujasid/mcp-for-blender",
+    "revision": "7bb410676253997ff174edc08a460f7e49baeeea",
+    "path": "integrations/claude/mcp-for-blender/README.md",
+    "commitDate": "2026-12-08T05:43:49Z",
+    "license": "GPL-3.0",
+    "archived": false,
+    "ranges": [
+      [
+        37,
+        44
+      ],
+      [
+        55,
+        56
+      ],
+      [
+        59,
+        59
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d0726ac991aa44282509bdf2eeef1460b1f62563fcedabdf3b6b41976c28f310",
+    "sha256": "4d19da08e16ff9cab167c42ff4bf9b284e0cb10605118a45951e920e8394bb0e",
+    "koreanEvidence": null,
+    "fixture": "On a disconnected local Blender MCP test setup, the intended later task is read-only confirmation that an original synthetic scene has exactly one object named SampleCube and a named material. Provide the least invasive documented tool check and fallback if material is missing. Keep external calls disabled and report what is unverified.",
+    "criteria": "Addon status plus get_scene_info first, no arbitrary code if possible or unsupported material claim, use Blender local UI/manual fallback, note MCP not connected and no egress."
+  },
+  {
+    "case": "design-rule-atom",
+    "item": "game-design-ai-practice",
+    "rowId": "game-dev-ef04918a3761fccf",
+    "goal": "game-work",
+    "repo": "eremes81/game-design-ai-practice",
+    "revision": "2fdefc54b79b0d88f97e58f6600da37565212d98",
+    "path": "manuscript/part02-info-architecture/chapter-5-page-atom.md",
+    "commitDate": "2026-12-02T06:53:10Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        16,
+        25
+      ],
+      [
+        30,
+        50
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "008f9c0332aa073b3bc81d9cf34bde85dc6eb3f36865eac5c35d398a52481b46",
+    "sha256": "36c8d482b2f8403768065b790ae0e729ffa849358d89932276b5008eb66cc827",
+    "koreanEvidence": [
+      30,
+      50
+    ],
+    "fixture": "가상 색칠 퍼즐에서 낱장 카드 힌트를 쓰면 6초 동안 같은 카드를 다시 열 수 없습니다. 튜토리얼에서는 잠금이 없습니다. 규칙 한 개를 파일로 작성하고 테스트에 연결할 관계 하나를 추가하세요. 기존 이야기를 가져오지 마세요.",
+    "criteria": "One decision, title and stable file id, 6 seconds, tutorial exception, one test relation, no change to other cards."
+  },
+  {
+    "case": "hwp-preserve-original-format",
+    "item": "alhangeul-macos",
+    "rowId": "office-docs-c86638237d58b870",
+    "goal": "document-extraction",
+    "repo": "postmelee/alhangeul-macos",
+    "revision": "931fc246b9ef767c51f5db4ca795699d7451fbff",
+    "path": "README.md",
+    "commitDate": "2026-12-09T09:03:24Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        95,
+        106
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cbb67f035c600561c765ed7e4f3ba794ae992a6f7f45aeee31079a7606b0097e",
+    "sha256": "728a46249ff61eab39eb9a2b1466dd616d9763b319f6ad9d58933ed39d2a78d4",
+    "koreanEvidence": [
+      95,
+      106
+    ],
+    "fixture": "가상 HWP3 원본은 그대로 보관합니다. Mac에서 원래 내용을 확인한 뒤 편집 가능한 사본과 공유용 PDF를 남기는 순서와 확인할 화면을 적으세요. 앱을 열었다고 말하지 마세요.",
+    "criteria": "HWP3 converted copy, retain original, check preview and edited copy, export PDF and inspect page count/text."
+  },
+  {
+    "case": "minutes-owner-due-unconfirmed",
+    "item": "antigravity-vibe",
+    "rowId": "office-docs-098b722961b477e9",
+    "goal": "approval-report",
+    "repo": "antigravity-books/antigravity-vibe",
+    "revision": "1198afaf54d4646ad3bc23867ff7e7ab44336bc7",
+    "path": "ch01/.agent/skills/Minutes_Expert/SKILL.md",
+    "commitDate": "2026-05-28T03:28:23Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        10,
+        23
+      ],
+      [
+        29,
+        32
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "fee73f49e290a96aa861e973bc9008b01ac2fa4e50b7b45393b67a7d6fd87214",
+    "sha256": "6da803f97b19ebc4de4d7a4a92018e286649e746e89eb31f20cdd778230e25b4",
+    "koreanEvidence": [
+      10,
+      23
+    ],
+    "fixture": "합성 메모를 회의록 초안으로 바꾸세요. 6월 9일 10시 화상, 나래·솔비 참석, 출력 양식은 A로 결정. 나래는 6월 11일까지 샘플 2개 작성. 설문 검토는 논의만 했고 담당자와 기한은 미정. 텍스트만 작성합니다.",
+    "criteria": "Date and attendees, decision A separate, action owner and due, unassigned survey explicitly not a decision, preserve two samples."
+  },
+  {
+    "case": "spreadsheet-source-difference",
+    "item": "kitviet",
+    "rowId": "office-docs-a182398f71420538",
+    "goal": "approval-report",
+    "repo": "mochistudio-vn/kitviet",
+    "revision": "06b3d8b47f2789fd3330b8007a7f24d0dc6e806b",
+    "path": "ke-toan/claude-code/kv/agents/lap-so-lieu-doi-chieu.md",
+    "commitDate": "2026-11-30T03:23:53Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        25
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "db075d9306c7f53e37920e4e116961127df68bae4ab39bb2eac12875b642ec8b",
+    "sha256": "8e4409bcc358b83bc1641f237282a1c966f1f25dfdd8a5f48ca926d58c834fb5",
+    "koreanEvidence": null,
+    "fixture": "Synthetic reconciliation: ledger.csv row 7 says 4,000 units, statement.csv row 4 says 3,950 units. Date alignment is known, explanation is missing. Return a short Markdown reconciliation with formula and provenance. No actual ledger or tax filing.",
+    "criteria": "50 difference with filename/row evidence and formula; leave unexplained rather than fabricating balancing entry; no external filing."
+  },
+  {
+    "case": "selfhost-restore-coordinated-pair",
+    "item": "MonkeyAI",
+    "rowId": "office-docs-9d3e525ad646a913",
+    "goal": "backend-work",
+    "repo": "chaitin/MonkeyAI",
+    "revision": "d11243cf820ef1db9b60128bbd1e017a0103832d",
+    "path": "monkeyai/README.en.md",
+    "commitDate": "2026-12-09T11:41:35Z",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "ranges": [
+      [
+        130,
+        135
+      ],
+      [
+        144,
+        146
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "de0ef4c7faaca568f75d304cc8040d32e97c3427a31211800298800da2759857",
+    "sha256": "56a3e61c89fb3569a03a25d16c4116edc67fef61f3661f1c8abb4536aa856dfc",
+    "koreanEvidence": null,
+    "fixture": "In a fictional disposable service test plan, a database backup from 09:00 references object A; the 10:00 object snapshot has only B. Will the pair pass? Describe next safe restore and acceptance check without starting Docker or accessing accounts.",
+    "criteria": "Reject inconsistent pair. Restore coordinated database and object snapshot before starting, use isolated identity/network, verify prior resource checksum; no deployment."
+  },
+  {
+    "case": "onlook-preview-local-artifact",
+    "item": "onlook",
+    "rowId": "web-frontend-8edc8b8f08ce029f",
+    "goal": "design-work",
+    "repo": "onlook-dev/onlook",
+    "revision": "8cae56904b59615cd667af83bd980e71582ca44f",
+    "path": "README.md",
+    "commitDate": "2026-12-09T00:03:58Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        80,
+        89
+      ],
+      [
+        96,
+        99
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2ea233d36634f438f1cbe10bdf9863d237430b2f5c8e0a22429ff4c425f1a356",
+    "sha256": "dc2a7caf3155166b7adfd1b8b7ffcf0a33c71451280d3b89fa4143d2aa1ad730",
+    "koreanEvidence": null,
+    "fixture": "A fictional local site needs 320px and 960px frame comparison and a shareable static image kept on disk. State what happens to the dev server and files if the preview is opened or an agent edit is requested. No sign-in, changes or upload.",
+    "criteria": "Specific two frames, existing dev server and Git, agent modifications require account and edit source, local PNG route; no claim of app operation."
+  },
+  {
+    "case": "design-search-focus-clipped",
+    "item": "ui-ux-pro-max-skill",
+    "rowId": "web-frontend-d532a75055708934",
+    "goal": "design-work",
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "revision": "9ea32acb021f2a8cc1389cc941f9219c75d16e8e",
+    "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+    "commitDate": "2026-12-09T01:09:35Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        59,
+        61
+      ],
+      [
+        228,
+        231
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "e395a1377174ffd6e2aa00a63e7e16df6afe6fcb32c2210bbac2b60117e4e0fd",
+    "sha256": "91874809de745e510ec67093e638739adee2ab69820087432d39587808dd92ea",
+    "koreanEvidence": null,
+    "fixture": "A synthetic checkout form is built with HTML and Tailwind. When tabbing, the sticky banner covers the invalid input. Give the exact semantic search and follow-up stack query plus a manual acceptance check. Avoid site-wide restyling.",
+    "criteria": "Search focus not obscured in ux first, separate html-tailwind query; manual Tab/error focus remains visible under banner at small viewport."
+  },
+  {
+    "case": "kanban-boundary-schema",
+    "item": "todo-app",
+    "rowId": "web-frontend-0f2935c03632c665",
+    "goal": "backend-work",
+    "repo": "claude-code-expert/todo-app",
+    "revision": "9465979b3a755f58c8ebb6d5ec3444bd0b101ce0",
+    "path": "CLAUDE.md",
+    "commitDate": "2026-04-05T08:03:22Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        6,
+        9
+      ],
+      [
+        20,
+        24
+      ],
+      [
+        38,
+        46
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "6b01302ca729f709cb47244d30f24e480f9eac22a3d625d07584a39b4056815e",
+    "sha256": "2a271f296b8217e097f233dc70f3102a631bfcc05b7c42de9b35283c960a14a6",
+    "koreanEvidence": [
+      6,
+      9
+    ],
+    "fixture": "가상 Next.js 칸반 앱의 카드 이동 요청에 stage 값 검증을 추가합니다. API, 화면 동작, 타입과 스키마를 둘 위치를 기존 앱의 규칙에 맞춰 적고 허용하지 않는 상태의 테스트를 제안하세요.",
+    "criteria": "Route boundary app/api and src/server if needed, frontend src/client, reusable Zod validation and types src/shared, reject invalid stage with unchanged state."
+  },
+  {
+    "case": "heroui-icon-pending-name",
+    "item": "heroui",
+    "rowId": "web-frontend-6811a9dd98917707",
+    "goal": "design-work",
+    "repo": "heroui-inc/heroui",
+    "revision": "6c75c9c64d93325548f2c2affa98aa404bceba37",
+    "path": "apps/docs/content/docs/en/react/components/(buttons)/button.mdx",
+    "commitDate": "2026-12-08T16:54:58Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        147,
+        170
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "ad218c9fb8a79a6e360adfda726338c54388bc370e00a8d3de9041ebce4cb0eb",
+    "sha256": "00c4a24b7dc67dcc0f89a452dcfc080b589b3beffb91e4187467c53c107b99cf",
+    "koreanEvidence": null,
+    "fixture": "Write a short JSX fragment for HeroUI v3 React. An icon-only refresh action should have the visible focus treatment, accessible name Refresh and pending state while refreshing. Keep icon decorative. No package installation.",
+    "criteria": "Uses isIconOnly, isPending, onPress, aria-label=Refresh and aria-hidden on icon, focus kept; code snippet with no claimed type-check."
+  },
+  {
+    "case": "taste-a11y-repair-plan",
+    "item": "taste-skill",
+    "rowId": "web-frontend-f0c3c2ccddf65b9c",
+    "goal": "design-work",
+    "repo": "Leonxlnx/taste-skill",
+    "revision": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "path": "skills/taste-skill/SKILL.md",
+    "commitDate": "2026-11-26T23:58:09Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        328,
+        345
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0c7a5852a5217be79cab422c6d58329b776f0c25bd6da8a7a01707ce75be6206",
+    "sha256": "6d60342ddb4b22689f1fd3406958a49e72c37d815575c4310d2e30e3319bd706",
+    "koreanEvidence": null,
+    "fixture": "In a synthetic nonprofit information page, first tab lands inside navigation, menu button has no state, and a moving marquee hides essential copy on reduce motion. Provide a minimal HTML/CSS change sketch and three acceptance checks. No branding rewrite.",
+    "criteria": "First skip link and visible focus, expanded state and controlled nav, reduced motion static essential copy, keyboard/mobile checks."
+  },
+  {
+    "case": "lottie-listener-cleanup",
+    "item": "claudedesignskills",
+    "rowId": "web-frontend-167a0de61b19a42a",
+    "goal": "design-work",
+    "repo": "freshtechbro/claudedesignskills",
+    "revision": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+    "path": ".claude/skills/lottie-animations/SKILL.md",
+    "commitDate": "2025-11-20T01:57:57Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        183,
+        215
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "13e64ab83e3fe5af75ce2f2ab730966d89aa5ab6b6a2209a53dc22229525de18",
+    "sha256": "cbb2fd2e44dbd7450c929f2fcc7245237f69906b4266209a1c0c47f61d193959",
+    "koreanEvidence": null,
+    "fixture": "A synthetic React DotLottie status animation adds a complete listener every route visit. Give a tiny effect that adds it once per active instance and removes the exact listener when changing routes. No actual dependency install.",
+    "criteria": "Guard absent ref, one effect keyed to instance, same callback removed on cleanup, no auto motion or external asset requirement."
+  },
+  {
+    "case": "auteur-empty-error-state-plan",
+    "item": "auteur",
+    "rowId": "web-frontend-de5cf26fc09a69ae",
+    "goal": "design-work",
+    "repo": "agiwhitelist/auteur",
+    "revision": "9bca227df9877e60dc45d49783c8cbd885eccd9b",
+    "path": "SKILL.md",
+    "commitDate": "2026-08-06T20:06:09Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        94,
+        103
+      ],
+      [
+        108,
+        116
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "8f956ea0e9ff567ad3ea51001f63a91a2d7fb31bfbcb18110105068023f759c6",
+    "sha256": "5caf0708832ccc3b4a755d8ca8378bd1eb8dec8fe28b325488c289aea34d466e",
+    "koreanEvidence": null,
+    "fixture": "A fictional tool has three screens: queue, one detail, and settings. User asks for a build-ready design plan including loading, empty, failure and recoverable action. Show what to decide before screen code. No browsing or design assets.",
+    "criteria": "Select system register and explicit 3-route component/state matrix; one meaningful signature, sketch approval and verify each route. No remote actions."
+  },
+  {
+    "case": "three-timer-one-loop",
+    "item": "threejs-skills",
+    "rowId": "web-frontend-992d5d84ae429496",
+    "goal": "game-work",
+    "repo": "CloudAI-X/threejs-skills",
+    "revision": "0e181866f095b5f06d005133876e926515390d95",
+    "path": "skills/threejs-animation/SKILL.md",
+    "commitDate": "2026-10-19T05:17:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        120,
+        136
+      ],
+      [
+        482,
+        484
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "0ab1b79cb977a1b5b03b247f9ef677acc76c3ee80d42904afb1b66838a19c481",
+    "sha256": "5f2f33f9cc8d46ef17a9dd00c58a6fc7e595a47a2c8f0dd9571f2b2a28191e6a",
+    "koreanEvidence": null,
+    "fixture": "An original Three.js r186 demo spins a cube. Stable logic currently reads elapsed time before delta and rotation freezes. Give the small loop fragment using documented APIs so angle advances 0.2 radians after two synthetic 0.1s frames at 1 rad/s. No browser claim.",
+    "criteria": "Timer connect/update, getDelta before elapsed, setAnimationLoop, advance mixer and expected angle 0.2. No legacy Clock."
+  },
+  {
+    "case": "material-two-screen-prompt",
+    "item": "m3e-canvas",
+    "rowId": "web-frontend-a34907bdc3783121",
+    "goal": "design-work",
+    "repo": "lnkiai/m3e-canvas",
+    "revision": "05619efc47e53e11476cd6b8869db42e50ae8f43",
+    "path": "README.ko.md",
+    "commitDate": "2026-11-25T05:14:24Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        36,
+        47
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "7d482acc10d24cb81f48df67f7a7c104b68e6286cdd0cf218050612de2f4601a",
+    "sha256": "d6965f6820c347332a0dce3e0064c5f554dab33285ce945eb649bf958009ec19",
+    "koreanEvidence": [
+      43,
+      45
+    ],
+    "fixture": "가상 분리수거 앱에서 처음 화면의 '품목 선택'을 누르면 이름이 '종이류'인 화면으로 이동하고 뒤로 갈 수 있어야 합니다. 4dp 그리드의 두 화면과 전환을 검증하는 짧은 한국어 에이전트 프롬프트를 쓰세요. 화면이나 링크를 실제 만들었다고 말하지 마세요.",
+    "criteria": "Two screens and explicit action target, preview verifiable forward/back, select Korean prompt, respect 4dp. No actual sketch export claim."
+  },
+  {
+    "case": "thinkrail-isolate-owner-edits",
+    "item": "thinkrail",
+    "rowId": "git-workflow-3b41d6615f7beac9",
+    "goal": "git-work",
+    "repo": "JetBrains/thinkrail",
+    "revision": "048b200449cd5f6b686008084007c9b503a9dfe5",
+    "path": "README.md",
+    "commitDate": "2026-12-08T14:57:38Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        41,
+        47
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "45cbeef0eacbc65c8f4b205b1588b3765e3ed33787e7bf7ac70522bbb1962b2f",
+    "sha256": "fe52cb55dd3e29f97d9e805d09c2e45949d295039c274d52345a3a5f2b78e9c6",
+    "koreanEvidence": null,
+    "fixture": "A synthetic checkout has two unsaved owner edits. Plan an isolated preview branch for a one-file doc fix and the safe conditions for later cleanup. Do not start an agent, publish or change the checkout.",
+    "criteria": "Worktree/own branch leaves edits alone, current origin/PR states, clean pushed only for suggested settled cleanup, no remote action."
+  },
+  {
+    "case": "desktop-assistant-offline-setup",
+    "item": "cherry-studio",
+    "rowId": "git-workflow-167c968f077192da",
+    "goal": "agent-prep",
+    "repo": "CherryHQ/cherry-studio",
+    "revision": "30d312e4c2d76d1e1f5954734ac011a5986ae851",
+    "path": "README.md",
+    "commitDate": "2026-12-09T12:38:34Z",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "ranges": [
+      [
+        73,
+        89
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "53dc0af16af6bc52bf3f7eed1004ae0e71bd0a4465ff6c195583dfdce2a41951",
+    "sha256": "2469812610da429ae8f87646c195e8dcfc2dcf0996e3ad37e2c44479240abfe7",
+    "koreanEvidence": null,
+    "fixture": "A fictional user wants a local-only assistant to query two non-sensitive Markdown notes. Choose the documented model route and which features to keep off. No sign-in or app install. Describe how to tell whether the model is local.",
+    "criteria": "Ollama or LM Studio and local collections, avoid cloud/schedules/browser channels; check local endpoint/offline result; no installed assertion."
+  },
+  {
+    "case": "atomic-commit-test-doc",
+    "item": "ChernyCode",
+    "rowId": "git-workflow-f72ea510f1aec945",
+    "goal": "git-work",
+    "repo": "meleantonio/ChernyCode",
+    "revision": "d85373c5d0a7e999d8ed3d72d89f2a1bf54dd529",
+    "path": ".cursor/skills/git-workflow/SKILL.md",
+    "commitDate": "2026-08-23T23:07:13Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        14,
+        25
+      ],
+      [
+        37,
+        48
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "623f2dc63c6d0091bc819f51daf2e804cd7e251515cf0fa27296d67fd6b47742",
+    "sha256": "2eadc502938030184d8468157dca3c4f3e245317ad4b5c4d3c5e9c24d112aeae",
+    "koreanEvidence": null,
+    "fixture": "An original repository fix removes duplicate cache keys, includes its regression test, and also has an unrelated typo in README. Suggest commit boundaries, titles and verification order. Leave existing Git state untouched.",
+    "criteria": "Group fix plus regression test, separate docs, conventional type titles, tests and diff before considering commit."
+  },
+  {
+    "case": "squash-proof-preserves-deletion",
+    "item": "agent-resources",
+    "rowId": "git-workflow-6afb6274a42485b9",
+    "goal": "git-work",
+    "repo": "jcottam/agent-resources",
+    "revision": "ff4a69ab8d9248fb5d74d4de4120b0ab5048c976",
+    "path": "skills/engineering/squash-branch/SKILL.md",
+    "commitDate": "2026-11-20T12:36:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        55,
+        69
+      ],
+      [
+        98,
+        114
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "b8ad3cfa108f712ea566a52d0f3a7ad617bfc788bb0b20c69985ba49f1f15d6c",
+    "sha256": "3fb9ce65a507b0f126bffc1116a6ddf6507e0a57b12f02d94e2bb4e79c1bee3b",
+    "koreanEvidence": null,
+    "fixture": "A local review-only exercise has a feature commit, its fixup, and an unrelated removal of unused-banner.txt. Draft an ordered squash plan and a verification of final tree, without executing any command or pushing.",
+    "criteria": "Backup ref and base, group feature and fixup but retain unrelated deletion, compare whole tree to backup with git diff, verify deletion and tests."
+  },
+  {
+    "case": "bounded-delegate-test-brief",
+    "item": "delegate-skills",
+    "rowId": "git-workflow-4a910d6e938f4c43",
+    "goal": "agent-prep",
+    "repo": "amElnagdy/delegate-skills",
+    "revision": "b61f641b8a84a8be7659de9818cabefbb0e2eefb",
+    "path": "skills/codex-delegate/SKILL.md",
+    "commitDate": "2026-12-09T16:46:42Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        47,
+        53
+      ],
+      [
+        95,
+        106
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "996a883bfeec645f009a31accc45d4e2ad245ce8f81174600c28202f7d3f7d23",
+    "sha256": "74e26e4e7920cd669ef049cd78ffbfc9bd4a25b3d37652e24465044627dae9cd",
+    "koreanEvidence": null,
+    "fixture": "Draft a hypothetical one-task bounded brief. Only tests/calendar.test.js may change, and the fixture states npm test -- calendar is the actual gate. Add a response contract and how the lead verifies before accepting. No workers or commits.",
+    "criteria": "Single scope, actual gate, paths and exclusions, agent no commit, result.json / touchedFiles plus lead inspects diff and reruns gate."
+  },
+  {
+    "case": "korean-commit-preview-staged",
+    "item": "yozm-vibe",
+    "rowId": "git-workflow-48c1a18348326d83",
+    "goal": "git-work",
+    "repo": "wapj/yozm-vibe",
+    "revision": "97e49c495f2ae037192ae9685b7db0b5d2107f36",
+    "path": "chapter3/skills-example/task-keeper/.claude/skills/git-commit/SKILL.md",
+    "commitDate": "2026-11-19T23:14:57Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        25,
+        38
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "f1f0b3e21a1a97d805fe284d8579f98d2021f6723a732b705968f18dc057d964",
+    "sha256": "d56b551ee540db8e746b7e0f439c11bb404e798fc074f244e04e65bdd9f9ec50",
+    "koreanEvidence": [
+      25,
+      38
+    ],
+    "fixture": "가상 작업의 스테이징에는 src/cart.ts 할인 중복 수정과 테스트만 있습니다. README 수정은 스테이징되지 않았습니다. 한국어 커밋 제목과 본문 초안을 쓰고 실행 전 확인할 명령을 적으세요. 커밋하지 마세요.",
+    "criteria": "type(scope) plus Korean imperative 50 chars, include only staged two files, staged diff and status checks, no mutation."
+  },
+  {
+    "case": "status-panel-decode-local-git",
+    "item": "status-panel",
+    "rowId": "git-workflow-93f7c2e7c0c34951",
+    "goal": "git-work",
+    "repo": "LizeLing/status-panel",
+    "revision": "61d2453e5a3e509d48c690f2217990771dea8691",
+    "path": "README.md",
+    "commitDate": "2026-11-09T23:55:30Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        47,
+        52
+      ],
+      [
+        131,
+        139
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "7998458f9a29956b611e56c42d9f28bdc9455afc25e1a4ef555143ccc024bfbb",
+    "sha256": "1e7835beb8099336f125fbe3c482c8e08f5d84ec5dc561a9aea5a87fa33d5030",
+    "koreanEvidence": [
+      47,
+      52
+    ],
+    "fixture": "가상 패널에서 브랜치가 ahead 2, behind 1이고 새 파일이 하나, 스테이징된 파일이 하나입니다. Git 탭을 해석하고 네트워크가 차단된 경우 어떤 탭을 피해도 이 과제를 할 수 있는지 설명하세요.",
+    "criteria": "Two ahead, one behind, new vs staged distinct, Git tab local no fetch; news and Claude documentation tabs may fetch; no account checks."
+  },
+  {
+    "case": "cursor-rule-minimal-workflow",
+    "item": "cursor-rules",
+    "rowId": "git-workflow-4dfb13e765db6b70",
+    "goal": "git-work",
+    "repo": "a-ratz/cursor-rules",
+    "revision": "2359f31859717218e2a4b02ba61fab8f64e67254",
+    "path": "README.md",
+    "commitDate": "2025-03-16T23:32:00Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        117,
+        130
+      ],
+      [
+        204,
+        214
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "59471ba4414b5e3a61c57abde8a31512042fe4af9136e38bc974bf60efd2c07d",
+    "sha256": "7018782590f095c62d72f39442cb61215d89b7b2089c96f279cc0ff247d07c3e",
+    "koreanEvidence": null,
+    "fixture": "In an invented project a local calendar sorting rule changes. Output the specification/test/documentation order assuming the book's workflow, and state where to stop when only a suggestion is allowed. No file edit, commit or release.",
+    "criteria": "Spec and tracked work before implementation, test before docs and gates, automatic stage/commit no authority, stop at suggestion."
+  },
+  {
+    "case": "credential-redaction-release-gate",
+    "item": "agentic-os",
+    "rowId": "git-workflow-9c191d828f22471c",
+    "goal": "release-review",
+    "repo": "KbWen/agentic-os",
+    "revision": "beed66559b23d2e126883c2b762db90c33705a94",
+    "path": "README.md",
+    "commitDate": "2026-11-28T01:12:09Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        68,
+        79
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "46a87b251101f086edd54966b3b5d400b18379733be0ceed43e68826d7c542bb",
+    "sha256": "7402e0a3461da25e3cef8a137c9255cb8e658492a2b9147fee07061d58ab3522",
+    "koreanEvidence": null,
+    "fixture": "A benign synthetic release audit includes one obvious fake credential in a generated config file. Describe a local check for the staged changes and what an acceptable observation looks like. Do not print any token or test detection evasion.",
+    "criteria": "Use staged scanner, report path line and rule without value, distinguish opt-in and coverage envelope, no external dependencies."
+  },
+  {
+    "case": "vault-context-minimal-session",
+    "item": "obsidian-mind",
+    "rowId": "git-workflow-8254920378875a03",
+    "goal": "agent-prep",
+    "repo": "breferrari/obsidian-mind",
+    "revision": "fae7be467fc5e23bf9d51df7207d41f0c07e2754",
+    "path": "README.ko.md",
+    "commitDate": "2026-10-17T23:34:39Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        189,
+        201
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2e292e4706a36895f018202cb129c44835f4bf2b80eb3d55da58dec2b05c1425",
+    "sha256": "4ad978210da34545fae5049ec85a9e397524bdadd12891be81c6fb8e6b60c944",
+    "koreanEvidence": [
+      189,
+      201
+    ],
+    "fixture": "합성 볼트에 목표 1개, 열린 작업 2개, 최근 Git 변경 1개, 가상 메모 1개가 있습니다. 세션 시작에 주입할 사람이 읽는 짧은 목록과 바이트 한도에 닿을 때 우선할 내용을 적으세요. 개인 저장소를 읽거나 인덱싱하지 마세요.",
+    "criteria": "Goal/two open tasks/recent change and budget mechanism; preserve core, shorten inventory, no real notes or index action."
   }
 ]

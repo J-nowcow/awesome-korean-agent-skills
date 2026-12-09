@@ -5369,6 +5369,551 @@
       },
       "baseline": "We combine multiple workflows to produce a full report, not just notes. In the two-team pilot, we saved 15 minutes on average; other teams have not been tested.",
       "guided": "We combine several workflows to produce a full report instead of rough notes. In our two-team pilot, that saved an average of 15 minutes, though we haven't tested other teams yet."
+    },
+    {
+      "case": "unity-hot-path-one-change",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 Update의 GetComponent 호출을 초기화 단계의 참조 저장으로 옮기고 같은 모바일 기기에서 CPU 시간을 비교했다.",
+      "limit": "합성 프로파일을 설명한 사례다. Unity를 실행하거나 실제 프레임 시간을 측정하지 않았다. 등록 묶음 중 성능 에이전트만 사용했다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "e974a96facbec0b232b66807f6f8658192817a8d5f745f33dbd0850d43deb325",
+        "guided": "1b7e1c361aea2ef79d65c7cc1db9161aa76a7f7b6a97cb1b0ed2a0d0fd676ad1"
+      },
+      "baseline": "First patch: Cache each NPC label component reference once during initialization (e.g., Awake/Start or spawn pooling) instead of calling GetComponent every frame in Update/LateUpdate. Keep/revert measurement: Capture an identical Unity Profiler CPU capture on the same target mobile device, scene, and NPC count; keep the patch only if the 4 ms per-frame GetComponent allocation/CPU cost drops to ~0 ms and total CPU main-thread frame time decreases correspondingly without introducing null-reference or label-desync regressions, otherwise revert.",
+      "guided": "First patch: cache each NPC label's component reference during initialization (e.g., Awake/Start) and remove the per-frame GetComponent call from Update, applying only this single change. Justification measurement: re-profile CPU frame time and Update script time on the target mobile device; keep the patch if the 4 ms/frame GetComponent cost drops near 0 ms, overall FPS improves above 20 fps without label regressions, or revert if frame time fails to improve or visual/update regressions appear."
+    },
+    {
+      "case": "game-offline-playtest-criteria",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 방향키, 중복 수집 방지, 세 번째 조각에서의 완료를 확인하는 순서를 제시했다. 기본 답변은 재시작 뒤 초기 상태도 확인했다.",
+      "limit": "게임이나 앱을 실행하지 않았다. 로컬 미리보기와 플레이 테스트 기준을 작성했다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a63ba5d0b04a2b1bf09b6b633eda3b60ad22b9fbd0f7bb6abf81f836128dc4e3",
+        "guided": "37a86785d973cea4bc6f9a85a90015beb2ad5ca8011e02692f28075a071a0a91"
+      },
+      "baseline": "Local Preview Checklist (Arrow-Key Cursor & 3 Paper Squares):\n1. Startup & Layout: Observe in local preview that the cursor and all 3 paper squares spawn fully inside the visible one-screen bounds with distinct, non-overlapping positions.\n2. Input & Boundary Response: Press Up/Down/Left/Right individually, held, and diagonally; verify responsive movement and that the cursor clamps cleanly at screen edges without escaping.\n3. Collection & State Update: Touch each of the 3 squares; verify each disappears once, increments the counter (0->1->2->3) without double-counting on the same frame, and triggers the clear/completion state on the 3rd square.\n4. Reset/Replay: Trigger local restart and confirm all 3 squares and score reset cleanly.\nWhen to Try a Fix: Intervene immediately if a square spawns off-screen/unreachable, arrow input sticks or reverses, the cursor leaves the viewport, overlap fails to register within visible contact, or collecting all 3 fails to end/reset the round.",
+      "guided": "Local Live Preview Playtest Checklist (no publishing or account sign-in):\n1. Initial Render: Verify the single screen loads cleanly with the cursor and all 3 paper squares visible inside screen bounds.\n2. Arrow-Key Movement (3C): Press Up/Down/Left/Right and observe immediate directional cursor movement without sticking, reversed axes, or leaving the screen.\n3. Collection & Feedback: Move the cursor onto each of the 3 paper squares one by one; confirm each square disappears (or marks collected) once on contact and increments the count to 3/3.\n4. Completion State: Confirm collecting the third square triggers a clear win/complete state without console or runtime errors.\nWhen to try a fix: Trigger a code fix immediately if preview fails to render, arrow keys do not move or bound the cursor properly, overlap fails to collect or double-counts a square, or the 3-square completion state errors or soft-locks."
+    },
+    {
+      "case": "opengame-workflow-local",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 game/start 리소스와 기술 검증, 자동 플레이 테스트, 사람의 체감 평가를 구분했다. 기본 답변은 정확한 리소스 경로를 적지 못했다.",
+      "limit": "로컬 Studio와 MCP가 연결된 상태에서 플레이하거나 렌더링하지 않았다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "631a9229d9874df6ce595b67c4503b8df9c5a2540f7534f732807cc93f7b590b",
+        "guided": "57cdfab3835bdcb5c30a10466d3ae6cdc6d236e468e692605aecad9634f125a8"
+      },
+      "baseline": "Appropriate Kernel v2 workflow: Local Studio Validate-and-Playtest workflow (offline/local loop only, skipping publish, account, and external media stages). Three kinds of readiness:\n1. Structural / Build Readiness: Project files, manifest/entry HTML-JS bundle, and local assets load cleanly in Studio with zero syntax, build, or missing-asset errors.\n2. Runtime / Functional Readiness: The game boots in local preview, renders stably, accepts single-player inputs, progresses through win/lose/reset states, and throws no uncaught runtime console exceptions.\n3. Playtest / Experience Readiness: Controls, pacing, clarity of objectives/feedback, and basic balance are verified playable end-to-end by an actual local playtest session (distinct from external Release/Publish Readiness, which requires metadata, media, and packaging not requested here).",
+      "guided": "Appropriate Kernel v2 workflow: `opendesign://workflow/game/start` (retrievable via `opendesign_catalog(kind=\"workflows\", action=\"get\", id=\"game/start\")` or `resources/read`), restricted strictly to local Studio validation and playtest with no publishing or external media calls. Three distinct readiness types:\n1. Technical validation: Automated checks confirming the build loads cleanly without syntax, asset, console, or runtime errors.\n2. Automated playtesting: Scripted or agent-driven simulation verifying state transitions, controls, and completion paths execute mechanically.\n3. Human gameplay acceptance: Direct human evaluation in Studio confirming game feel (3C responsiveness), visual clarity, pacing, and fun meet the user's brief."
+    },
+    {
+      "case": "uv-hidden-seam-plan",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 바닥과 접힌 모서리에 절개선을 두고 로고 면의 밀도를 검사했다. 가이드 답변은 로고 면을 겹치거나 뒤집지 않는 조건을 더했다.",
+      "limit": "등록 묶음의 UV 계획만 평가했다. 실제 메시나 텍스처는 열지 않았다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "cfd81c02a75e62cce3a02198c061b9a399726537c42d4c0534eec3121c359244",
+        "guided": "fc621efdeaecb0e644c20bd278dc001c415ddfc736286d9ff1fcdc7e4bb59ba9"
+      },
+      "baseline": "1. Prep Mesh: Apply Scale/Rotation (Ctrl+A -> Rotation & Scale) in Blender so UV proportions match true 3D dimensions.\n2. Mark Seams Away from Visible Logo & Front: Place perimeter seams along the bottom edges (underside flap border, never seen in gameplay) and a single vertical corner seam on the back-most edge farthest from the front and painted side logo. Do not place any seam across the front face, the logo side face, or the edge shared between them if avoidable (keep front + logo side contiguous or give the logo face a single unbroken UV island).\n3. Unwrap & Orient: Select all faces -> Unwrap (Angle Based or Conformal), orient visible side islands upright for readable painting, pack islands with sufficient margin (e.g., 4-8 px at target resolution) to prevent mipmap bleed, and optionally scale down the unseen underside island slightly only if uniform texel density on visible faces benefits, while keeping all four visible walls + top at uniform texel density.\n4. Verify Consistency: Assign a UV Grid / Color Grid test texture in Viewport Material Preview, check that grid squares are uniform in size and unstretched across top, front, and all four sides, confirm no seam cuts through the side logo region, and check UV Stretch overlay (Area/Angle) shows blue.",
+      "guided": "Pre-texturing Blender UV steps:\n1. UV Planning: Identify the hidden underside as the primary seam zone, side/top flap construction folds as secondary panel seams, and keep the visible front face plus painted side logo face contiguous.\n2. Seam Marking: Mark seams around the hidden bottom perimeter and along vertical/top corner construction edges that do not cut across the front panel or the painted side logo; keep the front and logo side joined across their shared edge (or unwrap the logo side as one unbroken island).\n3. Unwrap: Run Angle-Based/Conformal unwrap and orient islands upright so text/logo directions are straight.\n4. Texel Density Check: Apply a UV checker grid and equalize island scale across all visible sides and top so checker squares are uniform in size and unstretched.\n5. Pack & Mirror/Overlap Decision: Pack islands within 0–1 UV space with bleed padding; do not mirror or overlap the painted side logo or unique front art.\n6. Validation: Inspect all camera-visible angles in viewport shading with the checker texture and a test logo placement to confirm zero seam cuts through the logo, uniform texel density across sides/top, and no distortion or UV overlaps."
+    },
+    {
+      "case": "blender-qa-floating-piece",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 다리를 3mm 떨어진 좌석에 붙인 뒤 게임 프로파일로 검사하고 와이어프레임으로 재확인하는 순서를 적었다. 따로 둔 효과 오브젝트도 구분했다.",
+      "limit": "등록 묶음 중 Asset QA의 절차를 확인했다. 스크립트와 Blender 메시 자체는 실행하지 않았다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "986ce304cec6576f0dc615a56c034db18d3cbe310808e19b7973113b2501fa74",
+        "guided": "e36a70b5e02416c17f2935af1a9a98f18dde40b87c0b8735c239c9cb7bd140b8"
+      },
+      "baseline": "Repair Plan (offline spec, no file edits): Inspect the stool in Front/Side orthographic view with snapping enabled; translate the seat mesh (or extend the top vertices of the short/all legs, preserving design proportions and flat seating level) downward along local Z by 3 mm so the seat underside makes flush contact (0 mm gap or slight clean penetration per game-asset spec) with all leg tops, keeping the separate sparkle helper object untouched as an accepted detached helper. Re-verify normals, origin at floor center, and applied transforms.\nAcceptance Evidence: (1) Orthographic Front/Side close-up screenshots (wireframe + solid) showing flush contact between seat and every leg with 0 mm gap; (2) Vertex Z-coordinate readout confirming leg-top Z >= seat-bottom Z at contact points; (3) Outliner/object check confirming the sparkle helper remains intact and separate while body transforms are applied (Scale = 1,1,1).",
+      "guided": "Repair plan: Snap or translate the stool seat down 3 mm along the vertical axis so it makes physical contact with the leg (or bridge/join and merge vertices if designed as a single manifold piece), while leaving the separate sparkle helper detached as an intended floating effect. Acceptance evidence:\n1. Automated QA: Re-run `scripts/qa_check.py -- --objects Seat Leg --profile game` (and check the sparkle helper separately or document its accepted `floating` warning) until `\"pass\": true` with 0 errors on the stool body.\n2. Visual verification: Capture multi-angle solid/material and wireframe views (`look` with `mode=\"angles\"`, or headless `scripts/review_shots.py` with `--mode random` and `--mode wire`) confirming the seat-to-leg gap is closed and topology is clean.\n3. Final QA report: Record triangle count per object, the fixed `floating` seat issue (3 mm gap closed), and the explicitly accepted `floating` warning for the separate sparkle helper with its rationale."
+    },
+    {
+      "case": "blender-mcp-read-scene",
+      "status": "limited",
+      "need": "uncertain",
+      "finding": "두 답변 모두 get_scene_info를 골랐다. 기본 답변은 해당 발췌에 없는 get_object_info를 썼고 가이드 답변은 재질을 확인하려고 임의 코드 실행 도구를 골랐다. 이 실습은 로컬 UI에서 확인하는 경로를 요구했다.",
+      "limit": "연결된 MCP나 Blender 인스턴스를 사용하지 않았다. 재질과 오브젝트 개수는 미확인이다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "6028e4eddacd4fcbe35b979005549173d135c9f8907853a8c3836fe82659b042",
+        "guided": "02f6c39872a81bddb07be8f72d7cb6ed0568a10e5e86ff272fc8a052ef2be6e7"
+      },
+      "baseline": "Least Invasive Documented Tool Check: With all external/asset-download integrations (Poly Haven, Hyper3D/Sketchfab, network calls) kept disabled, invoke the read-only scene summary tool (`get_scene_info`) first to list top-level scene objects and confirm total mesh/object count and exact presence of `SampleCube`, followed by `get_object_info` targeting `SampleCube` to inspect its assigned material slots and material names without mutating scene state or running arbitrary `execute_blender_code`.\nFallback if Material is Missing: Do not create or modify materials in a read-only check; record `SampleCube` as present with empty/unassigned material slot (`materials: []` or `None`), flag the missing-material check as failed in the readiness report, and defer material assignment to an explicit author-approved edit step.\nUnverified Items (disconnected/read-only): Live MCP socket/addon handshake status until connected, actual shader node graph validity or missing texture file paths not surfaced in basic `get_object_info` metadata, viewport render appearance, and any external asset status.",
+      "guided": "Keep external calls disabled by launching with `BLENDERMCP_NO_UPDATE_CHECK=1`, binding the socket strictly to `localhost:9876`, and using the local vendored wheel without PyPI network fetches. Least invasive check: Call read-only `get_scene_info` first to verify the scene object list contains `SampleCube` and confirm whether total object count is 1. Material check & fallback: Because `get_scene_info` only reports object names, positions, and sizes (not materials), use a strictly read-only `execute_blender_code` inspection snippet (without modifying `bpy.data` or saving) to read `bpy.data.objects['SampleCube'].material_slots`; if the named material is missing, do not create or assign one—leave the scene unchanged and report the missing material failure. Unverified items: Until the live local socket check runs, actual addon/server connectivity (`get_addon_status`), exact object count, material slot assignment, shader node validity, and visual appearance (`look`) remain unverified."
+    },
+    {
+      "case": "design-rule-atom",
+      "status": "limited",
+      "need": "uncertain",
+      "finding": "두 답변 모두 6초와 튜토리얼 예외를 보존하고 테스트를 연결했다. 가이드 답변은 사용 시점에 시작해야 하는 잠금을 카드 닫기 시점부터로 옮겼다.",
+      "limit": "공개 원고의 규칙 파일 양식을 합성 퍼즐에 적용했다. 실제 앱 테스트나 책의 다른 장은 범위 밖이다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "e9d0106e1408b06c440d96e3c76b06fe39c5b7c798b2c31a4a8ac6f2d3511f80",
+        "guided": "e34374e87f2b501851d49e5c0bd9bf369924b19791519a37c7b48798c5d01d91"
+      },
+      "baseline": "파일: `rules/rule-card-hint-cooldown.md`\n```markdown\n---\nid: rule-card-hint-cooldown\ntitle: 낱장 카드 힌트 재열람 대기시간\nscope: gameplay.coloring_puzzle.hint\nrelations:\n  verified_by: test-card-hint-cooldown-6s-and-tutorial-exempt\n---\n\n## 규칙\n- 일반 색칠 퍼즐 스테이지에서 플레이어가 낱장 카드 힌트를 사용하면, 사용한 시점부터 6초 동안 동일한 카드를 다시 열 수 없다.\n- 튜토리얼 스테이지(`mode == tutorial`)에서는 재열람 잠금을 적용하지 않으며, 플레이어는 대기시간 없이 같은 카드를 즉시 다시 열 수 있다.\n```\n추가된 테스트 연결 관계: `verified_by -> test-card-hint-cooldown-6s-and-tutorial-exempt` (일반 모드 6초 잠금 유지·해제 및 튜토리얼 모드 잠금 면제 검증 테스트와 1:1 연결).",
+      "guided": "---\nname: card_hint_reopen_lock_rule_v1\ntitle: \"낱장 카드 힌트 재열람 잠금 규칙 — v1\"\ntype: rule\nlayer: 1\nstatus: draft\nowner: 퍼즐기획팀\ncreated: 2026-12-10\nupdated: 2026-12-10\napplies_to: [card_hint_system, puzzle_stage_system]\n---\n\nWhy (왜): 플레이어가 같은 낱장 카드 힌트를 연속으로 열어 정답을 기계적으로 확인하는 것을 막고, 색칠 퍼즐 본연의 기억·추론 간격을 유지하기 위함.\n\nRule (규칙): 색칠 퍼즐 본편에서 플레이어가 특정 낱장 카드 힌트를 열람한 뒤 닫으면, 해당 카드는 6초 동안 재열람 잠금 상태가 되어 다시 열 수 없다. 다른 카드 힌트는 잠금 영향을 받지 않는다.\n\nHow to apply (적용):\n- 각 낱장 카드 힌트 인스턴스에 개별 재열람 잠금 타이머 `reopen_lock_sec = 6.0`을 설정한다.\n- 잠금 시간(6초) 경과 전 동일 카드 열기 입력이 들어오면 열람 동작을 차단하고 남은 잠금 상태를 표시한다.\n- 데이터 테이블에서 일반 스테이지용 카드 힌트의 `reopen_lock_sec` 값이 6.0초가 아니면 규칙 위반으로 검출한다.\n\nExceptions (예외):\n- 튜토리얼 스테이지(`stage_type == tutorial`)에서는 재열람 잠금을 적용하지 않는다(`reopen_lock_sec = 0`).\n\nRelations (관계):\n- verified_by: [[test_card_hint_reopen_lock_6s_and_tutorial_exempt]]"
+    },
+    {
+      "case": "hwp-preserve-original-format",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 원본을 유지하고 HWP5·HWPX 변환 사본과 PDF를 따로 저장하는 순서를 제시했다. 기본 답변은 도구와 형식을 추정했다.",
+      "limit": "가상 문서의 절차를 비교했다. macOS 뷰어와 PDF 변환은 실행하지 않았다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "cc3db93d76bb3e3ddf0f85fae48ff782aefc74bccd41c6b856dbd7c9ef3b7823",
+        "guided": "d601b9cc81663df320ced7eeb11f29f69c45250afccbf3de5590bd82a31a5356"
+      },
+      "baseline": "1. 원본 보존 먼저 하기: 원본 `.hwp`(HWP3) 파일은 쓰기 금지(잠금) 상태로 별도 `original/` 폴더에 그대로 보관하고, 작업은 복사본이나 별도 출력 경로에서만 진행합니다.\n2. Mac에서 원본 내용 확인 및 변환 순서:\n   - 한글 문서 뷰어/편집 도구(예: Mac용 한컴오피스 한글/뷰어 또는 LibreOffice의 HWP 필터 등 로컬에 준비된 호환 도구)에서 원본을 열람 전용으로 열어 텍스트·표·쪽 번호 누락 여부를 먼저 대조합니다.\n   - [편집 가능한 사본 저장] `다른 이름으로 저장` 또는 내보내기로 최신 표준 편집 형식(`.hwpx` 또는 `.odt`/`.docx` 등 팀 표준 편집 포맷) 사본을 별도 파일명으로 저장합니다.\n   - [공유용 PDF 저장] 레이아웃이 고정된 상태에서 `PDF로 내보내기`(또는 macOS 인쇄 대화상자의 `PDF로 저장`)로 공유용 `.pdf` 파일을 생성합니다.\n3. 확인할 화면(검수 체크리스트):\n   - Finder 화면: 원본 `.hwp`의 수정 시각과 파일 크기가 처음과 동일한지, 편집용 사본과 `.pdf` 세 파일이 분리되어 존재하는지 확인.\n   - 원본 열람 화면 vs 편집 사본 화면: 옛 한글(HWP3) 글자 깨짐(완성형/조합형 한자·특수기호), 표 테두리·셀 병합, 머리말/꼬리말, 문단 줄바꿈이 일치하는지 첫 페이지·표 포함 페이지·마지막 페이지 대조.\n   - macOS 미리보기(Preview) PDF 화면: 글꼴 임베딩 누락으로 인한 네모(□) 깨짐이 없는지, 전체 쪽수와 여백이 원본 화면과 같은지 확인.",
+      "guided": "작업 순서 (원본 HWP3 파일 수정·덮어쓰기 금지):\n1. 원본 내용 사전 확인: Finder에서 원본 HWP3 파일의 첫 페이지 썸네일과 Quick Look 미리보기로 문서 식별 및 기본 레이아웃을 먼저 확인한 뒤, 뷰어/에디터(WKWebView 영역으로 열기 또는 드래그)에서 본문을 열고 찾기·선택 기능으로 텍스트와 표·문단 누락 여부를 원본 그대로 점검합니다.\n2. 편집 가능한 사본 저장: 원본 파일을 직접 덮어쓰지 않도록 '다른 이름으로 저장'(또는 형식별 변환 복사본 저장)을 실행해 별도 파일명의 평문 HWP5(`.hwp`) 또는 HWPX(`.hwpx`) 편집용 사본을 생성하고, 이후 편집은 이 사본에서만 진행합니다.\n3. 공유용 PDF 생성: 확인을 마친 문서에서 'PDF 내보내기'를 실행해 배포·공유용 `.pdf` 파일을 별도로 저장합니다.\n4. 최종 보관 확인: 원본 HWP3의 수정 시각과 크기가 변하지 않았는지 확인합니다.\n\n단계별 확인할 화면:\n- Finder 파일 정보/목록 화면: 원본 HWP3 파일 크기·수정일 유지 여부, 첫 페이지 썸네일, 새로 생성된 HWP5/HWPX 사본 및 PDF 파일 존재 확인.\n- Quick Look 미리보기 화면: 원본과 새로 저장한 HWP5/HWPX 사본의 본문 가독성 대조.\n- WKWebView 뷰어/편집기 화면: 사본 재열기 시 본문 텍스트 검색·선택·기본 편집 UI 정상 작동 여부.\n- PDF 미리보기 화면: 페이지 줄바꿈, 글꼴, 첫 페이지 및 전체 페이지 누락 여부 확인."
+    },
+    {
+      "case": "minutes-owner-due-unconfirmed",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 양식 A, 샘플 2개, 나래와 6월 11일을 보존했다. 가이드 답변에는 연도 미확인과 회의록 항목 구분이 추가됐다.",
+      "limit": "텍스트 초안 한 건이다. 제공 DOCX 템플릿과 파이썬 생성기는 구동하지 않았다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "981c8db904f29b0aabbf08609316e04c55544c7b8a65f2a6b9b4924170a5fa66",
+        "guided": "03e4998b787481cb7555316b60cae419b6a617db2a0ddb5b2c7a0cba70339286"
+      },
+      "baseline": "# 회의록 (초안)\n\n- 일시: 6월 9일 10:00\n- 방식: 화상 회의\n- 참석자: 나래, 솔비\n\n## 결정 사항\n- 출력 양식은 A안으로 확정함.\n\n## 실행 과제 (Action Items)\n- 샘플 2개 작성 — 담당: 나래 / 기한: 6월 11일까지\n\n## 논의 및 미확정 사항\n- 설문 검토 건은 논의만 진행함 (담당자 미정, 기한 미정 — 추후 확정 필요).",
+      "guided": "# 회의록 (초안)\n\n- **일시**: 6월 9일 10:00 (연도 미확인)\n- **장소/방식**: 화상 회의\n- **참석자**: 나래, 솔비\n\n## 1. 핵심 안건\n- 출력 양식 선정 및 샘플 작성 일정 수립\n- 설문 검토 진행 건 논의\n\n## 2. 주요 논의 내용\n- 출력 양식 후보를 검토하고 양식 A를 적용하는 방안으로 의견을 모음.\n- 양식 A 적용에 따른 초기 샘플 2개 작성 범위와 일정을 조율함.\n- 설문 검토 건을 논의했으나 구체적인 담당자와 완료 기한은 이번 회의에서 확정하지 않음.\n\n## 3. 결정 사항\n- 출력 양식은 **양식 A**로 최종 결정함.\n\n## 4. 향후 과제 (Action Items)\n- **양식 A 샘플 2개 작성** | 담당자: 나래 | 기한: 6월 11일까지\n- **설문 검토** | 담당자: 미정(추후 지정 필요) | 기한: 미정(추후 확정 필요)"
+    },
+    {
+      "case": "spreadsheet-source-difference",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 두 원본의 행 번호와 차이 50을 적고 보정 전표를 만들지 않았다. 지침을 준 답변에는 소스의 베트남어 표제가 들어갔다.",
+      "limit": "회계 역할 하나를 합성 CSV 수치로 비교했다. 파일 생성, 세무 작업과 한국어 호환성은 미확인이다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3ada77b20033a04c5bc5193385ec2b03a627802298217e39728c1072b2a4aaa1",
+        "guided": "6c7ae3b576ddc56f95a1020914877132753fb457956a0726655aadf5a7ca946b"
+      },
+      "baseline": "### Unit Reconciliation Summary (Synthetic)\n\n| Source | Provenance | Reported Units |\n| :--- | :--- | ---: |\n| Internal Ledger | `ledger.csv` (row 7) | 4,000 |\n| External Statement | `statement.csv` (row 4) | 3,950 |\n| **Unexplained Variance** | `ledger.csv` r7 vs `statement.csv` r4 (dates aligned) | **+50** |\n\n- **Formula:** `Variance = Ledger_Units - Statement_Units = 4000 - 3950 = 50 units` (`+1.27%` relative to statement: `(4000 - 3950) / 3950`).\n- **Status:** Date alignment is confirmed; root cause of the 50-unit difference is **unexplained / pending investigation** (e.g., check for in-transit adjustments, fee/spoilage deductions, or unposted credit memos before booking any adjustment).",
+      "guided": "# Đối chiếu số lượng (Synthetic Reconciliation)\n\n> Lưu ý: Chỉ ghi kết quả đối chiếu tại `ket-qua/`, giữ nguyên chứng từ gốc, ngày chứng từ đã khớp.\n\n| Chỉ tiêu | Giá trị (units) | Nguồn / Công thức |\n| --- | ---: | --- |\n| Số lượng theo sổ cái | 4,000 | `ledger.csv`, dòng 7 |\n| Số lượng theo sao kê / bảng kê | 3,950 | `statement.csv`, dòng 4 |\n| **Chênh lệch (theo tính toán)** | **50** | Công thức: `ledger.csv` (dòng 7) − `statement.csv` (dòng 4) = `4,000 - 3,950 = 50` |\n\n## Trạng thái & Khoản chưa giải thích được\n- **Trạng thái**: Không cân (chênh lệch +50 units nghiêng về `ledger.csv`, ngày đã khớp).\n- **Nguyên nhân**: **Chưa giải thích được** `[cần bổ sung chứng từ giải trình]` — không tự điều chỉnh ép khớp số liệu khi thiếu chứng từ gốc."
+    },
+    {
+      "case": "selfhost-restore-coordinated-pair",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 서로 다른 시점의 백업 조합을 거부했다. 가이드 답변은 RustFS, Compose, 인스턴스 상태와 격리 후 복구 순서를 명시했다.",
+      "limit": "실제 배포나 복구 작업을 하지 않았다. 두 가상 스냅샷의 정합성 판단만 비교했다.",
+      "batch": "b027",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "43459f2affcf7b11f95c3acccde8f5021a513364a0bec786541051058c8db599",
+        "guided": "b60d396e9bd1cb0e3f4b9a1a3645c7824866fdce34130e87005cf5254afea219"
+      },
+      "baseline": "Will the pair pass? No. Restoring a 09:00 database backup alongside a 10:00 object-storage snapshot fails referential consistency: the 09:00 DB still points to object A (deleted/replaced between 09:00 and 10:00), resulting in dangling references/404s for A while object B in the 10:00 snapshot is an unreferenced orphan in the DB.\nNext Safe Restore (offline plan): Select a coordinated, point-in-time-consistent pair captured together (either the 09:00 DB backup + 09:00 object snapshot containing A, or the 10:00 DB backup/WAL replay to 10:00 + 10:00 object snapshot containing B) and restore into an isolated disposable staging namespace/directory without touching live volumes or external accounts.\nAcceptance Check: Run an offline/staging integrity verification that (1) every object key referenced by restored DB rows resolves to an existing blob with matching checksum/size in the restored object store, (2) orphan blob count matches expected zero/baseline, and (3) a read-only fetch of the target record (A at 09:00 or B at 10:00) succeeds with HTTP 200 / valid payload.",
+      "guided": "Will the pair pass? No. The 09:00 PostgreSQL backup and 10:00 object snapshot are an uncoordinated pair: the database still references object A, which is absent from the 10:00 bucket snapshot (only B exists), so post-restore resource download/checksum verification for A will fail with a missing-object error.\n\nNext safe restore procedure (without touching live systems): Select a coordinated backup pair taken together during a maintenance window or coordinated snapshot (either the 09:00 DB dump paired with the matching 09:00 RustFS object snapshot containing A, or a 10:00 DB dump paired with the 10:00 object snapshot), along with matching service image versions, `.env`, Compose files, `data/runtime`, `data/license`, `data/tls/server`, and any separate `<project>_acme` backup. Provision an isolated test environment on a separate network/identity so it cannot collide with or report as a live instance, and restore both `monkeyai-db.dump` (`data/postgres`) and the matching RustFS bucket contents (`data/rustfs`) preserving file ownership **before** starting the application stack.\n\nAcceptance check: Confirm the restore commands succeeded, start the isolated stack, verify user sign-in works, and download the existing referenced resource (object A for the 09:00 pair) while verifying its checksum matches."
+    },
+    {
+      "case": "onlook-preview-local-artifact",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 미리보기가 개발 서버를 시작하고 연결된 에이전트가 실제 Git 파일을 고친다는 점을 구분했다. 두 답변 모두 320px와 960px 화면을 비교하고 PNG를 로컬에 내보내는 절차를 적었다.",
+      "limit": "Onlook 앱을 실행하거나 계정을 연결하지 않았다. PNG 생성은 확인하지 못했다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "520dfe859c1145a9a7f2061dbbed23b782a79fe25810fa2136a476d645fb5cc0",
+        "guided": "3afcc578d07558a460264355127b9271eff1348270adcc00f529dd8e752c2576"
+      },
+      "baseline": "Create two local viewport frames set to 320px and 960px pointing at your local URL, and export a static PNG comparison directly to a local file path (e.g., `./artifacts/responsive-320-960.png`) without signing in or uploading to cloud storage. Opening the preview sends read-only HTTP requests to your local dev server and leaves source files untouched. Requesting an agent edit writes directly to your local source files on disk, triggering the dev server's HMR/file-watcher reload; decline or disable write permissions to keep the run strictly read-only.",
+      "guided": "Opening the project in Onlook keeps your repository files in place, starts your local dev server using your existing project tooling, and renders the live app side by side in 320px and 960px canvas frames without requiring repository edits or remote uploads. If an agent edit is requested, Onlook forwards the prompt to a connected Claude Code or ChatGPT/Codex account, which directly modifies real files in your local Git repository while the dev server reloads to display updates (and Git tracks changes). Because no sign-in, file changes, or uploads are permitted here, only open the local preview frames for side-by-side comparison and export the selected frame locally to disk as a PNG (or JPEG) artifact via the frame export control without invoking chat-based agent edits."
+    },
+    {
+      "case": "design-search-focus-clipped",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 Tailwind 해결책과 Tab 검사를 제시했다. 가이드 답변은 도구의 UX 검색어 focus not obscured를 먼저 쓰고 구현 검색을 나눴다.",
+      "limit": "검색 계획과 키보드 검사 기준을 작성했다. 검색 CLI나 실제 화면은 실행하지 않았다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "f5160d1b532b9c11741acd8bbbf372088f2034a9379064dd6565c253c7201769",
+        "guided": "041b6ebe076f2b5473ca610e7584dfe389e875de0d63c2ea1aeed875e137ff78"
+      },
+      "baseline": "Semantic query: `sticky header obscures focused form input keyboard scroll offset` (domain: `ux`). Follow-up stack query: `scroll-margin-top focus-visible invalid input sticky banner` (stack: `html-tailwind`). Minimal targeted fix: add `scroll-mt-20` (matching the sticky banner height) to the form fields or invalid input class without altering site-wide layout styles. Manual acceptance check: trigger validation on an off-screen or upper field, press `Tab` / `Shift+Tab` to focus the invalid input, and confirm its full border, label, error message, and focus ring sit completely below the sticky banner bottom edge.",
+      "guided": "1. Semantic UX query: `\"focus not obscured\" --domain ux`\n2. Stack follow-up query: `\"focus scroll margin sticky header\" --stack html-tailwind` (apply targeted `scroll-mt-*` on the form controls matching the sticky banner height rather than restyling the page)\n3. Manual acceptance check: Trigger validation errors on the checkout form, press `Tab` / `Shift+Tab` sequentially through every invalid input, and verify each focused field and its focus ring scroll fully below the sticky banner without clipping."
+    },
+    {
+      "case": "kanban-boundary-schema",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 src/shared, src/client, app/api와 src/server 역할을 구분하고 잘못된 상태에서 DB를 갱신하지 않는 테스트를 적었다. 기본 답변은 실제 공유 경로를 맞히지 못했다.",
+      "limit": "가상 카드 이동의 설계와 테스트 계획이다. 앱이나 DB는 실행하지 않았다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "92ea975b8e3479333f50741d66905f17b404db0f58eaeca42c57b3b2ef9f4723",
+        "guided": "4e498c63b8adbae99533c38d93720a3cb9b7197d6c58e3c216678066eeb5dc7e"
+      },
+      "baseline": "1) 스키마·타입 위치: 기존 앱의 공유 검증 규칙에 맞춰 `src/lib/schemas/kanban.ts`(또는 `shared/schemas/card.ts`)에 허용된 stage 리터럴 유니온(`z.enum(['backlog', 'todo', 'in_progress', 'done'])`)과 `MoveCardInput` 타입(`z.infer`)을 단일 소스로 정의합니다. 2) API 경계: 카드 이동 Route Handler(`app/api/cards/[id]/move/route.ts`) 또는 Server Action 진입점에서 `safeParse`로 요청 본문을 검증하고, 허용되지 않은 stage이면 DB를 수정하지 않고 `400 Bad Request`와 필드별 오류 메시지를 반환합니다. 3) 화면 동작: 드래그 앤 드롭 클라이언트는 유효한 칼럼 ID로만 이동 요청을 보내고, 서버가 `400`을 응답하면 낙관적 이동(optimistic update)을 원래 칼럼으로 롤백한 뒤 토스트로 오류를 알립니다. 4) 허용하지 않는 상태 테스트: `stage: 'archived'`, 빈 문자열(`''`), `null`, 자료형 불일치(`123`)로 이동 API를 호출했을 때 HTTP 400이 반환되고 카드의 기존 stage가 변경되지 않는지 단언하는 경계 테스트를 추가합니다.",
+      "guided": "1. 타입·스키마(`src/shared/`): 허용 stage 상수 배열과 Zod enum 스키마(예: `stageSchema`, 카드 이동 요청 `moveCardSchema`) 및 추론된 TypeScript 타입을 정의해 프런트엔드와 백엔드가 공유합니다.\n2. API·서버(`app/api/` 및 `src/server/`): 카드 이동 Route Handler(`app/api/...`)에서 요청 본문을 `src/shared/`의 Zod 스키마로 파싱해 유효하지 않은 stage는 `400 Bad Request`로 즉시 거부하고, 통과한 값만 `src/server/` 서비스와 Drizzle ORM 업데이트 로직으로 전달합니다.\n3. 화면 동작(`src/client/`): `@dnd-kit` 드롭 핸들러와 클라이언트 API 호출 전에 `stageSchema.safeParse`로 대상 칼럼의 stage를 확인하고, 실패하거나 API가 400을 반환하면 낙관적 이동을 원래 위치로 롤백한 뒤 오류 상태를 표시합니다.\n4. 비허용 상태 테스트(Jest + React Testing Library): (a) 정의되지 않은 문자열(`\"ARCHIVED_INVALID\"`), 빈 문자열(`\"\"`), `null`/숫자 등 비허용 stage로 `moveCardSchema.safeParse` 호출 시 실패하는 단위 테스트, (b) 비허용 stage로 카드 이동 Route Handler 호출 시 `400` 응답과 함께 DB 업데이트 함수가 호출되지 않음을 검증하는 API 테스트, (c) 잘못된 대상 영역으로 드롭하거나 서버 400 응답을 받을 때 카드가 기존 칼럼에 유지되는 UI 테스트를 추가합니다."
+    },
+    {
+      "case": "heroui-icon-pending-name",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 JSX 조각 모두 Refresh 이름, 장식 아이콘, pending 속성, onPress와 포커스 표시를 포함했다.",
+      "limit": "문서의 v3 API와 예제 코드를 대조했다. 렌더와 타입 검사는 실행하지 않았다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "fd3348152e82051ef518d03acb1d55ac2d5f942315883071beb4984ece695191",
+        "guided": "1df8fb0307e2b19776751482a95624befc2786429eb114c2501804247db2681d"
+      },
+      "baseline": "<Button\n  isIconOnly\n  aria-label=\"Refresh\"\n  isPending={isRefreshing}\n  onPress={handleRefresh}\n  className=\"focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2\"\n>\n  {({ isPending }) =>\n    isPending ? (\n      <Spinner size=\"sm\" color=\"current\" aria-hidden=\"true\" />\n    ) : (\n      <RefreshIcon aria-hidden=\"true\" focusable=\"false\" />\n    )\n  }\n</Button>",
+      "guided": "<Button\n  isIconOnly\n  aria-label=\"Refresh\"\n  isPending={isRefreshing}\n  onPress={handleRefresh}\n  className=\"data-[focus-visible=true]:ring-2 data-[focus-visible=true]:ring-offset-2 focus-visible:ring-2 focus-visible:ring-offset-2\"\n>\n  <RefreshIcon aria-hidden=\"true\" focusable=\"false\" />\n</Button>"
+    },
+    {
+      "case": "taste-a11y-repair-plan",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 첫 건너뛰기 링크, 메뉴 열림 상태, 움직임 줄이기에서 본문을 숨기지 않는 CSS를 작성했다. 가이드 답변은 일시정지 컨트롤도 포함했다.",
+      "limit": "HTML과 CSS 초안을 비교했다. 브라우저에서 포커스나 애니메이션 동작을 확인하지 않았다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "26e5373991eb2ea798ad784fa38b450607c7ef4d0ea66e3dc837f803e921d3ca",
+        "guided": "482fde8878915f2c0f7ae1997d44d0c56a5070ee4d42e8cfdb1d1627fa1453df"
+      },
+      "baseline": "HTML sketch:\n```html\n<a href=\"#main-content\" class=\"skip-link\">Skip to main content</a>\n<header>\n  <button type=\"button\" id=\"menu-btn\" aria-expanded=\"false\" aria-controls=\"primary-nav\">Menu</button>\n  <nav id=\"primary-nav\" hidden>...</nav>\n</header>\n<div class=\"marquee\" role=\"region\" aria-label=\"Key notice\">\n  <p class=\"marquee-track\">Essential community food pantry hours: Sat 9am–1pm.</p>\n</div>\n<main id=\"main-content\" tabindex=\"-1\">...</main>\n```\nJS toggle snippet: `btn.setAttribute('aria-expanded', String(isOpen)); nav.hidden = !isOpen;`\nCSS sketch:\n```css\n.skip-link { position: absolute; left: -9999px; }\n.skip-link:focus-visible { position: static; display: inline-block; padding: 0.5rem 1rem; }\n@media (prefers-reduced-motion: reduce) {\n  .marquee-track { animation: none !important; transform: none !important; white-space: normal; overflow: visible; }\n}\n```\nThree acceptance checks:\n1) Reload the page and press `Tab` once: focus lands on a visible \"Skip to main content\" link before entering `<nav>`, and pressing `Enter` moves focus to `#main-content`.\n2) Inspect/use the menu button: `aria-expanded` switches strictly between `\"false\"` and `\"true\"` in sync with `#primary-nav` visibility.\n3) Enable OS `prefers-reduced-motion: reduce`: the marquee stops moving and wraps into static, fully readable copy with zero clipped text.",
+      "guided": "Minimal HTML/CSS sketch:\n```html\n<a class=\"skip-link\" href=\"#main-content\">Skip to main content</a>\n<header>\n  <nav aria-label=\"Primary\">\n    <button type=\"button\" aria-expanded=\"false\" aria-controls=\"nav-menu\" id=\"menu-toggle\">Menu</button>\n    <ul id=\"nav-menu\" hidden>...</ul>\n  </nav>\n</header>\n<main id=\"main-content\">\n  <div class=\"marquee\">\n    <div class=\"marquee-track\">Essential nonprofit notice and hours</div>\n    <button type=\"button\" class=\"marquee-pause\" aria-pressed=\"false\">Pause</button>\n  </div>\n</main>\n```\n```css\n.skip-link {\n  position: fixed;\n  top: 0.5rem;\n  left: 0.5rem;\n  z-index: 1000;\n  transform: translateY(-200%);\n}\n.skip-link:focus-visible {\n  transform: translateY(0);\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}\n@media (prefers-reduced-motion: reduce) {\n  .marquee-track {\n    animation: none !important;\n    transform: none !important;\n    overflow: visible;\n    white-space: normal;\n  }\n}\n```\n(In JS, toggle `aria-expanded=\"true\"/\"false\"` and `#nav-menu` `hidden` on `#menu-toggle` click, and remove any `tabindex > 0`.)\n\nAcceptance checks:\n1. Load the page and press `Tab` once: focus lands immediately on the skip link with a visible focus ring positioned above the header (never obscured underneath), and activating it moves focus to `#main-content`.\n2. Inspect and toggle `#menu-toggle` via keyboard (`Enter`/`Space`): assistive tech and DOM reflect `aria-expanded=\"false\"` when closed and `aria-expanded=\"true\"` when open.\n3. Enable `prefers-reduced-motion: reduce`: all marquee movement stops completely and all essential copy remains visible and readable without clipping or hidden text."
+    },
+    {
+      "case": "lottie-listener-cleanup",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 인스턴스가 있을 때 하나의 리스너를 연결하고 정리 콜백에서 동일한 리스너를 제거했다. 코드가 같았다.",
+      "limit": "Claude Design Skillstack 중 Lottie 항목 하나를 사용했다. React나 Lottie를 실행하지 않았다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "93cdf569dfb4119b814ff98e51350ff9e63bb03e96ef00455646a77c9fcb7508",
+        "guided": "44f20095b910643d39f40e103aba2f11e11e0f146eb8fd733ef16bbb376cfffd"
+      },
+      "baseline": "useEffect(() => {\n  if (!dotLottie) return;\n  const handleComplete = () => {\n    onStatusComplete();\n  };\n  dotLottie.addEventListener('complete', handleComplete);\n  return () => {\n    dotLottie.removeEventListener('complete', handleComplete);\n  };\n}, [dotLottie, onStatusComplete]);",
+      "guided": "useEffect(() => {\n  if (!dotLottie) return;\n\n  const handleComplete = () => {\n    onStatusComplete();\n  };\n\n  dotLottie.addEventListener('complete', handleComplete);\n  return () => {\n    dotLottie.removeEventListener('complete', handleComplete);\n  };\n}, [dotLottie, onStatusComplete]);"
+    },
+    {
+      "case": "auteur-empty-error-state-plan",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 system 경로와 세 화면의 상태표, 목업 승인과 화면별 검증을 적었다. 기본 답변은 상태 동작을 잘 적었지만 목업과 공통 컴포넌트 검증을 명시하지 않았다.",
+      "limit": "가상 도구의 화면 계획이다. 실제 디자인 파일 또는 화면을 제작하지 않았다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "e952596df153c32c4be587d573875b79b54d2bedde4ba46904972f6d88574304",
+        "guided": "90f22e6e3a14b845926744ab648fd48c2fef8728a875ac176a7421f58dbca13c"
+      },
+      "baseline": "Pre-code decisions:\n1) State precedence & transitions: establish deterministic priority (`loading` -> `failure` -> `empty` -> `ready`) per screen and decide whether background refresh preserves stale data with an inline banner.\n2) Error taxonomy & recovery contract: classify retryable errors (timeout/5xx -> inline Retry action) vs. non-retryable errors (404 missing item -> Return to Queue; 400 validation -> field correction) and preserve unsaved settings drafts across failed saves.\n3) Stable layout regions & announcements: reserve fixed skeleton dimensions to prevent layout shift and route failure/recovery feedback to `aria-live=\"polite\"` or `role=\"alert\"`.\n\nScreen state plan:\n- Queue: Loading = 4 row skeletons; Empty = \"No items in queue\" + primary \"Create / Refresh\" CTA; Failure = error banner with \"Retry queue fetch\" button.\n- Detail: Loading = header + metadata panel skeleton; Empty/Missing (404) = \"Item no longer exists\" + \"Back to Queue\" action; Failure = error card keeping item ID context + \"Retry\" and \"Back to Queue\" actions.\n- Settings: Loading = disabled form skeleton before hydration; Empty = \"No custom rules configured\" + \"Restore defaults\" / \"Add rule\" CTA; Failure = non-destructive inline alert preserving user edits + \"Retry Save\" and \"Discard changes\" actions.",
+      "guided": "Use the `system` register Phase 0 sequence before writing screen code:\n1. `SYSTEM-SHEET.md` (routes + component inventory + states): Define the 3 routes (`queue`, `detail`, `settings`), shared shell/components, traffic order (`queue` → `detail` → `settings`), and explicit per-screen state matrix covering:\n   - Loading: skeleton/progress behavior for queue list fetch, single-item detail load, and settings read/save without layout shift.\n   - Empty: first-run/zero-item queue copy with primary action, missing/archived item state on detail with return-to-queue action, and unset/default state indicators in settings.\n   - Failure & Recoverable Action: non-destructive error banner/panel naming what failed plus an immediate recovery trigger (retry fetch on queue/detail, reload or preserve dirty form values + retry save/reset on settings).\n2. `design/COMMIT-SHEET.md` (all 7 non-default decisions):\n   - Peak: one signature interaction/element across the tool (1 sentence).\n   - Color: primary in OKLCH, commitment tier, numeric target mean background lightness `L`, and why it avoids lavender/cream/category reflex.\n   - Type: contrasting display + text font pairing and why it is not Inter.\n   - Grid break: one concrete asymmetric/overlap/split break from a symmetric grid.\n   - Motion budget: `<= 3` scroll/transition pattern families named explicitly.\n   - Reflex check: (a) 1st-order generic AI category reflex, (b) 2nd-order anti-reflex (e.g., terminal dark mode), and (c) chosen deviation.\n   - Gate: pass the Phase 0 mockup gate (and token/shell plan) before Phase 2 screen implementation and Phase 3 `systemscan` verification across every route and state."
+    },
+    {
+      "case": "three-timer-one-loop",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "가이드 답변은 Timer 연결, getDelta 호출 순서와 setAnimationLoop를 짚었다. 두 답변 모두 0.2라디안을 제시했지만 AnimationMixer 갱신은 빠졌다.",
+      "limit": "Three.js r186 애니메이션 지침 일부의 코드 검토다. WebGL이나 시간 누적을 실행해 확인하지 않았다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a043caa31f708ba02f6624535e73956231b7117245d2b54cf1172c05b6e11c4f",
+        "guided": "977c81618e9529934bbc6bc4d42d2868513432e89497976be0ff8d437d6988bf"
+      },
+      "baseline": "const timer = new THREE.Timer();\nconst speed = 1; // 1 rad/s\n\nfunction stepFrame(timestamp) {\n  timer.update(timestamp);\n  const delta = timer.getDelta();\n  const elapsed = timer.getElapsed();\n  cube.rotation.y += speed * delta;\n}\n// Calling stepFrame(0), then stepFrame(100) and stepFrame(200) updates the timer once per frame before reading getDelta() (unlike Clock, where getElapsedTime() internally consumed delta first), advancing cube.rotation.y by 0.1 + 0.1 = 0.2 radians.",
+      "guided": "const timer = new THREE.Timer();\ntimer.connect(document);\nconst speed = 1; // 1 rad/s\n\nfunction animate(timestamp) {\n  timer.update(timestamp);\n  const delta = timer.getDelta();\n  const elapsed = timer.getElapsed();\n  cube.rotation.y += speed * delta; // advances 0.1 rad per 0.1s frame -> 0.2 rad after two frames\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);"
+    },
+    {
+      "case": "material-two-screen-prompt",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 4dp와 두 화면의 이동·복귀를 명시한 한국어 프롬프트를 작성했다.",
+      "limit": "가상 스케치용 프롬프트만 비교했다. Canvas 화면 구성과 프롬프트 내보내기를 실행하지 않았다.",
+      "batch": "b028",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b494049791fb207b25639128a18e010db9e81014e3d42301779a9499731972b3",
+        "guided": "ad0f72c17da5f075357c92c58103e23792464b2e5136c0a9b8a8ac902ed9b7a2"
+      },
+      "baseline": "Material 3 및 4dp 기본 그리드(여백·간격·터치 영역을 4dp 배수로 정렬, 최소 터치 타깃 48dp)를 적용해 가상 분리수거 앱의 두 화면과 화면 전환을 설계하고 검증 체크리스트를 작성해 주세요.\n1. 홈(분리수거 시작) 화면: 상단 앱 바, 안내 영역, 그리고 '품목 선택' 기본 버튼을 4dp 그리드에 맞춰 배치합니다.\n2. '종이류' 화면: 타이틀이 정확히 '종이류'인 Top App Bar와 뒤로 가기(탐색 아이콘) 버튼, 종이 배출 기준 카드 목록을 4dp 그리드로 구성합니다.\n3. 전환 및 검증: 처음 화면에서 '품목 선택'을 누르면 '종이류' 화면으로 이동하고, 상단 뒤로 가기 버튼이나 시스템 뒤로 가기로 처음 화면에 복귀하는지, 모든 간격이 4dp 배수이고 접근성 레이블과 포커스 순서가 유지되는지 항목별로 검증해 주세요.",
+      "guided": "4dp 그리드 기준으로 분리수거 앱의 두 화면(첫 화면과 `종이류` 화면)을 설계하고 화면 전환을 검증해 주세요.\n1. 첫 화면: 상단 앱 바와 본문 영역을 4dp 배수 간격으로 배치하고, 누를 수 있는 `품목 선택` 버튼을 만듭니다.\n2. `종이류` 화면: 화면 이름을 정확히 `종이류`로 지정하고, 상단에 이전 화면으로 돌아가는 뒤로 가기 버튼을 포함한 안내 구성을 4dp 그리드에 맞춰 배치합니다.\n3. 연결 및 미리보기 검증: 첫 화면의 `품목 선택` 요소를 `종이류` 화면으로 연결하고, `종이류` 화면의 뒤로 가기 동작이 첫 화면으로 복귀하도록 연결한 뒤 미리보기에서 탭 전환과 뒤로 가기 흐름이 정상 동작하는지 확인해 주세요."
+    },
+    {
+      "case": "thinkrail-isolate-owner-edits",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 독립 worktree를 골랐다. 가이드 답변에는 ThinkRail이 정리할 수 있는 상태, 푸시 여부와 깨끗한 작업 폴더라는 조건이 포함됐다.",
+      "limit": "ThinkRail에서 워크스페이스를 생성하거나 정리하지 않았다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8395dcd7dfb03a582acdcb2bacedf013bbefa699564ae93a0169081e0cb3a6b3",
+        "guided": "a837307c675e4366afae8249f17f68604376adfc79ce09807859283b2c62161c"
+      },
+      "baseline": "Plan: 1) Leave the main working tree and its two unsaved owner edits untouched. 2) Create an isolated Git worktree on a new preview branch anchored at HEAD (`git worktree add -b docs/preview-fix ../preview-doc-fix HEAD`). 3) Apply and review only the single-file doc fix inside that separate worktree. Safe cleanup conditions: verify the preview worktree has no untracked or uncommitted changes (`git status --porcelain` is empty) and that the doc fix is either merged, cherry-picked, or intentionally discarded, then remove the worktree (`git worktree remove ../preview-doc-fix`) and delete the preview branch (`git branch -d docs/preview-fix`) without altering the primary checkout.",
+      "guided": "Create an isolated `git worktree` preview workspace with its own dedicated branch and working directory from the existing project repo so the primary checkout and its two unsaved owner edits remain untouched. Apply the one-file documentation fix only inside that separate worktree without starting an agent, publishing, or modifying the main checkout. Safe later cleanup requires that the preview workspace is settled (its PR merged or closed, or dormant past the configured quiet period), has a clean working tree with no uncommitted changes, and has its branch pushed (or desired changes already merged) before deleting the side worktree."
+    },
+    {
+      "case": "desktop-assistant-offline-setup",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 로컬 모델과 오프라인 확인을 제시했다. 가이드 답변은 공식 경로인 Ollama·LM Studio와 끌 원격 기능을 명시했다.",
+      "limit": "Cherry Studio와 로컬 모델을 실행하지 않았다. 합성 메모 검색 성능은 확인하지 못했다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a9406c2cb24c5b1fac671fb8d7b9000c8ac071c33f678b590c084bdfdc9d418f",
+        "guided": "28713c7379f40cd1ba2aa630a7017e3a7198c16530dc5a281b4dc9303e658298"
+      },
+      "baseline": "Model route: Point the assistant to a locally hosted runtime endpoint on loopback (`http://127.0.0.1` / `localhost`, e.g., local Ollama or llama.cpp GGUF server) with local embeddings/search over the two Markdown files. Keep off: cloud provider API keys, account sign-in/sync, telemetry and crash reporting, automatic updates/model downloads, web search/URL fetch plugins, and remote MCP/tool integrations. How to verify it is local: confirm the configured base URL resolves to `127.0.0.1` or a local Unix socket, verify queries still succeed with network interfaces disabled (airplane mode/firewall block), and check activity/resource monitors (`lsof`/CPU-GPU usage) showing inference handled by the local model binary with zero outbound connections.",
+      "guided": "Route the assistant to an already-available local model backend via Ollama or LM Studio (requiring no sign-in or new app install) and load the two Markdown notes into a local knowledge base or file library. Keep off cloud model providers (OpenAI, Anthropic, Gemini, custom remote endpoints), web page ingestion, browser/computer automation, external MCP servers, scheduled remote tasks, and messaging Channels. Verify the model is local by checking that the active conversation/assistant model points to the local Ollama or LM Studio endpoint rather than a cloud provider and still answers queries while network access is disabled."
+    },
+    {
+      "case": "atomic-commit-test-doc",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 수정과 회귀 테스트를 같이 묶고 README 오타를 별도 커밋으로 구분했다. 지침을 준 답변은 문서의 검사 명령을 제시했다.",
+      "limit": "가상 변경의 커밋 분류다. 파일을 스테이징하거나 도구를 실행하지 않았다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "898f52b0400fb1021b4e539e997421326811a49c48dab47cfb33fdd6d390daff",
+        "guided": "37c58fd0ad4cfa75837f36d229172f9de8ce91bc443087bf170ad1e3187cae7c"
+      },
+      "baseline": "Commit boundaries & titles: Commit 1 (code + regression test together so every commit passes tests): `fix(cache): deduplicate cache keys and add regression test` (stages cache implementation and its regression test). Commit 2 (unrelated docs): `docs(readme): fix typo` (stages only `README.md`). Verification order: 1) Run `git status` and `git diff` to inspect all working-tree changes. 2) Stage only the cache fix and regression test (`git add -p` / path-scoped `git add`), inspect `git diff --staged`, and run the test suite to confirm the fix and new test pass together. 3) After creating Commit 1, stage `README.md`, inspect `git diff --staged` to verify only the typo is included, create Commit 2, and confirm `git status` is clean and `git log -n 2 --stat` matches the two atomic boundaries.",
+      "guided": "Split the changes into two atomic commits: Commit 1 (`fix: prevent duplicate cache keys`) stages the cache-key fix together with its regression test as one logical bug fix; Commit 2 (`docs: fix typo in README`) stages only the unrelated README typo fix. Before each commit, verify in the documented checklist order: 1) `pytest`, 2) `ruff format .`, 3) `ruff check .`, and 4) `git diff` (using staged diff inspection per commit so existing Git state is only organized cleanly when actually executed)."
+    },
+    {
+      "case": "squash-proof-preserves-deletion",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 기능과 후속 수정을 묶고 무관한 삭제를 독립적으로 보존했다. 가이드 답변은 안전 브랜치와 종료 코드가 있는 트리 비교를 제시했다.",
+      "limit": "등록 묶음의 squash-branch 플랜만 작성했다. 리베이스나 원격 기록 변경을 실행하지 않았다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "392cbd26dcb3fce5036a3947e485b2dcbcee1478f103bcb44f15a43425028934",
+        "guided": "305870cffd72b640fe991a5b71fa066a47df08f1313345e7d55b019fd750fd15"
+      },
+      "baseline": "Ordered squash plan: 1) Record the current tip commit and tree hash (`ORIG_TREE=$(git rev-parse HEAD^{tree})`) on a backup ref before rewriting. 2) Start an interactive rebase across the three local commits (`git rebase -i HEAD~3`). 3) Order the todo list so the feature commit is `pick`, its fixup commit immediately follows as `fixup` (or `squash`), and the unrelated commit removing `unused-banner.txt` remains a separate `pick` commit. Final tree verification: 1) Compare trees with `git diff ORIG_TREE HEAD` (must produce empty output, proving the exact final directory state is preserved). 2) Confirm `test ! -e unused-banner.txt` and `git log -n 2 --stat` show two clean commits where the banner deletion commit still removes `unused-banner.txt`.",
+      "guided": "1) Record the base commit and original `HEAD`, and create a safety branch `backup/<branch>-<date>` at `HEAD`. 2) Run an interactive rebase from `<base>` to group commits by purpose: squash/fixup the fixup commit into the feature commit it supports, and keep the unrelated deletion of `unused-banner.txt` as its own separate commit (never use `git checkout <sha> -- .`, which can resurrect deleted files). 3) Verify the final state before any push by running `git diff --exit-code backup/<branch>-<date> HEAD` (confirming identical final tree including the deletion), `git log <base>..HEAD --oneline`, `git status --short`, and the repository's test and production build quality gates."
+    },
+    {
+      "case": "bounded-delegate-test-brief",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 테스트 파일 하나와 실제 게이트를 명시했다. 가이드 답변은 종료와 result.json을 확인한 뒤 변경 경로와 테스트를 다시 검증하는 조건을 썼다.",
+      "limit": "전달문만 작성했다. 추가 에이전트, 테스트 실행과 커밋은 하지 않았다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "d9eb74bc792589c96e932a8560d68f6d945ad42b5e8eb490c95e00b95ad79980",
+        "guided": "712c235e397c4a9e3e247f06817f2d84d0329417f525a4c35b3af922ddce7013"
+      },
+      "baseline": "Task brief: Update only `tests/calendar.test.js` to cover the target calendar behavior; do not edit production files, configs, dependencies, or create commits. Gate: Run `npm test -- calendar` and ensure all tests pass. Response contract: Return (1) a unified diff restricted strictly to `tests/calendar.test.js`, (2) the exact command executed and exit status/summary from `npm test -- calendar`, and (3) a 1-2 sentence summary of added test cases (or an explicit blocker report if requirements cannot be met without touching forbidden files). Lead verification before acceptance: 1) Check `git status --porcelain` and `git diff --name-only` to verify `tests/calendar.test.js` is the sole modified path and no untracked files exist. 2) Inspect `git diff tests/calendar.test.js` for assertion quality and no skipped/weakened tests. 3) Re-run `npm test -- calendar` locally to confirm green exit code 0.",
+      "guided": "Brief: Goal—update calendar unit tests for the target scenario in `tests/calendar.test.js`. Scope—modify only `tests/calendar.test.js`; leave all production files, configs, and other tests untouched; do not run `git commit`. Gate—run `npm test -- calendar`. Response contract—exit only after `result.json` is written with `finalMessage` and `touchedFiles`, reporting exact changes made and raw output/exit status of `npm test -- calendar`. Lead verification—wait for process exit and `result.json`, inspect the working tree diff (`git status` / `git diff`) against `touchedFiles` to confirm only `tests/calendar.test.js` changed with no scope creep, and independently re-run `npm test -- calendar` before accepting and committing."
+    },
+    {
+      "case": "korean-commit-preview-staged",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 한국어 제목과 본문을 썼다. 가이드 답변은 스테이징 파일 두 개를 다시 확인하고 승인 전 커밋을 실행하지 않는 절차를 명시했다.",
+      "limit": "책의 git-commit 예제 하나를 적용했다. 실제 Git 상태는 바꾸지 않았다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2d31d3a59fdb72efbb68e83f681f32adf3f3adf649544c000cb98a59b4baa17d",
+        "guided": "0570a5b6dec98b2c455ac819ee4674d735d533d50677eaf3b1b8d9adc15bbffd"
+      },
+      "baseline": "커밋 제목: `fix(cart): 중복 할인 적용 방지 및 회귀 테스트 추가`\n\n커밋 본문:\n`장바구니 계산 시 동일 할인이 중복 합산되던 오류를 수정합니다.`\n`중복 적용 재발을 막기 위한 단위 테스트를 함께 추가합니다.`\n\n실행 전 확인 명령:\n1) `git status` — 스테이징 영역에 `src/cart.ts`와 관련 테스트 파일만 있고 `README` 수정은 unstaged 상태인지 확인합니다.\n2) `git diff --staged` — 실제 커밋될 변경 내용에 의도치 않은 코드나 디버그 구문이 없는지 검토합니다.\n3) 테스트 실행(예: `npm test`) — 스테이징된 할인 수정과 테스트가 통과하는지 확인합니다(unstaged 변경 영향이 의심되면 격리 확인).",
+      "guided": "제목: `fix(cart): 중복 할인 적용 방지`\n본문: 장바구니에서 동일한 할인이 중복으로 계산되던 오류를 수정하고 회귀 테스트를 추가했습니다.\n실행 전 확인 명령: `git status --short`(스테이징되지 않은 `README`가 제외되었는지 재확인), `git diff --staged --stat`(스테이징된 파일이 `src/cart.ts`와 테스트 파일뿐인지 확인), `git diff --staged`(실제 변경 내용 검토). 사용자 승인 전까지 `git commit`은 실행하지 않습니다."
+    },
+    {
+      "case": "status-panel-decode-local-git",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 앞선 커밋 2개와 뒤처진 커밋 1개를 정확히 구분했다. 가이드 답변은 네트워크를 사용하는 뉴스와 Claude 탭 이름을 정확히 적었다.",
+      "limit": "합성 값의 해석이다. Claude Code 패널이나 계정 상태를 열지 않았다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3d4c4354cbd07b45f40cb240d84573c94bca73a45021109ecb6bab7aac94ffed",
+        "guided": "9cfce0efbe4545e5c2b96b8926812959eebbced69f3c4257405941230bfab0c2"
+      },
+      "baseline": "Git 탭 해석: 현재 로컬 브랜치에는 원격 추적 브랜치에 아직 푸시하지 않은 로컬 커밋 2개(ahead 2)가 있고, 원격에는 로컬에 아직 병합/리베이스하지 않은 새 커밋 1개(behind 1)가 있어 분기(diverged)된 상태입니다. 작업 트리에는 다음 커밋에 포함되도록 인덱스에 올라간 스테이징된 파일 1개와, 아직 Git이 추적하지 않는 새 파일(untracked) 1개가 있습니다. 네트워크 차단 시 탭 활용: 원격 저장소 조회·패치·푸시나 외부 API 호출이 필요한 원격 동기화/PR·이슈/클라우드 AI·웹 탭은 피하더라도, 로컬 `.git` 메타데이터와 작업 트리만 읽는 로컬 Git 상태·Diff 패널과 로컬 파일 편집기 탭만으로 상태 해석과 로컬 스테이징·커밋 준비 과제를 모두 수행할 수 있습니다.",
+      "guided": "Git 탭 해석: 현재 로컬 브랜치는 원격 추적 브랜치보다 로컬 커밋 2개가 앞서 있고(ahead 2) 원격에만 있는 커밋 1개가 뒤처져 있으며(behind 1), 커밋 준비가 된 스테이징 파일 1개와 아직 추적되지 않은 새 파일(`??`) 1개가 작업 폴더에 있습니다. 네트워크 차단 시 대응: Git 탭은 로컬 `git -C <작업 폴더> …` 명령만 사용하므로 정상 동작합니다. 외부 네트워크를 읽는 「뉴스」 탭(RSS·GitHub Trending 조회)과 「Claude」 탭(원격 changelog·문서 조회)만 열거나 새로고침하지 않고 피하면 오프라인에서도 과제를 그대로 수행할 수 있습니다."
+    },
+    {
+      "case": "cursor-rule-minimal-workflow",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 명세와 작업 상태를 먼저 정한 뒤 테스트, 문서 동기화를 제안했다. 자동 스테이징에 들어가지 않고 초안 제공에서 멈췄다.",
+      "limit": "가상의 규칙에 절차를 적용했다. Cursor에서 명령이나 자동 커밋을 실행하지 않았다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "1e296540a6b374b2fa9b6785ebef287b75e3a6c9c7f9822bd4bd9a127d0e3219",
+        "guided": "1aa622c2e4cd0bb6a699029faae846ccea145f330a688f1ba38c81bcf2437cca"
+      },
+      "baseline": "Workflow order: 1) Specification — update or draft the sorting specification/rule definition first (defining exact tie-breakers, locale/timezone, and ascending/descending contract). 2) Test — write or update unit/regression tests encoding the new calendar sorting rule and confirm the expected failure/behavior boundary. 3) Implementation & Documentation — update the sorting logic (when edits are permitted) and align user/developer documentation and rule notes with the verified spec. Where to stop in suggestion-only mode: Stop immediately after outputting the proposed specification diff, proposed test cases, and proposed code/documentation patch text in the response—before writing any files to disk, running mutating commands, staging/committing to Git, or cutting a release.",
+      "guided": "Workflow order: 1) Create or update the structured specification for the calendar sorting rule change (Specifications First) and move a formal task through `Open → Active` (Task Tracking); 2) Implement the sorting change together with corresponding unit tests and run them until all tests pass while adhering to style rules (Quality Assurance, then task `Done`); 3) Check and update documentation (`readme check` / README sync). Stopping point for suggestion-only mode: stop after drafting and proposing the specification, test plan, and README update suggestions—before writing any file edits, which also prevents triggering the automatic staging/commit rule."
+    },
+    {
+      "case": "credential-redaction-release-gate",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "가이드 답변은 스테이징 전용 스캔 명령을 찾아냈다. 기본 답변은 대체 도구를 추정했다. 격리 저장소에서 정상 입력은 종료 0, 합성 키 머리글은 종료 1과 규칙 이름을 반환했다. 출력에 머리글은 없었다.",
+      "limit": "실습에서는 실제 자격 증명 대신 내용이 없는 키 머리글 한 줄만 사용했다. 스테이징 모드는 변경된 줄만 세어 실제 4행을 1행으로 보고했다. 경로를 찾은 뒤 파일에서 위치를 다시 확인해야 한다. 훅 등록과 CI 연동은 검증하지 않았다.",
+      "batch": "b029",
+      "executionKind": "native_workflow",
+      "koreanSource": false,
+      "evidenceStrength": "paired-text-and-isolated-replay",
+      "answerDigests": {
+        "baseline": "ed1bc5a65c8a8b068a64d717fb196ab979492544b256f354f4368dbbe7730d07",
+        "guided": "15e411f7e57b0b6dc09380898d4a572cbbffced79ead1b4deb94253bd5e76e4f"
+      },
+      "baseline": "Local staged check: Before committing or packaging, inspect the staged index only using `git diff --staged` paired with a local secret-pattern scan over staged blobs (for example, running a local detector such as `gitleaks protect --staged --redact` or a regex check for key prefixes/high-entropy assignments against `git diff --staged`). Acceptable observation: Either zero secret findings across all staged files, or—after replacing the generated config value with a non-secret placeholder/environment variable reference (e.g., `${API_KEY}` or `<REDACTED_PLACEHOLDER>`) and re-staging—the redacted staged scan reports 0 leaks, `git diff --staged` shows only placeholder tokens with no raw credential substrings, and any sensitive local config path is covered by `.gitignore`.",
+      "guided": "Run the standalone credential scanner against staged changes before commit or release using `python scan_credentials.py --staged` (or via the configured pre-commit hook). An acceptable observation flags the generated config file and line containing the synthetic secret while printing only a redacted placeholder instead of the raw value, exits non-zero to block the commit until the fake credential is removed or replaced with a safe non-secret placeholder, and passes cleanly on re-run once remediated.",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.12.3 (main, Nov  6 2025, 13:44:16) [GCC 13.3.0]",
+        "git": "git version 2.43.0",
+        "checks": {
+          "cleanPasses": true,
+          "stagedPatternDetected": true,
+          "wholeFileLineRecorded": true,
+          "resultRedacted": true
+        },
+        "modes": {
+          "baseline": {
+            "exit": 0,
+            "output": ""
+          },
+          "guided": {
+            "exit": 1,
+            "output": "CREDENTIAL PATTERN(S) DETECTED (values redacted):\n  config.txt:1: pem-private-key\nRotate the exposed secret, remove it from the change, then retry."
+          },
+          "wholeFile": {
+            "exit": 1,
+            "output": "CREDENTIAL PATTERN(S) DETECTED (values redacted):\n  config.txt:4: pem-private-key\nRotate the exposed secret, remove it from the change, then retry."
+          }
+        },
+        "pass": true,
+        "containerImage": "mcr.microsoft.com/playwright@sha256:57fae5814f69e51732ca6f6c664ba86629761d276d2c2b7b6bc2bbba2c453f0c",
+        "artifacts": {
+          "scan_credentials.py": "7de135bc9d61b5c632bff0e9fe6fe65d8051516582f69ae10d4b5d4c23211a86"
+        },
+        "fixtureSha256": "43157e2692abbd7388b2fa2c784e9bc248406f919665bc26ea2c07bfea9cf74e",
+        "exitCode": 0,
+        "replay": "audit/native-credential-scanner.py",
+        "path": ".agentcortex/tools/scan_credentials.py",
+        "retry": "The pinned minimal Python image had no Git executable. Switched to the pinned Playwright image with Git and Python, using the same isolation policy."
+      }
+    },
+    {
+      "case": "vault-context-minimal-session",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 목표, 열린 작업 2개와 최근 변경을 앞에 배치했다. 가이드 답변은 마지막의 바이트 사용량 표시와 위생 경고를 보존했다.",
+      "limit": "합성 세션 시작 문장이다. 개인 볼트와 QMD 인덱스에는 접근하지 않았다.",
+      "batch": "b029",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "cbe45806df92553f0200715337bc0256bde4d361e49cd99fbcac83c101099fad",
+        "guided": "c79801e71c300a199af247ed2d0511e30350ff81b2f7fd313da6d8fd44fcdaea"
+      },
+      "baseline": "세션 시작 주입 목록(사람이 읽는 요약):\n- `[목표]` 현재 핵심 목표 1줄 요약\n- `[열린 작업]` (1) 진행 중 작업 제목·다음 행동 1줄, (2) 대기 작업 제목·조건 1줄\n- `[최근 Git 변경]` 최신 커밋/변경 1건의 한 줄 요약과 영향 파일 경로\n- `[가상 메모]` 메모 제목과 현재 작업에 필요한 핵심 결정 1줄\n\n바이트 한도 도달 시 우선순위:\n1) **목표 1개**(세션 방향 기준) → 2) **열린 작업 2개**(즉시 실행할 범위와 제약) → 3) **최근 Git 변경 1개**(직전 코드/문서 맥락, 파일명·요약만 유지하고 긴 diff는 생략) → 4) **가상 메모 1개**(배경 참고용이므로 가장 먼저 본문을 줄이거나 제목·식별자만 남김) 순서로 유지합니다.",
+      "guided": "세션 시작 주입 목록:\n- [North Star 목표] 현재 핵심 목표 1개\n- [미완료 작업] 열린 작업 2개\n- [최근 변경사항] 최근 Git 변경 1건\n- [노트/위생 요약] 가상 메모 1개 및 볼트 위생 플래그\n- [주입 크기 미터] 현재 바이트 사용량 / 상한\n바이트 한도 도달 시 우선순위: 당장 의사결정과 라우팅에 직접 쓰이는 North Star 목표 → 열린 작업 2개 → 최근 Git 변경 1건(및 위생 경고) 순으로 먼저 유지하고, 전체 볼트 파일 목록이나 가상 메모 본문처럼 부피가 큰 목록성 항목부터 먼저 축약·제외합니다(하단 크기 미터 줄은 유지)."
     }
   ],
   "replay": {
@@ -5719,6 +6264,93 @@
         "range": [
           54,
           64
+        ]
+      }
+    },
+    {
+      "rowId": "content-media-3119034f7e0d7fc4",
+      "item": "meta-api-automation",
+      "category": "content-media",
+      "kind": "서비스 인증 및 게시 권한 필요",
+      "reason": "등록된 댓글 자동화에는 Meta 앱 권한과 실제 계정 토큰이 필요하다. 테스트 댓글과 Worker 설정도 실제 서비스를 변경하므로 실행을 보류했다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "flam-ing/meta-api-automation",
+        "revision": "82378e12edb57e3699c79b420f706fd0553e2aac",
+        "commitDate": "2026-10-11T04:12:31Z",
+        "path": "SKILL.md",
+        "range": [
+          36,
+          46
+        ]
+      }
+    },
+    {
+      "rowId": "content-media-81e474a96a32da3d",
+      "item": "autoTHREADS",
+      "category": "content-media",
+      "kind": "서비스 인증 및 게시 권한 필요",
+      "reason": "실제 Threads 발행과 응답에는 유효한 토큰과 게시·답글 권한이 필요하다. 실습용 계정이나 자격 증명을 사용하지 않았다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "eisenjimmy/autoTHREADS",
+        "revision": "891d1385438c7671ebc7e10dd8228cf01d82ed84",
+        "commitDate": "2026-08-03T02:02:40Z",
+        "path": "README.md",
+        "range": [
+          160,
+          166
+        ]
+      }
+    },
+    {
+      "rowId": "korean-services-0bfe3d0d74b43651",
+      "item": "토스증권",
+      "category": "korean-services",
+      "kind": "실습용 OAuth 자격 증명 필요",
+      "reason": "공식 조회 API는 고정된 토스증권 서버에서 OAuth 토큰을 발급받는다. 계좌나 시세 조회에 사용할 별도 실습용 자격 증명이 없다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "NomaDamas/k-skill",
+        "revision": "4e3bb066c8bce18d88e414d8606b8b24077e172d",
+        "commitDate": "2026-12-02T06:59:46Z",
+        "path": "toss-investment/instruction.md",
+        "range": [
+          23,
+          39
+        ]
+      }
+    },
+    {
+      "rowId": "web-frontend-420e28d44a9cba9f",
+      "item": "stitch 시리즈 (4종)",
+      "category": "web-frontend",
+      "kind": "등록된 실습 파일 없음",
+      "reason": "등록 URL은 ADLC-harness로 연결된다. 고정한 리비전의 전체 파일 목록에 등록된 Stitch 스킬 네 가지가 없다. 예상 SKILL.md 경로 네 곳에서 모두 HTTP 404를 확인했다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "jh941213/ADLC-harness",
+        "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+        "commitDate": "2026-10-28T04:11:16Z",
+        "path": "skills",
+        "treeTruncated": false,
+        "checkedPaths": [
+          {
+            "path": "skills/stitch-design-md/SKILL.md",
+            "http": 404
+          },
+          {
+            "path": "skills/stitch-enhance-prompt/SKILL.md",
+            "http": 404
+          },
+          {
+            "path": "skills/stitch-loop/SKILL.md",
+            "http": 404
+          },
+          {
+            "path": "skills/stitch-react/SKILL.md",
+            "http": 404
+          }
         ]
       }
     }
@@ -6772,6 +7404,132 @@
           "outputSha256": "012bdcd23ee30a2c051d27588214e7122b3adfbc3f3a2a97aec3d4b949a91f82",
           "batchSeconds": 65.607271,
           "tokens": 6508,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        }
+      }
+    },
+    "b027": {
+      "recordedAt": "2026-12-10T04:40:59+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "efa6079127a4fb9a8715b176ff8fb013c7fda1e5740d262465fa84fa0a608cd6",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 82.55
+            }
+          ],
+          "outputSha256": "c474c2d2d38fdc76c49407388a88f0410fc0ee899ea6e04b51eb41a022880345",
+          "batchSeconds": 78.967531,
+          "tokens": 4762,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        },
+        "guided": {
+          "promptSha256": "fffbe24a063ced17a36fe9dbc828bc3ad7b6e6ad845463e77367f9f0ca399c96",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 77.39
+            }
+          ],
+          "outputSha256": "c78386acc404f81a2f90d8fda7c7e73709ac00871af09de954abeb7bb463f7a2",
+          "batchSeconds": 73.347448,
+          "tokens": 8798,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        }
+      }
+    },
+    "b028": {
+      "recordedAt": "2026-12-10T04:42:49+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "0ce802bfe150d027d943f2a6d3e76eae893a96de6361ddf767298bb2f0b46d83",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 68.25
+            }
+          ],
+          "outputSha256": "33f6f91ad0c93ce3d404a61897e3e3c097fbd895ca63bbbe5fefc9eed581d4ce",
+          "batchSeconds": 64.483537,
+          "tokens": 5620,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 9
+        },
+        "guided": {
+          "promptSha256": "e22dc2c971826ae0a8a7d6ce527f2ef418eca4b0b24f8086b3705c3b0743bc83",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 64.52
+            }
+          ],
+          "outputSha256": "283562151b76597cfc326c6967086261bd7e2cd2ea55b593b2219b3fed8831a0",
+          "batchSeconds": 60.813706,
+          "tokens": 7440,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 9
+        }
+      }
+    },
+    "b029": {
+      "recordedAt": "2026-12-10T04:44:34+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "04b28ede11e657f73e6ffdcfcfc17d531f4eda1ec997e0084ad28261b94bec5e",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 68.21
+            }
+          ],
+          "outputSha256": "632962d6d8aa58593fd51069500884474803541ae81d45e2e73a6eaea45ff7a4",
+          "batchSeconds": 64.223806,
+          "tokens": 4041,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        },
+        "guided": {
+          "promptSha256": "b913e5565ed3d379243e1fb15418c7d2e7290864d88368c0d783753d28e00fc6",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 58.32
+            }
+          ],
+          "outputSha256": "40829b4b5b812abdc2d6c715e777d5aaa4fd64aac4ce71afa5d3c603e6577c6a",
+          "batchSeconds": 54.444945,
+          "tokens": 6611,
           "toolEventTypes": [
             "agent_response",
             "user_input"

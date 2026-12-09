@@ -12,7 +12,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENT = re.compile(r"[\w.-]+", re.ASCII)
-TEXT_FILES = {".md", ".mdx", ".txt", ".py", ".sh", ".mjs", ".js", ".json", ".yml", ".yaml"}
+TEXT_FILES = {".md", ".mdx", ".txt", ".py", ".sh", ".mjs", ".js", ".ts", ".tsx", ".css", ".json", ".yml", ".yaml"}
 CAP = 80_000
 
 
