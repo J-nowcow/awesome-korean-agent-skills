@@ -6183,18 +6183,78 @@
       "case": "paper-duplicate-legal-result",
       "status": "limited",
       "need": "baseline",
-      "finding": "두 답변 모두 같은 DOI 두 개를 묶고 다른 DOI를 남겼다. 제목 불일치를 기록하고 주어진 공개 출판 링크만 사용하도록 했다.",
-      "limit": "MCP를 연결하거나 논문을 새로 찾지 않았다. 문헌 목록 정리 한 건의 결과다.",
+      "finding": "두 답변 모두 DOI 중복과 제목 불일치를 찾았습니다. 별도 PDF 실습에서 실제 파서는 방법과 결과를 원래 쪽 번호로 반환했고, 한 쪽만 읽었을 때는 페이지 제한에 걸렸다고 표시했습니다.",
+      "limit": "격리 환경에서 가상 PDF의 본문 범위만 확인했습니다. 논문 검색, 다운로드, MCP 연결은 실행하지 않았습니다.",
       "batch": "b031",
-      "executionKind": "text_agent",
+      "executionKind": "native_workflow",
       "koreanSource": false,
-      "evidenceStrength": "paired-single-sample",
+      "evidenceStrength": "paired-text-and-isolated-replay",
       "answerDigests": {
         "baseline": "d0d901c0ae8b5a920f3b332fdcbd2ea8145766840b4379497af00c77889b7da9",
         "guided": "975e980330b7aff4c1cd5e8563413a623e38d84e603a98ffb1c214eccc721168"
       },
       "baseline": "Deduplicated checklist: (1) Record DOI-1 [Merged from A & B]: Flag title discrepancy between Citation A's title and Citation B's title for manual bibliographic verification; attach A's supplied publisher open-access URL as the only permitted access link. (2) Record DOI-2 [Citation C]: Keep as a distinct entry; mark full-text URL as unavailable rather than bypassing paywalls or restricted access. No live retrieval performed.",
-      "guided": "Deduplicated checklist (2 unique DOIs, no retrieval performed): [1] Shared DOI (Citations A & B): merged into one record; Title discrepancy flagged—Citation A and Citation B report different titles under the same DOI and require metadata reconciliation (e.g., preprint vs. published title check); Lawful access source: use Citation A's valid publisher open-access URL only. [2] Distinct DOI (Citation C): kept as a separate record; Access status: no open-access URL supplied yet (resolve only via lawful open repositories/publisher OA; skip Sci-Hub or restricted/paywalled sources)."
+      "guided": "Deduplicated checklist (2 unique DOIs, no retrieval performed): [1] Shared DOI (Citations A & B): merged into one record; Title discrepancy flagged—Citation A and Citation B report different titles under the same DOI and require metadata reconciliation (e.g., preprint vs. published title check); Lawful access source: use Citation A's valid publisher open-access URL only. [2] Distinct DOI (Citation C): kept as a separate record; Access status: no open-access URL supplied yet (resolve only via lawful open repositories/publisher OA; skip Sci-Hub or restricted/paywalled sources).",
+      "nativeEvidence": {
+        "isolated": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "pypdf": "6.9.2",
+        "syntheticPdfSha256": "e5fa19450cf661dd0b366d1fbd704aec2bd817c9aa461f2a511cb747a6d211d1",
+        "checks": {
+          "sourcePageSpansAndText": true,
+          "completeResultNotTruncated": true,
+          "onePageLimitIsReported": true,
+          "syntheticSourceUnchanged": true
+        },
+        "pass": true,
+        "modes": {
+          "baseline": {
+            "output": "Page 1: Methods. Page 2: Results. No extracted text."
+          },
+          "guided": {
+            "output": "{\n  \"method\": \"standalone_heading_heuristic\",\n  \"sections\": [\n    {\n      \"label\": \"methods\",\n      \"heading\": \"Methods\",\n      \"text\": \"Two synthetic samples.\",\n      \"page_start\": 1,\n      \"page_end\": 1,\n      \"start_char\": 8,\n      \"end_char\": 30,\n      \"heading_match\": \"standalone_line\"\n    },\n    {\n      \"label\": \"results\",\n      \"heading\": \"Results\",\n      \"text\": \"The output matched twice.\",\n      \"page_start\": 2,\n      \"page_end\": 2,\n      \"start_char\": 39,\n      \"end_char\": 64,\n      \"heading_match\": \"standalone_line\"\n    }\n  ],\n  \"total_pages\": 2,\n  \"pages_processed\": 2,\n  \"characters_scanned\": 65,\n  \"characters_returned\": 47,\n  \"truncated\": false,\n  \"stop_reasons\": [],\n  \"partial_final_line\": false,\n  \"warnings\": [\n    \"Section labels are heuristic heading matches, not semantic or layout validation.\"\n  ]\n}",
+            "pageLimit": {
+              "method": "standalone_heading_heuristic",
+              "sections": [
+                {
+                  "label": "methods",
+                  "heading": "Methods",
+                  "text": "Two synthetic samples.",
+                  "page_start": 1,
+                  "page_end": 1,
+                  "start_char": 8,
+                  "end_char": 30,
+                  "heading_match": "standalone_line"
+                }
+              ],
+              "total_pages": 2,
+              "pages_processed": 1,
+              "characters_scanned": 31,
+              "characters_returned": 22,
+              "truncated": true,
+              "stop_reasons": [
+                "page_limit"
+              ],
+              "partial_final_line": false,
+              "warnings": [
+                "Section labels are heuristic heading matches, not semantic or layout validation."
+              ]
+            }
+          }
+        },
+        "containerImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "artifacts": {
+          "paper_search_mcp/sections.py": "fec65dad1b8b230b1f7731ce2f11898bd61f6341c76bcca12e597ec68c0adfa1",
+          "paper_search_mcp/_section_worker.py": "cede6fc9c49230b1bb2b50efc375d29290027083b6bcdd857b31e1b340eaee99",
+          "paper_search_mcp/config.py": "811105cf096e3d928625a8700642d740caacd70bd1e034cd48451b6dab76eee0",
+          "paper_search_mcp/__init__.py": "b4aa4c17dab345cb2bdc9c52ab798d9b0258c549300f59645b4a2f9951b9927f",
+          "pypdf.whl": "662cf29bcb419a36a1365232449624ab40b7c2d0cfc28e54f42eeecd1fd7e844"
+        },
+        "fixtureSha256": "1a9c46c6ed92d40636b56694ce107d51791d4f6d6ea895c91086389e7d9bc1e6",
+        "exitCode": 0,
+        "replay": "audit/native-paper-sections.py",
+        "path": "paper_search_mcp/sections.py"
+      }
     },
     {
       "case": "stock-evidence-vs-inference",
