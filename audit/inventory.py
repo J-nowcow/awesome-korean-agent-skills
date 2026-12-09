@@ -75,13 +75,17 @@ def build():
         raise ValueError("Results must cover each declared practice case exactly once")
     for case in cases:
         matches = [
-            row for row in rows if row["name"] == case["item"] and
-            any(url.startswith("https://github.com/" + case["repo"]) for url in row["registeredUrls"])
+            row for row in rows if (
+                row["id"] == case["rowId"] if "rowId" in case else
+                row["name"] == case["item"] and any(
+                    url.startswith("https://github.com/" + case["repo"]) for url in row["registeredUrls"])
+            )
         ]
         if len(matches) != 1 or "evidence" in matches[0]:
             raise ValueError(f"Expected one catalog row for case {case['case']}")
         matches[0]["evidence"] = case["case"]
         matches[0]["status"] = answers[case["case"]]["status"]
+        matches[0]["executionKind"] = answers[case["case"]].get("executionKind", "text_agent")
 
     for blocked in evidence.get("blocked", []):
         matches = [row for row in rows if row["name"] == blocked["item"] and

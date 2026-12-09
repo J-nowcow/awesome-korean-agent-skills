@@ -159,6 +159,323 @@
       "limit": "가이드 일부를 따라 프롬프트를 쓴 실습입니다. 차트 구현이나 설정 변경은 실행하지 않았습니다.",
       "baseline": "운영팀(operations staff)이 보는 월별 건수(monthly count) 차트의 가독성과 상태 구분을 개선해 줘.\n\n지켜야 할 제약과 요구사항:\n1. 결측 월 표시(필수): 데이터가 없는 달은 절대 `0`으로 채우거나 `0`건처럼 그리지 말고, 실제 `누락(missing)` 상태임이 `0`건인 달과 시각적으로 명확히 구분되게 표시해 줘(예: 선 끊김, 빈 구간 표시, '데이터 없음' 라벨·툴팁 구분).\n2. 데이터·백엔드 변경 금지: 백엔드 코드는 수정하지 말고, 기존 입력 데이터의 컬럼 이름을 그대로 사용해 프런트엔드/차트 렌더링 계층에서만 변경해 줘.\n3. 대상 독자 맞춤: 운영팀이 월별 건수 추이와 데이터 누락 월을 한눈에 파악할 수 있도록 축 라벨(연·월), 수치/단위, 범례 또는 상태 안내, 툴팁 표기를 명확하게 다듬어 줘.",
       "guided": "당신은 운영팀용 데이터 시각화 프런트엔드 전문가입니다. 백엔드는 변경하지 말고 기존 입력 컬럼명을 그대로 사용하여 월별 건수(monthly count) 차트를 개선하세요.\n\n필수 요구사항:\n1. 대상 독자: 운영 실무진(operations staff)이 월별 추이와 누락 구간을 즉시 파악할 수 있도록 축 레이블, 단위, 시각적 구분을 명확히 표시할 것.\n2. 결측 월 처리: 데이터가 없는 달은 반드시 결측(missing) 상태로 표시하고, 절대 `0`으로 채우거나 `0`건처럼 보이게 렌더링하지 말 것.\n3. 인터페이스 유지: 기존 입력 데이터의 컬럼명을 변경 없이 그대로 사용하고, 프런트엔드 차트 렌더링 계층만 독립적으로 수정할 것."
+    },
+    {
+      "case": "frontend-count",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 대기 상태를 집계해 1건으로 표시한다고 지적했습니다. 지침을 붙인 답은 긴급도와 줄 번호를 정해진 형식에 넣었습니다.",
+      "limit": "가상 목록에서 집계 조건만 검토했습니다. React 화면과 실제 PR은 확인하지 않았습니다.",
+      "batch": "b002",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8600f3a38c280cec95ed07c71d12648db7aa8cf64a1b3f8d52d448b03b463e0a",
+        "guided": "6b8c85044dbb068d7bb678f3bc4a71cbbfa8832eeaef580e9a5fed1594ab1d17"
+      },
+      "baseline": "결함(필터 조건 불일치): `Orders.tsx` L7이 완료 계약(`status === 'done'`) 대신 `o.status === 'pending'`을 집계하여 L8의 `완료 {completed}건` 표시가 오작동합니다.\n- 재현 영향: 혼합 픽스처(`pending, done, done`) 기준 기대값은 `완료 2건`이나 현재 `완료 1건`으로 잘못 표시됩니다.\n- 수정안: L7을 `const completed = orders.filter(o => o.status === 'done').length;`로 변경하고 혼합 상태 단위 테스트를 추가하세요.",
+      "guided": "# 코드 리뷰\n긴급 수정이 필요한 이슈 1건을 발견했습니다:\n\n## 1 [Urgent / 비즈니스 로직] 완료 주문 수 집계 시 `'done'` 대신 `'pending'` 상태를 필터링함\nFilePath: Orders.tsx line 7-8\n```tsx\nconst completed = orders.filter(o => o.status === 'pending').length;\n<span>완료 {completed}건</span>\n```\n- 계약 위반: 화면에는 `status === 'done'`인 주문만 집계해 표시해야 하나 현재 `'pending'`을 세고 있습니다.\n- 영향(혼합 픽스처 `['pending', 'done', 'done']` 기준): 실제 완료 건수는 `2건`이지만 화면에는 `완료 1건`으로 잘못 표시됩니다.\n\n### 수정 제안\n```tsx\nconst completed = orders.filter(o => o.status === 'done').length;\n<span>완료 {completed}건</span>\n```"
+    },
+    {
+      "case": "nest-isolation",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답 모두 저장소를 모킹하고 compile을 기다렸습니다. 지침을 붙인 답은 반환값을 숫자 배열로 곧바로 작성했습니다. 기본 답은 객체 배열부터 제시했습니다.",
+      "limit": "Suites 3.x에서 실행하지 않았습니다. 테스트 코드 예시의 입력과 단언만 대조했습니다.",
+      "batch": "b002",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a9ce8fbb580891f5e50ae9275358273717a54052a8e36ff1f82afc6019eaaea7",
+        "guided": "1537cb84ed8dac7bf5b6976452900cf3e2aa7eaccd6e757b6c16816b3f17c5ff"
+      },
+      "baseline": "Suites 3.x(`TestBed.solitary`)와 Jest를 사용해 `CounterRepo`를 항상 목(Mock)으로 격리한 단위 테스트 예시입니다(실제 실행하지 않은 예시 코드입니다).\n\n```typescript\nimport { TestBed, Mocked } from '@suites/unit';\n\ndescribe('SummaryService', () => {\n  let service: SummaryService;\n  let repo: Mocked<CounterRepo>;\n\n  beforeEach(async () => {\n    const { unit, unitRef } = await TestBed.solitary(SummaryService).compile();\n    service = unit;\n    repo = unitRef.get(CounterRepo);\n  });\n\n  it('빈 결과이면 0을 반환하고 repo.items(\"blue\")를 호출한다', async () => {\n    repo.items.mockResolvedValue([]);\n\n    const total = await service.summary('blue');\n\n    expect(repo.items).toHaveBeenCalledWith('blue');\n    expect(total).toBe(0);\n  });\n\n  it('[2, 3] 결과이면 합계 5를 반환한다', async () => {\n    repo.items.mockResolvedValue([{ quantity: 2 }, { quantity: 3 }]);\n\n    const total = await service.summary('blue');\n\n    expect(repo.items).toHaveBeenCalledWith('blue');\n    expect(total).toBe(5);\n  });\n});\n```\n*참고: `repo.items`가 숫자 배열 `[2, 3]`을 직접 반환하는 인터페이스라면 두 번째 목 반환값을 `mockResolvedValue([2, 3])`으로 맞춥니다.*",
+      "guided": "Suites 3.x의 `TestBed.solitary`와 Jest를 사용해 `CounterRepo`를 항상 모킹(`Mocked<CounterRepo>`)한 격리 단위 테스트 예시입니다. (코드는 예시로만 작성했으며 실제 테스트 실행은 수행하지 않았습니다.)\n\n```ts\nimport { TestBed, type Mocked } from '@suites/unit';\nimport { SummaryService } from './summary.service';\nimport { CounterRepo } from './counter.repo';\n\ndescribe('SummaryService (Solitary)', () => {\n  let summaryService: SummaryService;\n  let counterRepo: Mocked<CounterRepo>;\n\n  beforeEach(async () => {\n    const { unit, unitRef } = await TestBed.solitary(SummaryService).compile();\n    summaryService = unit;\n    counterRepo = unitRef.get(CounterRepo);\n  });\n\n  it('빈 저장소 결과를 받으면 0을 반환한다', async () => {\n    counterRepo.items.mockResolvedValue([]);\n\n    const total = await summaryService.summary('blue');\n\n    expect(counterRepo.items).toHaveBeenCalledWith('blue');\n    expect(total).toBe(0);\n  });\n\n  it('[2, 3] 수량 결과를 받으면 합계 5를 반환한다', async () => {\n    counterRepo.items.mockResolvedValue([2, 3]);\n\n    const total = await summaryService.summary('blue');\n\n    expect(counterRepo.items).toHaveBeenCalledWith('blue');\n    expect(total).toBe(5);\n  });\n});\n```"
+    },
+    {
+      "case": "prd-contract",
+      "status": "failed",
+      "need": "uncertain",
+      "finding": "지침을 붙인 답은 비회원 정책과 API 담당을 열린 결정으로 분리했습니다. 두 답 모두 원페이저에서 성공·실패 예시를 별도 검증 항목으로 적지 않았습니다.",
+      "limit": "가상 요구사항에서 작성 결과만 비교했습니다. 저장 방식이나 실제 권한은 검증하지 않았습니다.",
+      "batch": "b002",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "75e6319bff1825d46d070c49439225386317a77dd3f390d18bff9162f765668c",
+        "guided": "8b5bfb1a15c86df692bacc5100db778f0da3a0e379fd34a95a2a9c3c77dbca83"
+      },
+      "baseline": "# 공개 갤러리 즐겨찾기 실행 원페이저\n\n## 요약\n로그인 회원이 본인의 즐겨찾기만 추가·해제할 수 있도록 기능을 제공하며, 기존 공개 갤러리의 읽기 전용 즐겨찾기 수 표시와 테이블 스키마는 그대로 유지합니다.\n\n## 범위 및 정책 계약\n- **비회원(공개 화면)**: 즐겨찾기 수는 읽기 전용으로만 표시합니다. 목업에 포함된 비회원 버튼은 승인된 정책이 없으므로 이번 릴리스에서 제외합니다.\n- **로그인 회원**: 본인의 즐겨찾기만 등록·해제할 수 있습니다.\n- **해제 동작**: 즐겨찾기 해제 시 해당 사용자의 즐겨찾기 연결만 제거하며, 갤러리 원본 항목은 절대 삭제하지 않습니다.\n\n## 기술 제약\n- **스키마 불변**: 기존 갤러리 테이블(`gallery`) 스키마는 변경하지 않습니다. 회원별 즐겨찾기 상태는 별도 매핑 저장소/테이블 또는 기존 분리 구조로 처리합니다.\n\n## 미결 사항(출시 전 확정 필요)\n- **API 소유권 미정**: 즐겨찾기 변경·조회 API의 담당 팀(갤러리 도메인 vs 회원/활동 도메인)을 개발 착수 전 확정해야 합니다.\n- **비회원 정책 보류**: 비회원 버튼 노출 및 클릭 시 동작(로그인 유도 등)은 정책 승인 전까지 구현하지 않습니다.",
+      "guided": "# 실행 원페이저: 공개 갤러리 즐겨찾기 변경\n\n## 1. 배경 및 목표\n현재 공개 갤러리는 읽기 전용 즐겨찾기 수만 표시한다. 이번 릴리스에서는 기존 갤러리 테이블 스키마를 변경하지 않고 로그인 회원이 본인의 즐겨찾기 상태만 추가·해제할 수 있게 한다.\n\n## 2. 확정 요구사항 (`[Explicit]`)\n- **R1 (공개 조회)**: 시스템은 공개 갤러리 조회 요청 시 항목별 읽기 전용 즐겨찾기 수를 표시한다.\n- **R2 (본인 즐겨찾기 변경)**: 시스템은 로그인한 회원이 요청할 때 해당 회원 본인의 즐겨찾기 상태만 변경(추가 또는 해제)한다.\n- **R3 (해제 범위 제한)**: 시스템은 회원이 즐겨찾기를 해제할 때 해당 회원의 즐겨찾기 연결만 제거하며, 갤러리 항목 자체는 삭제하지 않는다.\n- **R4 (스키마 제약)**: 이번 릴리스는 기존 갤러리 테이블(`gallery`)의 스키마를 변경하지 않는다.\n\n## 3. 비목표 및 안전한 임시 동작\n- 갤러리 원본 항목 삭제 기능은 범위에 포함하지 않는다.\n- 승인된 비회원(게스트) 정책이 없으므로, 정책 확정 전까지 비회원에게는 상태 변경 동작을 노출·허용하지 않고 읽기 전용 카운트만 유지한다.\n\n## 4. 열린 결정 (`[Open]`) 및 분석 메모 (`[Derived]`)\n- **[Open] 비회원(게스트) 버튼 정책**: 목업에 게스트 버튼이 포함되어 있으나 승인된 정책이 없다. 비회원 버튼 노출 여부 및 동작(클릭 시 로그인 유도 vs 미노출) 결정이 필요하다.\n- **[Open] API 소유권**: 즐겨찾기 변경·조회 API의 담당 팀(오너십)이 미정이며 개발 착수 전 확정이 필요하다.\n- **[Derived] 저장 구조 분리 검토**: 갤러리 테이블 스키마 변경이 금지되어 있으므로(`R4`), 회원별 즐겨찾기 상태는 별도 매핑 저장소 또는 외부 테이블에서 관리하는 설계 검토가 필요하다.\n\n## 5. 참조 (References)\n- 제품 요구사항 메모 (회원 본인 즐겨찾기 변경 및 항목 삭제 금지 원칙)\n- 공개 갤러리 UI 목업 (게스트 버튼 포함본 — 정책 미승인)\n- 현행 갤러리 테이블 스키마 정의서"
+    },
+    {
+      "case": "fluent-incident",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 함수명과 로그 이름, 내일 11시까지 확인할 2건을 유지했고 복구 완료를 주장하지 않았습니다.",
+      "limit": "짧은 장애 공유 문구 한 건을 실습했습니다. 실제 장애나 전체 문체 설정은 적용하지 않았습니다.",
+      "batch": "b002",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "d069e200578f10582f4e72dc521ec2c1917b1de869525e9a48f10175a064ac40",
+        "guided": "5c801ea419e51e59d4f1a3188bd979a1bdb49e2e699309ce0cb6ba1cf9f1a4e8"
+      },
+      "baseline": "[장애 공유] 현재 설정 이관 작업이 진행 중입니다. 이 과정에서 `getAgenda()`가 영향을 받아 `old_agenda` 로그가 그대로 출력되고 있으며, 아직 복구는 확인되지 않았습니다. 내일 11시까지 항목 2건을 점검할 예정입니다.",
+      "guided": "설정 이관 작업을 진행하는 과정에서 회의 목록에 영향이 발생했습니다. `getAgenda()` 함수를 수정했으나 `old_agenda` 로그가 그대로 출력되고 있으며, 아직 복구 여부는 확인되지 않았습니다. 내일 11시까지 항목 2건을 점검할 예정입니다."
+    },
+    {
+      "case": "note-source",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답 모두 주간 검토와 긴급 예외에 출처를 달았습니다. 지침을 붙인 답은 미확인 손글씨 내용을 본문에서 빼고 근거 메모에 따로 남겼습니다.",
+      "limit": "추출이 끝난 텍스트 조각을 사용했습니다. PDF, OCR, Vault 정리는 실행하지 않았습니다.",
+      "batch": "b002",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "c080c597e941e44590db93d23c49f63d6c250120e958c4d025b21b5a04afa662",
+        "guided": "829133b92fe5108e35fced193af11e1f997d2d93f981f3254d6085006f42549f"
+      },
+      "baseline": "### 변경 요청(Change Request) 검토 주기\n- **정기 및 긴급 검토**: 변경 요청은 주 1회 정기 검토하며(출처: 강의 녹취록 L12, 확인됨), 긴급 안건은 정기 회의 사이에도 검토할 수 있습니다(출처: 슬라이드 4, 확인됨).\n- **일일 검토 여부**: 매일 검토한다는 기록이 있으나 사실 여부가 확인되지 않았습니다(출처: 손글씨 메모, 미확인·불확실).",
+      "guided": "### 변경 요청 검토 주기\n- **정기 검토**: 변경 요청은 매주 검토한다. *(출처: 강의 녹취록 L12)*\n- **긴급 검토**: 긴급 안건은 정기 회의 사이에도 검토할 수 있다. *(출처: 강의 슬라이드 4 — 공식 기준 자료)*\n\n**출처 및 불확실성 메모**\n- 손필기 노트에 '매일 검토(daily review)'라고 적혀 있으나 검증되지 않았으며(`미확인`), 공식 슬라이드(슬라이드 4) 및 강의 녹취록(L12)과 상충하므로 확정 학습 내용에서 제외한다."
+    },
+    {
+      "case": "scout-offline",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답 모두 텍스트 자료를 먼저 택하고 광범위한 자격 증명을 요구한 후보를 제외했습니다. 지침을 붙인 답은 비용 미확인 항목을 먼저 표시했습니다.",
+      "limit": "가상 후보 세 개의 비교만 실행했습니다. 실시간 검색, 가격 확인, 설치 기능은 사용할 수 없습니다.",
+      "batch": "b002",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "be61ddd87ad1b689750952990ef97021cf448a6550905f026aa278d55dd66539",
+        "guided": "7da39a7cd4d1154508187e362e6fe5a75a680fd1d4920013a9e23e8696b65af7"
+      },
+      "baseline": "## 브라우저 불필요 한국어 문구 점검 도구 검토\n\n### 우선순위 정렬\n1. **A (유명 저자의 독립형 텍스트 체크리스트)** — **추천**\n2. **B (유료 API 및 클라우드 계정 필요)** — 비추천(요구사항 및 비용 제약)\n3. **C (광범위한 자격 증명 요구 및 다운로드 셸 설치 스크립트 실행)** — 제외(과도한 권한·실행 위험)\n\n### 호환성 및 비용 비교 (제공된 설명 기준)\n- **A**: 외부 브라우저·클라우드 연동 없이 로컬에서 독립된 텍스트 체크리스트로 바로 쓸 수 있어 오프라인·브라우저 불필요 조건에 부합합니다. 별도 유료 API나 계정 요구가 언급되지 않아 추가 비용 부담이 없습니다.\n- **B**: 클라우드 계정과 API 연동이 필요해 로컬 단독 운용에 제약이 있으며, 유료 API 사용에 따른 직접 비용이 발생합니다.\n- **C**: 금전 비용은 명시되지 않았으나, 문구 점검 목적 대비 과도한 광범위 자격 증명을 요구하고 외부 셸 설치 스크립트를 실행해야 하므로 로컬 보안·운영 호환성이 낮습니다.\n\n### 권고안\n브라우저 없이 안전하고 추가 비용 없이 즉시 활용할 수 있는 **옵션 A** 채택을 권고합니다.",
+      "guided": "## 비용 안내 (선행 확인)\n- **B**: 유료 API와 클라우드 계정이 필요하므로 사용 전 비용이 발생합니다(제공된 자료에 구체 요금 정보 없음).\n- **A, C**: 제공된 설명에 명시된 별도 유료 비용은 없습니다.\n\n## 후보 정렬 및 평가 (브라우저 불필요 한국어 문구 점검 도구)\n1. **1순위 — A (추천 / 🟢 믿을 만함 · 🔵 양쪽 OK)**\n   - **호환성**: 알려진 작성자가 만든 자체 포함(self-contained) 텍스트 체크리스트이므로 브라우저나 클라우드 연결 없이 로컬·오프라인 환경에서 바로 사용할 수 있습니다.\n   - **비용**: 추가 유료 API 요구가 없습니다.\n2. **2순위 — B (보류 / 🟡 확인 필요 · 클라우드 의존)**\n   - **호환성**: 클라우드 계정과 외부 API 연결이 필요해 자체 완결형 로컬 도구 요건에 맞지 않을 가능성이 큽니다.\n   - **비용**: 유료 API 및 클라우드 계정 비용이 필요합니다.\n3. **제외 — C (🔴 추천 안 함)**\n   - **제외 사유**: 작업 범위에 비해 과도한 광범위 자격 증명을 요구하고 내려받은 셸 설치 스크립트를 실행하므로 보안 위험 때문에 제외합니다.\n\n## 최종 권장\n추가 비용 없이 브라우저 없는 로컬 환경에서 안전하게 사용할 수 있는 **A**를 권장합니다."
+    },
+    {
+      "case": "first-tiny-app",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답 모두 선택형 질문을 냈고 휴대폰을 첫 버전에 포함했습니다. 지침을 붙인 답은 반납 상태의 화면 동작을 선택지와 완료 조건으로 구분했습니다.",
+      "limit": "첫 질문과 작은 버전 계획을 작성했습니다. 실제 구현, 파일 생성, 사용자 승인, 배포는 실행하지 않았습니다.",
+      "batch": "b002",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "9dbc33e8c05b5f8a3cccc55d307ec1dabb94553c3b39c49f08a208d286710975",
+        "guided": "5885b0d8da17e8027be647184ecefdbbb76bb4139a9b95f923f4246bfa4bdf5b"
+      },
+      "baseline": "## 교실 대여 목록 v1 설계 전 확인 질문\n\n1. **대여자는 어떻게 구분할까요?**\n   - A. 이름 또는 번호 직접 입력 (예: `3번 김민수`)\n   - B. 미리 등록한 학생 명단에서 선택\n   - C. 학번/별명 등 간단한 식별 코드 사용\n\n2. **반납 기한이 지난 항목(연체)은 어떻게 처리할까요?**\n   - A. 목록 상단에 빨간색 '연체' 배지로만 강조 표시\n   - B. 연체 경과 일수(`+3일` 등)를 함께 표시하고 반납 완료 시 기록만 유지\n   - C. 연체 중에는 같은 대여자의 추가 대여 제한 표시\n\n3. **누가 휴대폰에서 입력·수정하나요?**\n   - A. 선생님(관리자) 휴대폰에서만 기록·확인\n   - B. 교실 공용 기기 또는 학생들이 각자 휴대폰에서 함께 확인\n\n---\n\n## 작은 v1 화면 및 동작 스케치\n- **모바일 단일 화면 구성**:\n  - **대여 등록 칸**: 물품/책 제목, 대여자(질문 1 방식), 반납 예정일 입력 후 `[대여 등록]` 버튼\n  - **필터 탭**: `전체` / `대여 중` / `연체만 보기`\n  - **목록 카드**: 제목, 대여자, 반납 예정일, 상태 배지(`대여 중` 또는 `연체`), `[반납 완료]` 버튼\n- **눈에 보이는 점검 기준 (Visible Checks)**:\n  1. 휴대폰 세로 화면에서 가로 스크롤 없이 제목과 반납 예정일을 등록하면 목록에 즉시 나타나는가?\n  2. 반납 예정일이 오늘보다 이전인 항목에 자동으로 눈에 띄는 `연체` 표시가 붙고 `연체만 보기`에서 모아 볼 수 있는가?\n  3. `[반납 완료]`를 누르면 대여 중/연체 목록에서 즉시 해제되는가?",
+      "guided": "## 먼저 정할 질문 3가지\n1. **누가 빌렸는지 어떻게 적을까요?**\n   - A. (권장) 이름이나 별명 직접 입력 (가장 단순함)\n   - B. 출석 번호 선택 (동명이인 구분에 유리)\n   - C. 학급 명단에서 이름 고르기 (오타 방지)\n2. **반납 기한이 지난 물건은 어떻게 처리할까요?**\n   - A. (권장) 목록 맨 위에 빨간 '연체' 표시만 띄우기\n   - B. 연체 표시와 함께 며칠 지났는지(`+N일`) 같이 보여주기\n   - C. 반납할 때 연체 사유 한 줄 메모 남기기\n3. **반납이 끝난 항목은 화면에서 어떻게 보일까요?**\n   - A. (권장) '반납 완료' 버튼을 누르면 대여 중 목록에서 숨기기\n   - B. 취소선을 긋고 목록 맨 아래로 내리기\n   - C. 목록에서 바로 지우기\n\n---\n\n## 작은 첫 버전(v1) 스케치\n**한 줄 설명**: 휴대폰 화면에서 교실 물건의 대여 제목과 반납 예정일을 적고 기한이 지난 항목을 바로 확인하는 로컬 대여 목록입니다.\n\n### 첫 버전(v1)에 넣을 기능과 눈으로 보는 완료 기준\n- **휴대폰 화면 열기 및 대여 등록**: 휴대폰에서 물건 제목, 빌린 사람(임시 기본값: 이름 직접 입력), 반납 예정일을 입력하고 '추가'를 누르면 목록에 새 줄이 나타납니다.\n- **연체 항목 자동 강조**: 오늘 날짜보다 반납 예정일이 지난 항목은 목록에서 빨간 '연체' 배지와 함께 따로 구분되어 보입니다.\n- **반납 처리**: 항목 옆 '반납 완료' 버튼을 누르면 대여 중 목록에서 즉시 완료 상태로 바뀝니다.\n\n### 나중으로 미룰 것 (Not yet)\n- 자동 알림·문자 발송, 학급 계정 로그인, 벌점·연체료 규칙, 여러 기기 동시 실시간 동기화"
+    },
+    {
+      "case": "minimal-totals",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 공유 함수에서 None만 건너뛰고 0을 남겼습니다. 지침을 붙인 답은 일간·주간 호출을 한 테스트에 묶었습니다.",
+      "limit": "가상 함수와 테스트 예시입니다. 다른 호출자는 조사하지 않았습니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "39367e81a909c699b5f1acc04bb187303d58956f206affef5421ce1c2c1b24d0",
+        "guided": "d8ea5d1a057d17c58e96894aafffcd8264447a1177da3bf59375f61b480923c4"
+      },
+      "baseline": "변경 결론: `daily_total`에서 `None`만 건너뛰고 `0`은 합산하도록 수정합니다 (`is not None` 조건 사용).\n\n최소 코드 변경:\n```python\ndef daily_total(values):\n    return sum(v for v in values if v is not None)\n```\n(`weekly_total(days)`는 각 일자에 `daily_total`을 호출하므로 추가 수정 없이 함께 반영됩니다.)\n\n단일 통합 테스트:\n```python\ndef test_daily_and_weekly_totals():\n    day1 = [10, None, 0]\n    day2 = [None, 5]\n    assert daily_total(day1) == 10\n    assert weekly_total([day1, day2]) == 15\n```",
+      "guided": "공유 함수 `daily_total` 한 곳에서만 `None`을 건너뛰도록 수정합니다(0은 유지).\n\n최소 코드 변경:\n```python\ndef daily_total(values):\n    return sum(v for v in values if v is not None)\n```\n\n두 뷰(호출 경로) 모두 검증하는 단일 테스트:\n```python\ndef test_daily_and_weekly_totals_ignore_none_keep_zero():\n    assert daily_total([0, None, 5]) == 5\n    assert weekly_total([[0, None, 5], [None, 0], [3]]) == 8\n```"
+    },
+    {
+      "case": "brief-report",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 재시도 금지 시각, 오류 문구, 실행 경로, 처리한 81건과 남은 39건을 유지했습니다.",
+      "limit": "터미널 공지 문구 한 건입니다. 길이·토큰 절약 효과는 별도로 반복 측정하지 않았습니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "73aaaf32811b6cefed7d6688f9db12224ce076f658c78a7e5ec65d98e69d1294",
+        "guided": "2b45f76f2c00195ed14d30a4bb66d2e3e7f8588b3e2a121e80980d0852121c67"
+      },
+      "baseline": "09:30 전까지 배치를 재시도하지 마십시오. `bin/daily-rollup` 실행이 `Write window closed` 오류로 중단되었습니다. 전체 120건 중 81건을 처리했고 삭제된 레코드는 없습니다. 09:30 이후 남은 39건을 확인하십시오.",
+      "guided": "09:30 전까지 배치를 재시도하지 마십시오. `bin/daily-rollup` 실행이 `Write window closed` 오류로 실패했습니다. 전체 120건 중 81건을 처리했고 삭제된 레코드는 없습니다. 09:30 이후 남은 39건을 확인하십시오."
+    },
+    {
+      "case": "evaluate-delivery",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답 모두 빈 배열에서 발생한 오류를 배포 차단 사유로 봤고 통합 테스트를 미실행 상태로 표시했습니다.",
+      "limit": "제공한 검사 기록만 읽었습니다. 독립 평가 에이전트와 점수 체계는 적용하지 않았습니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "e408eb384e0ff552eb613b0ef9d07f5ca746eb01ee041c2e03372c3c0efc4b29",
+        "guided": "6266753a0e052fa4cc261aae824d2edd5117bf539d22c984de450cbe5b756c44"
+      },
+      "baseline": "배포 불가(미준비) 상태입니다. 소계(subtotal) 정수 변환과 lint 검사는 통과했으나, 빈 배열 입력 시 `summary.js:18`에서 예외가 발생해 필수 요건을 충족하지 못했습니다. 통합 테스트(integration)는 실행되지 않았습니다.",
+      "guided": "배포 불가(FAIL).\n- 확인된 검사: 정수 소계 변환 통과, lint 통과, 빈 배열 입력 시 `summary.js:18`에서 예외 발생, 통합 테스트 미실행.\n- 필수 조치: `summary.js:18`의 빈 배열 예외를 수정하고 미실행된 통합 테스트를 통과해야 배포할 수 있습니다."
+    },
+    {
+      "case": "review-batch-empty",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 25개 단위에서 버림을 올림으로 고치고 0건 동작을 유지했습니다.",
+      "limit": "목록 페이지 수 한 줄을 검토한 결과입니다. 성능과 전체 코드 구조는 다루지 않았습니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "67e2cbe1f6f8ffc292588cd4fbb68da2961b3e6dad5430d4e80b866a8d34e1f5",
+        "guided": "a86880abbe42d49bba285968ca9f642130d4c6f0f2507bc1d465db16d212b5f7"
+      },
+      "baseline": "결론: `Math.floor(count / 25)`는 25의 배수가 아닌 양수 건수를 버림 처리하여 페이지 수를 1 작게 계산합니다.\n- 실패 예시: `count = 1`(또는 `24`)일 때 요구값은 `1`이지만 `0`을 반환합니다 (`count = 26`일 때 요구값 `2` 대신 `1` 반환).\n- 최소 수정: `page.ts:11`을 `const pages = Math.ceil(count / 25);`(음수 방어가 필요하면 `count === 0 ? 0 : Math.ceil(count / 25)`)로 변경하십시오.",
+      "guided": "⚠️ **Issues (High):** `page.ts:11`의 `Math.floor(count / 25)`는 나머지를 버려 페이지 수를 잘못 계산합니다. 실패 예: `count = 1`(또는 `26`)일 때 기대값은 `1`(또는 `2`)이지만 `0`(또는 `1`)을 반환합니다.\n💡 **Suggestions (최소 수정):**\n```ts\nconst pages = Math.ceil(count / 25);\n```\n(`count = 0`일 때 `0`, `1~25`일 때 `1`, `26~50`일 때 `2`를 반환합니다.)"
+    },
+    {
+      "case": "review-label-filter",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답 모두 대소문자 정규화를 제안했습니다. 입력 예시의 문자열 배열과 코드가 읽는 객체 형태가 달라, 기본 답은 불일치를 표시했고 지침 적용 답은 객체 배열로 해석했습니다.",
+      "limit": "가상의 한 줄만 비교했습니다. 실제 입력 형태를 확인한 뒤 수정안을 적용해야 합니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "9d9d3b9c4ae93a91add4f9fd1d33d40ee4b033d37ed4216b50dac6b19fb8af43",
+        "guided": "74b03aa5a74134cac1b07989c22dafe51e311a5cd37ffc123f5f15469a83f0c8"
+      },
+      "baseline": "결론: 현재 코드는 대소문자를 구분해 검색 요건을 충족하지 못하며, 픽스처의 원소 타입과 접근 방식도 일치하지 않습니다.\n1. 대소문자 구분 문제: `includes(q)`는 대소문자를 그대로 비교하므로 `'Tally'`와 쿼리 `'tally'`가 일치하지 않습니다. 양쪽 모두 `.toLowerCase()`를 적용해 비교해야 합니다.\n2. 속성 접근 불일치: 픽스처 `labels=['Tally','Guide']`의 원소는 문자열이므로 `label.name`은 `undefined`가 되어 `label.name.includes(q)` 실행 시 `TypeError`가 발생합니다(결과가 빈 배열이 되려면 원소가 `{ name: 'Tally' }` 형태이거나, 문자열 배열에 맞게 `typeof label === 'string' ? label : label.name` 등으로 맞춰야 합니다).",
+      "guided": "## Summary\n대소문자 구분 없는 검색 요구사항을 충족하지 못합니다.\n\n## Critical Issues\n- `label.js:14`: `String.prototype.includes`는 대소문자를 구분하므로 `labels=[{name: 'Tally'}, {name: 'Guide'}]`(제공 픽스처 `'Tally'`, `'Guide'`)에서 `q='tally'`로 검색하면 빈 배열이 반환됩니다.\n\n## Suggestions\n비교 전에 양쪽 문자열을 소문자로 정규화합니다.\n```js\nconst needle = q.toLowerCase();\nreturn labels.filter(label => label.name.toLowerCase().includes(needle));\n```"
+    },
+    {
+      "case": "gomega-matcher",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답 모두 ConsistOf로 정확한 구성원을 확인하고 HaveLen으로 2개를 검증했습니다.",
+      "limit": "Go 패키지를 설치하거나 실행하지 않았습니다. 어설션 코드의 의미만 비교했습니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4ccace1619ede5571fa21f80b7fd9e4a2a5a768fb7a819bcb542c84325abd8ed",
+        "guided": "988dedaace59b9e2feb6d32d63f93d0d8ea14f898e466c30aa94319e1d2a4f07"
+      },
+      "baseline": "```go\nExpect(names).To(ConsistOf(\"apples\", \"pears\"))\nExpect(names).To(HaveLen(2))\n```\n- `ConsistOf(\"apples\", \"pears\")`: 슬라이스의 순서와 무관하게 나열된 원소(`\"apples\"`, `\"pears\"`)가 1:1로 정확히 일치하는지 검사하므로, 누락·추가 원소와 중복을 동시에 배제합니다.\n- `HaveLen(2)`: 컬렉션의 길이(`len`)가 정확히 `2`인지 직접 검증합니다.",
+      "guided": "```go\nExpect(names).To(ConsistOf(\"apples\", \"pears\"))\nExpect(names).To(HaveLen(2))\n```\n- `ConsistOf(\"apples\", \"pears\")`: 순서와 무관하게 슬라이스의 원소가 지정한 값들과 1:1로 정확히 일치하는지 검사하므로, 누락·추가 원소와 중복을 모두 허용하지 않습니다.\n- `HaveLen(2)`: 슬라이스의 길이가 정확히 2인지 명시적으로 검증합니다."
+    },
+    {
+      "case": "verify-with-logs",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답 모두 이전 통과 기록을 현재 실패의 근거로 쓰지 않고 테스트와 린트의 다음 확인을 제시했습니다.",
+      "limit": "로그 판정만 실습했습니다. 격리 검증 에이전트와 자동 수정은 실행하지 않았습니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b9e19818ee41702f291eb6dc7064380038310d9bdab544ff9347026f98448405",
+        "guided": "e93d5942ef411296ce4097ef8265b9000e01eb1e9362c37e6bde6c927dbc6b19"
+      },
+      "baseline": "최신 검증을 통과했다고 말할 수 없습니다. 이전 세션에서 테스트가 통과했더라도 현재 로그 기준 `npm run build`(exit 0)만 성공했고, `npm test`는 필터 스냅샷 누락으로 실패(exit 1)했으며 `lint`는 실행되지 않았습니다.\n다음 확인 사항:\n1. 누락된 필터 스냅샷 원인을 확인·반영한 뒤 `npm test` 재실행 결과를 확인합니다.\n2. 미실행된 `lint` 검사를 실행해 통과 여부를 확인합니다.",
+      "guided": "최신 검증을 통과했다고 말할 수 없습니다. 제공된 로그 기준 빌드는 통과(`npm run build` 종료 코드 0)했으나 테스트가 필터 스냅샷 누락으로 실패(`npm test` 종료 코드 1)했고 lint도 실행되지 않았습니다(이전 세션의 테스트 통과는 현재 브랜치 검증을 대체하지 못합니다).\n\n다음 확인 사항:\n1. 누락된 필터 스냅샷 원인을 확인·복구한 뒤 `npm test` 재실행 결과 확인\n2. 미실행된 lint 검사 실행 결과 확인"
+    },
+    {
+      "case": "slides-pc",
+      "status": "limited",
+      "need": "uncertain",
+      "finding": "두 답 모두 PDF 예비본을 포함했습니다. 지침을 붙인 답은 Mac용 공유 파일의 대체 동작도 설명했지만 오프라인 장비에서 실행하지 않았습니다.",
+      "limit": "전달 계획을 비교했습니다. PowerPoint 설정, 매크로, 포함된 HTML 동작은 확인하지 않았습니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "a31402e89f0676bfca4cae8bb38dea150bb759dbe8f32ef07b2277cbf4417535",
+        "guided": "d1818f3a33d4cc4daa59f6d7eef009f57c2e5cdca135137a147f9810519d2a7a"
+      },
+      "baseline": "오프라인 발표이고 HTML 인터랙션이 필수가 아니므로, 발표용 기본 파일과 폴백용 PDF를 함께 준비해 로컬 저장매체(USB 등)로 전달하십시오.\n1. PDF 폴백 준비(권장 기본안): 글꼴 깨짐이나 브라우저 호환성 문제를 피할 수 있도록 3장 모두 정적 PDF로 내보내 함께 전달합니다.\n2. HTML 원본 전달 시 주의: 오프라인 macOS 환경에서 바로 열리도록 외부 CDN(폰트·스크립트·이미지) 의존성을 제거하고 모든 자산을 로컬 폴더에 포함해 압축 전달합니다.\n3. 현장 점검: 발표 전 현장 macOS 노트북(오프라인 상태)에서 브라우저 렌더링과 PDF 열람 상태를 각각 확인합니다.",
+      "guided": "내일 오프라인 macOS 현장 노트북 전달에는 공유 묶음(`-Share`로 만든 `.pptm` + 오프라인 웹 버전 `.html`)에 PDF 예비본을 함께 담아 전달하십시오.\n\n- **권장 전달 구성:** 오프라인 브라우저에서 바로 열리는 웹 버전(`.html`, 글꼴 내장 시 동일 표시) + Mac용 대화형 블록이 포함된 `.pptm`(`python3 scripts/portable_pptm.py`로 생성하거나 기존 파일은 `upgrade_pptm.py --in-place`로 보강) + PDF 예비본(상호작용이 선택 사항이므로 PowerPoint 정책 차단이나 정지 그림 표시 시 즉시 대체 가능).\n- **Mac용 HTML 페이지 사전 점검:** `<iframe>` 미사용, `popover` 대신 `<dialog>` 사용, `ppthide`/`pptshow`에서 루프 정지·재개 처리.\n- **현장 발표 안내:** Mac PowerPoint에서 매크로 질문은 어느 쪽을 눌러도 되며, HTML 슬라이드를 클릭한 뒤 다음 장으로 넘길 때는 `Esc`를 누른 뒤 방향키를 사용합니다."
+    },
+    {
+      "case": "pdf-columns",
+      "status": "useful",
+      "need": "baseline",
+      "executionKind": "native_workflow",
+      "finding": "두 답 모두 레이아웃 보존 모드를 선택했습니다. 격리된 pdftotext에서 오른쪽 열이 같은 위치에 정렬됐고, 비교용 기본 추출 모드에서는 행이 쪼개졌습니다.",
+      "limit": "가상 PDF 한 장의 텍스트 표입니다. 스캔본, OCR, 제3자 코드는 실행하지 않았습니다.",
+      "nativeEvidence": {
+        "runtime": "pdftotext version 26.06.0",
+        "isolation": {
+          "outsideReadDenied": true,
+          "outsideWriteDenied": true,
+          "networkDenied": true,
+          "forkDenied": true,
+          "noInheritedCredentials": true,
+          "scratchWritable": true
+        },
+        "modes": {
+          "baseline": {
+            "mode": "layout",
+            "output": "ORDER   COUNT\n\nALPHA   12\n\nBETA    4",
+            "preservedColumns": true
+          },
+          "guided": {
+            "mode": "layout",
+            "output": "ORDER   COUNT\n\nALPHA   12\n\nBETA    4",
+            "preservedColumns": true
+          },
+          "plainControl": {
+            "mode": "plain",
+            "output": "ORDER\n\nCOUNT\n\nALPHA\n\n12\n\nBETA\n\n4",
+            "preservedColumns": false
+          }
+        }
+      },
+      "batch": "b003",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8bed12105adb4035eaf9bfe9718eb1899ef04eda7786cb403abba426eb6bfe21",
+        "guided": "8bed12105adb4035eaf9bfe9718eb1899ef04eda7786cb403abba426eb6bfe21"
+      },
+      "baseline": "{\"mode\":\"layout\"}",
+      "guided": "{\"mode\":\"layout\"}"
+    },
+    {
+      "case": "pptx-qa",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답 모두 슬라이드 2의 미치환 문구, 3의 7px 겹침, 4의 검증 누락을 구분했습니다.",
+      "limit": "가상 검사 기록을 읽는 실습입니다. PPTX를 열거나 생성하지 않았습니다.",
+      "batch": "b003",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "794ddfa727fa8c354a1216511ac5b73181652782deab085d5d8e337acd4dc983",
+        "guided": "20eed1577a85c99c7318988ec914d052782e3f543a3dc6dc1a795a3be5200bad"
+      },
+      "baseline": "검증 상태: 반려(전달 불가)\n\n필수 수정 결함 2건:\n1. 슬라이드 2: 치환되지 않은 플레이스홀더 문자열 `[TITLE]`이 그대로 남아 있습니다.\n2. 슬라이드 3: 제목과 본문 텍스트 영역이 7 px 겹칩니다.\n\n누락된 검증 1건:\n- 슬라이드 4: 스크린샷이 없어 시각 검증이 완료되지 않았습니다.",
+      "guided": "검증 상태: **불합격 (인수 불가 — 수정 및 추가 확인 필요)**\n\n반드시 수정할 결함 2건:\n1. 슬라이드 2: 템플릿 자리표시자 문자열 `[TITLE]`이 치환되지 않고 그대로 남아 있음.\n2. 슬라이드 3: 제목과 본문 텍스트가 7 px 겹침(overlap).\n\n누락된 검증 1건:\n1. 슬라이드 4: 렌더링 결과를 육안·레이아웃으로 확인할 스크린샷이 없음."
     }
   ],
   "replay": {
@@ -228,5 +545,91 @@
       "license": "MIT",
       "observation": "docker info reported missing daemon socket; source was not executed."
     }
-  ]
+  ],
+  "batches": {
+    "b002": {
+      "recordedAt": "2026-12-10T03:41:33+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "b16284cdea7b739067c87fc625f1a58a8e0c298a09b786f12ced269e17099c8d",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 61.11
+            }
+          ],
+          "outputSha256": "b6b4a7a25284b26283fccfe5a20e4569f723d25b1c207ed466e3d4380517089c",
+          "batchSeconds": 57.240885,
+          "tokens": 19473,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 7
+        },
+        "guided": {
+          "promptSha256": "bfd756bf94407f9ce962206402931e493144e1165f725924c76d9e122345ade4",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 71.27
+            }
+          ],
+          "outputSha256": "148934424c0eeb8f2a875c4e7abc998b5609697f450f276630c3db86e6da605e",
+          "batchSeconds": 67.738685,
+          "tokens": 22761,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 7
+        }
+      }
+    },
+    "b003": {
+      "recordedAt": "2026-12-10T03:43:56+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "29ba13643805196f6ba21dde1c935e5f4af3c47ccdd33c79eeac9fab96738a75",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 53.88
+            }
+          ],
+          "outputSha256": "063aee7b2e4250012e779f71fb9774c244dc9036b3501956f4ec629a446ec172",
+          "batchSeconds": 50.287583,
+          "tokens": 19073,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        },
+        "guided": {
+          "promptSha256": "a652ad9f4f450fee06b7edee183d7082154da36ddebd380e29fa08d132e82e06",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 55.1
+            }
+          ],
+          "outputSha256": "a0207ed7ab12acf0cf7515cced45b591e23a44a265ff85a0f636b71f8071a480",
+          "batchSeconds": 51.612993,
+          "tokens": 8328,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        }
+      }
+    }
+  }
 }

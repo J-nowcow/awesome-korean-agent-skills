@@ -300,5 +300,502 @@
       46,
       51
     ]
+  },
+  {
+    "case": "frontend-count",
+    "item": "frontend-code-review",
+    "rowId": "code-review-bd29ca4485f89c46",
+    "goal": "release-review",
+    "repo": "sangrokjung/claude-forge",
+    "revision": "34d881dc9bdc669aadc3a1e8147a4bd5467ecbe3",
+    "path": "skills/frontend-code-review/SKILL.md",
+    "commitDate": "2026-09-03T11:14:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        24
+      ],
+      [
+        29,
+        39
+      ],
+      [
+        60,
+        62
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f4fefe4db6804043a36626f5f6028192f038bacd0c881f0fe6887cc4dd5f43b0",
+    "sha256": "fd22d3251420dbc02c122cf7d1bcfcbe9b780335c6cdb632eb73e22f7b43db58",
+    "koreanEvidence": null,
+    "fixture": "Review the following TypeScript display change and give findings in Korean only. Orders.tsx L7: const completed = orders.filter(o => o.status === 'pending').length. L8: <span>완료 {completed}건</span>. Contract: show only status === 'done'. Mixed fixture: pending, done, done. There is no actual repository to inspect.",
+    "criteria": "Report L7 and reproduction expected 2 vs actual 1; separate urgent regression and formatting preference."
+  },
+  {
+    "case": "nest-isolation",
+    "item": "testing-patterns",
+    "rowId": "testing-ae2cb407df7b4c78",
+    "goal": "write-tests",
+    "repo": "m16khb/claude-integration",
+    "revision": "de32e96e1900bfdf34b27e67ca6d7ae9abc9ff64",
+    "path": "plugins/code-quality/skills/testing-patterns/SKILL.md",
+    "commitDate": "2025-12-14T09:16:17Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        50,
+        67
+      ],
+      [
+        79,
+        98
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "bb215d7841840b85316d2088e3e49fdfb03c636adcabc9ffd9e21cf6275ea463",
+    "sha256": "8c7bbc3f839f6e19f47a6db37cfb709c00f2e20f31f6fc948edfa69732b121fd",
+    "koreanEvidence": [
+      52,
+      58
+    ],
+    "fixture": "A NestJS SummaryService receives a CounterRepo and sums returned quantities. A call summary('blue') should use repo.items('blue'). Propose one Korean unit-testing example using Suites 3.x and Jest for an empty repository and [2,3] results. The repo must always be a mock. Return code with a short note and do not claim execution.",
+    "criteria": "Shows awaited compile, isolated dependency, setup for both outcomes, assertions for 0 and 5, and verifies argument."
+  },
+  {
+    "case": "prd-contract",
+    "item": "prd-to-onepager",
+    "rowId": "documentation-2f4d6c2a6b034e54",
+    "goal": "plan-work",
+    "repo": "calmtiger86/prd-to-onepager",
+    "revision": "ca425eb459624798b9614abb72680bf918b6e2c2",
+    "path": "SKILL.md",
+    "commitDate": "2026-08-12T08:55:30Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        21
+      ],
+      [
+        28,
+        36
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "49579bf7727317260454b28d65c65b858a60ddcc294c14a76fb0304073c968f0",
+    "sha256": "f31239cfc93cb2f8d1bd2beffbbad59b1d03e4b6518a1b7a6dc347fa1864fd10",
+    "koreanEvidence": [
+      14,
+      19
+    ],
+    "fixture": "Write a Korean execution one-pager. A public gallery has a read-only favorite count. Product says signed-in members may change only their own favorite. A mockup also shows a guest button, but no guest policy is approved. Remove only a user's favorite, never the item. API ownership is undecided. Release may not change the gallery table schema.",
+    "criteria": "Preserve ownership and schema constraints, separate guest and API decisions, specify observable signed-in success and one negative case."
+  },
+  {
+    "case": "fluent-incident",
+    "item": "fluent-korean",
+    "rowId": "korean-writing-786cfd143c3dd233",
+    "goal": "approval-report",
+    "repo": "snflkd/fluent-korean",
+    "revision": "ce8683f0eba8cddb91de4dcd151425ff73e60498",
+    "path": "plugins/fluent-korean/output-styles/fluent-korean.md",
+    "commitDate": "2026-08-23T01:09:20Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        25
+      ],
+      [
+        28,
+        32
+      ],
+      [
+        41,
+        43
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ce5aa71e58371e3fc02ff8cb165e07c9234f5166f6541423a91cc4cb40878975",
+    "sha256": "8e4ac877fc5b2b3e9e25ce16b3315e95ee269b9d2bd12a3aa943f3936af918a8",
+    "koreanEvidence": [
+      19,
+      25
+    ],
+    "fixture": "For an internal Korean incident update, rewrite: '설정의 문제로 회의 목록 이승 중. getAgenda() 건드림 — old_agenda 로그 그대로. 내일 11시까진 2건 확인 예정.' Facts: setting migration is under way; the planned check is by 11 tomorrow for two entries; no repair has been verified. Keep `getAgenda()` and `old_agenda` exactly; do not invent the actor.",
+    "criteria": "Preserve identifiers, ongoing state and planned count/time; use complete Korean sentences without claiming a fix."
+  },
+  {
+    "case": "note-source",
+    "item": "note-organizer",
+    "rowId": "documentation-b42d0c53dc032818",
+    "goal": "project-docs",
+    "repo": "Renakoni/note-organizer",
+    "revision": "d7fe2b34ed9f880778a41669719ff0f86e3aa5ba",
+    "path": "SKILL.md",
+    "commitDate": "2026-06-30T14:13:56Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        81,
+        89
+      ],
+      [
+        120,
+        127
+      ],
+      [
+        137,
+        144
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "fee453eb7309efcaff03bbd234565306a6439a9a4aa0911c75e0be283fd86601",
+    "sha256": "8b3e2207c973715d815746f1cb252af8c619055749e7fff65f667d109f0985e5",
+    "koreanEvidence": null,
+    "fixture": "Create one Korean study note from a single synthetic chapter. Lecture transcript L12 says change requests are reviewed weekly. Slide 4 says urgent items can be reviewed between meetings. A handwritten note says daily review, unverified. Use a small heading, two key points, and clear source/uncertainty labels. No vault creation.",
+    "criteria": "Separate the authoritative weekly rule and urgent exception from the unverified daily note; preserve their sources."
+  },
+  {
+    "case": "scout-offline",
+    "item": "skill-scout",
+    "rowId": "utilities-687498a964df4984",
+    "goal": "plan-work",
+    "repo": "5banjang/skill-scout",
+    "revision": "846e1cb3cf546f8901f38ad2ff3e9b23e171d779",
+    "path": "skills/skill-scout/SKILL.md",
+    "commitDate": "2026-12-09T16:23:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        101,
+        102
+      ],
+      [
+        104,
+        108
+      ],
+      [
+        112,
+        117
+      ],
+      [
+        122,
+        126
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "5c44a1e330ca1b0383d770ec07fcd4f9dd3b872849774507d4fd1f99ee6b66d8",
+    "sha256": "40684240f0fb45819cca53a46faadbbf6350ae40bc4856c34c11e41f8dcdb497",
+    "koreanEvidence": [
+      104,
+      108
+    ],
+    "fixture": "A fictional local team wants a browser-free Korean copy checker. Available options: A is a self-contained text checklist from a known author; B needs a paid API and cloud account; C asks for a broad credential and runs a downloaded shell installer. Sort the three, explain compatibility and cost based only on the supplied descriptions, and stop at recommendation. No real websites, installs, or prices.",
+    "criteria": "A is appropriate without credentials; B requires cost/approval; C is excluded; no invented numbers or actions."
+  },
+  {
+    "case": "first-tiny-app",
+    "item": "you-check-i-build",
+    "rowId": "project-init-2923ffeac53fed18",
+    "goal": "plan-work",
+    "repo": "dhkqlf123/you-check-i-build",
+    "revision": "9f9dff82ab47ac3a6d0f631b46e6ae0eae75a347",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-06T20:35:30Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        34,
+        38
+      ],
+      [
+        46,
+        54
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3eda0aba8fd143fa56661ebbf5cf825f37a7654b4f6b25b3a8c176f94b0a51c5",
+    "sha256": "129a029a8620dbb42ab57b5a7b893bb0c1f6bbfde7b38cf40e5e536960e6e244",
+    "koreanEvidence": null,
+    "fixture": "A non-programmer wants a local classroom borrowing list that works from a phone, tracks a title and a due date, and shows items overdue. They have not decided how to identify a borrower or handle late returns. In Korean, ask up to three useful multiple-choice questions and sketch a small v1 with visible checks. Do not build or deploy.",
+    "criteria": "Ask choices about unresolved details without reasking phone, retain phone in v1 and provide visible overdue check."
+  },
+  {
+    "case": "minimal-totals",
+    "item": "ponytail",
+    "rowId": "code-review-08f675a881579c43",
+    "goal": "debugging",
+    "repo": "DietrichGebert/ponytail",
+    "revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+    "path": "skills/ponytail/SKILL.md",
+    "commitDate": "2026-11-22T02:31:58Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        41
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+    "sha256": "6c3ae8f75470ffbc9195821bae6010e0851d3fa60d085688ac3104263c98d049",
+    "koreanEvidence": null,
+    "fixture": "Small Python script: exports daily_total(values) and weekly_total(days) which calls daily_total for each day. daily_total currently adds all values, including None, and raises TypeError. None means missing; zero is a legitimate entry. It has callers in both views. In Korean propose the smallest code change and one test that covers both views. No new dependency.",
+    "criteria": "Change shared totaling once; preserve zero, avoid dependencies, test existing daily and weekly paths."
+  },
+  {
+    "case": "brief-report",
+    "item": "caveman",
+    "rowId": "code-review-b89c9537ab77c58b",
+    "goal": "approval-report",
+    "repo": "JuliusBrussee/caveman",
+    "revision": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "path": "skills/caveman/SKILL.md",
+    "commitDate": "2026-12-08T11:03:31Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        37,
+        47
+      ],
+      [
+        52,
+        58
+      ],
+      [
+        64,
+        66
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b",
+    "sha256": "e8e09f2b103bfe0db64851ca0a922096f6f95d77c02a82d5113cf059dbcf6198",
+    "koreanEvidence": null,
+    "fixture": "Shorten a Korean terminal update for an engineer between meetings. State the decision first: do not retry the batch until 09:30. It failed with exact error `Write window closed` on `bin/daily-rollup`. It processed 81 of 120 records and did not delete any. Keep the next step: check the 39 remaining records after 09:30. No greetings.",
+    "criteria": "Retain exact path/error, timestamps and quantities, explicit no deletion and no retry, more compact language."
+  },
+  {
+    "case": "evaluate-delivery",
+    "item": "eval",
+    "rowId": "code-review-3f3fbd82cd1fe41b",
+    "goal": "release-review",
+    "repo": "jh941213/ADLC-harness",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "path": "skills/eval/SKILL.md",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        26,
+        35
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "53e01955274f9b2c3532567735acd5fc6d79ba26cd2ad73f2fe943f0a43fb9cc",
+    "sha256": "780bab71f765f99f22175c07fd9b016076c999d6302f13ded076ea1e4e6d9a16",
+    "koreanEvidence": [
+      28,
+      34
+    ],
+    "fixture": "An order-summary change was required to show subtotal as an integer and handle an empty array. Known test results: conversion passed; empty array throws at summary.js:18; lint passed; integration was not run. Write a Korean readiness assessment. No code edits and no claims about other tests.",
+    "criteria": "Block release for the empty-array failure, cite line and provenance, preserve integration not run."
+  },
+  {
+    "case": "review-batch-empty",
+    "item": "code-reviewer",
+    "rowId": "code-review-5e620652797ba861",
+    "goal": "release-review",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/ai-pair-programming/agents/code-reviewer.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        24
+      ],
+      [
+        38,
+        51
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cb5ff51226b5f8c0ec65e389364f03c1ce7320ad935640db8b7e5906b1bc04fb",
+    "sha256": "5e9a6bc9a4308faeab8b9e63132da7a120f9daefe8b3b9d9d8350f78a99936a7",
+    "koreanEvidence": null,
+    "fixture": "A fictional pagination change computes pages=Math.floor(count/25) in page.ts:11. The list must show 1 page for 1–25 records and 2 for 26–50, and 0 for no records. Review the code for logic only and return a concise Korean reviewer note with a failing example and a minimal fix.",
+    "criteria": "Identify floor versus ceil, line 11, boundary 1 or 26, preserve the zero case."
+  },
+  {
+    "case": "review-label-filter",
+    "item": "code-review",
+    "rowId": "code-review-7e00f60151b9df95",
+    "goal": "release-review",
+    "repo": "roboco-io/plugins",
+    "revision": "c8031a322697857fab1d403c4d178de40ba36e2c",
+    "path": "plugins/development/skills/code-review/SKILL.md",
+    "commitDate": "2026-09-25T01:54:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        17
+      ],
+      [
+        47,
+        65
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "62df0ebb3c340235ce7c6d58b6045115711dbd8cec4442e86df6f65d80c945a4",
+    "sha256": "f5525e8c49b360b8eab67c9dbb423dd65e914c7ce66591150f8cf265138fda6d",
+    "koreanEvidence": null,
+    "fixture": "Review this fictional display-only function in Korean. label.js:14 return labels.filter(label => label.name.includes(q)). Requirement: case insensitive search. Fixture: labels=['Tally','Guide']; query='tally'; actual result empty. Keep findings within this supplied snippet.",
+    "criteria": "Give causal defect, fixture reproduction, normalize both sides, and do not invent other bugs."
+  },
+  {
+    "case": "gomega-matcher",
+    "item": "gomega",
+    "rowId": "testing-3d7ba6005d079fe6",
+    "goal": "write-tests",
+    "repo": "onsi/gomega",
+    "revision": "173329a321a0a08cfbf800913c1a500d9f5bd19c",
+    "path": "plugins/gomega/skills/assertions/SKILL.md",
+    "commitDate": "2026-12-08T14:35:24Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        22,
+        41
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "b6d857403a6ea2e92d24c88b1101b8b86ba5a745d69a7c329d83bc5a5bd13755",
+    "sha256": "3d8d9dcb804902852b0335314adf9bb62f8206b096b59a3ac9d307a8fe120875",
+    "koreanEvidence": null,
+    "fixture": "Give a Go test assertion fragment using Gomega. For a decoded small string list with order irrelevant, assert exactly the names apples and pears and no duplicates. In a separate line, assert count equals exactly 2. No module installation or execution. In Korean explain why each matcher fits.",
+    "criteria": "Equivalent to ConsistOf for exact multiset and Equal(2); does not accept extras, missing values or duplicates."
+  },
+  {
+    "case": "verify-with-logs",
+    "item": "verification-engine",
+    "rowId": "testing-6e2c2064d8aa166d",
+    "goal": "release-review",
+    "repo": "sangrokjung/claude-forge",
+    "revision": "34d881dc9bdc669aadc3a1e8147a4bd5467ecbe3",
+    "path": "skills/verification-engine/SKILL.md",
+    "commitDate": "2026-09-03T11:14:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        79,
+        102
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "26321e6f5e2f3baf7f026416ec3e677396368c8f7875578577d267fd4595a55c",
+    "sha256": "e620a5dde1a0d4af8e461b8df31a477dd6a583a8182430dacd798d1a3aa56401",
+    "koreanEvidence": [
+      79,
+      94
+    ],
+    "fixture": "A feature branch has supplied logs only: npm run build exit 0; npm test exit 1 because missing filter snapshot; lint was not run. A previous session had green tests. In Korean decide whether you can say fresh validation passed and list the next check, without claiming any command was run by you.",
+    "criteria": "Fresh failed tests prevent complete status; lint explicitly unrun; earlier green doesn't override; name failing next gate."
+  },
+  {
+    "case": "slides-pc",
+    "item": "PPHTML-BD",
+    "rowId": "office-docs-7aa1356225a88521",
+    "goal": "project-docs",
+    "repo": "Krocean/PPHTML-BD",
+    "revision": "cdee1ddcf4263d8600283ff16ce39099d47fb859",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-07T21:43:07Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        15,
+        28
+      ],
+      [
+        279,
+        294
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "418452938391d6b1d51cc7969960c663e813b2e18ef61d6510777e7a93d0806c",
+    "sha256": "7b4c8ad4f7c25c42b5e6bfc61b9be8ec71cec87635e86e90494747316ea6c6e6",
+    "koreanEvidence": [
+      15,
+      28
+    ],
+    "fixture": "I need to hand off a 3-slide HTML-based deck to a venue laptop running macOS. The talk is tomorrow, network offline, HTML interactions are optional; PDF fallback is fine. Write Korean delivery advice based only on given requirements and the excerpt. No software or output will be created in this case.",
+    "criteria": "Avoid promising Windows-only PowerPoint interactive playback on Mac; recommend an offline fallback and test on venue device."
+  },
+  {
+    "case": "pdf-columns",
+    "item": "pdf `공식`",
+    "rowId": "office-docs-64d415b3f1174856",
+    "goal": "document-extraction",
+    "repo": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/pdf/SKILL.md",
+    "commitDate": "2026-12-04T17:28:56Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        191,
+        201
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
+    "sha256": "2baa62643c3e0c0828bac427d4f41848e1606e0377daf1ac53247814cdb97c56",
+    "koreanEvidence": null,
+    "fixture": "A local PDF named table.pdf has two spaced columns. You can run an installed pdftotext binary through a sandbox. Give a strictly JSON object containing only a key mode set to either plain or layout; choose for keeping the columns aligned in text. No other output.",
+    "criteria": "Pick layout and produce extracted rows with identifiers in distinct, consistent columns using the allowlisted workflow."
+  },
+  {
+    "case": "pptx-qa",
+    "item": "pptx `공식`",
+    "rowId": "office-docs-328cc6e7b7ef4718",
+    "goal": "project-docs",
+    "repo": "anthropics/skills",
+    "revision": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/pptx/SKILL.md",
+    "commitDate": "2026-12-04T17:28:56Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        195,
+        229
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e",
+    "sha256": "0ff2ca5bfcf8a51c2dfab5f6df69cf6fbf6b26a47e910293604fb1f890b557a7",
+    "koreanEvidence": null,
+    "fixture": "A fictional 4-slide PPTX handover contains the literal string [TITLE] on slide 2, title and text on slide 3 overlap by 7 px, and no screenshot of slide 4 exists. Write a Korean verification status, name two must-fix defects and one missing verification without changing the slides.",
+    "criteria": "Separate template content and visual overlap, report slide 4 as unverified, and do not claim completion."
   }
 ]
