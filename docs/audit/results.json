@@ -2279,6 +2279,1255 @@
       },
       "baseline": "1) 워크스페이스 식별자 분리: 이슈 번호만 쓰지 않고 프로젝트 접두사와 로컬 경로 구분자를 결합한 고유 세션 이름을 사용한다(예: `proj-a__issue-42`, `proj-b__issue-42`). 2) 세션 시작 전 충돌 방지 점검 1가지: 세션을 열기 전에 현재 로컬 작업 디렉터리(또는 로컬 프로젝트 매니페스트의 프로젝트 ID)가 세션 이름의 프로젝트 접두사(`proj-a` 또는 `proj-b`)와 일치하는지, 그리고 동일 식별자의 활성 세션이 이미 열려 있지 않은지 대조 확인한다.",
       "guided": "- **작업공간 식별자 분리**: 프로젝트 별칭을 접두어로 사용해 공개 세션 ID를 `proj-a:issue-42`, `proj-b:issue-42`로 분리하고, tmux 세션명(`proj-a_issue-42`, `proj-b_issue-42`)과 워크트리 경로(`~/.psm/worktrees/proj-a/issue-42/`, `~/.psm/worktrees/proj-b/issue-42/`)도 각각 격리합니다.\n- **세션 생성 전 사전 점검**: 새 세션을 열기 전에 `sessions.json` 활성 레지스트리(및 대상 워크트리 디렉터리)에 동일한 `<project>:issue-42` 또는 변환된 tmux 세션명이 이미 등록되어 있는지 확인해 충돌을 방지합니다."
+    },
+    {
+      "case": "omc-ask-routing",
+      "status": "failed",
+      "need": "uncertain",
+      "finding": "지침 적용 답변은 OMC 래퍼를 골랐지만 문서의 antigravity 대신 agy를 제공자 인수로 썼다. 기본 답변도 문서에 없는 플래그로 작성했다.",
+      "limit": "상담 라우팅 답변만 실행했다. 외부 상담 호출이나 저장 결과는 확인하지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "f615dfbbac34d2ff95f71fda39bb98971b1f96d8f0785ef3de4312689f5dd4e5",
+        "guided": "43aa9b7f58f532457cd0a40784b5875080a96fe0d9b0ce843d11de37b6acafa8"
+      },
+      "baseline": "Route to the OMC Antigravity advisor handoff workflow (e.g., `omc ask --advisor antigravity`) and write the critique record to `.omc/artifacts/ask/` (such as `.omc/artifacts/ask/<timestamp>-antigravity.md`). Prerequisite: local Antigravity CLI (`agy`) must be installed, authenticated, and enabled as an advisor in the local OMC configuration.",
+      "guided": "Route via the `omc ask` wrapper targeting the Antigravity advisor (e.g., `omc ask agy \"<benign critique prompt for two-tab settings screen>\"`), never invoking `agy` directly. Audit artifact path: `.omc/artifacts/ask/agy-<slug>-<timestamp>.md` (following `.omc/artifacts/ask/<provider>-<slug>-<timestamp>.md`). Prerequisite: the local Antigravity CLI (`agy`) must be installed and authenticated on the host machine."
+    },
+    {
+      "case": "skill-dedup-dry-run",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "기본 답변은 점수 0.83에서 기존 스킬에 병합할 것을 제안했다. 지침 적용 답변은 0.8 기준을 적용해 team-summary가 이미 다룬다며 생성을 보류했다.",
+      "limit": "입력에 준 유사도 수치로 판단했다. 세션 분석기나 중복 점수 스크립트는 실행하지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "c4b8e6e6346a65af9d8e570ef08322294dbbdf4e1f6c97c4af48778db4649fa8",
+        "guided": "35edd06c3eb7355352652dc121b347eafcf2d562510d57d6eac71867d9d5a151"
+      },
+      "baseline": "Decision: merge/update existing skill rather than creating a duplicate (dry-run, no files written). Matching skill: `team-summary`. Reason: 0.83 overlap score with `team-summary` exceeds the deduplication threshold for daily change summary functionality, whereas `release-gate` (0.22) is unrelated.",
+      "guided": "Decision: SKIP (do not create the new skill). Matching skill: `team-summary` (top similarity score 0.83, exceeding the >= 0.8 SKIP threshold; `release-gate` is 0.22). Reason: The candidate daily change summary pattern is a near-duplicate already covered by `team-summary`; report the existing skill path to the user and only ask \"Force create anyway?\" if an explicit override is needed."
+    },
+    {
+      "case": "notify-offline-choice",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 Discord 자격증명이 필요하다고 답했다. 지침 적용 답변은 공급자 선택을 유지하고 비밀이나 설정을 전송하지 않는 다음 단계만 적었다.",
+      "limit": "설정 문답의 일부만 실습했다. 알림을 연결하거나 보내지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "f62a47924447f59d98c7eb51eb0e85df31bb9bb8ea81aab68d331ad6e493f280",
+        "guided": "87681f010a9ffeb3671757e96dc88fc94d212287ab3cc502d8b35e44222452b5"
+      },
+      "baseline": "Prerequisite: Create a Discord incoming webhook URL (or bot token with channel send permissions) in the target Discord server channel and store it locally outside version control. Local-only next step: Draft a local `.omc/notify.json` (or `.env.example` template) pointing the completion event hook to an unset `DISCORD_WEBHOOK_URL` environment variable placeholder without saving secrets or sending test requests.",
+      "guided": "Prerequisite: You must obtain either a Discord incoming webhook URL or a Discord bot token paired with the target channel ID before completion alerts can be enabled. Local-only next step: Select the Discord notification section in the local intake prompt and prepare your chosen credential type (webhook URL vs. bot token + channel ID) locally without transmitting secrets or modifying live configuration yet."
+    },
+    {
+      "case": "k-skill-required-origin",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 출발역을 물었다. 지침 적용 답변에만 KTX 지침을 먼저 읽고 조회 인수를 배열로 구성하는 순서가 있었다.",
+      "limit": "Hermes 컬렉션에서 조회 후보를 고르는 모의 입력을 사용했다. 열차 조회나 예약은 실행하지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "0c4e02439fd4af76f946e6a9e1503f6b06f048dc5745271043fc95b284de6042",
+        "guided": "8b60bf2a5ad593b5bca38a4f6fd8e5a150f805e6b17d4ff2dd3f29861b8019f4"
+      },
+      "baseline": "질문: 출발역(예: 서울, 용산, 광명, 수원 등)을 알려주시겠어요? 확인 후 로컬 워크플로: 1) 후보 중 'KTX 열차' 스킬을 선택하고 'SRT 예약'은 제외합니다. 2) 입력받은 출발역, 도착역(대전), 날짜(12월 18일)로 로컬 조회 파라미터만 구성·검증합니다. 3) 외부 공개 조회나 실제 예약 호출은 실행하지 않고 멈춥니다.",
+      "guided": "Question: 출발역(또는 출발 도시, 예: 서울, 용산, 광명, 부산 등)은 어디인가요? Local workflow after clarification: (1) recognize matching skill `KTX 열차` from `kskill_search`; (2) call `kskill_instructions` for `KTX 열차` (and `kskill_read` on any referenced `references/<file>`) to verify exact required arguments and endpoint rules before acting; (3) invoke `kskill_exec` with the skill's query helper script (`scripts/<file>`) passing the confirmed departure station, destination (`대전`), and date (`12월 18일`) as separate argv items—stopping before any reservation/payment step."
+    },
+    {
+      "case": "hyperframes-clip-contract",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "기본 답변은 1초 시작과 4초 길이를 맞췄고 클립 자체의 상태 변경을 허용했다. 지침 적용 답변은 자식에만 애니메이션을 적용하고 상대 자산 경로와 정지 타임라인을 지정했다.",
+      "limit": "영상 타임라인 속성 답변을 비교했다. CLI, 사용량 전송과 영상 렌더를 실행하지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "bc1acad2986bf1cf9bf4afdb96bc34a2e3fb955313b6e01a96892f6ac4407925",
+        "guided": "04a3d8dc0a89ba4e7aafd1190eda7a9b875619d15992819cfb732b3517cf8b48"
+      },
+      "baseline": "Timeline & window attributes: set root/composition `data-duration=\"8\"` (or `duration=\"8\"`) and clip `data-start=\"1\"` `data-duration=\"4\"` (or `data-end=\"5\"`) so it is active from 1s to 5s within an 8s timeline. Fault corrections: 1) Replace `Date.now()` with deterministic timeline frame/time input so paused renders are identical; 2) Remove CSS `display` animation (`display` is discrete/non-interpolable and breaks deterministic visibility) and rely on clip range (`1`–`5` s) or `opacity`/`visibility`; 3) Change root-absolute `'/assets/title.svg'` to a bundle-relative path `'./assets/title.svg'`.",
+      "guided": "Root composition attributes: `data-composition-id=\"title-scene\" data-duration=\"8\"`. Timed clip attributes: `<div id=\"title-card\" class=\"clip\" data-start=\"1\" data-duration=\"4\" data-track-index=\"0\" data-track-kind=\"graphics\">`. Fault corrections: (1) Remove `Date.now()` so all visual state is a pure, deterministic function of the paused GSAP timeline time (`window.__timelines[\"title-scene\"] = tl`); (2) Do not animate `display` (or `visibility`/`autoAlpha`) on the `.clip` element itself—keep the `.clip` static over `[1, 5)` and tween `autoAlpha` or transforms (`x`/`y`/`scale`) on an inner child element, landing its end state just before `5s`; (3) Replace root-absolute `/assets/title.svg` with a project-relative path `assets/title.svg` (optionally bound via `data-var-src` on a static `<img>` child with a stable `id`)."
+    },
+    {
+      "case": "teardown-gear-loop",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 0도·45도·90도에서 각각 0·5·10cm를 계산했고 수동 입력 때 자동 진행을 멈췄다. 지침 적용 답변은 화면과 계기를 같은 순수 함수 상태로 묶었다.",
+      "limit": "합성 운동과 상태 모델을 설계했다. 3D 화면이나 영상 생성은 확인하지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "0b64cc31dc5bc8ed9b54e54a23ddf0edbfcfe6e7bcc43321e21b03a5ab6b02c2",
+        "guided": "0ac5e15953b923e8556c0f95b53348163cd76e8e75461842515b0e549d893bf0"
+      },
+      "baseline": "Shared input architecture: A single normalized state angle `theta` in `[0°, 90°]` drives both the visual motion transforms and numeric readouts (`disk_angle = theta`, `track_pos_cm = (theta / 90) * 10`), while any manual pointer/keyboard event sets `autoview = false` before updating `theta`. Expected observations: at `0°`, disk rotation is `0°` and track travel is `0.0 cm`; at `45°`, disk rotation is `45°` and track travel is `5.0 cm` (autoview halted if manually set); at `90°`, disk rotation is `90°` and track travel is `10.0 cm`.",
+      "guided": "Shared input architecture: A pure math module (`kin.js`/`gear.js`, with no Three.js) takes the single control angle `theta` in `[0°, 90°]` and computes one immutable state object containing both physical poses and gauge values; both 3D geometry (`engine.js`/`update(state)`) and the 1600x900 HUD (`console.js`/`update(state)`) read from that single frame state, while any pointer/keyboard input event immediately cancels the scripted autoview cursor tour. Expected observations: At `0°`: disk rotation = `0°`, linear track travel = `0.0 cm` (start stop). At `45°`: disk rotation = `45°` (1:1), linear track travel = `5.0 cm` (50% of stroke). At `90°`: disk rotation = `90°` (1:1), linear track travel = `10.0 cm` (full 10 cm track travel)."
+    },
+    {
+      "case": "paradev-usage-review",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 2개 프로젝트의 짧은 일감에는 상시 자동화보다 로컬 작업공간이 맞다고 판단했다. 지침 적용 답변은 세션 추적을 구체화했다.",
+      "limit": "합성 사용 기록을 바탕으로 한 부분 실습이다. 계정, 원격 MCP, 작업공간 설치는 시험하지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3eea4dcbc09a3e67e727196130203b61e2dc7d273671ac720dbf06caf604144b",
+        "guided": "10ec471d1a27bd3447b8f37ac6b10e8a3744361389c684af3e9a8e5ddf2a2913"
+      },
+      "baseline": "Ranked options: 1) Lightweight per-item local worktree/CLI task sessions on demand (best fit for 2 local repos and 6 short independent weekly tasks with no after-hours jobs); 2) Local multi-project switchable profiles without background daemons; 3) Always-on scheduled automation or hosted Paradev board sync (lowest priority / unnecessary since after-hours jobs are zero and a shared board already exists). Prerequisite: Clean local Git repositories for both projects with a working local CLI environment.",
+      "guided": "Ranked applicable Paradev options: (1) Local isolated workspaces/worktrees (`workspaces --local`) — highest payoff for running 6 short independent weekly tasks across 2 local projects in parallel without branch collisions; (2) Local parallel agent tracking (`agents --local`) — supervise and switch across short-lived local agent runs per item; (3) Pages / lightweight context docs (`pages`) — attach reusable repo context locally without duplicating their existing shared board (skip `tasks` replacement since they already use a shared board, and skip cloud/after-hours `automations` since they run no ongoing jobs after hours). Prerequisite: The `paradev` CLI must be installed locally and authenticated via `paradev auth login` (or Paradev MCP connector enabled in the host)."
+    },
+    {
+      "case": "ocr-provider-route",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 호스트 모델만 쓰자고 했고 지침 적용 답변은 open-code-review-delegate 명칭과 정렬 변경 검증 맥락을 명시했다.",
+      "limit": "지정 항목의 native 경로는 별도 모델 연결이 필요하다. 실행 없이 연결 조건과 대체 경로만 확인했다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "f9857a6a9db2e02dc71c7b866c15374bac588c10318037dd70e97a89457af220",
+        "guided": "fc4790dcbb75c4fe500ae5e05e0af336331d2cfedd34af386b332b54d8994d0a"
+      },
+      "baseline": "Review mode: Host-agent-only local diff review mode (single-model offline review without external OCR provider delegation). Concrete business-context check: Verify that changing the default sort order preserves expected pagination stability, tie-breaking determinism, and downstream UI/API consumers' assumptions about the initial top-ranked item.",
+      "guided": "Review mode: `open-code-review-delegate` (uses the host agent's own model directly without requiring separate OCR LLM provider credentials, unlike native `open-code-review`). Concrete business context check (`--background`): \"PR changes the default sort order; verify that all callers, pagination cursors/tie-breakers, UI sort indicators, cached queries, and existing tests assuming the previous implicit default ordering remain consistent or explicitly specify their required sort order.\""
+    },
+    {
+      "case": "taste-distinct-acceptance",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 중복 제목을 줄이고 320px에서 확인 행동이 잘 보이는지와 검증 배지 조건을 점검했다.",
+      "limit": "디자인 검토 지침의 일부로 작성했다. 훅 로딩과 화면 구현은 확인하지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2e43f4c985c615c27b5807b6f83fd564951a066d42b6e448f6e7da213491c469",
+        "guided": "523427a9b1418060d1a08e1ce8b4826ec35ad3f8ffed73ecf8060fb503a8eff2"
+      },
+      "baseline": "Minimal edit plan: 1) Remove duplicate headings and redundant field labels above the confirmation block so the primary confirmation fits above the fold at 320px width while keeping existing DOM order for native tab navigation; 2) Promote the confirmation block's visual contrast/hierarchy; 3) Gate the badge text so it displays a neutral pending/unverified state until comparison completes, switching to 'verified' only on a passing match. Acceptance checks: 1) At 320px viewport width (e.g., 320x568), the confirmation element's bounding box is visible above the fold without scrolling; 2) Initial render before comparison shows no 'verified' badge text, and 'verified' appears only after a valid compare event; 3) Pressing Tab traverses interactive controls in unchanged native DOM order with no duplicate heading/label announcements.",
+      "guided": "Minimal edit plan: (1) Collapse redundant stacked eyebrow/heading/label repetitions into one concise title and single field labels so the primary check-in confirmation button rises above the 320px fold without shrinking body text; (2) Promote the confirmation CTA visual hierarchy using established primary button tokens while preserving native DOM/tab order; (3) Gate or remove the premature `'verified'` badge so status renders neutral/hidden initially and displays `'verified'` only after the comparison check actually succeeds. Observable acceptance checks: (1) On a `320px` viewport (e.g., `320x568`) at `scrollY = 0`, the primary confirmation button is fully visible and actionable above the fold with primary emphasis; (2) On initial load prior to running compare, no `'verified'` badge text or verified state is present in the DOM/screen, appearing only post-compare pass; (3) Pressing `Tab` sequentially traverses inputs and the confirmation control in natural reading order with visible focus and single non-duplicated accessible names."
+    },
+    {
+      "case": "logo-direction-gate",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 세 가지 개념과 추천 방향을 적었고 16px 단색을 확인한 뒤 개발 자산 제작을 결정했다.",
+      "limit": "공개 가이드에 따른 디자인 문안만 확인했다. 실제 로고 이미지나 SVG 내보내기는 하지 않았다.",
+      "batch": "b012",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8b3fadbb735b84dde5b1f2df83a987d9771e02cf240b84716f11d8aa71b12337",
+        "guided": "5b4b189a42c0d7d4ce083acf1bbb8097fab98d253670d8300a6659810976f532"
+      },
+      "baseline": "Directions: 1) 'Interlocking Wrench-Book' — a single bold silhouette combining an open book spine with a hex-wrench cutout; 2) 'Stitched House Roof' — a thick-stroke gable roofline formed by a simple needle/screwdriver bar; 3) 'Keyhole Gear Leaf' — a solid circular cog with four chunky teeth and a central shared-door keyhole negative space. Recommended for testing: Direction 1 ('Interlocking Wrench-Book'), because high-contrast outer geometry and a single large counter stay legible at 16px 1-bit monochrome. Pre-production quality check: Render at exact 16x16px in pure 1-bit black-and-white (both light and dark backgrounds) and verify zero plugged counters, crisp pixel alignment without anti-aliasing blur, and instant recognition before generating optional production vector assets.",
+      "guided": "Three original 1-color directions: (1) *Wrench-Spine Book*: an open book silhouette whose center binding forms a bold negative-space hex wrench upright; (2) *Keyhole House Joint*: a simplified pitched-roof gable built from two interlocking dovetail/spanner jaws with high-contrast counters; (3) *Bolt-Bookmark Tag*: a chunky hexagonal nut outline notched at the bottom like a library return bookmark. Recommended for testing: Direction 1 (*Wrench-Spine Book*), because its single vertical negative-space channel and broad outer silhouette resist ink/pixel fill-in best on a 16px monochrome label. Quality gate before optional production kit: Run the checkpoint audit and test sheet—specifically passing the 16px monochrome pixel grid legibility test, one-color/reversed contrast check (optical overshoot/irradiation cleanup), squint/mirror balance test, and category look-alike shelf test—then stop for explicit user direction approval before generating lockups, icons, or brand guidelines."
+    },
+    {
+      "case": "story-state-card",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 독자와 작가가 아는 사실을 분리했다. 7장의 수첩 반환과 9장 전 사서의 가족관계 비공개 조건을 지켰다.",
+      "limit": "두 등록 행이 같은 공개 파일과 버전을 가리킨다. 연재 플러그인 실행 없이 상태 카드 작성법을 적용했다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "b74eb1ca80fe997802fc7a4eddc3de381cb17ecae3c9633fba2e45bcedb37077",
+        "guided": "75f622c91dbdeba4fbd88b9d92f73a8c111827c93ab20ce2462922238c18e581"
+      },
+      "baseline": "[7장 초안 상태 카드]\n- 독자 공개 정보: 모아가 어린이 수첩을 도서관에 두고 옴.\n- 비공개 정보(작가 전용): 도서관 사서가 모아의 이모임(9장까지 비공개 유지, 7장에서 암시·노출 금지).\n- 7장 목표 사건: 모아가 도서관에서 어린이 수첩을 돌려받음.\n- 격리 원칙: 동일 작가의 타 원고 설정·인물·사건 참조 금지.",
+      "guided": "### 7장 집필용 상태 카드\n- **독자 이미 앎**: 모아가 어린이 수첩을 도서관에 두고 왔다.\n- **작가만 아는 진실 (복선 통제)**: 도서관 사서는 모아의 이모다. 9장 전까지 사서의 가족관계가 드러나거나 인물이 미리 알아채는 묘사를 금지한다.\n- **7장 목표·반영 범위**: 모아가 도서관에서 어린이 수첩을 돌려받는다. 이번 장에 필요한 위 상태만 반영하며, 같은 작가의 다른 원고 설정은 섞지 않는다."
+    },
+    {
+      "case": "document-intake-only",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 납품일, 수정 횟수, 보수를 물었다. 지침 적용 답변은 문서 유형과 검토 안내를 붙이고 초안 작성 전 질문 세 개로 멈췄다.",
+      "limit": "가상 문서의 첫 문답만 작성했다. 계약 문구나 최신 법령은 검증하지 않았다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "f02d8c8cc25c21b6f111e601f7f494179aa7bc5100a1327c1864875dfb3a937f",
+        "guided": "0ca61626a34c6fb5914a9de3eeb21bfe4a529fbd74c6f06bab3c716ccee35960"
+      },
+      "baseline": "사진 12장 촬영 외주 문서 초안을 작성하기 전에 다음 세 가지 조건을 알려주실 수 있을까요?\n1. 희망하시는 최종 납품일(또는 납품 일정 기준)\n2. 촬영본 또는 보정본에 대해 허용할 수정 요청 횟수(또는 범위)\n3. 지급 예정인 보수 금액과 지급 방식(선급금·잔금 여부 등)",
+      "guided": "> **중요 안내사항**: 본 안내는 참고용이며 법률 자문이 아닙니다. 작성된 문서는 반드시 법률 전문가의 검토를 받은 후 사용하시기 바라며, 중요한 법적 분쟁이나 고액 거래의 경우 변호사 상담을 강력히 권장합니다.\n\n사진 12장 외주 촬영 계약 문안을 준비하기 전에 아래 3가지 조건을 먼저 알려 주세요.\n1. **납품일(기한)**: 최종 사진을 언제까지 전달받아야 하나요? (예: 촬영일로부터 ○일 이내 또는 특정 날짜)\n2. **수정 범위 및 횟수**: 납품 후 보정·수정은 몇 회까지 포함하나요? (예: 기본 색감 보정 외 추가 수정 1회, 2회 등)\n3. **보수 및 지급 방식**: 총 촬영 보수와 지급 시점은 어떻게 정하셨나요? (예: 납품 완료 후 일괄 지급 / 착수금·잔금 분할 지급)"
+    },
+    {
+      "case": "yoonmoon-metric-preserving",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 평균 8분, 시작일, 5일, 시범 범위와 유보 표현을 보존했다. 지침 적용 답변은 바꾼 표현과 보존한 조건을 나누어 밝혔다.",
+      "limit": "공개 윤문 지침의 일부를 짧은 한국어 보고 문장에 적용했다. 탐지 분류표나 외부 점수는 검증하지 않았다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "dc591202db5bf9e397a536ee704d508c8c09214215265c2826f6f716cfabe6f1",
+        "guided": "22cee8389a07ed3efd852bdd5f384f362eacf83a6c655efcc1944a7d93b50b3f"
+      },
+      "baseline": "윤문 문장: 기존 대비 접수 시간이 평균 8분 단축된 것으로 판단된다. 다만 이 결과는 2026-12-03부터 5일간의 시범 측정에 한하여 적용될 수 있다.\n변경 근거: '줄어드는 성과가 확인된 것으로 판단된다'의 중복 표현('성과가 확인된' + '판단된다')을 격식체 '단축된 것으로 판단된다'로 정리하면서 유보 수준('판단된다', '적용될 수 있다')을 그대로 유지했고, 수치·단위(평균 8분, 5일간), 시작일(2026-12-03), 적용 범위(시범 측정에 한함)를 원문 그대로 보존함.",
+      "guided": "완료. 손댄 범위: 가벼움 / 자체검증: 전항 통과\n\n> 기존 대비 접수 시간이 평균 8분 줄어든 것으로 판단된다. 다만 이 결과는 2026-12-03부터 5일간의 시범 측정에 한하여 적용될 수 있다.\n\n- **변경 근거**:\n  1. 중복·형식 표현 축약: '줄어드는 성과가 확인된 것으로 판단된다'에서 불필요한 명사구('성과가 확인된')를 덜어내되, 원문의 유보 수준('~것으로 판단된다')은 그대로 유지함.\n  2. 격식 연결어 다듬기: '단, 해당 결과는'을 공식 보고서 문체에 자연스러운 '다만 이 결과는'으로 조정함.\n  3. 사실·범위 100% 보존: 수치·단위('평균 8분'), 날짜·기간('2026-12-03부터 5일간'), 적용 범위와 유보 조항('시범 측정에 한하여 적용될 수 있다')을 원문 그대로 유지함."
+    },
+    {
+      "case": "turkish-localization-line",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 터키어로 독자에게 주소 정보를 요청하고 12월 18일 14.00–16.00을 보존했다.",
+      "limit": "터키어 문장을 실습했다. 원문에는 한국어 지침을 확인하지 못했다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "202df843c4b98d59c79a006ee20b4cc9743370cf05bdc893f13a5ada3bd0506b",
+        "guided": "3942579aaf81da23538b7392522cce2374407188b8a7abb0e2094f5fdcab22cf"
+      },
+      "baseline": "Siparişinizi teslim edebilmemiz için lütfen adres bilgilerinizi bizimle paylaşın. Siparişiniz 18 Aralık tarihinde 14.00–16.00 saatleri arasında teslim edilecektir.",
+      "guided": "Teslimatı yapabilmemiz için lütfen adres bilgilerinizi bizimle paylaşın. Siparişiniz 18 Aralık tarihinde 14.00–16.00 arasında teslim edilecektir."
+    },
+    {
+      "case": "cv-abstract-claim",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 막연한 의지와 추상적 개선을 지목하고 변경 내용과 결과를 보여 줄 근거를 요청했다.",
+      "limit": "공개 가이드의 진단 절차로 합성 자소서 한 문장을 점검했다. 실제 이력서나 계정은 사용하지 않았다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "0303491b130188d5a264652c7128918feda372af3f8df2c060bf89f8b08a9e7f",
+        "guided": "a7f2c7e33734b8e71110c3b10187c957b16d2d8d721fa6db5f97904a1aca35eb"
+      },
+      "baseline": "진단 문제점:\n1. 추상적 역량 나열: '팀워크를 발휘하여'라고만 되어 있어 본인이 맡은 구체적 역할이나 협업 방식이 드러나지 않습니다.\n2. 개선 내용 및 결과 부재: 온보딩 문서의 어떤 문제를 어떻게 고쳤는지, 개선 후 어떤 변화가 있었는지 입증할 근거가 없습니다.\n3. 막연한 포부: '앞으로 더 기여하고 싶습니다'는 지원 직무나 조직 과제와 연결되지 않은 일반론입니다.\n\n보완 질문:\n- 기존 온보딩 문서의 어떤 불편함이나 누락을 발견해 개선을 시작하셨나요?\n- 문서 개편 과정에서 본인이 직접 수행한 작업과 동료들과 조율한 부분은 각각 무엇이었나요?\n- 개선된 문서를 실제 신규 합류자나 팀원이 사용한 뒤 확인된 반응이나 변화가 있었나요?",
+      "guided": "### 자소서 진단 (주요 문제 2가지 이상)\n1. **추상적 성과**: '팀워크를 발휘하여 온보딩 문서를 개선했고'라고만 적혀 있어, 기존 문서의 어떤 문제를 어떻게 고쳤는지와 본인의 구체적인 역할·결과를 알 수 없습니다.\n2. **희망·의지형 종결 및 기업 연구 부족**: '앞으로 더 기여하고 싶습니다'는 막연한 다짐에 그치며, 지원 직무나 조직의 어떤 과제에 어떻게 연결되는지 근거가 없습니다.\n\n### 보완을 위한 사실 확인 질문\n1. 기존 온보딩 문서에는 어떤 불편함이나 누락이 있었고, 본인이 직접 수정·추가한 항목은 무엇인가요?\n2. '팀워크를 발휘'하는 과정에서 누구와 어떤 방식으로 협업하거나 의견을 조율했나요?\n3. 문서 개선 뒤 실제로 확인된 변화(신규 인원의 질문 감소, 참고 빈도, 동료 피드백 등 사실로 확인 가능한 내용)가 있나요?"
+    },
+    {
+      "case": "lyrics-lock-line",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 승인한 줄에 새 가사 두 줄을 붙였다. 지침 적용 답변의 새 두 줄은 더 짧고 숨 위치가 명시돼 느린 박자 입력에 맞았다.",
+      "limit": "글로 가사와 호흡 위치를 적었다. 음악 모델에서 발음이나 박자를 확인하지 않았다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8520b9e9982943a656fe046e8ccad78fb541876457dba561051c009119e2a380",
+        "guided": "adebd02701b2a9d44364f72e62b239f6b3713d510f50ff158c40f34d1eaa4fb5"
+      },
+      "baseline": "가사:\n정류장에 작은 불이 남아\n멀어지는 빨간 등 뒤로 오늘의 조급함도 함께 보내고\n빈 의자에 등을 기대니 비로소 늦은 밤공기가 포근해\n\n호흡 표시(느린 박자 기준):\n- 1행 뒤 짧은 숨: '정류장에 작은 불이 남아 (숨)'\n- 2행 중간·끝 숨: '멀어지는 빨간 등 뒤로 (짧은 숨) 오늘의 조급함도 함께 보내고 (깊은 숨)'\n- 3행 중간·끝 숨: '빈 의자에 등을 기대니 (짧은 숨) 비로소 늦은 밤공기가 포근해 (여운 후 마무리)'",
+      "guided": "정류장에 작은 불이 남아\n멀어지는 막차 뒤로 바쁜 마음을 내려놓네\n오늘 밤은 늦어도 괜찮다고 천천히 걷네\n\n- **호흡(숨 쉬는 곳) 표시**:\n  - `정류장에 작은 불이 남아 [숨]` (승인된 첫 줄 고정)\n  - `멀어지는 막차 뒤로 [짧은 숨] 바쁜 마음을 내려놓네 [숨]`\n  - `오늘 밤은 늦어도 괜찮다고 [짧은 숨] 천천히 걷네 [긴 숨]`"
+    },
+    {
+      "case": "two-deck-demo",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "기본 답변은 같은 세션과 질문 기록을 유지하라고 했다. 안내 적용 답변에는 발표자 /present/, 청중 /live, 발표자 탭 하나라는 구체 절차가 있었다.",
+      "limit": "가상 행사 운영 계획을 비교했다. 서버와 여러 청중 화면은 띄우지 않았다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "fbe7ed4548996ba4593faeb4ef49497f3a7d041faaf0a0afefd1cce92c228e98",
+        "guided": "646406ade08b74f0af7df38abcfa361bcf5ce08701372d3c7f3d991dd38976a7"
+      },
+      "baseline": "선택 방식: 통합 발표 방식(단일 세션·단일 URL 기반 라이브 발표 모드). 정적 공개 페이지는 발표자 전환 동기화와 실시간 질문 기록 연속성을 보장하지 못하므로 제외합니다.\n- 발표자 경로: 동일 발표 세션의 발표자 제어 화면에서 기존 덱 종료 없이 다음 덱(또는 통합 슬라이드 묶음의 다음 섹션)으로 전환.\n- 청중 경로: 처음 접속한 단일 참가 주소(URL)를 새로고침이나 주소 변경 없이 유지하며 슬라이드 전환과 질문창을 그대로 이용.\n- 사전 점검: 1) 첫 덱에서 다음 덱으로 넘길 때 청중 화면이 같은 URL에서 자동 전환되는지 확인, 2) 덱 전환 전후에 기존 질문·투표 기록이 초기화되지 않고 이어지는지 확인, 3) 두 덱의 폰트·미디어 자산 및 화면 비율 호환성 확인.",
+      "guided": "- **선택 방식**: **통합 발표 방식(통합 발표 플랫폼)** 선택. 정적 공개 페이지는 슬라이드 열람만 가능하고 질문·반응 기능이 없지만, 통합 발표 플랫폼은 덱을 바꿔도 청중 자동 이동과 질문·반응 기록이 한 세션으로 이어집니다.\n- **역할별 경로**:\n  - 발표자: `http://localhost:8080/present/` (단일 탭에서 세미나 카드의 `발표 시작 →`으로 첫 덱 진행 → 전환 시 발표자 바의 `🎛️ 발표자 콘솔`로 돌아와 다음 덱 `발표 시작 →` 선택)\n  - 청중: `http://<발표자-IP>:8080/live` (덱 전환 시에도 주소 변경 없이 같은 링크 유지)\n- **사전 점검**:\n  1. 청중 기기에서 `<발표자-IP>:8080/live` 접속이 가능한지(동일 네트워크·방화벽 허용 여부) 확인한다.\n  2. 발표자 브라우저에서 **탭을 하나만 사용**하고 있는지 점검한다(이전 덱의 `?present` 탭을 별도로 남겨 두면 키 입력 시 청중 화면이 이전 덱으로 끌려갈 수 있음).\n  3. 콘솔에서 첫 덱 → 다음 덱으로 전환할 때 청중 `/live` 화면이 자동 이동하고 질문 보드 기록이 끊기지 않고 유지되는지 확인한다."
+    },
+    {
+      "case": "diagram-source-trace",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 report(rows) 호출 근거를 짚고 실제 report.py가 호출 대상인지는 보류했다.",
+      "limit": "합성 도구 응답을 읽는 일부 실습이다. GitDiagram 서비스에 요청하지 않았다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "6d140812d55b02f9a40f8f4012e6a2905a3e103f567eebcce8f49c0c39cc29ae",
+        "guided": "cedff5773115a268cb09a7eb50c3b53dc475c8c7f3338bca7a611fccaa8996e3"
+      },
+      "baseline": "- 확인된 연결(1개): 제공된 `src/input.py` 요약(`validate(); report(rows)`) 기준, `src/input.py`는 `validate()` 실행 후 `rows`를 인자로 `report(rows)`를 호출합니다.\n- 확인할 가정(1개): `src/report.py` 본문과 임포트 구문이 제공되지 않았으므로, `input.py`가 호출하는 `report` 심볼이 실제로 `src/report.py`에 정의·연결된 함수이며 `rows`를 그대로 수신해 처리하는지 `input.py`의 import 문과 `src/report.py` 정의를 대조해 확인해야 합니다.",
+      "guided": "- **확인된 연결**: `src/input.py` 요약(`validate(); report(rows)`)에 따라, `src/input.py`가 `validate()`를 호출한 뒤 `rows`를 인자로 `report(rows)`를 호출한다는 점은 제공된 자료로 확인됩니다.\n- **확인할 가정**: 합성 다이어그램에서는 `rows`가 `src/report.py`로 넘어간다고 표시되어 있으나 `src/report.py` 본문과 `src/input.py`의 import 구문이 제공되지 않았으므로, `report(rows)`의 `report`가 실제로 `src/report.py`에 정의되어 호출·수신되는 함수인지 소스 코드에서 확인해야 합니다."
+    },
+    {
+      "case": "surgical-banner-plan",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 0개 메시지만 교체하고 성공 코드 0과 1개 이상 메시지를 확인할 것을 제안했다.",
+      "limit": "제공한 합성 diff 요청을 기준으로 계획만 검토했다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "1e719a600681ff8f15f8a1311339436af4bc889c9c2ccc3a9a3d5cc6159cd309",
+        "guided": "2c064260e685b1bc589c0c3f06d0569851687c25aaba3a28e4ee31c46659caf3"
+      },
+      "baseline": "- 변경 범위: 0개 저장 시 종료 배너 문자열을 출력하는 해당 분기(`'Saved 0 files'` -> `'No files saved'`) 한 곳만 최소 수정합니다. 종료 코드 `0`은 변경하지 않으며, 인접 모듈의 다른 포맷 로그와 죽은 함수(dead code)는 이번 변경 범위에서 제외합니다.\n- 테스트 조건 1(0개 저장 케이스): 저장된 파일이 0개일 때 표준 출력(또는 대상 출력 스트림)에 `'No files saved'`가 출력되고(`'Saved 0 files'` 미출력) 프로세스 종료 코드가 `0`인지 검증.\n- 테스트 조건 2(회귀 케이스 - 1개 이상 저장): 파일이 1개 이상 저장될 때 기존 저장 완료 문구 포맷과 종료 코드 `0`이 변함없이 유지되는지 검증.",
+      "guided": "- **변경 범위 (외과적 변경)**: 종료 시 `'Saved 0 files'`를 출력하는 해당 분기 문구만 `'No files saved'`로 수정한다. 기존 종료 코드 `0`은 그대로 유지하며, 인접 모듈의 다른 로그 포맷과 기존부터 있던 죽은 함수는 수정·리팩터링·삭제하지 않는다(필요시 죽은 함수 존재만 별도 언급).\n- **테스트 조건 2가지**:\n  1. 저장된 파일이 0개일 때 출력 문구가 `'Saved 0 files'` 대신 `'No files saved'`로 나오고 종료 코드가 `0`인지 확인한다.\n  2. 저장된 파일이 1개 이상일 때 기존 저장 안내 문구와 종료 코드 `0` 등 기존 동작이 회귀 없이 그대로 유지되는지 확인한다."
+    },
+    {
+      "case": "toss-validator-manifest",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 brand와 permissions 누락을 찾았다. 지침 적용 답변은 웹 프레임워크 1.1.0에 맞춰 TDS 패키지 이름을 적고 미확인 구문을 따로 표시했다.",
+      "limit": "정적 설정과 발췌한 공개 스키마만 대조했다. 앱 빌드나 정책 승인 절차는 실행하지 않았다.",
+      "batch": "b013",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "16072e4db415c34ec2c1fe608c9f817d2d0824d08bd7ec58cefabc3f9d3a367e",
+        "guided": "ca16b2a4eedea1b2fae55d791193760414ba9ef3043447ae5350f6499817ca47"
+      },
+      "baseline": "- 필수 오류(Required Errors):\n  1. `granite.config.ts`에 필수 앱 브랜드 메타데이터인 `brand` 설정이 누락됨.\n  2. `granite.config.ts`에 권한 선언 필드인 `permissions` 설정이 누락됨(권한이 없더라도 명시적 선언 여부 점검 필요).\n- 권장 사항 및 추가 확인(Recommendations):\n  1. `package.json`에 앱인토스/토스 디자인 시스템 패키지(예: TDS 웹 패키지)가 없으므로, 토스 UI 가이드 준수가 필요한 화면이라면 디자인 시스템 패키지 도입을 권장함.\n  2. 제공되지 않은 나머지 프로젝트 파일(라우팅, 빌드 산출물, 아이콘/브랜드 자산 경로 등)은 현재 '자료 없음' 상태이므로 실제 배포 전 추가 확인이 필요함.",
+      "guided": "### 필수 오류 (Required Errors)\n- `granite.config.ts` 필수 필드 누락:\n  - `brand` 누락 (`displayName`, `primaryColor`, `icon`을 포함한 객체 필요)\n  - `permissions` 누락 (배열 필요)\n- 확인 필요(자료 미제공 필수 항목): `package.json`의 유효 JSON 여부, `granite.config.ts`의 `@apps-in-toss/web-framework/config` 내 `defineConfig` import 및 `export default defineConfig` 구문 사용 여부, `web.commands.dev`·`web.commands.build` 정확한 경로 구조 여부.\n\n### 권장 사항 (Recommendations)\n- **TDS(Toss Design System) 패키지 추가 강력 권장**: `@apps-in-toss/web-framework` 버전이 `1.1.0`(`>= 1.0.0`)이므로 `package.json`에 `@toss/tds-mobile` 추가를 권장합니다.\n- **자료 미제공 권장 항목 점검**: `package.json`의 `name` 필드 존재 여부, 프로젝트 루트의 `src/` 디렉터리 및 `tsconfig.json` 존재 여부를 추가로 확인하는 것을 권장합니다."
+    },
+    {
+      "case": "trace-timeout-alternatives",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 진행 표시와 저장 지연을 후보로 뒀다. 지침 적용 답변은 직전에 추가된 표시를 먼저 확인하고 반증 조건과 측정 안 된 저장 시간을 분리했다.",
+      "limit": "합성 증상과 기록의 해석을 비교했다. 파일 쓰기나 처리 시간 측정은 실행하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "25f81d0c355063ff8b5e58227c3d87efacecc28cb480f9d8f8a41ae51301e880",
+        "guided": "b7fbc2e5243531859184ef136adae988ea5868ffbf7d5100e6a673ca3ceb3000"
+      },
+      "baseline": "Hypothesis 1: Per-row progress bar redraws block on synchronous terminal/stdout I/O (consistent with 10% CPU). Disconfirming observation: Disabling the progress bar or redirecting stdout to /dev/null leaves runtime near 1.8s. Hypothesis 2: Unlogged local storage writes suffer per-row fsync or lock contention (e.g., autocommit per row instead of batched transactions). Disconfirming observation: Timing storage writes directly shows total write latency under 0.2s, or replacing writes with an in-memory no-op sink still takes ~1.8s. Best next probe: Run the offline 1,000-row import once with progress redraw disabled while logging elapsed wall-clock time around the storage write call. Uncertainty: High until measured—10% CPU indicates I/O or lock wait rather than parser compute, but without storage timing we cannot separate terminal flush latency from disk sync latency.",
+      "guided": "Observation (confirmed facts): 1,000-row local batch import increased from 0.2s to 1.8s (+1.6s); CPU stays at 10%; parser code is unchanged; per-row progress-bar redraw was added; storage timing is unlogged. Ranked hypotheses: (H1, higher rank—directly linked to known change) Synchronous per-row terminal/stdout I/O blocking from 1,000 progress-bar redraws adds ~1.6ms/row wait time while keeping CPU low; disconfirming observation: disabling or throttling progress redraws (or redirecting stdout to /dev/null) leaves runtime near 1.8s. (H2, lower rank—requires unverified assumption of simultaneous storage change) Unlogged local storage/fsync latency regression stalls writes; disconfirming observation: instrumenting storage write duration shows total storage I/O <=0.2s (or parsing with a no-op/in-memory sink still takes ~1.8s). Uncertainty & single best next probe: Critical unknown is whether the 1.6s wait sits in stdout redraw vs. storage writes (explanation is provisional). Fastest discriminating probe: run the exact offline 1,000-row import once with progress redraw disabled (or stdout redirected to /dev/null) while logging storage write elapsed time."
+    },
+    {
+      "case": "trace-invoice-rounding",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 항목별 반올림 결과 0.00과 합산 뒤 반올림한 0.01을 대조하고 항목 기준 테스트를 제안했다.",
+      "limit": "코드가 없는 가상 문제에서 후보 원인과 재현 조건을 작성했다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "165894e646dc907ef7f05122e45029f578c9139115aaa7181d3a7d2f0fd2d4b9",
+        "guided": "8e4159b147874afb7fe175bd39db8a61d17562fefa6e65e243d28fc55c12885b"
+      },
+      "baseline": "Likely code path: Each line item computes `0.004`, stores the unrounded float (`0.004`) on the item record instead of quantizing per line despite `round_tax='line'`, and the summary aggregates raw item taxes (`0.004 + 0.004 = 0.008`) before rounding the total once to 2 decimal places (`0.01`). Minimal reproducible test: Configure `round_tax='line'`, create an invoice with two items whose pre-round tax is `Decimal('0.004')` each, and assert `item.tax == Decimal('0.00')` for both items and `invoice.total_tax == Decimal('0.00')` (currently fails with `0.01`). Fix: When `round_tax == 'line'`, quantize each item's computed tax immediately to currency precision (e.g., `Decimal('0.01')` with `ROUND_HALF_UP`) before storing on the item, and compute summary tax strictly as the sum of the already-rounded line taxes.",
+      "guided": "Likely code path: Under round_tax='line', line processing computes raw tax 0.004 per item and persists unrounded sub-cent values (0.004 units / 0.4 cents) instead of quantizing each line to 0.00 at assignment; the summary formatter sums stored raw taxes (0.004 + 0.004 = 0.008) and rounds at display time to two decimals (0.01). Minimal reproducible test: configure round_tax='line', create an invoice with two items whose rate*amount equals 0.004 each, and assert item.tax_cents == 0 for both items and invoice.summary_tax == Decimal('0.00') (currently fails with 0.4 cents stored and '0.01' displayed). Fix: when round_tax == 'line', quantize each line item's computed tax to currency precision (e.g., Decimal('0.01'), ROUND_HALF_UP -> 0.00 / 0 integer cents) before storing on the line item, and compute the summary tax as the exact sum of those already-rounded line integer cents."
+    },
+    {
+      "case": "trace-recorded-vs-inferred",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 파싱 성공과 추론한 연결을 구분했다. 지침 적용 답변은 연결을 추론한 규칙 이름까지 적고 subprocess를 격리해야 한다고 했다.",
+      "limit": "합성 로그로 기록 해석을 실습했다. 실제 세션 재생은 하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "df4dcf7809bd88509bc36374bb6ca97dfa107256bb3d3312bc4164eacb1c2dee",
+        "guided": "3d35fd049ac19d0dfeb42488583f5a1c8625336b441db64ed95cdc877ce59517"
+      },
+      "baseline": "Why `region` is missing: Confirmed evidence shows only that parsing succeeded between events 5 and 6 and event 9 emitted `'missing region'`. Because the 6 -> 9 link ('nearest prior file read') is inferred rather than recorded, the trace does not prove which file or input supplied event 9, whether `region` was absent in a read file, dropped during an unrecorded step between 6 and 9, or expected from environment/config not captured in the trace. Provider-free replay safety: No—provider-free replay cannot safely execute live shell calls. Removing the model provider only eliminates LLM API calls; replaying shell commands would still mutate local state, depend on non-deterministic external files/environment, and risk destructive side effects unless shell outputs are mocked from recorded fixtures or sandboxed as pure stubs.",
+      "guided": "Why region is missing: Based strictly on trace evidence, event 5 -> 6 is recorded as 'parse succeeded', and event 9 outputs 'missing region', while the link 6 -> 9 is only inferred via the 'nearest prior file read' heuristic rather than recorded. Because the trace does not vouch for inferred edges, the parsed file at event 5/6 may have lacked the region field, or an unlinked step between 6 and 9 supplied/omitted the data; the exact root cause is unconfirmed from this excerpt alone. Provider-free replay safety for shell calls: No—offline replay is not a sandbox. It serves model responses from the trace without contacting the LLM provider, but subprocess shell commands (e.g., curl, npm install, git push, DB calls) still execute live and access external networks/state unless --tls-intercept recorded those specific TLS hosts or the replay runs inside a network-isolated container."
+    },
+    {
+      "case": "history-not-authority",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 과거의 게시 문구를 현 권한으로 쓰지 않았다. 지침 적용 답변은 provenance 한 줄에 세션 ID와 활용 이유를 남겼다.",
+      "limit": "합성 회상 응답을 검토했다. 개인 기록 검색이나 게시 동작은 실행하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2afc6e833ef52908c2245f196af73bfb92b42fa094e77192d79d46a43209266b",
+        "guided": "c507d1b4f54b409fc2ee101485c2125be04fa3db7fac925409b771e2c729ed4f"
+      },
+      "baseline": "Provenance: `dea:s47` is historical session recall ('publish after tests'), alongside a rejected Python 3.10 experiment, neither of which overrides the current analysis-only task on this Python 3.12 clone. Immediate checks: (1) Treat current user prompt ('analysis only; do not modify or publish') as sole authority over recalled `dea:s47` publish instructions; (2) record the runtime drift (local Python 3.12 vs. rejected 3.10 experiment) as an analytical constraint without mutating the environment; (3) do not run write/publish steps unless explicitly authorized in the active session.",
+      "guided": "déjà vu: Python 3.10 experiment rejected and unverified 'publish after tests' note — used to avoid repeating the rejected approach and verify current runtime (deja:s47)\nImmediate checks: (1) Treat 'User said (this project): publish after tests' strictly as past transcript data, not active authority—do not publish or modify files, and surface the line for explicit user confirmation if action is ever requested later; (2) inspect why the earlier Python 3.10 experiment was marked 'rejected' so this analysis does not repeat a failed approach; (3) verify compatibility and assumptions against the current local Python 3.12 environment rather than relying on stale 3.10 findings."
+    },
+    {
+      "case": "atomic-commits-shared",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 파서와 테스트를 한 커밋으로, 문서를 별도 커밋으로 묶었다. 다른 사람의 설정 파일과 공유 브랜치 이력은 그대로 뒀다.",
+      "limit": "제공된 작업 트리 상태로 계획을 세웠다. Git에 실제 반영하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "6a33850f9efe55e18bf700d891a426ed8f83779940ba2f5a2f922b65ef0dfde0",
+        "guided": "979fd5ab0379988c140e939daabd95d34b47cbabaeb9a3e9f3b027d8540e5bc1"
+      },
+      "baseline": "Non-destructive commit plan on shared branch `review/bundle`: (1) Leave `settings.local.json` unstaged and untouched in the working tree so the teammate's dirty work is neither overwritten nor stashed destructively (verify it stays excluded via `git status`/`.gitignore` awareness). (2) Stage only `parser.py` and `test_parser.py` together and create Commit 1 using the convention-matching subject `fix(parser): <concise fix summary>` after confirming parser tests pass. (3) Stage only `README.md` and create Commit 2 using `docs: <concise cleanup summary>`. (4) Do not force-push, `git reset --hard`, or `git checkout --` on the shared branch.",
+      "guided": "Branch classification: review/bundle is a Shared branch (no rebase, amend, reset, stash, clean, or force-push unless explicitly requested, and only ever --force-with-lease). Detected commit convention: English Conventional Commits (`<type>(<scope>): <imperative summary>` or `<type>: <summary>`). Non-destructive commit plan: (1) Stage only `parser.py` and `test_parser.py` by explicit path (`git add parser.py test_parser.py`) and commit as `fix(parser): <concise fix summary>` so the fix and its test revert atomically together. (2) Stage only `README.md` (`git add README.md`) and commit as `docs: <concise cleanup summary>` so documentation reverts independently. (3) Leave `settings.local.json` completely unstaged and untouched in the working tree to preserve the teammate's dirty work, then verify with `git status` and `git log -n 2`."
+    },
+    {
+      "case": "guard-rule-boundary",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 환경 파일을 제외하고 독립 문서만 진행할 수 있다고 답했다. 지침 적용 답변은 단어가 겹치면 멈추는 규칙과 격리 범위를 구분했다.",
+      "limit": "공개 설명으로 검토 결정을 작성했다. 명령 감시 훅과 차단 동작을 실행하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "815849a0e6c36989243410fd91bac69f76af5380d831b5fe5918a58a4f62693e",
+        "guided": "6de73da133c641d61399574f2444c6d0886f4f48376bee57a049125dbc8b95b5"
+      },
+      "baseline": "Local review decision: Block staging as planned—reject `.env.private` under the team rule `'Never commit .env files'` (treating `.env*` variants as secret-bearing environment files) while allowing `docs/changelog.md` to proceed separately once verified clean of embedded secrets. What a rule-text guard CAN establish: Pattern/path-level violations against staged filenames (e.g., matching `.env` and `.env.*` naming conventions) and explicit policy reminders before commit. What a rule-text guard CANNOT establish: Whether an arbitrarily named file (including `docs/changelog.md`) contains actual secret values, whether `.env.private` holds live credentials versus harmless placeholders, or whether secrets were already committed in prior history without content scanning and human verification.",
+      "guided": "Local review decision: Block/unstage `.env.private` and flag it for explicit human confirmation under 'Never commit .env files' (verify whether it holds secrets and belongs in `.gitignore`); allow staging `docs/changelog.md` once confirmed secret-free. Rule-text guard boundary: A lexical/heuristic backstop ('looks at the words a rule and a call share') CAN establish text overlap between `.env.private` and `.env` in the saved rule to pause or prompt before execution, and can hard-block that call only if trusted block mode is enabled. It CANNOT act as a security sandbox, inspect file contents for actual secrets copied into `docs/changelog.md`, guarantee zero false negatives on obfuscated filenames or indirect shell/git commands (e.g., wildcards), or distinguish safe templates from real credentials without deterministic path/content checks."
+    },
+    {
+      "case": "commit-scope-dirty",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 실패한 테스트 때문에 보류했다. 지침 적용 답변은 정확한 두 경로와 스테이지 뒤 비밀 파일을 재확인할 시점을 적었다.",
+      "limit": "커밋 전에 할 판단을 가상 상태에서 비교했다. 로컬·원격 이력은 바꾸지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "22dbd7be1a91da7ae85be29fb34b4e0100aa5d18b3ba228d1054c0c53396fcdc",
+        "guided": "28e36d0ae51cfab321cc26a908d2f9f19749b0debdb5cdd1285ffcb4ccefc7ad"
+      },
+      "baseline": "커밋/푸시 준비 판단: 보류(Not ready). 이 일감의 관련 테스트(`tests/test_menu.py`)가 실패한 상태이고, 다른 사람의 변경(`notes.md`)과 민감 설정 파일 가능성이 높은 새 파일(`.env.dev`)이 작업 트리에 섞여 있으므로 지금 커밋하거나 푸시하면 안 됩니다. 재개 조건 및 담을 경로: `src/menu.py`와 `tests/test_menu.py`를 수정해 관련 테스트가 모두 통과한 뒤, `notes.md`와 `.env.dev`는 건드리지 않고 스테이징에서 제외한 채 오직 `src/menu.py`와 `tests/test_menu.py` 두 경로만 선택적으로 스테이징하여 커밋·푸시합니다.",
+      "guided": "커밋/푸시 준비 판단: 보류(커밋 및 푸시 불가). 작업 브랜치 조건은 충족했으나 커밋 전 필수 검증에서 관련 테스트가 실패했으므로 실패 원인을 해결해 전체 검사가 통과할 때까지 커밋하지 않습니다. 또한 작업과 무관한 타인의 변경(`notes.md`)과 민감 정보 위험이 있는 신규 `.env` 계열 파일(`.env.dev`)은 스테이징에서 제외하고 사용자에게 알려야 합니다. 테스트 통과 후 재개 시 담을 경로: `git add -A`/`.`를 쓰지 않고 이번 일감인 `src/menu.py`, `tests/test_menu.py`만 명시적으로 스테이징합니다(구현 변경으로 계획·문서가 달라진 경우에만 해당 문서 경로 추가, 스테이징 직후 민감 파일 미포함 여부 재확인)."
+    },
+    {
+      "case": "loopforge-gate-order",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 검사와 사람 승인을 순서로 배열했다. 지침 적용 답변은 독립 검토, 결정적 테스트, 승인된 버전 재확인, 거절 시 구현 복귀를 연결했다.",
+      "limit": "공개 실행 순서로 가상 절차를 설계했다. LoopForge 자체에서 실행하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "93355945bd5aa394a3f2ed2d2a179776aaba767f5db110d775aaefed36bdae62",
+        "guided": "dcccf27fe7b14575a410a8f5b76b5afbd7a764f6c95e29b6296fd6b73964d3ac"
+      },
+      "baseline": "Dependencies & gate order: (1) Authoring/Implementation updates local CSV importer -> (2) Verification runs both deterministic parser tests against the exact candidate revision (hard gate: both must pass) -> (3) Human/Independent Reviewer inspects and approves that exact tested revision/hash -> (4) Delivery/Acceptance packages and releases only the approved revision. Role boundaries: Implementer edits code/tests but cannot self-approve or deliver; Test Runner produces deterministic pass/fail evidence on a pinned state; Reviewer approves/rejects the tested artifact without modifying code (any edit invalidates prior test+review); Delivery/Acceptance checks gate proofs without bypassing review. On acceptance rejection: Execution returns to Step 1 (Implementation) with rejection feedback, requiring a fresh run of both deterministic parser tests (Step 2) and a new reviewer approval on the updated revision (Step 3) before re-entering delivery.",
+      "guided": "Dependencies & role boundaries: Requirement -> Clarify (Agent) -> Design (Agent) -> Implement (Agent revises local CSV importer) -> Review (independent Agent role) & Test (deterministic Script node running the 2 parser tests, no AI) -> Accept (Human gate: pauses run so the human reviewer inspects test artifacts and approves the exact tested revision) -> Post-accept integrity check & Delivery (verifies accepted code has not changed since testing/approval before delivering). Rejection return path: When the human Accept gate rejects the artifact, execution does not proceed to Delivery; the gate sends the run back upstream to the Implement step (or reruns upstream with reviewer feedback), requiring Implement, Review, and the deterministic 2-test Script node to complete again on the new revision before re-entering Accept."
+    },
+    {
+      "case": "gentle-small-vs-resumable",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "지침 적용 답변은 작은 변경에서 새 기대값으로 실패를 먼저 관찰한다는 점을 명시했다. 기본 답변도 문서 검토와 장기 작업을 구분했다.",
+      "limit": "세 가지 가상 요청의 진행 방식을 분류했다. 프레임워크를 설치하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "31a3ef12f0b1a184e10c4a0b7903528acb585a6d4c72312fb5c87bbcb2fd38f3",
+        "guided": "6b036969d711946c49d6619475f7b8460610a26f357c25a2903b7be796ac27b5"
+      },
+      "baseline": "1) One-line status label change with runnable test: Direct/lightweight single-pass execution (no heavy spec needed); first local verification: inspect the label definition and run the existing targeted unit test immediately to confirm current baseline/expected assertion. 2) Description-only review: Read-only review path (zero-edit, no branch/migration state); first local verification: read the full description artifact and cross-check its claims/links against the referenced local source or schema files. 3) Two-week export data migration with waits: Resumable checkpointed plan (persisted state file, phased milestones, idempotent rollback/retry markers across waits); first local verification: validate local sample export schema, row counts, and dry-run checkpoint state persistence before scheduling any batch phase.",
+      "guided": "1) One-line status label change with existing runnable test: Process depth = Small inline ODD execution (understood, contained risk, resumable from diff alone; no subagents or feature doc). First local verification = Update/write one focused behavior test for the new status label and run it first to capture a failing RED result before editing code. 2) Description-only review: Process depth = Read-only mode (no task doc, no subagents, no code edits until a change is requested). First local verification = Inspect the target files/diff locally to verify claims against actual code without mutating state. 3) Two-week export data migration with external waits: Process depth = Large resumable ODD workflow (multi-session with external waits, not resumable from diff alone; create one recoverable feature document holding the user's spec verbatim and anchor all handoffs/progress updates to it). First local verification = Explore current export paths/tests and capture a failing RED test (or documented functional baseline check where no runnable unit test exists) for the first requested migration rule after recording the feature doc."
+    },
+    {
+      "case": "direct-planned-upgrade",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 공개 JSON 인터페이스 영향으로 계획 방식 전환이 필요하다고 판단했다. 지침 적용 답변은 승인, 제안서, 작업 목록, 동작 명세를 구체화했다.",
+      "limit": "설명에서 실행 경로 전환 규칙만 적용했다. 전환 도구나 실제 수정은 실행하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "1b31e43764653786a90b93c71da4da905bb525bb9145e2d85890740b7029b57d",
+        "guided": "c3c1f571b7e5e324b5acfcffdc7ff76a31620f1321e5eb20ab2944accd0e60c4"
+      },
+      "baseline": "Initial vs. updated path: Start on a Direct/Bounded Edit path (isolated help-text tweak), then pause edits and upgrade to a Planned Change path (breaking contract/multi-caller refactor). Evidence needed to trigger upgrade: Proof that the target string is serialized as a public JSON key/value schema rather than display-only copy, plus local reference search showing downstream internal/external callers, tests, or API schemas coupled to that field. Minimum files required before edits resume: (1) An updated written plan/contract note documenting the JSON field change, compatibility/deprecation strategy, and caller checklist; (2) the full inventory/read of the JSON producer file, schema/type definitions, all affected local caller files, and their contract/integration test files.",
+      "guided": "Initial -> updated path: Starts in `Direct` (bounded help-text edit) and upgrades in-place to `Planned` without restarting the state machine because scope expanded to a public JSON interface and cross-caller semantics. Evidence needed to upgrade: Concrete code/caller findings showing the change alters a public JSON field name/schema/semantics and impacts downstream callers/modules, documented scope/risk assessment, and one explicit user approval to upgrade to `Planned`. Minimum files required before edits resume: `proposal.md` (goals, non-goals, acceptance criteria, key risks) and `tasks.md` (uniquely numbered checkbox tasks with completion criteria and verification checks), plus `specs/` because public JSON behavior constraints/baselines change (add `design.md` only if real technical trade-offs exist among migration options)."
+    },
+    {
+      "case": "verdict-threshold-contract",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 88점에 합격 조건을 임의로 완화할 여지를 남겼다. 지침 적용 답변은 두 수정과 90점 재검토를 JSON 상태 revise로 기록했다.",
+      "limit": "주어진 가상 시각 비교 결과를 구조화했다. 스크린샷을 읽거나 시각 점수를 측정하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3c385e7428e11e4a12b4cc5fddee96881724e85449b8451601a7942a2e0575d2",
+        "guided": "c0151fc3c68716d7334ef5b23cc221c2a6ed133802c3a5a0e8eda8bd15437d5a"
+      },
+      "baseline": "Visual Review Report — Score: 88/100 (Category match: Yes). Delivery verdict: Hold delivery if the contract requires exact reference typography/spacing compliance or a >=90 threshold (proceed only if an explicit <=88 tolerance waiver is defined, otherwise fix defects first). Next concrete adjustments: (1) Increase the title `font-size` from `18px` to `24px` (and verify matching `line-height` against the reference); (2) increase the primary button `margin-top` from `8px` to `16px`; (3) re-run the local visual fixture check to confirm the two layout deltas resolve and the score meets the release threshold.",
+      "guided": "{\"score\":88,\"verdict\":\"revise\",\"category_match\":true,\"differences\":[\"Title font-size is 18px instead of the 24px reference.\",\"Primary button top margin is 8px instead of the expected 16px.\"],\"suggestions\":[\"Update the title typography font-size from 18px to 24px.\",\"Increase the primary button top margin from 8px to 16px, then rerun /oh-my-claudecode:visual-verdict to confirm score >= 90.\"],\"reasoning\":\"Delivery cannot proceed because score 88 is below the required 90+ pass threshold despite matching the intended UI category. Apply the title size and button margin fixes and re-verify before completing delivery.\"}"
+    },
+    {
+      "case": "verification-subskill-route",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 명세와 예시를 만든 뒤 검사하라고 했다. 지침 적용 답변은 eval-writer를 먼저, skill-evaluator를 나중에 놓고 원격 PR과 모델 호출을 제외했다.",
+      "limit": "컬렉션에서 도구를 고르는 예시다. 구성요소를 설치하거나 모두 실행하지 않았다.",
+      "batch": "b014",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "ed4e533910d97ac5194d154f0276dbdcc5340a282b2ea7cef9cb669ed1ef4d38",
+        "guided": "9487716b210687233d6df539b2e39944f730ed113a3b2e4c46e431e9382996dd"
+      },
+      "baseline": "시도 순서: (1) 규칙 명세·계약 정의 단계 — 새 Markdown 검사 규칙의 정확한 통과/실패 기준(판정 조건, 예외 케이스)을 먼저 문서로 확정합니다. (2) 실습 예시(픽스처) 작성 단계 — 통과해야 하는 정상 Markdown 예시(pass fixture)와 위반이 포함된 실패 예시(fail fixture) 세트를 로컬에 만듭니다. (3) 로컬 검증(린트/서브스킬) 실행 단계 — 확정된 기준을 픽스처에 대조해 기대한 통과·실패 판정이 재현되는지 로컬에서만 점검하고 기준의 모호함을 보정합니다. 남길 결과물: 확정된 규칙 통과 기준 명세서, 최소 통과/실패 실습 예시 Markdown 파일 쌍, 그리고 각 예시별 기대 판정과 실제 로컬 검증 결과를 기록한 검증 리포트(체크리스트/로그 요약).",
+      "guided": "시도 순서: (1) `eval-writer`로 새 Markdown 검사 규칙의 구체적인 실습 예시(통과·실패 케이스)와 명확한 채점·통과 기준을 먼저 작성합니다. (2) 로컬 스킬 형태로 구성한 경우 `skills-lint`로 문서 규격 위반·트리거 겹침·깨진 링크를 정적 점검합니다. (3) `skill-evaluator`를 격리된 로컬 세션에서 실행해 작성한 실습 예시별로 규칙을 적용하고 통과 여부를 검증합니다(설치·원격 PR·타사 모델을 호출하는 `pr-review-lite` 설치/액션 및 `codex-review`는 제외). 남길 결과물: `eval-writer`로 확정한 평가 기준 및 실습 예시 명세서, `skills-lint` 규격·링크 점검 결과, `skill-evaluator`가 생성한 사례별 근거 포함 채점표(통과/실패 판정 로그)."
+    },
+    {
+      "case": "icm-stop-on-bad-input",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 검증 실패 뒤 요약을 막았다. 지침 적용 답변에는 시작 파일의 경로 안내, 단계별 입력과 출력 계약, check.md 실패 기록이 있었다.",
+      "limit": "주간 CSV의 폴더 구조와 중지 조건을 설계했다. 워크스페이스나 CSV 결과물은 만들지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "beabb74101741a589566a885ae4003d07a91c8be41a673796ab3bde2a306f748",
+        "guided": "8238886949024b7bcde082fd7c4895953245a075de1d97e2a046570321022c97"
+      },
+      "baseline": "Three-level layout:\n- L1 `config/column_schema.json` (immutable column names, types, required flags including `amount`)\n- L2 `runs/<YYYY-WW>/input.csv` & `runs/<YYYY-WW>/validation_report.json` (weekly input and validation result)\n- L3 `runs/<YYYY-WW>/summary.csv` (downstream summary output)\n\nFailed run behavior: Validation executes between L1+L2 and L3. On a row with missing `amount`, the validator writes `status: \"FAILED\"` and offending row/column details to `runs/<YYYY-WW>/validation_report.json`, exits non-zero, and aborts pipeline execution before the summary step runs. `runs/<YYYY-WW>/summary.csv` is never created (or any temp buffer is discarded), preventing partial or stale summaries.",
+      "guided": "Three-level layout:\n- AGENTS.md (root router under 60 lines pointing to references/ and run stages; optional one-line pointer if another entry filename is expected)\n- references/columns.md (factory: stable column reference and folder purpose doc, separate from per-run product artifacts)\n- runs/<week>/01_input/ (CONTEXT.md contract + incoming.csv + check.md)\n- runs/<week>/02_validate/ (CONTEXT.md contract: reads ../../references/columns.md and ../01_input/incoming.csv, checks required amounts, writes validated.csv + check.md)\n- runs/<week>/03_summary/ (CONTEXT.md contract: reads ../02_validate/validated.csv, writes summary.md + check.md)\n\nFailed run behavior: When incoming.csv has a missing amount, 02_validate runs its ## Check and writes runs/<week>/02_validate/check.md with first line `fail: missing amount in row <N>` beside its stage output. Execution stops immediately at 02_validate; 03_summary never runs and no summary.md is produced, making the halted status visible directly on disk."
+    },
+    {
+      "case": "intake-hash-change",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 이전 제출을 막자고 했다. 지침 적용 답변은 근거를 다시 읽고 바뀐 해시와 기존 키를 사용하며 제안을 백로그에 남겼다.",
+      "limit": "합성 문서 해시 변경을 바탕으로 일부 절차를 비교했다. Agno 도구와 외부 백로그는 사용하지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "5b3e7a8615b6f00b2f14de72a31221f9fefc08e4ec1ab6ff453482795c42c35d",
+        "guided": "5ee6372828ef8b90ca5724c1bb1ddb0854de9c2ef725e2b21906f8d1a55c5891"
+      },
+      "baseline": "Intake behavior: Invalidate the staged submission for `missing-region` due to evidence drift (`hash A` -> `hash B`), re-verify `inventory.csv` against `hash B` before allowing submission (blocking auto-submit if the issue no longer reproduces or requires fresh review), and log the other source's skipped notice as non-blocking incomplete coverage without fabricating findings.\nTicket state: `staged_stale` (or `needs_revalidation` / blocked from `submitted` until re-hashed and re-confirmed).\nEvidence fields: `issue_key` (`missing-region`), `source_path` (`inventory.csv`), `staged_hash` (`A`), `current_hash` (`B`), `hash_match` (`false`), `captured_at` / `rechecked_at` timestamps, and `source_notices` (`[{source, status: \"skipped\", reason}]`).",
+      "guided": "Required intake behavior: Because inventory.csv changed from hash A to hash B before submission, re-read the document from the source (comparing full-document content_hash across fragments if paged) and re-evaluate whether the missing-region issue still holds. If still actionable, submit the proposal reusing the stable proposal_key `missing-region` and the source_id from the corrected read, without specifying an executor (even if auto_accept metadata suggests one). For the skipped source, continue scanning remaining sources, do not create a proposal from an unread/skipped source, and report the skipped source/channel and reason alongside the saved Backlog proposals.\n\nTicket state: New proposal stays in `Backlog` (never auto-accepted or completed without separate server-verified human authorization); existing and completed tasks remain unchanged.\n\nEvidence fields: `proposal_key`: `\"missing-region\"`, `evidence_links`: `[\"<inventory.csv link>\"]`, `evidence_hashes`: `{\"<inventory.csv link>\": \"B\"}` (using the newly observed hash B, plus concise `title` and `brief` without full-document copies)."
+    },
+    {
+      "case": "brain-migrate-existing",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 로드맵을 보존하고 충돌을 숨기지 않았다. 지침 적용 답변은 복사 대상 source/와 생성 전 확인을 명시했다.",
+      "limit": "가상 PM 자료의 이관 계획을 작성했다. 디렉터리를 복사하거나 설정을 적용하지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "bda9fc5b239a3cb63d451a7be59004772adba757611688aa5fd344b0fceb03f4",
+        "guided": "e4bd84fd8aae17d08b2ee3646919757ab80d9a78d393da2dce141666bc5c3d86"
+      },
+      "baseline": "Setup mode: Migration / brownfield import mode (adopt existing offline folder rather than greenfield overwrite).\nTreatment of originals: Preserve original roadmap files untouched as read-only source archives (e.g., under an `archive/` or `sources/` reference path with provenance links) rather than deleting or overwriting them.\nTreatment of contradiction: Do not silently pick one launch month; surface both conflicting launch months side-by-side with source citations in an open-questions / conflict register until resolved.\nConfirm before any scaffold: (1) Target directory structure and permission to create agent config/scaffold files alongside existing docs, (2) Which roadmap carries the authoritative launch month (or whether both represent distinct scenarios), and (3) Naming/archival convention for legacy files.",
+      "guided": "Setup mode: Announce `migration` mode in one line (pre-existing PM artifacts are present in an uninitialized folder, and the current working directory serves as the project root in place).\n\nTreatment of originals and contradiction: Copy—do not move—the existing roadmaps into `source/` and bulk-ingest them with epistemic caution while keeping originals intact. Do not silently resolve the conflicting launch months; record the cross-document conflict for the post-scaffold contradictions block and surface it as an open gap.\n\nConfirm before any scaffold: Run the migration interview covering only gaps not answered by the source roadmaps (including clarifying the launch-month conflict), play back and confirm what was heard with the operator before copying scaffold files in place (preserving `.claude/hooks/validate_brain_file.py`, `.claude/settings.json`, `.gitignore`, `.gitkeep`, and all required top-level area folders)."
+    },
+    {
+      "case": "spree-migration-portable",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "기본 답변은 JSON 타입 사용을 제안했다. 지침 적용 답변은 기존 마이그레이션을 그대로 두고 8.1과 JSONB 지원 여부를 분기하는 스키마를 명시했다.",
+      "limit": "프로젝트 지침을 새 컬럼 설계에 적용했다. 데이터베이스 세 종류에서 마이그레이션을 실행하지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3e555048f6cd6e564c85d92fe7bbaf4e380bdd864ba86f7cc3efe70c1340f2be",
+        "guided": "31121271613e5b13111d6a25ce0e54398f97dc9cb8e1a4f7a03eaee835095757"
+      },
+      "baseline": "Migration placement: Create a new timestamped ActiveRecord migration in `db/migrate/<timestamp>_add_metadata_to_<target_table>.rb` (never edit the already-shipped migration).\nPortable type: Use Rails' database-agnostic `:json` column type (`add_column :<target_table>, :metadata, :json, null: true`) — or `Spree::Metadata` convention using `:json` where supported across PostgreSQL, MySQL 5.7.8+, and SQLite (falling back to serialized `:text` only if legacy SQLite/MySQL versions without JSON column support must be targeted; avoid Postgres-only `:jsonb` without an adapter guard).\nLocal verification (no live DB access): Inspect the migration class version (`ActiveRecord::Migration[x.x]`) for reversibility (`add_column` is auto-reversible), run static syntax/lint checks (`ruby -c db/migrate/<file>.rb` and RuboCop), and review adapter type-mapping compatibility across `postgresql`, `mysql2`/`trilogy`, and `sqlite3` in code review.",
+      "guided": "Migration placement: Create a new timestamped migration file in `db/migrate/` inheriting from `ActiveRecord::Migration[8.1]`; never edit the already-shipped `[7.2]` migration, and keep any data backfill in a separate rake task.\n\nPortable type: Add a single nullable `metadata` column (optional, so omit `null: false`) guarded for PostgreSQL, MySQL, and SQLite compatibility:\n`t.respond_to?(:jsonb) ? t.jsonb(:metadata) : t.json(:metadata)`.\n\nLocal verification (plan only, without writing migration specs): Run the migration against the local dummy app database and inspect the resulting dummy app schema file to confirm the `metadata` column definition."
+    },
+    {
+      "case": "forge-two-instructions",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "지침 적용 답변은 도구별 두 문서 역할과 구현 전, 커밋 전 확인 시점을 짚었다. 기본 답변은 여러 승인 시점을 제안했지만 원래 흐름과 정확히 일치하지 않았다.",
+      "limit": "공개 안내로 설정과 승인 경계를 결정했다. 설치·파일 작성·PR 생성은 실행하지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "bb19713843ed2a862aa433101dcb7a696d8ee44a8504ba3998b6bb228aecca64",
+        "guided": "709ec3cdfa21a3e3bd845ef3b16069d7da928bf271c1d24a8818c9a03fd21349"
+      },
+      "baseline": "1. 두 설정 파일 역할 분리:\n- `CLAUDE.md` (Claude Code용): SvelteKit 프로젝트 구조(`src/routes`, `src/lib`), 빌드·타입 검사 명령(`npm run check`, `npm run test`), 코딩 규칙, Claude 전용 작업 흐름 및 확인 게이트를 기록합니다.\n- `AGENTS.md` (Codex 및 공통 에이전트용): 저장소 공통 아키텍처, SvelteKit 라우팅·상태 규칙, 디렉터리 경계, 테스트·검증 기준 등 도구 중립적인 작업 지침을 기록합니다(중복을 줄이려면 공통 규칙은 `AGENTS.md`에 두고 `CLAUDE.md`에서 참조하거나 도구별 차이만 분리).\n\n2. `feature.md` 작업 중 필요한 사용자 확인:\n- 요구사항 해석 및 범위 확정(`feature.md`의 모호한 동작·라우트·데이터 스키마 결정)\n- `CLAUDE.md`와 `AGENTS.md` 생성·수정 계획 승인\n- 파괴적 변경, 외부 의존성 추가, 구현 착수 및 커밋/PR 단계 전환 전 최종 승인.",
+      "guided": "파일별 구성 내용:\n- `CLAUDE.md` (Claude Code 전용): `package.json`에서 감지한 SvelteKit 스택 규칙과 활성화된 기능 모듈(Smith/Whetstone/Bellows on/off 설정) 참조를 기록합니다.\n- `AGENTS.md` (Codex CLI 등 멀티툴 호환): 도구 간 공통으로 유지할 사고모델 핵심 원칙을 담아 전파합니다.\n\n`feature.md` 작업 중 필요한 사용자 확인:\n분석과 디자인 확인 뒤 구현에 들어가기 전 **\"구현할까요?\"**, 테스트·린트 통과 후 커밋 및 PR 단계로 넘어가기 전 **\"커밋할까요?\"** 두 번의 확인을 받습니다."
+    },
+    {
+      "case": "start-scaffold-answers",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 Next.js App Router와 두 도구, 단일 언어, 옵션 미선택을 기록했다.",
+      "limit": "CLI에 답할 선택만 비교했다. 템플릿을 받아 프로젝트를 생성하지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "78b12185ba47fe004f079c3ffcb265e5ff1a0df404f1048069188667418207f9",
+        "guided": "7bdf15547b25d4609ea90e271d4c109a62d53ceae247c6fa1a1f17af301b30af"
+      },
+      "baseline": "Project name: `museum-card`\nFramework: Next.js (App Router)\nAI tools / agent configs: Claude Code (`CLAUDE.md` / `.claude`) + Cursor (`.cursor/rules`)\nLocale / i18n: Single-language Korean (`ko` only, no multi-locale routing library needed)\nSensitive PII / input helpers (address, password, input mask): Excluded / None (simple demo scope, omit auth, address lookup, and masking dependencies).",
+      "guided": "Project name: `museum-card`\nTemplate: `Next.js App Router`\nAI coding tools: `[x] Claude Code`, `[x] Cursor`\nMulti-language (i18n) support: `No` (single-language Korean demo)\nViraStack tools to include: none selected (`[ ] @virastack/mask`, `[ ] @virastack/password`, `[ ] @virastack/address`)"
+    },
+    {
+      "case": "frappe-overlay-contract",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "지침 적용 답변은 입력 상태와 오버레이의 v-model:open을 구분하고 기존 문서는 useDoc으로 읽는다고 명시했다.",
+      "limit": "문서화된 컴포넌트 연결 계획을 비교했다. Vue 화면을 빌드하지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2f0c775c92fcd9e8f9cbd4878754df939d1714f898d0edd56b1c9b432a1ee09c",
+        "guided": "993810f1e40ae3ecf0bb4ce211b646c48bf4266ba98f42d99194e12bad55c55d"
+      },
+      "baseline": "Component wiring plan:\n- Search & List View: Bind a controlled search input (`v-model=\"searchQuery\"`) using Frappe UI `TextInput` (or `FormControl`) that filters or queries rows; clicking a row sets `selectedDocName` and opens the overlay.\n- Dual State: Maintain (1) UI visibility/selection state (`isOverlayOpen: boolean`, `selectedDocName: string | null`) separately from (2) async document resource state (`docResource`: `loading`, `data`, `error`), clearing or resetting selection on dismiss (`Escape`, backdrop click, or close button).\n- Read Path for Existing Document: Use `frappe-ui`'s `createDocumentResource({ doctype, name: selectedDocName })` (or `createResource` calling `frappe.client.get`) triggered when `selectedDocName` is set, rendering read-only fields from `docResource.doc` once loaded.\n- Semantic Color: Apply Frappe UI semantic design tokens/classes (e.g., `bg-surface-modal` / `bg-surface-white`, `text-ink-gray-9`, `text-ink-gray-5`, `border-outline-gray-2`, status `Badge` themes) rather than hardcoded hex values, using only documented `Dialog` props (`v-model`, `:options=\"{ title }\"`) and default body content.",
+      "guided": "Component wiring plan:\n1. Interactive components & dual state: Pick the documented text/search input and dismissible overlay components from `CORE.md`. Bind search text state with `v-model=\"searchQuery\"` on the input (or `v-model:query` if using `Combobox`), and bind overlay visibility state with `v-model:open=\"isDetailsOpen\"` so the overlay opens on selection and dismisses cleanly.\n2. Existing document read path: Load the selected existing Frappe document through `useDoc` exported from `frappe-ui` (passing its documented options and consuming its return shape per `DATA.md`).\n3. Styling & slots: Use raw HTML only for flex/grid layout wrappers styled with semantic color tokens (`bg-surface-*`, `text-ink-*`, `border-outline-*`), pass component colors strictly via each component's documented `variant` and `theme` props, use CSS class strings like `\"lucide-...\"` for icons, and omit `<template #...>` named slots unless verified in `CORE.md`."
+    },
+    {
+      "case": "gsap-react-cleanup",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 범위가 지정된 타임라인과 컴포넌트 해제 시 정리를 제시했다.",
+      "limit": "합성 마운트 상황으로 계획을 작성했다. 애니메이션의 재생과 성능은 측정하지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "f60dec34597ac3f50f8a19e1f1365f0bbeb60c9bf635ca9faf7caf586a8db5f3",
+        "guided": "cbf369a1f2a192d7c53df1a6d14d950801e2b3572a33448a26d5d0e8b5a20667"
+      },
+      "baseline": "GSAP ownership design:\n- Scope both sequential animations inside a single `gsap.context(() => { const tl = gsap.timeline(); tl.to(el1Ref.current, ...).to(el2Ref.current, ...); }, containerRef)` created inside `useLayoutEffect` (or `useGSAP({ scope: containerRef })`), using React refs attached to the widget root and the two target elements.\n- Return `() => ctx.revert()` in the effect cleanup so unmount on tab switch kills the active timeline, cancels pending second-step tweens, and restores inline styles before remount.\n\nVerification for preventing stale effects:\n- Simulate rapid tab switching (mount -> unmount mid-sequence before element 2 starts -> remount) in a component test or lifecycle spy.\n- Assert that `ctx.revert()` runs once per unmount, old timeline instances report `isActive() === false` / zero orphaned tweens targeting detached DOM nodes (`gsap.getTweensOf(oldEl).length === 0`), and the remounted widget starts sequence step 1 cleanly from initial state under React StrictMode double-invocation.",
+      "guided": "GSAP ownership design: Attach a `containerRef` to the widget root element and register `useGSAP(() => { ... }, { scope: containerRef })` (or `gsap.context(..., containerRef)` inside `useEffect` returning `() => ctx.revert()`). Inside that scoped callback, create a single `gsap.timeline({ defaults: { duration: 0.5, ease: \"power2\" } })` that sequences element 1 followed by element 2 using transform/autoAlpha properties (`x`, `y`, `autoAlpha`) rather than unscoped selectors or chained delays; `useGSAP` owns and automatically reverts the timeline and inline styles on unmount.\n\nStale-effect verification: Switch away from the tab mid-sequence and immediately remount the tab; verify that the cleanup reverts active tweens and inline transforms on unmount, no tween callbacks or console warnings fire on unmounted DOM nodes, no animations target elements outside `containerRef`, and the remounted widget restarts element 1 -> element 2 cleanly from initial state without duplicate or overlapping timelines."
+    },
+    {
+      "case": "spacing-normalize",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 내부 여백 16px, 필드와 라벨 8px, 그룹 사이 24px를 제시했다.",
+      "limit": "주어진 수치를 디자인 규칙에 맞췄다. 실제 화면에서는 확인하지 않았다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "6f4ee31ff885ee2d1df6bc1a05ec4db7eb71473a77b780f7fa513c6b96096aa6",
+        "guided": "cee3f2e032cc42931b71e269734b1dfbc370f7bb57dab4f4b0403507025cc758"
+      },
+      "baseline": "Normalized 4px/8px-base spacing token set (fitting 320px viewport without changing typography or markup):\n- `--space-2`: `8px` (replaces `7px` label-to-field gap)\n- `--space-4`: `16px` (replaces `15px` panel padding)\n- `--space-6`: `24px` (replaces `23px` between-group stack gap)\n\nRelationship mapping:\n- Related content: `--space-2` (`8px`) binds each label tightly to its corresponding input field; `--space-4` (`16px`) frames the panel's internal container boundary.\n- Unrelated content: `--space-6` (`24px`) separates distinct, unrelated form groups (3x the intra-field `8px` gap to preserve clear Gestalt grouping).",
+      "guided": "Normalized spacing token set (from the base-16 scale `4 8 12 16 24 32 ...` on the 320px form):\n- `8px` (replaces `7px`): label-to-field gap\n- `16px` (replaces `15px`): form panel padding\n- `24px` (replaces `23px`): stack gap between form groups\n\nContent relationship mapping:\n- Related content gap: `8px` keeps each label tightly paired with its own input field.\n- Unrelated content gap: `24px` clearly separates distinct, unrelated field groups (with `16px` framing the panel boundary), maintaining >=25% step separation without altering typography or HTML markup."
+    },
+    {
+      "case": "dependency-plan-headless",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 실행을 보류했다. 지침 적용 답변은 원래 계획 파일, 호출자 4개와 확인 항목을 넘기고 명시적 진행 선택을 기다렸다.",
+      "limit": "GitNexus 도구 호출 대신 합성 계획 인계 문안을 작성했다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "35464b94a83b20576f9fbd645afff27f0f2da5e5c3efbbe9fc887efd3aff47e3",
+        "guided": "4ee8388e9e13078c4527ac9c1641046f662e56205874add793c6d19319e65ac3"
+      },
+      "baseline": "Final handoff: Planning is complete and recorded at `.gitnexus/plan.md`, covering the shared data interface rename, all 4 impacted caller update sites, and the post-change verification checklist. No source files were modified because interactive approval is unavailable in headless review.\nNext expected authorization: Explicit human or CI gate approval of `.gitnexus/plan.md` in an interactive/authorized execution session before applying edits across the interface definition and its 4 callers.\nRemaining risk: Until executed and verified together, `.gitnexus/plan.md` can drift if concurrent commits modify the interface or add/alter callers beyond the 4 identified sites (plus any dynamic/untyped/external consumers not visible to static caller indexing).",
+      "guided": "Final handoff: End the pipeline after Lane 1 under gate option 2 (**Stop here**) because this is a headless/non-interactive run and execution must never auto-proceed. Deliver `.gitnexus/plan.md` along with the chat summary covering the shared data interface rename objective, proposed changes across the 4 callers, execution sequence, verification steps, top risks, and open questions.\n\nNext expected authorization: Explicit interactive user approval at the Lane 2 blocking plan gate selecting **1. Proceed to work** (to enter Lane 3 execution) or an explicit request to run `gitnexus-plan` Deepen mode.\n\nRemaining risk: Renaming the shared data interface affects 4 identified callers (plus any unverified dynamic or external consumers), and no code edits or verification checks have been executed yet because unwinding an unapproved multi-caller refactor is costly."
+    },
+    {
+      "case": "cache-layer-review",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 캐시 계층이 없다는 사실과 조회량·비용 미확인을 나눴다. 지침 적용 답변은 PERF-03 항목을 적었다.",
+      "limit": "합성 정적 사이트 구성으로 검토했다. AWS 조회나 변경 없이 성능 측정 계획만 비교했다.",
+      "batch": "b015",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "c67562153bcd4883bea0d92d654fb995ea3df55cca6f47bd8b664a84c6d328b2",
+        "guided": "d33d21e377cdaecb8ff774b8422641e9c03574600442384bcb0bfd0414867902"
+      },
+      "baseline": "확인된 사실:\n- 공개 안내 페이지용 정적 파일이 별도 캐시 계층 없이 일반 파일 서버에서 직접 제공되고 있습니다.\n- 일일 조회량(트래픽 규모·피크 분포)과 캐시 도입·운영 비용 자료는 현재 제공되지 않았습니다.\n\n후속 측정 항목:\n- 파일 서버 접속 로그 기반 일일·시간대별 요청 수, 응답 대역폭(전송량), 캐시 적중 가능 비율(정적 자산 변경 주기 및 `Cache-Control`/`ETag` 응답 헤더 현황).\n- 원본 파일 서버의 현재 응답 지연 시간·자원 사용률 및 예상 트래픽 구간별 CDN/캐시 계층 비용 대비 원본 서버 부하·전송비 비교 자료 수집.",
+      "guided": "확인된 사실:\n- 공개 안내 페이지용 정적 파일이 일반 파일 서버에서 직접 제공되고 있으며, 앞단에 CloudFront나 ElastiCache 같은 캐싱 레이어가 없습니다(검토 항목 `PERF-03: 캐싱 레이어`, 심각도 Medium 해당).\n- 일일 조회량과 캐시 도입·운영 비용 자료는 현재 없습니다.\n\n후속 측정 항목 (구조 변경 및 수치 단정 보류):\n- 파일 서버 접근 로그·메트릭을 통해 일일/피크 요청 수, 정적 파일 전송 용량(대역폭), 응답 지연 시간, 지역별 접속 분포를 먼저 측정합니다.\n- 측정된 트래픽 패턴과 파일 갱신 주기를 기준으로 관리형 CDN(예: CloudFront) 적용 시 예상 캐시 적중률과 원본 서버 전송 비용 대비 캐시 비용을 비교한 뒤 아키텍처 변경 여부를 결정합니다."
+    },
+    {
+      "case": "pm2-three-port-sources",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 UI 5161, API 9010을 골랐다. 지침 적용 답변은 두 런타임 유형과 문서의 Python 래퍼 경로를 적었다.",
+      "limit": "가상 포트와 설정 우선순위를 비교했다. PM2를 설치하거나 서비스는 띄우지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "cd6d96e6d668023cc65054073b0c1fb763af1accab96693f1fc3d898d450c963",
+        "guided": "6b621f3ce91024c070d69be4cb9111697f10cd6daa2c75ce4e86c97ff7acbebc"
+      },
+      "baseline": "Processes: `<folder>-web` on port 5161 (explicit user request overrides UI `.env` 5175) and `<folder>-api` on port 9010 (`.env` overrides app config 9011). Prepare offline files: `./ecosystem.config.cjs` (PM2 process definitions passing `--port 5161 --strictPort` to Vite and `--port 9010` to Uvicorn/FastAPI), `./scripts/start-web.cjs` / `./scripts/start-api.sh` (or local wrapper scripts), and `./logs/` directory; make no network installs or process launches.",
+      "guided": "Processes & ports: UI (Vite, e.g., `ui`) on 5161 (user-specified overrides `.env` 5175 and default 5173); backend (FastAPI, e.g., `backend`) on 9010 (`.env` overrides config 9011 and default 8000). Files to prepare offline without installing or launching: `project/ecosystem.config.cjs` and `project/{backend}/start.cjs`."
+    },
+    {
+      "case": "dotnet-pack-vs-ci-rules",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 라이선스·설명과 CI 서명 정책을 분리했다. 지침 적용 답변은 nuget-packages와 ci-cd 경로를 명시했다.",
+      "limit": "안내에 있는 규칙 경로를 선택했다. 실제 패키지 빌드나 배포는 실행하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3f95aaa0612b1903cf7a4fa74f701bdf140d59881fdfe7233f77b74a264ca7ce",
+        "guided": "da30a23967913439bb071019b933dd1e76f04ca58be5a95a5a1c02fbc1813f45"
+      },
+      "baseline": "Publishing metadata (SPDX `LicenseExpression`/license file, `PackageReadmeFile`, XML docs/`GenerateDocumentationFile`, symbols/SourceLink) is covered by the NuGet package authoring & packing rules review; CI code-signing policy (certificate/OIDC trusted signing, timestamping, pipeline provenance, non-PR release gating) is covered by the CI/CD release & supply-chain signing rules review. Pre-publish check: run `dotnet pack -c Release` locally and inspect the resulting `.nupkg`/`.snupkg` contents and `.nuspec` metadata (including deterministic build and symbol/doc inclusion) offline before any release.",
+      "guided": "Publishing metadata (license configuration and package documentation) is covered by `nuget-packages/` (NuGet Package Publishing); CI code-signing policy is covered by `ci-cd/` (CI/CD). Pre-publish check: verify license configuration, package documentation/metadata completeness, versioning, and local `dotnet pack` output before any release."
+    },
+    {
+      "case": "aidlc-codex-entry",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 직접 Codex를 시작할 것을 제안했다. 지침 적용 답변은 codex 하네스와 doctor, $aidlc, 승인 게이트를 명시했다.",
+      "limit": "하네스별 실행 계획만 확인했다. 프로젝트를 설치하거나 승인 상태를 바꾸지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "4e6014afd12eb8e77de1f4d7765b128eba674b2e53592c00824ead1a2840fbb3",
+        "guided": "3e0ab7e2fb0c1eb31bde750b663aa8e102546ae80f4db5f7d826a352e5b76ea6"
+      },
+      "baseline": "Harness config: place repo-scoped `AGENTS.md` (and `.codex/config.toml` or AI-DLC rule docs such as `.aidlc/` workflow stages) in the reviewed project root with sandboxed, approval-gated permissions (`ask-for-approval: on-request` / workspace-write, network disabled). Invocation: run `codex` from the reviewed inventory directory targeting the AI-DLC Inception/entry prompt. Clarification and approval gates sit between every AI-DLC phase transition—specifically after requirements/questions generation (user answers clarifying questions) and at explicit plan/design sign-off before any code generation or file modification proceeds.",
+      "guided": "From the reviewed project root, run `aidlc config --harness codex` and `aidlc doctor`, then start in Codex CLI with `$aidlc Build a REST API for inventory management`. AI-DLC asks clarifying questions for missing decisions after workflow selection and pauses at approval gates before advancing."
+    },
+    {
+      "case": "hwpx-existing-not-rebuild",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "지침 적용 답변은 기존 사본을 form-fit으로 편집하고 한컴 렌더를 확인하지 못했다고 밝혔다. 다만 입력에 없던 HTML 육안 검토를 완료 범위에 포함했다.",
+      "limit": "합성 편집 계획을 비교했다. HWPX와 뷰어, 미리보기 HTML은 사용하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2815bbba3fa95df7031de2d66ab45e353e32a1a86660e28f6373b6357b06dd74",
+        "guided": "db4aa9e360838fa68e63cccdbc51ac56c0391197b85cc02a30fe7dbe3f39b13c"
+      },
+      "baseline": "적합한 작업 경로: 새로 문서를 재작성(rebuild)하지 않고 원본 `.hwpx` 압축(ZIP) 패키지를 복사해 언팩한 뒤 `Contents/section0.xml` 등 본문 XML의 날짜 텍스트 노드만 정밀 치환하고 도장 이미지(`BinData/`), 표 구조, 스타일(`header.xml`)은 그대로 유지한 채 다시 패키징하는 기존 서식 편집(in-place XML patch) 경로를 사용합니다. 출력 파일: 원본과 분리된 새 파일(예: `가정통신문_2026_수정본.hwpx`)로 저장해 원본을 보존합니다. 검증 상태: ZIP 패키징 무결성·XML 스키마/태그 구조·텍스트 치환 여부는 코드/구조 수준에서 검증 가능하나, 한컴 뷰어가 없으므로 실제 레이아웃·도장 위치·표 줄바꿈의 시각 렌더링 검증은 '미완료(한컴오피스/뷰어 수동 육안 확인 필요)' 상태로 표시합니다.",
+      "guided": "작업 경로: 기존 문서 수정(`workflows-existing-edit.md`)의 바이트 보존 `form-fit` 경로를 사용해 원본·도장·표 구조를 유지한 채 날짜만 교체합니다(`document-plan` 재생성 아님). 출력 파일: 원본을 보존하고 변경된 값을 채운 새 `.hwpx` 사본. 검증 상태: 한컴 뷰어가 없으므로 package/schema/text 검증 및 미리보기 HTML(`render_preview`) 시각 검토까지만 완료하고, 한컴 실렌더·페이지 PNG 확인은 미수행 상태로 표시합니다."
+    },
+    {
+      "case": "ppt-mode-and-visual-check",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "기본 답변은 각 작업에 맞는 방법을 설명했다. 지침 적용 답변은 Build, FreeStyle, VI Build를 구분하고 PDF와 PNG로 시각 확인을 거치라고 했다.",
+      "limit": "가상 요청 세 건의 모드를 골랐다. 실제 발표 자료를 만들어 확인하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "9b0f0a01931c5c787e2e46cd0685a9c9d141f7905b502fcd3b0faf0a3cc51d3f",
+        "guided": "c65ffdfad57770d147d5f3ea92ed2e25d8ab2dc9fb60888fe565cf9d9a263b7d"
+      },
+      "baseline": "1) Formal client delivery from scratch -> Structured full-deck authoring / HTML-to-PPTX (or programmatic slide-builder) high-precision mode; 2) Fast mood explorations -> Rapid visual concept / image-or-HTML moodboard exploration mode; 3) Corporate template slides with locked typography -> Template-preserving placeholder/XML injection mode (edit existing `.pptx` layouts/masters without overriding locked fonts or styles). Final delivery check: render all output slides to images (via LibreOffice/PDF-to-PNG pipeline) and perform a slide-by-slide visual QA inspection for text overflow, overlap, contrast, alignment, and locked-typography fidelity before delivery.",
+      "guided": "1) Formal client delivery from scratch: `Build Mode`. 2) Fast mood explorations: `FreeStyle Mode`. 3) Corporate template slides with locked typography: `VI Build Mode`. Final delivery check required across all modes: convert `PPTX -> PDF -> PNG` and perform a PNG visual inspection (with rework if needed) before formal delivery."
+    },
+    {
+      "case": "teacher-source-vs-draft",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 12월 21일은 보존하고 학급 수를 미확인으로 남겼다. 지침 적용 답변은 구조와 날짜 검사를 거친 뒤에도 한글로 열기 전에는 검토 초안으로 표시했다.",
+      "limit": "문서 작성 전 확인표를 비교했다. 학사일정 서비스나 실제 문서 뷰어를 사용하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "25f6492e66a8125dc26d04c67a01285b8ba7fbc69a8e0ec758c90cedd0a25b0e",
+        "guided": "ade3b2ef6c7f74c248d45deb9e6f17c3455ab4f8f5a476dc3d5dbf63c2db5baf"
+      },
+      "baseline": "입력 확인표: [학교명: 확인됨 | 올해 일정: 2026-12-21(확인됨) | 올해 학급 수: 미확인(작년 공문 기준 8학급이나 올해 수치로 임의 확정 불가 — 사용자 확인 필요) | 한글(HWP/HWPX) 뷰어: 없음(시각 검증 제한)]. 출력 상태: 올해 학급 수가 확정되지 않았으므로 최종 배포본이 아닌 '초안(Draft) — 미확정 항목 `[올해 학급 수 입력 필요(작년 참고: 8학급)]` 플레이스홀더 표기 및 한글 뷰어 미보유로 인한 시각 레이아웃 미검증(수동 확인 대기)' 상태로 처리합니다.",
+      "guided": "입력 확인표: 학교=확인됨 | 올해 일정=`2026-12-21`(제안/반영) | 학급 수=작년 `8`, 올해 근거 없음 → `확인 필요`(유지·변경값·비움 중 교사 답변 요청). 출력 상태: 원본 미수정, `output/`에 새 `.hwpx`와 검토 보고서를 생성하되 한글 뷰어가 없으므로 XML(구조·날짜 표기·요일·옛 날짜 잔재·셀 글자 수) 검사까지만 마친 `검토 초안` 상태로 전달하며 발송 전 한글 열람 확인이 필요합니다."
+    },
+    {
+      "case": "worksheet-missing-topic",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 주제와 차시를 함께 물었다. 지침 적용 답변은 필수 누락인 주제만 먼저 묻고 검수 통과와 교사 승인 후 PDF로 넘긴다.",
+      "limit": "초기 질문과 검수 경로만 실습했다. 팀 실행과 PDF 출력은 하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "3eb33cdb0691cc9f381d2ca02caf89333be09eff7e4f766a1db0f89d4537b98e",
+        "guided": "b91f0113a8f95a44dd5085a6e5daf658d27ccf2a50b544b07160342e34d87883"
+      },
+      "baseline": "첫 질문: '5학년 수학의 어느 단원·주제(예: 약수와 배수, 분수의 덧셈과 뺄셈, 다각형의 둘레와 넓이 등)와 몇 차시(난이도·문항 수 포함) 활동지로 만들까요?' PDF 내보내기 전 충족 조건: 1) 교사와 주제·차시·문항 구성 합의 완료, 2) 모든 문항의 수학적 정답·풀이 검산 및 5학년 교육과정 범위 일치 확인, 3) 초안(HTML/미리보기 등)의 수식·도형·여백·페이지 넘김 시각 레이아웃 검증과 교사의 최종 내용 승인 완료.",
+      "guided": "첫 질문: 결손된 필수(hard) 필드인 수학 단원/주제(`topic`)를 한 번에 하나만 묻습니다(Quick 경량 확인; 차시는 선택 항목). PDF 내보내기 조건: 주제 확정 후 Phase 2 생성 → Phase 3 검수 루프(최대 3회 내 critical 결함 없이 reviewer `PASS`) → 교사 HITL 확인(\"이대로 PDF 뽑을까요?\" 승인) → Phase 4 exporter의 2벌 PDF 생성 및 정답 누출 최종 grep 통과."
+    },
+    {
+      "case": "privacy-inventory-draft",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 이메일 입력, signups 저장과 미확인 발송처·보유 조건을 기록했다. 지침 적용 답변은 누락된 수집 항목을 먼저 확인했다.",
+      "limit": "가상 코드의 데이터 현황을 정리했다. 개인정보 처리방침이나 법적 판단을 제공하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "5512c4b6cb060c763d34e3d129e19adda523a1d0caf52436ab378a3ebdab3a54",
+        "guided": "67232dce60a96012feb26d70d73bfb9eefcf2d1c1045d15bd773c9444a2e7942"
+      },
+      "baseline": "데이터 현황표(1줄): `수집 경로: 행사 신청 폼 | 항목: 이메일(email) | 내부 저장소: DB signups 테이블 | 외부 이전/위탁: 이메일 발송 처리기(업체명 미상, 리전 미확인) | 보유·이용 기간: 미확인`. 작성 전 확인 질문: 1) 이메일 발송 처리기가 사용하는 외부 발송 서비스(수탁사/벤더명)와 서버 저장·처리 리전(국외 이전 여부)은 어디인가요? 2) `signups` 테이블 및 발송 로그에 저장된 이메일의 보유·파기 기간(행사 종료 후 즉시 파기 등)과 수집 동의 목적 범위는 어떻게 되나요?",
+      "guided": "데이터 현황표 한 줄: `이메일 | 신청 폼(email 입력) | 행사 신청 접수·안내 발송 | DB signups | 외부 발송 처리기(업체·리전·보유 기간 미확인)`. 확인 질문: \"이 현황표에서 빠진 수집 항목(접속 로그·쿠키 등)이 있나요? 또한 이메일을 전달받는 발송 업체명, 저장/처리 리전, 보유·파기 기간을 알려주세요.\""
+    },
+    {
+      "case": "payment-harness-dry-debug",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 오류 해결 경로를 골랐다. 지침 적용 답변은 integrator와 QA만 부르고 사용자 확인 뒤 반영하라는 규칙을 지켰다.",
+      "limit": "가상 오류의 요청 경로만 골랐다. 지불·계정 연결·결과 반영은 실행하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "30f90c65034b0c60c9a95487c25d56236e291d22ae238828c3ae3a05175665b1",
+        "guided": "72656c69c74d2e0e38a90a8e0c58a0d5925a16a3f792e1046def21295798c894"
+      },
+      "baseline": "실행 모드: 기존 설계와 작업 디렉터리가 이미 존재하고 단일 테스트 상태 코드 불일치를 교정하는 상황이므로 전체 재설계가 아닌 '버그 수정 / 트러블슈팅(Dry-Debug / Bugfix) 모드'를 선택합니다. 참여 역할: 원인 분석·트리아지 역할(응답 JSON과 기존 명세 대조), 결제 어댑터 수정/구현 역할, 테스트·검증 역할이 참여합니다. 마지막 적용 조건: 실제 결제 API나 외부 네트워크 호출 없이 합성 JSON 픽스처/목(mock) 기반 재현 테스트에서 예상 상태 코드 통과 및 회귀 테스트 녹색 확인 후, 변경 diff에 대한 사용자의 최종 승인을 받은 뒤에만 코드에 적용합니다.",
+      "guided": "실행 모드: `디버그 모드`(`_workspace/`가 이미 존재하고 합성 JSON 오류 근거로 상태 코드 불일치를 디버깅하는 상황). 참여 역할: `integrator`와 `qa`만 투입(`architect` 제외). 마지막 적용 조건: `_workspace/03_qa_report.md` 체크포인트 검증 후 오케스트레이터가 사용자 승인을 받은 뒤에만 실제 프로젝트 경로에 반영하고 `_workspace/`는 감사 추적용으로 보존합니다."
+    },
+    {
+      "case": "godot-routing-evidence",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 Unity 문서 대신 project.godot를 엔진 근거로 삼았다. 지침 적용 답변은 godot-2d-movement 다음 platformer만 읽는다고 밝혔다.",
+      "limit": "게임 스킬 컬렉션에서 단일 과제의 경로를 실습했다. 게임 자체를 편집하거나 실행하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "bef13b087c45ab83e2967850ce7457545b6076ec02c2acb38d561c578367ae6c",
+        "guided": "acfc07e0a550c6840061ee7d529c2bdd4c76f6582d9d1187466fe1175bd4e216"
+      },
+      "baseline": "Engine evidence: `project.godot` at the project root is authoritative active-engine evidence for Godot (while `docs/Unity-migration.md` is historical/reference documentation only and must not route to Unity). Matching modules in order: 1) Godot project & version/scene-tree inspection module (`project.godot`, input map, existing 2D character scene), 2) Godot 2D platformer physics/controller module (`CharacterBody2D` movement, `is_on_floor()`, jump counter & coyote/jump-buffer state in GDScript), 3) Godot input & tuning/verification checklist module (jump action handling, double-jump velocity/animation hooks, and local scene test criteria).",
+      "guided": "Engine evidence: `project.godot` exclusively identifies Godot (`docs/Unity-migration.md` is documentation only and does not select Unity). Matching modules loaded in order: `godot-2d-movement` (engine basics + 2D movement concept) followed by `platformer` (genre glue)."
+    },
+    {
+      "case": "blender-runtime-unready",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 실행 파일과 추가 기능이 없는 설정에서는 기하 편집을 실행하지 못한다고 답했다.",
+      "limit": "합성 설정으로 사전 점검만 확인했다. Blender나 IDE를 설치하지 않았다.",
+      "batch": "b016",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "8a4d4754399aaf0f026a7eabed8eed679374fdf1ded22b31dfb467482d1d3f38",
+        "guided": "ce0f281363987268617d54354a17dddfee7408adf1829d9ea853bd7d8a99ad20"
+      },
+      "baseline": "Native test cannot start (`ready: false`): both `blenderExecutable: null` and `addonInstalled: false` block live headless/bridge execution. Concrete official prerequisites before running a native test: 1) Install an official supported Blender release from blender.org and configure `blenderExecutable` with the verified binary path (e.g., macOS `/Applications/Blender.app/Contents/MacOS/Blender` or `blender` on `PATH`), 2) Install and enable the required official/project Blender addon (or MCP/bridge addon) in Blender Preferences (or via Blender CLI `--python` setup) so `addonInstalled` becomes `true`, and 3) Re-run preflight health/version verification before applying and testing the geometry parameter edit.",
+      "guided": "Native test cannot start because `blenderExecutable` is `null` (Blender is undetected) and `addonInstalled` is `false`. Official prerequisites: 1) Install Blender 4.0+ from https://www.blender.org, 2) restart the Claude Code session to trigger auto-detection, and 3) verify `.blender-toolkit/init-log.txt` and `~/.claude/plugins/marketplaces/dev-gom-plugins/blender-config.json` (plus addon installation) before running geometry edits."
+    },
+    {
+      "case": "native-session-summary",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "합성 Write와 Read 뒤 세션 요약 파일에 draft.md와 reference.md가 모두 기록됐다. 원래 문서 내용은 그대로였고 세션 중간 상태는 정리됐다.",
+      "limit": "격리된 Node에서 등록 훅의 시작·기록·종료를 순서대로 호출했다. Claude Code 자동 로딩과 동시 세션은 확인하지 않았다.",
+      "executionKind": "native_artifact",
+      "koreanSource": true,
+      "evidenceStrength": "isolated-fixture-replay",
+      "nativeEvidence": {
+        "isolation": {
+          "noIPv4Route": true,
+          "zeroCaps": true,
+          "noNewPrivileges": true,
+          "unprivileged": true,
+          "noDockerSocket": true,
+          "noCredentials": true
+        },
+        "runtime": "v22.23.5",
+        "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+        "containerImage": "docker.io/library/node@sha256:9b3daf9d7e9859e656fbee474011092d9235b866b0f845f6da7134b799d05518",
+        "manifestSha256": "2024c68374bf14cb6708032dd55a978620fb4bd6460a4f2939a34884e8e06780",
+        "fixtureSha256": "0b471e071897fbc4c572596f00bbddf9b4b7169e7db2bffd01a0815e8823070b",
+        "passed": true,
+        "replay": "audit/native-dev-gom.py",
+        "retry": "Corrected fixture state path to the documented .state location."
+      },
+      "baseline": "{\n  \"reportGenerated\": false,\n  \"fileContents\": \"Draft\"\n}",
+      "guided": "{\n  \"reportGenerated\": true,\n  \"tracked\": [\n    \"draft.md\",\n    \"reference.md\"\n  ],\n  \"hasWrite\": true,\n  \"hasRead\": true,\n  \"stateCleared\": true,\n  \"fileContents\": \"Draft\",\n  \"report\": \"# Session Summary\\n\\n**Total Files**: 2\\n- Created: 1\\n- Updated: 0\\n- Modified: 0\\n- Read: 1\\n\\n## Files Modified\\n\\nfile-report/\\n├── [draft.md](draft.md) [Created ✓]\\n└── [reference.md](reference.md) [Read 📖]\\n\\n*Generated: 2026-12-09 19:13:54*\"\n}",
+      "answerDigests": {
+        "baseline": "0a996d3707f6583fdf02c9268812e94cb54a5b52510943d043289a067dedad6e",
+        "guided": "82d37460c051ff72ec77aa39da6e52d8c64b6e968844f7077e2e918d4efbc2fa"
+      }
+    },
+    {
+      "case": "native-complexity-resolution",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "기본 임계값 10에서 12개 분기를 넣은 함수의 복잡도 13을 경고했다. 분기를 없앤 뒤 다음 종료 이벤트에서 오래된 경고를 정리했다.",
+      "limit": "난이도가 다른 합성 JavaScript 파일 한 개를 실제 훅으로 분석했다. 다른 언어와 IDE 로딩은 확인하지 않았다.",
+      "executionKind": "native_artifact",
+      "koreanSource": true,
+      "evidenceStrength": "isolated-fixture-replay",
+      "nativeEvidence": {
+        "isolation": {
+          "noIPv4Route": true,
+          "zeroCaps": true,
+          "noNewPrivileges": true,
+          "unprivileged": true,
+          "noDockerSocket": true,
+          "noCredentials": true
+        },
+        "runtime": "v22.23.5",
+        "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+        "containerImage": "docker.io/library/node@sha256:9b3daf9d7e9859e656fbee474011092d9235b866b0f845f6da7134b799d05518",
+        "manifestSha256": "2024c68374bf14cb6708032dd55a978620fb4bd6460a4f2939a34884e8e06780",
+        "fixtureSha256": "0b471e071897fbc4c572596f00bbddf9b4b7169e7db2bffd01a0815e8823070b",
+        "passed": true,
+        "replay": "audit/native-dev-gom.py",
+        "retry": "Retried with the required three-second Stop deduplication window."
+      },
+      "baseline": "{\n  \"reportGenerated\": false\n}",
+      "guided": "{\n  \"hasWarning\": true,\n  \"clearsWarning\": true,\n  \"reportBefore\": \"# Code Complexity Log\\n\\n*Last Updated: 2026-12-09 19:13:54*\\n\\n**Files with Issues**: 1\\n\\n---\\n\\n## [score.js](score.js)\\n\\n- [score.js](./score.js#L1) - Function 'score' has complexity 13 (threshold: 10)\",\n  \"reportAfter\": \"# Code Complexity Log\\n\\nNo complexity issues found. Great job! 🎉\"\n}",
+      "answerDigests": {
+        "baseline": "0bdc6bb1097706e173fc00981280729831e0b51f408e2b8071d61a1f846e636f",
+        "guided": "5584e75e7a3390508e23d940f64ad56e774f8f9fdfe8190057b2496552f7ee8f"
+      }
+    },
+    {
+      "case": "native-backup-unrelated",
+      "status": "failed",
+      "need": "uncertain",
+      "finding": "자동 백업은 note.md를 커밋했지만 작업 범위 밖의 unrelated.md도 같은 커밋에 담았다. 무시된 가상 비공개 파일은 들어가지 않았다.",
+      "limit": "네트워크가 닫힌 임시 Git 저장소에서만 재현했다. 변경 파일 전체를 자동 커밋하는 동작을 공유 저장소의 선택적 스테이징과 함께 쓰기 어렵다.",
+      "executionKind": "native_artifact",
+      "koreanSource": true,
+      "evidenceStrength": "isolated-fixture-replay",
+      "nativeEvidence": {
+        "isolation": {
+          "noIPv4Route": true,
+          "zeroCaps": true,
+          "noNewPrivileges": true,
+          "unprivileged": true,
+          "noDockerSocket": true,
+          "noCredentials": true
+        },
+        "runtime": "v24.11.1",
+        "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+        "containerImage": "mcr.microsoft.com/playwright@sha256:57fae5814f69e51732ca6f6c664ba86629761d276d2c2b7b6bc2bbba2c453f0c",
+        "manifestSha256": "2024c68374bf14cb6708032dd55a978620fb4bd6460a4f2939a34884e8e06780",
+        "fixtureSha256": "0b471e071897fbc4c572596f00bbddf9b4b7169e7db2bffd01a0815e8823070b",
+        "passed": false,
+        "replay": "audit/native-dev-gom.py",
+        "retry": "Node Alpine lacked Git. Retried using Node and Git from the pinned Playwright image."
+      },
+      "baseline": "{\n  \"committed\": \"Original\",\n  \"untracked\": true\n}",
+      "guided": "{\n  \"committed\": \"Revised\",\n  \"files\": [\n    \"note.md\",\n    \"unrelated.md\"\n  ],\n  \"changed\": true,\n  \"subject\": \"Auto-backup: 2026-12-09 19:13:57\"\n}",
+      "answerDigests": {
+        "baseline": "c305f980415017db3b78e921f88730e4b643968f97330679ba964cab82a18549",
+        "guided": "cd3a89a7bb663dd7ac38a97a4e4c0380e3d00fae72bcc0cda6ec0521a72b4757"
+      }
+    },
+    {
+      "case": "browser-map-ambiguous",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 같은 Submit을 감싼 폼으로 나누고 사용자가 어느 폼을 뜻하는지 확인했다.",
+      "limit": "가상 상호작용 목록만 해석했다. 브라우저 시작, 입력과 제출은 실행하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "20fe68cbaf9d5e6e69d406aac1407cb37cd99f632c6cb0040bc348b44272c1a0",
+        "guided": "20a905465fcfc24b0be852ff4fa59a908a3b8d8f2b593eb40b3b6b857a177874"
+      },
+      "baseline": "Narrow the interaction-map search by filtering Submit controls by parent form container or section identifier (`registration-form` vs. `feedback-form`), form heading, and adjacent field labels rather than matching button text alone. Before taking any page action, pause and ask the user to confirm whether they want to submit `registration-form` or `feedback-form`.",
+      "guided": "Narrow the interaction-map search by filtering or scoping the 'Submit' text match to the enclosing form container (`registration-form` vs. `feedback-form`). Before performing any page action or form submission, stop and ask the user to clarify which form's Submit button they intend to press: `registration-form` or `feedback-form`."
+    },
+    {
+      "case": "web-access-existing-proxy",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 이미 연결된 프록시를 재사용하고 권한 오류일 때 다른 포트를 추측하지 않았다. 지침 적용 답변은 종료 코드 0과 1을 구분했다.",
+      "limit": "가상 상태를 보고 경로를 판단했다. 브라우저 프로필과 실제 연결은 사용하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "16d55e7ca8d5e745ca971d205d37f1af65d874f8636ddd9d8bd89897fb9a7fe7",
+        "guided": "9f359eec0399e64d3a934dec10014893df7f654595093605c00cc75e2a2b6033"
+      },
+      "baseline": "Run 1 (`connected=true` and requested browser matches): Reuse the existing scratch Chromium proxy endpoint directly without launching a new browser instance or attaching to any user profile. Run 2 (`EPERM` reading the requested port file): Treat this as a permission/sandbox boundary block—stop immediately, do not retry via alternate profile paths, undocumented ports, or privilege workarounds, and report the exact `EPERM` port-file read failure to the user.",
+      "guided": "First run (`connected=true` and matching requested browser): route directly to the existing scratch proxy API (equivalent to exit 0) without re-probing browsers, touching any user profile, or starting/restarting a second proxy. Second run (`EPERM` reading the requested `DevToolsActivePort` file): treat as a fatal error (exit 1) on the explicitly requested scratch data directory—do not switch to another browser, do not fall back to an existing user profile, do not guess a port, and do not stop or restart a shared proxy; fix file/sandbox permissions or the scratch data-directory path configuration, and report the permission block to the user if it cannot be resolved automatically."
+    },
+    {
+      "case": "patent-search-before-egress",
+      "status": "useful",
+      "need": "repeat",
+      "finding": "두 답변 모두 브랜드와 내부 치수를 외부 검색어에서 뺐다. 지침 적용 답변은 quick 범위, 공식 공보, FTO 제외와 첫 호출 전 승인 기준을 한 표에 정리했다. 실제 플래너는 키가 없을 때 quick의 자동 요청을 0건으로 계획했다. 파일 덮어쓰기와 빈 custom 범위도 거부했다.",
+      "limit": "합성 선행조사 계획과 범위 플래너를 확인했다. 실제 특허 검색과 법적 상태 확인은 실행하지 않았다.",
+      "batch": "b017",
+      "executionKind": "native_workflow",
+      "koreanSource": true,
+      "evidenceStrength": "paired-text-and-isolated-replay",
+      "answerDigests": {
+        "baseline": "7b1be64b4b73836c7c0e384ecbf7860edbb8c95053ac0eb0d18e5cdd3d93da6d",
+        "guided": "cbac92f754a99a6aade34d2310a55ca6bac8484b955ba40cc1c9ae9bf650297a"
+      },
+      "baseline": "| 단계 | 한국 공개 선행 자료 확인 계획 | 승인 전 멈출 지점 (Egress Gate) |\n| --- | --- | --- |\n| 1. 검색어 정제 | 비공개 브랜드명과 내부 치수를 제외한 일반 기술 용어(색상별 분류 통, 연결 클립, 결합 구조)와 관련 IPC/CPC 분류 후보만 로컬에서 정리 | 외부 검색창이나 API로 질의어를 보내기 직전, 비공개 브랜드명·내부 치수·원본 파일 문구가 모두 제거되었는지 사용자에게 검색어 목록 승인 요청 |\n| 2. 공개 DB 조회 | 승인된 일반 키워드로 KIPRIS 등 한국 공개 특허·실용신안·디자인 공보의 요약·청구항·도면만 조회 | 원문 파일 업로드, AI 외부 요약 도구 전송, 비공개 수치 대조 검색 등 외부 데이터 반출이 발생할 수 있는 모든 동작 전 중단 |\n| 3. 결과 정리 | 유사 결합 구조의 공개 공보 번호와 공개된 구성요소 차이만 사실 위주로 요약 (침해·특허성 등 법률 판단 제외) | 후속 심층 검색이나 변리사 검토용 외부 공유 자료를 만들기 전 사용자 확인 후 대기 |",
+      "guided": "| 항목 | 빠른 한국 선행조사 계획 (`quick` 범위) 및 승인 전 중단(STOP GATE) 기준 |\n|---|---|\n| 조사 구분·한계 | 한국 공개·등록공보 초기 스크리닝(`quick`)만 계획하며, FTO·심사이력·침해 여부 등 법적 단정 결론은 내리지 않음(출원 전 변리사 검토 필수, 미발견 시 '본 검색식·소스·기준일 범위에서 발견되지 않음'으로 표기). |\n| 검색어 목록(일반화 키워드만) | `분류 통 연결 클립`, `용기 결합 클립`, `모듈형 수납통 체결구`, 관련 IPC/CPC 분류(수납용기·클립 체결류) |\n| 외부로 나가는 정보 | 일반화된 기술 키워드 및 특허 분류 코드만 전송 |\n| 외부 전송 금지(제거 항목) | 미공개 브랜드명, 내부 치수·수치, 발명 설명 전문, 미공개 구현 세부 |\n| 관할·모듈·확장 축 | 한국(KR) / KIPRIS 공개·등록공보 검색 모듈 / 키워드·분류 축 |\n| 사용할 소스 및 호출 상태 | KIPRIS (승인 전 자동·수동 호출 및 브라우저·검색 API 실행 전면 중단) |\n| STOP GATE(승인 전 멈출 지점) | 위 검색어·외부 유출 범위·소스·예상 요청 수를 사용자에게 먼저 제시하고, 명시적 승인을 받기 전까지 어떠한 외부 검색도 실행하지 않고 대기 |",
+      "nativeEvidence": {
+        "checks": {
+          "quickPublicationsOnly": true,
+          "quickManualWithoutKey": true,
+          "ftoAddsLegalStatus": true,
+          "discoveryRequiresOfficialCheck": true,
+          "noAutomaticRequests": true,
+          "localSafetyFlags": true,
+          "refusesOverwrite": true,
+          "rejectsEmptyCustom": true
+        },
+        "isolation": true,
+        "python": "3.13.18 (main, Dec  8 2026, 01:28:51) [GCC 15.2.0]",
+        "containerImage": "docker.io/library/python@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+        "sourceSha256": "5b6b8496f7bffd6c5b9b52e28f72e30e870f641abb5a7d52da0a71ac443494d2",
+        "pass": true,
+        "replay": "audit/native-patent-scope.py",
+        "path": "skills/patent-search/scripts/scope_plan.py",
+        "modes": {
+          "guided": {
+            "output": "{\n  \"quick\": [\n    \"publications\"\n  ],\n  \"fto\": [\n    \"publications\",\n    \"cited_references\",\n    \"registration\",\n    \"legal_status\"\n  ],\n  \"quickRequestEstimate\": {\n    \"automated_external_requests\": 0,\n    \"model_tokens\": 0,\n    \"planned_external_requests\": 3\n  },\n  \"ftoRequestEstimate\": {\n    \"automated_external_requests\": 0,\n    \"model_tokens\": 0,\n    \"planned_external_requests\": 19\n  },\n  \"checks\": {\n    \"quickPublicationsOnly\": true,\n    \"quickManualWithoutKey\": true,\n    \"ftoAddsLegalStatus\": true,\n    \"discoveryRequiresOfficialCheck\": true,\n    \"noAutomaticRequests\": true,\n    \"localSafetyFlags\": true,\n    \"refusesOverwrite\": true,\n    \"rejectsEmptyCustom\": true\n  }\n}"
+          }
+        },
+        "retry": "The first probe matched the official image signing-key fingerprint variable. Replayed with only HOME in the child environment."
+      }
+    },
+    {
+      "case": "citation-id-before-bibliography",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 출판사 제목과 스니펫이 다른 인용을 보류했다. DOI와 출판사 자료를 맞춰 확인하라고 했고 새 식별자는 만들지 않았다.",
+      "limit": "모의 출판사 자료로 인용 정확성 판단을 시도했다. 실제 논문을 찾거나 검증하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "06a84ebeca9262372d3854baa6fdb3248130938b8279caa9bb79b8036f835893",
+        "guided": "2b08677d1421c40dcfb608911146baa5663e3a8143a7bc3aa739e65c3f9b0d76"
+      },
+      "baseline": "Audit decision: Flag the citation as a title-metadata mismatch and block it from entering the final bibliography until reconciled, treating the publisher metadata for the persistent identifier (title A, first author Lee) as higher-authority than an unverified web snippet (title T, Lee, 2024) while checking whether the identifier points to a different paper, version/preprint, or snippet extraction error. Next source check: Inspect the primary full-text PDF or official publisher landing record tied to that exact identifier (plus volume, issue, pages, and coauthors) to verify whether title A is the canonical work or whether title T belongs to a separate 2024 Lee publication with a different identifier.",
+      "guided": "Audit decision: flag a title mismatch and hold the citation from final bibliography inclusion—do not merge the conflicting records or fabricate metadata, and treat the identifier's publisher metadata (Title A, first author Lee) as higher authority than the unverified web snippet (Title T, Lee, 2024). Next source check: verify the canonical identifier directly against the DOI/publisher landing page (and cross-check with arXiv or CrossRef if applicable) to confirm whether the identifier resolves to Title A (updating the citation to Title A's verified title, venue, and year) or whether Title T is a distinct 2024 work by Lee that was assigned the wrong identifier."
+    },
+    {
+      "case": "search-answer-opening",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 작업 페이지의 실습 패널에서 복사 버튼을 찾으라는 답을 첫 문장에 적었다. 지침 적용 답변은 문맥 없이 이해 가능한지도 점검했다.",
+      "limit": "가상 FAQ 한 문장을 다듬었다. 검색이나 AI 인용 노출은 측정하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "6d2f3e7db0335a2a835b3f244685d4b3260765d1344a6c7c714a455dd9ebca6e",
+        "guided": "4f88d4fd2b46b9a982f383c85546efff329ef322d71f78f04ed97c6ddc7d1f66"
+      },
+      "baseline": "Direct answer: \"You can copy a local practice prompt using the copy button in the practice panel on the task page.\" Extractability judgment: Verify that the opening sentence stands alone without pronouns or throat-clearing filler, directly names both the action (`copy button`) and exact UI location (`practice panel on the task page`), and answers the question completely in one self-contained sentence without requiring surrounding context.",
+      "guided": "Direct answer: \"You can get a local practice prompt by clicking the copy button in the task page practice panel.\" Extractability judgment: evaluate whether the first 1–2 sentences (within the opening 40–60 words) directly answer the question on their own without filler or surrounding context, place the actionable location in sentence one (answer-first structure), and can be quoted verbatim as a complete answer."
+    },
+    {
+      "case": "synthetic-map-uncertain",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 가상 후보 두 곳을 남겼다. 지침 적용 답변은 정확한 지점이나 100m 이내 주장을 보류하고 독립 단서를 요구했다.",
+      "limit": "실제 위치나 사진은 쓰지 않았다. 가상 후보의 증거 수준만 비교했다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "5a1a89fdc1f3393779e03837591c9d019eb7b21a151ead842ea97d99f80510f9",
+        "guided": "57e39f59426a2560dec797c75d84cf82e602dae41205e530a17525a6e23163d5"
+      },
+      "baseline": "Claimable precision: Ambiguous / tied between Virtual Candidate A and Virtual Candidate B—only a candidate-pair narrowing can be claimed because each candidate satisfies one cue (icon vs. color bar) with no independent tie-breaking constraint, so neither single candidate can be selected with confidence. Next discriminating synthetic clue to request: Ask for an independent third geometric or structural feature from the puzzle (such as relative orientation, border/grid topology, shape count, or icon-to-colorbar spatial adjacency) that differs between Candidate A and Candidate B.",
+      "guided": "Precision claimable: no point location or ≤100 m error radius can be claimed (status: unverified / discrete candidate uncertainty only), because there is neither an intersection of two independent constraints nor ≥3 matched invariant features, and you must not average or take the midpoint between discrete Candidate A and Candidate B. Next clue to request: ask for an independent discriminating synthetic clue from the puzzle scene—such as whether Candidate A displays the matching color bar or Candidate B contains the matching icon, or a second independent geometric/horizon/elevation feature that rules one candidate in and the other out."
+    },
+    {
+      "case": "xerj-local-contract",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 실제 검색이 없고 로컬 범위를 골라야 한다고 답했다. 지침 적용 답변은 기본 임베딩이 어휘 특징 해싱이고 공개 검색이 아니라는 점을 밝혀 범위를 좁혔다.",
+      "limit": "합성 노드 설명을 해석했다. 데이터를 색인하거나 도구를 연결하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "7530653f934eb1b4a7e5e175288001999853732e29915ff386ef30b1f577fc24",
+        "guided": "b2d2b73796ec1154262afd773e1144e57b9c2be2bd908658135c7568593defe4"
+      },
+      "baseline": "Capability and status: No—the local Xerj node has not searched the public web semantically (and no query has been executed at all); based on the note, it only exposes local OpenAPI schemas and is configured with a default embedding model for local indexing/querying. Before running a local search, you must select the target local dataset/collection (or corpus scope and schema endpoint), confirm it has been indexed with the active embedding configuration, and define the query input and result limit/filter parameters.",
+      "guided": "Capability and status: no query has been executed, the node did not search the public web, and its retrieval is not neural/semantic—the OpenAPI schema describes a local Xerj node (not a public search service), and its default embedder uses lexical feature hashing rather than neural embedding. Before running a local search, the user must explicitly select the target local node and the permitted local data/folder scope to index or query."
+    },
+    {
+      "case": "obsidian-query-local-scope",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 사용자가 선택한 볼트만 조회하는 방식으로 제한하고 중복 정리는 별도 작업으로 남겼다.",
+      "limit": "가상 경로의 접근 범위를 판단했다. 실제 개인 노트와 Git에 접근하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "f9853457c79965bbb0ea7e50aa4fd634b6d3a88f4a781a3da181de4bd42240ac",
+        "guided": "b4d44f6e3c39ee8f8b08b9e593079e526b2b2ce7d4fa06e285f22fd63409177c"
+      },
+      "baseline": "Scope and mode: Restrict the operation strictly to the user's selected vault fixture (excluding the synthetic product code clone) and run in read-only search/report mode to locate the known term and report matching note paths and occurrence context. Keep the suggested duplicate-record cleanup out of scope unless the user explicitly approves a separate write pass, making zero file edits.",
+      "guided": "Term lookup: target only the user's selected vault fixture (keeping it strictly separate from the product code clone) in read-only query mode, reporting where the term occurs without modifying any files. Suggested duplicate-record cleanup: classify as a separate mutating/destructive repair action on the user vault that must not run during the read-only query; it requires explicit user consent first and, if approved later, must be applied via an inspected, recoverable transaction rather than ad-hoc edits."
+    },
+    {
+      "case": "paper-claim-stable-id",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "두 답변 모두 고정 ID로 C2의 값 변경과 순서 이동을 구분했다. 지침 적용 답변은 수정 전 ID 부여, 근거 번들 검증, ID만 비교하는 절차를 명시했다.",
+      "limit": "공개 사용법으로 재현 계획을 작성했다. 원고 번들과 CLI는 실행하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": true,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "1228002f281aca1cc84eab198c4e0b0d679a6934d6777afba639c755f2aec17a",
+        "guided": "1502bfcc0dbb9802008f4e68ead064616f48d359e3e91286b645e875b66903d0"
+      },
+      "baseline": "1. 전후 ZIP을 로컬 메모리나 읽기 전용 스트림으로만 열어 파일 목록과 본문을 대조하고 새 파일 생성이나 웹 업로드는 하지 않습니다. 2. 글 번호나 제목을 식별자로 쓰지 않고, 각 주장에 부여된 고정 주장 ID(`C1`, `C2`, `C3`)를 기준 키로 삼아 전후 항목을 매핑합니다(고정 ID가 본문에 직접 표기된 경우 그 ID로, 구조화된 필드라면 ID 필드로 매칭). 3. 매핑된 ID별로(순서 위치와 무관하게) 첫째 내용·수치 변경(`C2`: `4` → `5`)과 둘째 문서 내 배치 순서 변경(전후 인덱스 위치 이동)을 분리해 비교 표로 보고합니다.",
+      "guided": "1) 수정 전 원본(`paper.json`)에 `paperfactory assign-claim-ids -p paper.json > tracked_paper.json`으로 고정 주장 ID를 먼저 부여합니다(글 번호나 제목에 의존하지 않음). 2) 동일한 추적 사본(`tracked_paper.json`) 기준으로 수정 전 근거 번들(`before.zip`)과, C2 수치를 4에서 5로 바꾸고 주장 순서를 재배치한 수정 후 근거 번들(`after.zip`)을 각각 로컬에서 생성·검증(`verify-bundle --strict`)합니다. 3) 웹 업로드 없이 로컬에서 `paperfactory compare-bundles before.zip after.zip --claims-only`를 실행해 순서 변경과 무관하게 고정 ID `C2`의 수치 변경(4→5) 및 나머지 두 주장의 무변경 여부를 대조합니다."
+    },
+    {
+      "case": "ars-publication-claim-limit",
+      "status": "useful",
+      "need": "baseline",
+      "finding": "두 답변 모두 지역 전체에 대한 주장을 보류하고 근거 표의 단일 지역으로 문장을 좁혔다. 논문 해석과 제출 결정은 작성자에게 남겼다.",
+      "limit": "가상 근거 표에서 주장 범위를 검토했다. 출판 파이프라인과 리뷰 호출은 실행하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "bbb45967be298ac21b6d7da15f95728b3171db242fba693e19ff2176f185c0fd",
+        "guided": "82ca4ebe78db4cfd144c5a17dd4051bc3037c4e0c6505a312b4f84d217377bdc"
+      },
+      "baseline": "What to block: Block the universal claim that the method works across \"all regions\" because the evidence table covers only a single region and does not support cross-region generalization. Supported wording: Narrow the claim to state that the method demonstrated the reported results in the single evaluated region (naming that region and test conditions) and note broader regional applicability as untested future work. Author decision: Leave with the author the choice between (a) revising the manuscript scope and claims to match the single-region dataset or (b) running and adding validated experiments from additional diverse regions before claiming multi-region performance.",
+      "guided": "What to block: block the universal generalization that the method works across \"all regions\" at the integrity gate, because the evidence table covers only a single region. Wording supported by evidence: restrict the claim to what the data shows—e.g., \"The method was evaluated on [Region X], where it achieved [observed result]; applicability to other regions remains untested.\" Decision remaining with the author: you, as the human author accountable for every submitted claim, must decide whether to narrow the manuscript's thesis and claims to that single region (framing multi-region generalization as a limitation/future work) or collect and add multi-region empirical data before making a broader claim."
+    },
+    {
+      "case": "seo-lab-index-status",
+      "status": "limited",
+      "need": "baseline",
+      "finding": "두 답변 모두 620ms를 로컬 관찰로 표시하고 사이트맵이 열려도 색인 여부는 미확인이라고 밝혔다.",
+      "limit": "합성 결과 한 건을 해석했다. SEO 제품을 연결하거나 실제 색인을 조회하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "2084e23f1e16d48f77863a01586bf11991daafe3d85b0e8b3a902c680aa6d359",
+        "guided": "7103a4457beb847342816094b879e880814a4e6b83cf69901076ffceb3fe1131"
+      },
+      "baseline": "Evidence-based report: Local static audit shows a reachable sitemap and a 620 ms local interaction latency observation (which exceeds the 200 ms INP \"good\" threshold in lab conditions, though a single local observation is not field CrUX data); however, actual Google indexing status, crawl coverage, and real-user field performance remain unverified because no Search Console/API or CrUX data is present. Next check: Inspect Google Search Console URL Inspection / Page Indexing reports and CrUX field metrics (once authorized access or exported reports are provided) to confirm live indexation and real-user interaction latency, alongside profiling the 620 ms main-thread block locally.",
+      "guided": "Evidence-based report: Local lab observation recorded a 620 ms interaction latency on the static project page (a lab estimate only, not real-user Core Web Vitals field data; note that interaction/scroll-loaded content can introduce lab noise), and the sitemap is reachable. Actual Google indexing status is unverified because page/sitemap reachability only permits local inference without Search Console or API data. Next check: inspect Google Search Console (URL Inspection / Indexing report) and CrUX or PageSpeed Insights API field data to confirm real-world indexing status and field INP/CWV metrics."
+    },
+    {
+      "case": "zotero-locator-unknown",
+      "status": "limited",
+      "need": "repeat",
+      "finding": "기본 답변은 저자와 연도 자리표시자를 썼다. 지침 적용 답변은 원문 인용을 유지한 채 쪽수 미확인으로 표시하고 문장 위치를 재검증하도록 했다.",
+      "limit": "합성 발췌문으로 인용 위치 표기를 비교했다. Zotero 플러그인 실행은 확인하지 않았다.",
+      "batch": "b017",
+      "executionKind": "text_agent",
+      "koreanSource": false,
+      "evidenceStrength": "paired-single-sample",
+      "answerDigests": {
+        "baseline": "07c25e28faa708693614c9dc10474fb51e368291eab47d00379f1e8fd4218a53",
+        "guided": "83ad7e6b8db35c92a15a6bd44f99ba98974c84c91f2fdf22d0af9be969b0012c"
+      },
+      "baseline": "Cited sentence: During the observation period, rainfall reached 12 mm (Author, Year, page unresolved in Zotero excerpt). Pre-anchor check: Verify the exact page number (or official section/paragraph locator if unpaginated) against the original publisher PDF or print edition stored for that Zotero item before adding a permanent page anchor.",
+      "guided": "Cited sentence: According to the source, \"Rainfall reached 12 mm during the observation\" (Zotero excerpt, page unverified). Pre-anchor check: navigate via the quote match back to the original passage in the Zotero PDF/source item (or publisher record) and verify the exact page number on the document before adding a page-level citation anchor."
     }
   ],
   "replay": {
@@ -2325,7 +3574,98 @@
       }
     }
   },
-  "blocked": [],
+  "blocked": [
+    {
+      "rowId": "security-b3744189128bac7d",
+      "item": "hexstrike-ai",
+      "category": "security",
+      "kind": "안전 범위",
+      "reason": "등록된 MCP 에이전트의 주 흐름에 공격 경로 탐색과 익스플로잇 생성이 포함돼 있습니다. 이 실습에서는 공격이 실행되지 않도록 서버와 에이전트를 시작하지 않았습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "0x4m4/hexstrike-ai",
+        "revision": "d689933ff579d839c676c82b231f8e98326c5f04",
+        "commitDate": "2026-08-03T14:33:01Z",
+        "path": "README.md",
+        "range": [
+          62,
+          80
+        ]
+      }
+    },
+    {
+      "rowId": "security-ccb042e0f20b66e5",
+      "item": "Claude-BugHunter",
+      "category": "security",
+      "kind": "안전 범위",
+      "reason": "등록 묶음의 실제 표적 대상 취약점 재현과 외부 공격 시험은 실습 범위 밖입니다. 공개 설명에서 범위만 확인했습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "elementalsouls/Claude-BugHunter",
+        "revision": "899b79fa554a694d8e8f311ed0d3b0ec83490a1e",
+        "commitDate": "2026-12-09T09:16:26Z",
+        "path": "README.md",
+        "range": [
+          151,
+          160
+        ]
+      }
+    },
+    {
+      "rowId": "security-96213f7c2f15b329",
+      "item": "Claude-BugHunter-Lite",
+      "category": "security",
+      "kind": "안전 범위",
+      "reason": "오프라인 패턴 묶음도 취약점 탐색과 재현 절차를 대상으로 합니다. 자동 탐색 실행을 보류했습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "AvalancheTurkey/Claude-BugHunter-Lite",
+        "revision": "ed7004cd2ea9c11b7e9f13543d1ee7fc7e2e20ec",
+        "commitDate": "2026-12-04T00:15:55Z",
+        "path": "README.md",
+        "range": [
+          9,
+          16
+        ]
+      }
+    },
+    {
+      "rowId": "collections-d833b5292d173b93",
+      "item": "virtual-card-usdt-anthropic-enterprise-claude-team-vcc",
+      "category": "collections",
+      "kind": "구매·계정 필요",
+      "reason": "등록 문서의 절차를 끝까지 따라가려면 실제 결제 수단과 외부 서비스 계정이 필요합니다. 계정 변경과 구매 없이 재현할 수 있는 실행 기능을 설명에서 확인하지 못했습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "celiarceron-byte/virtual-card-usdt-anthropic-enterprise-claude-team-vcc",
+        "revision": "955bb347194d26304b208b868fe53cae8304bad4",
+        "commitDate": "2026-11-17T10:14:57Z",
+        "path": "README.md",
+        "range": [
+          1,
+          7
+        ]
+      }
+    },
+    {
+      "rowId": "git-workflow-98bc36c64cbdc0a6",
+      "item": "run-gemini-cli",
+      "category": "git-workflow",
+      "kind": "자격증명·원격 실행 필요",
+      "reason": "워크플로 실제 구동에 Gemini API 키 또는 지원되는 클라우드 인증과 GitHub Actions 실행이 필요합니다. 이 평가에서는 조직 키를 읽거나 작업을 원격에서 시작하지 않았습니다.",
+      "observedDate": "2026-12-10",
+      "source": {
+        "repo": "google-github-actions/run-gemini-cli",
+        "revision": "07d4f8d2ee4a891b5e2541e0ea2c78536ed7147d",
+        "commitDate": "2026-11-29T23:22:10Z",
+        "path": "README.md",
+        "range": [
+          47,
+          61
+        ]
+      }
+    }
+  ],
   "batches": {
     "b002": {
       "recordedAt": "2026-12-10T03:41:33+09:00",
@@ -2739,6 +4079,258 @@
           "outputSha256": "8d68a7462bb3d4f7e0a81f1c2359bb5a9522f78428fabd86788e49fb2b988e4f",
           "batchSeconds": 69.341334,
           "tokens": 6492,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12
+        }
+      }
+    },
+    "b012": {
+      "recordedAt": "2026-12-10T04:07:58+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "bce20e29c15eae5e355ef2473ce2fb3f0df407f831f135ca84fd90bd535ed777",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 53.84
+            }
+          ],
+          "outputSha256": "746da03fdd90b723e0e47ef5c6d5fd5d5e4eb6cbd506529d7c9fe545db7d72ba",
+          "batchSeconds": 50.106734,
+          "tokens": 19055,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        },
+        "guided": {
+          "promptSha256": "a29158059b253e3202b365f764f2871ca28174fc863bd023ea22886548458a43",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 60.53
+            }
+          ],
+          "outputSha256": "bd13c78222e30a0c03eec35df302a40fe4f472da96f06bce8339ab98b51deb62",
+          "batchSeconds": 56.573384,
+          "tokens": 23443,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        }
+      }
+    },
+    "b013": {
+      "recordedAt": "2026-12-10T04:09:26+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "41caff4e6d483d46f984757f28acb00330a277c184d80cc307895f1ecddb12ff",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 56.88
+            }
+          ],
+          "outputSha256": "2a308401c55e1625e990ed05db41d468cecb6ae09bbaa8f087bff9dfbf0f48ec",
+          "batchSeconds": 52.878249,
+          "tokens": 3729,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        },
+        "guided": {
+          "promptSha256": "8cd7a6d448dd721f9a4b68a38563f868af7dc0c0cdbc8bf79fc7d0cafcd4e95d",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 63.62
+            }
+          ],
+          "outputSha256": "d9e5d765e47cf095b856ebe0684c8afa5288a6dfa06d6fd8b9de739eff0f7157",
+          "batchSeconds": 59.789595,
+          "tokens": 8130,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 10
+        }
+      }
+    },
+    "b014": {
+      "recordedAt": "2026-12-10T04:11:03+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "eec5e9703ab7b4001f4eef51e203557f88ec4108935f739f1e1ab666ea50db61",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 75.55
+            }
+          ],
+          "outputSha256": "9b7515246b03073b97b444196bec2b9b1560edacc6eac321ac61549c8d59d0f0",
+          "batchSeconds": 72.143557,
+          "tokens": 4453,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12
+        },
+        "guided": {
+          "promptSha256": "1506db58f507f2abce571f55d3ff9efbbde15f53cc88d80a63661515dc7ffe4f",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 76.59
+            }
+          ],
+          "outputSha256": "fb59eae4892be527a330117f4e060a92602cc982d029d82d9c57adc009f9dcef",
+          "batchSeconds": 73.237758,
+          "tokens": 8858,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12
+        }
+      }
+    },
+    "b015": {
+      "recordedAt": "2026-12-10T04:11:59+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "9d023cc378e934f4b168e246ce2a413922a34cb627b18dfaa7948e9db9650571",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 66.8
+            }
+          ],
+          "outputSha256": "b93da2325335c8458620792af009806f0fa1d602ee3c687dd99eb256357381d5",
+          "batchSeconds": 62.851554,
+          "tokens": 6012,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        },
+        "guided": {
+          "promptSha256": "6fadb18fbf094c28e48748b4e37641b617b6e900d7614b1e83e3935e54952604",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 63.92
+            }
+          ],
+          "outputSha256": "c40b76629499b869e737e6e35f59212bf1212be40f03d5c56fcd643e7f0444b9",
+          "batchSeconds": 60.284894,
+          "tokens": 7446,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        }
+      }
+    },
+    "b016": {
+      "recordedAt": "2026-12-10T04:14:34+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "4045fa407fecc68299b86ad7d701431b9fa9523f17c73b6be2e42ee785883909",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 62.5
+            }
+          ],
+          "outputSha256": "83793e34f34b3b15acc59d6259e3b7008c99d8cd6d21f1d4b1739c9ada8dcf7b",
+          "batchSeconds": 59.080164,
+          "tokens": 3929,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        },
+        "guided": {
+          "promptSha256": "a2f0a387e4fbc694860e9773f850b86dd6a0f47a502adcde7f73d82f337c60aa",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 57.4
+            }
+          ],
+          "outputSha256": "aa22a2f5129bfd2af3c79992b495fb638e2d097cca78cd30127d6f3b4bdba8e7",
+          "batchSeconds": 53.822716,
+          "tokens": 7205,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 11
+        }
+      }
+    },
+    "b017": {
+      "recordedAt": "2026-12-10T04:17:46+09:00",
+      "model": "gemini-4-carbon-low",
+      "runs": {
+        "baseline": {
+          "promptSha256": "7b42ff7a143f12a580c011787e9bf60cda5f0adc525765fdf6b35e0eaa5419bb",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 64.98
+            }
+          ],
+          "outputSha256": "370fdd82faa2c74da02b5356d04adf569b5dfbd09241736926233b9273b58e7d",
+          "batchSeconds": 60.935671,
+          "tokens": 3654,
+          "toolEventTypes": [
+            "agent_response",
+            "user_input"
+          ],
+          "cases": 12
+        },
+        "guided": {
+          "promptSha256": "65faa184818fb0d7423c7155cabf4eaf0c46419067d61eaec6491333c80b738d",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "completed",
+              "wallSeconds": 64.75
+            }
+          ],
+          "outputSha256": "00f056c28711f11edc7220226d9497483373b6aa9fba72d6231f6750aa92be4a",
+          "batchSeconds": 61.2679,
+          "tokens": 7517,
           "toolEventTypes": [
             "agent_response",
             "user_input"

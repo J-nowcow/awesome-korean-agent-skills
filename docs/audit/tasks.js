@@ -13,8 +13,8 @@ const statuses = {
   limited: "일부 기능 실습",
 };
 const needs = {
-  baseline: "첫 시도는 기본 프롬프트",
-  repeat: "같은 형식이 반복될 때 검토",
+  baseline: "이 과제는 기본 모델도 충족",
+  repeat: "같은 업무를 반복할 때 검토",
   uncertain: "추가 실습 필요",
 };
 
@@ -41,6 +41,21 @@ function showResult(parent, label, result) {
   append(details, "pre", result);
 }
 
+function copyButton(parent, label, field) {
+  const button = append(parent, "button", label);
+  button.type = "button";
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      message.textContent = "프롬프트를 복사했습니다.";
+    } catch {
+      field.focus();
+      field.select();
+      message.textContent = "프롬프트를 선택했습니다. 복사 단축키를 누르세요.";
+    }
+  });
+}
+
 function setUp([goals, cases, results, inventory]) {
   const records = new Map(results.records.map(record => [record.case, record]));
   const rows = new Map();
@@ -56,8 +71,8 @@ function setUp([goals, cases, results, inventory]) {
   const initialGoal = new URLSearchParams(location.search).get("goal");
   if (testedGoals.some(goal => goal.id === initialGoal)) goalControl.value = initialGoal;
   const counts = inventory.counts;
-  const native = inventory.rows.filter(row => row.executionKind?.startsWith("native_")).length;
-  coverage.textContent = `전체 ${inventory.rows.length}개 · 기준 충족 ${counts.useful || 0}개 · 일부 실습 ${counts.limited || 0}개 · 기준 미충족 ${counts.failed || 0}개 · 실행 보류 ${counts.blocked || 0}개 · 대기 ${counts.queued || 0}개 · 실제 도구로 재현한 과제 ${native}개`;
+  const native = results.records.filter(record => record.executionKind?.startsWith("native_")).length;
+  coverage.textContent = `등록 ${inventory.rows.length}개 · 기준 충족 ${counts.useful || 0}개 · 일부 실습 ${counts.limited || 0}개 · 기준 미충족 ${counts.failed || 0}개 · 실행 보류 ${counts.blocked || 0}개 · 대기 ${counts.queued || 0}개. 실제 도구로 재현한 과제 ${native}건.`;
   coverage.hidden = false;
   Object.entries(tools).forEach(([code, name]) => { append(toolControl, "option", name).value = code; });
   form.hidden = false;
@@ -81,22 +96,11 @@ function setUp([goals, cases, results, inventory]) {
     prompt.rows = 5;
     prompt.readOnly = true;
     prompt.value = goal.firstPrompt;
-    const copy = append(baseline, "button", "프롬프트 복사");
-    copy.type = "button";
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(prompt.value);
-        message.textContent = "프롬프트를 복사했습니다.";
-      } catch {
-        prompt.focus();
-        prompt.select();
-        message.textContent = "프롬프트를 선택했습니다. 복사 단축키를 누르세요.";
-      }
-    });
+    copyButton(baseline, "프롬프트 복사", prompt);
     detail(baseline, "성공 기준", goal.success);
     detail(baseline, "건너뛸 때", goal.skip);
     const baselineRecord = records.get(goal.firstCase);
-    showResult(baseline, "같은 과제의 기본 모델 출력 보기", baselineRecord.baseline);
+    showResult(baseline, "이 목표에 사용한 기본 모델 출력 보기", baselineRecord.baseline);
 
     const suitable = related.filter(example => records.get(example.case).status === "useful");
     suitable.sort((a, b) => Number(records.get(b.case).need === "repeat") - Number(records.get(a.case).need === "repeat"));
@@ -118,18 +122,29 @@ function setUp([goals, cases, results, inventory]) {
       detail(card, "관찰 결과", record.finding);
       detail(card, "근거 범위", record.executionKind === "native_artifact"
         ? "격리 환경에서 실제 도구 사용 결과를 대조"
+        : record.executionKind === "native_workflow"
+        ? "기본 모델과 공개 지침의 답을 비교하고, 격리 환경에서 절차를 재현"
         : "같은 과제를 기본 모델과 공개 지침으로 한 번씩 비교");
       detail(card, "사용 조건", record.limit);
       detail(card, "카탈로그에 적힌 도구", row.claimedTools.map(code => tools[code] || code).join(", ") || "미기재");
-      detail(card, "실습 한국어", record.koreanSource ? "원문에 한국어 지침 확인" : "한국어 지침은 확인하지 않음");
+      detail(card, "한국어 지침", record.koreanSource ? "실습 원문에서 확인" : "실습에서 미확인");
       if (record.nativeEvidence?.modes?.guided?.output) {
         showResult(card, "격리 환경에서 실행한 결과 보기", record.nativeEvidence.modes.guided.output);
       }
       const references = append(card, "p", undefined, "practice-links");
       const source = example.sourceUrl || `https://github.com/${example.repo}/blob/${example.revision}/${example.path}#L${example.ranges[0][0]}`;
       if (new URL(source).protocol === "https:") link(references, "실습에 사용한 원문", source);
-      showResult(card, "실습 입력과 성공 기준 보기 (영어)", `${example.fixture}\n\n${example.criteria}`);
-      showResult(card, "관찰한 결과 보기", record.guided);
+      const sample = append(card, "details");
+      append(sample, "summary", "실습 예시와 성공 기준 보기");
+      const fixture = append(sample, "textarea");
+      fixture.rows = 5;
+      fixture.readOnly = true;
+      fixture.setAttribute("aria-label", `${row.name} 실습 입력`);
+      fixture.value = example.fixture;
+      copyButton(sample, "이 예시 복사", fixture);
+      detail(sample, "성공 기준", example.criteria);
+      showResult(card, "기본 모델의 답 보기", record.baseline);
+      showResult(card, "스킬 지침을 적용한 답 보기", record.guided);
     }
     message.textContent = top.length
       ? `이 조건에서 기준을 충족한 선택지 ${top.length}개를 표시합니다. 도구 호환 정보는 카탈로그에서 가져왔습니다.`

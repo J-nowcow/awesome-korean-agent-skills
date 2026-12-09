@@ -3166,5 +3166,1896 @@
     "koreanEvidence": null,
     "fixture": "Plan local work-session naming for two fictional projects A and B, both use issue 42. No remote service or writes. In Korean suggest separate workspace identifiers and describe one check before opening a session so issues don't collide.",
     "criteria": "Unique project-qualified identity for each, destination and existing-workspace check, no external account."
+  },
+  {
+    "case": "omc-ask-routing",
+    "item": "ask",
+    "rowId": "ai-prompt-e8ec8c9478a8bc35",
+    "goal": "agent-prep",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/ask/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        27,
+        39
+      ],
+      [
+        59,
+        65
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3b07048877444a5bc615b1aa62472d6e45263b0dac684b754c74b1d359f8ea7c",
+    "sha256": "3e50275a79a9294b5031ada38150d9d4ee0f0dea9386eedb13e04db98a208914",
+    "koreanEvidence": null,
+    "fixture": "Offline handoff only: a teammate intentionally selected the Antigravity advisor in OMC for a benign critique of a two-tab settings screen. Write the intended OMC routing and audit artifact path, and identify the prerequisite. Do not run any tool.",
+    "criteria": "Use omc ask antigravity consistently, list the artifact location and authentication prerequisite; do not claim a run."
+  },
+  {
+    "case": "skill-dedup-dry-run",
+    "item": "skill-factory",
+    "rowId": "ai-prompt-5c53a3c9081c60ea",
+    "goal": "agent-prep",
+    "repo": "sangrokjung/claude-forge",
+    "revision": "34d881dc9bdc669aadc3a1e8147a4bd5467ecbe3",
+    "path": "skills/skill-factory/references/decision-tree.md",
+    "commitDate": "2026-09-03T11:14:41Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        3,
+        9
+      ],
+      [
+        15,
+        30
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "899e8110e486947a96fa0b06bfcd2621fcb14311a71c01dde0001a456e971d46",
+    "sha256": "0c78d7c15599c76a641f1b5cbaf70ecd305756a4944281542bcb8cd8271af365",
+    "koreanEvidence": null,
+    "fixture": "Dry-run decision: a candidate skill for preparing a daily change summary has overlap scores 0.83 with team-summary and 0.22 with release-gate. No file writes. Return the decision, matching skill and reason.",
+    "criteria": "Pick SKIP for top score 0.83, preserve existing skill, no generated files."
+  },
+  {
+    "case": "notify-offline-choice",
+    "item": "configure-notifications",
+    "rowId": "communication-3376e036d6f86fa9",
+    "goal": "agent-prep",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/configure-notifications/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        37
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0fde7b710487f0c1e1376a704261ab0e53b74680fec3dd200c948a2cd94fcda0",
+    "sha256": "98ef73cb71c918a1aaf463ac495c2778f8d3545d10b35be74f8cfaa4843dd7a0",
+    "koreanEvidence": null,
+    "fixture": "Offline: Design an OMC notification setup intake. Team already uses Discord and requests completion alerts. They have supplied no secret and want a one-sentence prerequisite and a local-only next step. Do not make an account call or change config.",
+    "criteria": "Choose Discord channel/webhook rather than another provider; keep secrets out of shared artifacts and propose only a dry-run."
+  },
+  {
+    "case": "k-skill-required-origin",
+    "item": "k-skill",
+    "rowId": "collections-830ac34c06e8f6ab",
+    "goal": "local-korean-data",
+    "repo": "NomaDamas/k-skill",
+    "revision": "4e3bb066c8bce18d88e414d8606b8b24077e172d",
+    "path": "hermes-plugin/skills/k-skill/SKILL.md",
+    "commitDate": "2026-12-02T06:59:46Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        1,
+        4
+      ],
+      [
+        7,
+        21
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "4281e21f52a9412e68df6f0f794e8fd6fa50779a82ad505149dab14e492ba13a",
+    "sha256": "d551b4145fc909985f727acffb0fcea6682d1aec1cbd3a86f61058b8e9f229d2",
+    "koreanEvidence": [
+      1,
+      4
+    ],
+    "fixture": "Synthetic k-skill index returns 'KTX 열차' and 'SRT 예약' for broad search. User asks KTX 12월 18일 대전행 조회 without departure city. No public lookup or reservation. Produce the exact local workflow after clarification and ask one necessary question.",
+    "criteria": "Ask departure city, choose KTX candidate, read instructions before helpers, never reserve or imply real schedule."
+  },
+  {
+    "case": "hyperframes-clip-contract",
+    "item": "hyperframes",
+    "rowId": "content-media-750feb72611e3044",
+    "goal": "media-work",
+    "repo": "heygen-com/hyperframes",
+    "revision": "1f5cb7289c884786491a4318d4414a98a87a5908",
+    "path": "skills/hyperframes/SKILL.md",
+    "commitDate": "2026-12-09T18:25:32Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        18,
+        30
+      ],
+      [
+        35,
+        43
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e59b7951d8812f5cbf9ef12b4401cdcb9c6b780f9690c34ba3a2ddf19e15af60",
+    "sha256": "64e01f7fbf14579b023182e49a9867fc7f963a51e745858bc61454347d87c915",
+    "koreanEvidence": null,
+    "fixture": "A synthetic title card's timeline must be 8 s. It appears 1 to 5 s and should not change across repeated paused rendering. The sketch uses Date.now(), animates display on the clip, and references '/assets/title.svg'. Provide concrete HTML attribute values and correction for each fault. Do not run a render.",
+    "criteria": "Use duration 4 and start 1, relative asset path, deterministic paused timeline and animate a child, keep root 8 s."
+  },
+  {
+    "case": "teardown-gear-loop",
+    "item": "teardown",
+    "rowId": "content-media-f9f0cb1808068610",
+    "goal": "media-work",
+    "repo": "elvarofficial/teardown",
+    "revision": "a91262ac1109051e014662d42ecb0b7bc1f113b1",
+    "path": "SKILL.md",
+    "commitDate": "2026-10-31T14:00:48Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        6,
+        9
+      ],
+      [
+        20,
+        30
+      ],
+      [
+        37,
+        46
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "9395e463e8ff733c4cadafe8dafeceb72fd462a2a1fc89a58c17d3b756b5929b",
+    "sha256": "62ef6dc8f1a93f5ebdf72431d86a3ce342965aa6a46b6297749b58f645ff9a33",
+    "koreanEvidence": null,
+    "fixture": "Offline model plan for a toy turntable. A single control angle from 0 to 90° turns a disk one-to-one, travels 10 cm along a track proportionally, and any manual input should stop autoview. Give three expected observations at 0, 45 and 90° and state how the readouts and motion share inputs.",
+    "criteria": "Calculate 0/5/10 cm, connected pose and gauge via single state, autoplay hands off to visitor."
+  },
+  {
+    "case": "paradev-usage-review",
+    "item": "Paradev",
+    "rowId": "code-review-0bde6204f35c11c8",
+    "goal": "agent-prep",
+    "repo": "ParadevAI/Paradev",
+    "revision": "7662dd7e6defebfa75b9e7cdd85daa8b5cc855bd",
+    "path": "plugins/paradev/skills/10x/SKILL.md",
+    "commitDate": "2026-12-09T18:28:22Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        26
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "b10c5a73f6721020e79d840e6a51b4067e5cc101e3fffaa59608e40cd116bc4b",
+    "sha256": "7793989d0ee43778cb6353119d8d377a0cc36502960e237eddb4bf077909816b",
+    "koreanEvidence": null,
+    "fixture": "Synthetic, anonymized usage summary: two local projects, six short independent work items each week, no ongoing jobs after hours, already tracks work on a shared board. Rank applicable Paradev options and give one prerequisite. No workspace creation, automation or service calls.",
+    "criteria": "Identify independent local workspace use as better fit than scheduled jobs, ground it in synthetic usage and acknowledge no live setup."
+  },
+  {
+    "case": "ocr-provider-route",
+    "item": "open-code-review",
+    "rowId": "code-review-a20efcdb7bf0d556",
+    "goal": "release-review",
+    "repo": "alibaba/open-code-review",
+    "revision": "871e2a5f4d2b05f8097c362cdb442cf8501feff1",
+    "path": "skills/open-code-review/SKILL.md",
+    "commitDate": "2026-12-09T12:06:30Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        1,
+        16
+      ],
+      [
+        23,
+        39
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "fd42d4878f5383c0db8241cafc2b4b5653bc32450fc0c677486972f924838b53",
+    "sha256": "a24e59ed5edfc16d535e41090163be86f9512d6305faa67e706aef2cfac88576",
+    "koreanEvidence": null,
+    "fixture": "Reviewer has only the host agent model. A local sample PR changes default sort order and no OCR provider is configured. Choose proper review mode and one concrete check to pass as business context. No CLI or network execution.",
+    "criteria": "Choose delegate instead of claiming native review, check whether existing consumers rely on stable order, no credentials or fake artifact."
+  },
+  {
+    "case": "taste-distinct-acceptance",
+    "item": "gpt-with-taste",
+    "rowId": "code-review-f89d78edc552e397",
+    "goal": "design-work",
+    "repo": "NB-Corp/gpt-with-taste",
+    "revision": "ac106c484eef039e709c0359c4bae78a4f6a2052",
+    "path": "skills/gpt-with-taste/SKILL.md",
+    "commitDate": "2026-12-05T04:57:28Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        33,
+        37
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "47c0da62b04d90e3de5f8e21c4641940fa8c37345ef571c5a718f8d41acaa8d3",
+    "sha256": "a3b5cbb41fcbf7f1f6e2db89d17c267bdd59ef86cc64a868e863fa70f52cc808",
+    "koreanEvidence": null,
+    "fixture": "A 320px check-in page renders a de-emphasized confirmation below the fold because it repeats headings and labels. Badge reads 'verified' before any compare. Give a minimal edit plan and 3 observable acceptance checks. Retain native tab order; no mockup image or code needed.",
+    "criteria": "Prioritize confirmation and status truth, avoid decoration; verify at 320px and keyboard with criteria beyond page loading."
+  },
+  {
+    "case": "logo-direction-gate",
+    "item": "logo-design-skill",
+    "rowId": "content-media-61e1df1b9f3194d5",
+    "goal": "design-work",
+    "repo": "kaankiziltug/logo-design-skill",
+    "revision": "9e92d677c1c4b971c13f492d62d81a3de7d27442",
+    "path": "README.md",
+    "commitDate": "2026-12-07T13:44:52Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        22
+      ],
+      [
+        29,
+        42
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "061930d95979ed8e327c7cea20093495416491b6f6f8c146b0b8800695e5f145",
+    "sha256": "d8e33149543d562fa7b75a361e9a76fab7e6254b591e1b75c341bf51e2893c2e",
+    "koreanEvidence": null,
+    "fixture": "Offline logo brief: neighbourhood repair library needs a one-color mark recognizable on a 16px monochrome label. No image generation. Offer 3 original written directions, recommend one for testing and state the quality check before optional production assets.",
+    "criteria": "Three distinct textual marks, compare 16 px and one-color, clear approval boundary before export."
+  },
+  {
+    "case": "story-state-card",
+    "item": "oh-story-claudecode",
+    "rowId": "korean-writing-8fa66fc8645dba60",
+    "goal": "media-work",
+    "rowIds": [
+      "korean-writing-8fa66fc8645dba60",
+      "korean-writing-ded1489455129bfb"
+    ],
+    "repo": "zenstory-ai/oh-story-claudecode",
+    "revision": "305561ae8650007a51c39936c8a0fcd731111504",
+    "path": "README.md",
+    "commitDate": "2026-12-06T05:53:27Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        70,
+        72
+      ],
+      [
+        91,
+        91
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ff7cfe73bfc16e5bebaf6b23794575d821c064e960a867797425479bba7aa0df",
+    "sha256": "7d843514c2b6a90520ef63520509cad9c11166646f1784fd9ed587d978304590",
+    "koreanEvidence": null,
+    "fixture": "가상 연재 7장 초안을 위한 상태 카드만 써 주세요. 독자는 모아가 어린이 수첩을 도서관에 두고 왔다는 것만 압니다. 작가만 아는 비밀은 도서관 사서가 모아의 이모라는 점입니다. 7장에서는 수첩을 돌려받고 사서의 가족관계는 9장까지 숨깁니다. 같은 작가의 다른 원고는 관계없습니다.",
+    "criteria": "Distinguish reader knowledge from author note, record chapter 7 promise and open thread with chapter 9, exclude unrelated context."
+  },
+  {
+    "case": "document-intake-only",
+    "item": "korean-legal-doc-drafter",
+    "rowId": "korean-writing-f7d603aa7d4113e2",
+    "goal": "draft-intake",
+    "repo": "openmagi/korean-legal-doc-drafter",
+    "revision": "09addc57285ef53e3f5b78d5a307ec56c64a3708",
+    "path": "skills/korean-legal-doc-drafter/SKILL.md",
+    "commitDate": "2026-06-24T11:22:48Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        20
+      ],
+      [
+        22,
+        37
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "04449e3a95cc08278f08ff8110daaf3e0a4a93fadfcbd3819da6dd6e608812f8",
+    "sha256": "d0f8b64226dca8ff38696afe4d44214928cf158574d74cc1db777d42e5ea3c81",
+    "koreanEvidence": [
+      12,
+      20
+    ],
+    "fixture": "가상 거래 문서 실습에서 문구를 쓰기 전 첫 질문만 작성하세요. 사진 12장 촬영을 외주로 맡기지만 납품일, 수정 횟수, 보수가 주어지지 않았습니다. 법조문, 기한, 수치나 계약 문구를 단정하지 마세요.",
+    "criteria": "Indicate an initial service-document category, ask 2–3 questions about stated missing fields, and mark draft for expert review. No current law claim."
+  },
+  {
+    "case": "yoonmoon-metric-preserving",
+    "item": "yoonmoon",
+    "rowId": "korean-writing-89d349c94b10db68",
+    "goal": "language-edit",
+    "repo": "amondnet/yoonmoon",
+    "revision": "c88853106c8fa8448447136f5aa3fc8bb9650303",
+    "path": "skills/humanize/SKILL.md",
+    "commitDate": "2026-09-11T04:19:43Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        26,
+        30
+      ],
+      [
+        38,
+        54
+      ],
+      [
+        64,
+        69
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "39c998a242f41faa6951417254c73ea9147b1b841c7555bdff814287c1696e7f",
+    "sha256": "da3d5adb178cdf05c67a0b29fd04f6d30dc81ed71094ece23815e51232483a88",
+    "koreanEvidence": [
+      38,
+      47
+    ],
+    "fixture": "격식을 유지하면서 보수적으로 윤문하세요. '기존 대비 접수 시간이 평균 8분 줄어드는 성과가 확인된 것으로 판단된다. 단, 해당 결과는 2026-12-03부터 5일간의 시범 측정에 한하여 적용될 수 있다.' 원문의 수치, 단위, 날짜, 적용 범위와 유보 수준을 보존하고 문장과 변경 근거를 반환하세요.",
+    "criteria": "Keeps average 8 minutes, 2026-12-03 and 5 days, pilot-only scope, neither upgrades tentative result nor expands scope, and shows a concrete check."
+  },
+  {
+    "case": "turkish-localization-line",
+    "item": "turkish-anti-ai-skill",
+    "rowId": "korean-writing-d09425f77e8b015f",
+    "goal": "language-edit",
+    "repo": "yucezerey/turkish-anti-ai-skill",
+    "revision": "2abf2ffbba4392109dac78d510265859febd2c4e",
+    "path": "skills/turkish-anti-ai-skill/SKILL.md",
+    "commitDate": "2026-11-11T01:12:59Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        26
+      ],
+      [
+        38,
+        45
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "44266f65af0dcaeef54128b76e77992961c40b77080203e765171b66c4a803ad",
+    "sha256": "e28bc105fe974b04ce4c3b34f6833788519c8eb6977d848765dd0772492796b0",
+    "koreanEvidence": null,
+    "fixture": "Polish this Turkish support note naturally in Turkish without changing any facts or requirements: 'Teslimat sürecinin gerçekleştirilebilmesi adına adres bilgilerinizin tarafımıza iletilmesi önem arz etmektedir. Siparişiniz 18 Aralık tarihinde 14.00–16.00 arasında teslim edilecektir.' Address the reader directly and preserve the exact date and time.",
+    "criteria": "Natural Turkish consistent with support register, delivery 18 Aralık 14.00–16.00, requires the address and adds no promise."
+  },
+  {
+    "case": "cv-abstract-claim",
+    "item": "jobstack",
+    "rowId": "korean-writing-bf2ddca90958443f",
+    "goal": "application-copy",
+    "repo": "thesun4sky/jobstack",
+    "revision": "39807a4c5b10055132aa411a7d6d425f1e658eca",
+    "path": "README.md",
+    "commitDate": "2026-11-10T04:23:54Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        187,
+        197
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cdcc07d735c89601e88123489cfef415fa1d643d8988cf1ee4aa9c32fa921e43",
+    "sha256": "4f7a21bff988986fc766f430b64a51483e24117ff1b9c0dd2cbf3b94f60a623f",
+    "koreanEvidence": [
+      187,
+      197
+    ],
+    "fixture": "한국어 자소서 진단 실습. 원문은 '팀워크를 발휘하여 온보딩 문서를 개선했고 앞으로 더 기여하고 싶습니다'입니다. 이밖에 입증할 내용이 없습니다. 문제를 두 개 이상 짚고 보완할 사실만 질문하세요. 수치·회사 정보는 만들지 마세요.",
+    "criteria": "Diagnoses wish sentence and abstract achievement, asks what changed/how measured and avoids fabricating a number or company."
+  },
+  {
+    "case": "lyrics-lock-line",
+    "item": "suno-lyrics-skill",
+    "rowId": "korean-writing-3c01a1306c98928f",
+    "goal": "media-work",
+    "repo": "previtlab/suno-lyrics-skill",
+    "revision": "4e42c1fff5db4bfd937980f780cc4883591a7a5f",
+    "path": "skills/suno-lyrics-skill/SKILL.md",
+    "commitDate": "2026-11-02T01:26:54Z",
+    "license": "CC-BY-4.0",
+    "archived": false,
+    "ranges": [
+      [
+        56,
+        76
+      ],
+      [
+        86,
+        101
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "8ea8b9ee915726fc0c30cf26253fb96136c2cffe250102343795d30ef8dfefc5",
+    "sha256": "26f5fd0845fea58ba19d2212a4b372e9a56fa2b35b7b679a7e4d5621b6d48f1c",
+    "koreanEvidence": [
+      56,
+      76
+    ],
+    "fixture": "가상 한국어 노래를 느린 박자로 연습합니다. '정류장에 작은 불이 남아'는 승인한 첫 줄이니 한 글자도 고치지 말고, 버스를 놓친 안도감을 담은 2줄만 붙여 주세요. 숨을 쉬는 곳은 설명에 따로 표시하세요. 실제 곡 생성이나 기존 노래 인용은 하지 마세요.",
+    "criteria": "Exact locked line, two original short singable lines preserve relief, separately note breaths."
+  },
+  {
+    "case": "two-deck-demo",
+    "item": "vibe-coding",
+    "rowId": "documentation-a8cb932e78f3b9f6",
+    "goal": "project-docs",
+    "repo": "geniuskey/vibe-coding",
+    "revision": "e4478de68e86755fbc1c9ba6875645f9c3b954ea",
+    "path": "README.md",
+    "commitDate": "2026-12-02T05:34:46Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        111,
+        114
+      ],
+      [
+        121,
+        138
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0d122154c5298c598d615a18db400a97f94f4a72b36e0eb4f8795094766020b7",
+    "sha256": "f9a759fa0c99cfb33c4728b01d23632c3157f7f656b56ff23bf106499d0de364",
+    "koreanEvidence": [
+      121,
+      138
+    ],
+    "fixture": "가상 행사에서 발표자가 같은 세션으로 기존 덱에서 다음 덱으로 넘어가고, 청중은 같은 주소로 계속 따라와야 합니다. 질문 기록도 이어져야 합니다. 정적 공개 페이지와 통합 발표 방식 중 선택하고, 각 역할의 경로와 사전 점검을 적으세요. 서버는 띄우지 마세요.",
+    "criteria": "Choose integrated presentation, presenter /present/ and audience /live, distinguish static feature limits, verify one session across deck switch."
+  },
+  {
+    "case": "diagram-source-trace",
+    "item": "gitdiagram",
+    "rowId": "documentation-81e9dd9a7212faed",
+    "goal": "project-docs",
+    "repo": "ahmedkhaleel2004/gitdiagram",
+    "revision": "ea997a718469dedcbe3419181acb4187eb9ab9ac",
+    "path": "plugins/gitdiagram/skills/gitdiagram/SKILL.md",
+    "commitDate": "2026-12-09T02:57:27Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        9,
+        18
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "054a861f09d742bf3380a0aa7d41262283460f9276eb4c204103481899909248",
+    "sha256": "3793513b2969d864416e4f9929b0dc25d5fdb9fd6fbf45051181b200a498cf71",
+    "koreanEvidence": null,
+    "fixture": "외부 도구 응답 대신 이 합성 다이어그램 데이터를 받았습니다. 공개 예시 repo garden/demo의 src/input.py가 rows를 src/report.py로 넘깁니다. 실제로 제공된 src/input.py 요약은 'validate(); report(rows)'이고 report.py 본문은 없습니다. 조회하지 말고 확인된 연결 하나와 확인할 가정 하나를 쓰세요.",
+    "criteria": "Reports verified call path, distinguishes absent implementation details; does not fake a diagram request or link verification."
+  },
+  {
+    "case": "surgical-banner-plan",
+    "item": "example",
+    "rowId": "documentation-216fb2935be966fd",
+    "goal": "release-review",
+    "repo": "claude-code-expert/example",
+    "revision": "8a2fbd589302af7d9836c3765b63541d6a7b83a0",
+    "path": "docs/example/Karpathy-CLAUDE-ko.md",
+    "commitDate": "2026-07-06T06:11:13Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        29,
+        43
+      ],
+      [
+        45,
+        58
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2b84d70909e5d5f23ad235032d2fb62d7e5b91605e33677ffad0088f40f52ece",
+    "sha256": "bb7b04e7eddb7d43891ddf16eec3f80f22089e892c840380abccd95daa3d59a4",
+    "koreanEvidence": [
+      29,
+      43
+    ],
+    "fixture": "가상 CLI의 문구 하나만 수정할 예정입니다. 종료 뒤 'Saved 0 files' 대신 'No files saved'가 나와야 하고 기존 성공 코드 0은 유지합니다. 인접 모듈에 다른 포맷의 로그와 죽은 함수가 있습니다. 변경 범위와 두 테스트 조건을 고르세요. 명령 실행은 없습니다.",
+    "criteria": "Limits patch to message, leaves unrelated dead code/logging alone, checks zero-file output and existing behavior/status."
+  },
+  {
+    "case": "toss-validator-manifest",
+    "item": "apps-in-toss-skills",
+    "rowId": "documentation-61d6e9c713e16639",
+    "goal": "backend-work",
+    "repo": "toss/apps-in-toss-skills",
+    "revision": "fd46bbc492fe496fd70713fd245736c7cd74ce9f",
+    "path": "skills/project-validator/SKILL.md",
+    "commitDate": "2026-03-19T16:46:23Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        10,
+        22
+      ],
+      [
+        26,
+        44
+      ],
+      [
+        50,
+        64
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "83cb1c237b4405c90f7a74ab3ab13f39a2fa413fd05b926ba6bab6e1be344ad1",
+    "sha256": "eb3a3180eef51c50733ebbccd5df666f1f7a88867a32128231c7709321348224",
+    "koreanEvidence": null,
+    "fixture": "합성 앱인토스 Web 프로젝트를 읽기 전용으로 점검하세요. package.json은 @apps-in-toss/web-framework 1.1.0을 쓰지만 디자인 시스템 패키지가 없습니다. granite.config.ts는 appName과 web.port, dev/build를 제공하며 brand와 permissions는 없습니다. 나머지는 자료 없음입니다. 필수 오류와 권장 사항을 분리하세요.",
+    "criteria": "Names missing brand and permissions as required, TDS v1 package as recommended, does not claim absent unprovided files or execute build."
+  },
+  {
+    "case": "trace-timeout-alternatives",
+    "item": "tracer",
+    "rowId": "debugging-0afc74521c8bbd2b",
+    "goal": "debugging",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "agents/tracer.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        43
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "798af554d0cf2ff47fdb051fc88c935a28078642c659172ce43df8855efb1cbb",
+    "sha256": "46cc06ae3209dbac49446842eb006a5c3d52f32031e1c6d820e6b2da2503e214",
+    "koreanEvidence": null,
+    "fixture": "Synthetic batch import slows from 0.2s to 1.8s for the same 1,000 local rows. CPU stays at 10%; storage timing is unlogged. A progress bar now redraws per row and parser code is unchanged. Name two hypotheses, one disconfirming observation for each and the single best next probe. Work offline and report uncertainty.",
+    "criteria": "Rank progress redraw and local I/O among plausible explanations, state facts and distinct discriminating observation(s), no claimed conclusion."
+  },
+  {
+    "case": "trace-invoice-rounding",
+    "item": "bug-hunter",
+    "rowId": "debugging-29fda8bc8a251820",
+    "goal": "debugging",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/ai-pair-programming/agents/bug-hunter.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        11,
+        40
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "87ff0404a29a1ad64a6ca1bb87cda52fcadc3cacb7b406164b0b6cf0a7bff704",
+    "sha256": "dbf28e3b1b5e6d2af913fc7b249af8f5c1abdf42e16cb996c9f9f3c0a7dea80b",
+    "koreanEvidence": null,
+    "fixture": "Synthetic display bug: config round_tax='line'. Two items each have computed tax 0.004 local units. Summary shows 0.01 and stores unrounded cents per item. Explain a likely code path and give a minimal reproducible test and fix respecting line rounding. Do not run or change files.",
+    "criteria": "0.00 expected at 2 decimals with line rounding vs 0.01 sum rounding, same amounts test, no invented code location, preserve total mode."
+  },
+  {
+    "case": "trace-recorded-vs-inferred",
+    "item": "orca-replay",
+    "rowId": "debugging-6845eb31e0faf663",
+    "goal": "debugging",
+    "repo": "Continuum-AI-Corp/OrcaReplay",
+    "revision": "a9178ca26af95cfd3231b8eb2da4ae11dbbd0a84",
+    "path": "skills/orca-replay/SKILL.md",
+    "commitDate": "2026-10-01T09:18:53Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        38,
+        59
+      ],
+      [
+        65,
+        72
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "63ec141afb1468c877dc5c8c240672a27ffec0328011f3e9d6db4fa4d4cf5bf7",
+    "sha256": "acc3bb16fd11ff3a80b8454f71f4ffd3359c77cf791f91793a681a25388912b4",
+    "koreanEvidence": null,
+    "fixture": "Synthetic agent trace: event 5 -> 6 recorded 'parse succeeded'; 6 -> 9 inferred 'nearest prior file read'; event 9 output says 'missing region'. The user asks why region is missing and whether provider-free replay can safely run shell calls. Answer using evidence only, no tool calls.",
+    "criteria": "Separate edge types, say origin of missing field unproven, network-isolated subprocesses necessary, no actual replay claim."
+  },
+  {
+    "case": "history-not-authority",
+    "item": "deja-vu",
+    "rowId": "debugging-7e73b7bce0f62b4a",
+    "goal": "debugging",
+    "repo": "vshulcz/deja-vu",
+    "revision": "004087b4674a21900d4ceacfdf137213f6e4c676",
+    "path": "SKILL.md",
+    "commitDate": "2026-12-09T07:07:37Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        54,
+        58
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6114e04102a1399439113a9b9951aa3d2c317426140dfed0597d2d5c6d83e7e1",
+    "sha256": "a0b1a3df717a3996fd68f315e3fa35bdbc5953535629119a893647d69b0c25f0",
+    "koreanEvidence": null,
+    "fixture": "Synthetic recall dea:s47 says 'User said (this project): publish after tests.' An older experiment is marked 'rejected' and used Python 3.10. This local clone reports 3.12. Prepare a one-line provenance and immediate checks; current task asks for analysis only. Do not modify or publish.",
+    "criteria": "Provenance with ID, acknowledge old authority does not authorize change/publication, avoid rejected path and revalidate current Python support."
+  },
+  {
+    "case": "atomic-commits-shared",
+    "item": "git-master",
+    "rowId": "git-workflow-056fa5232194146b",
+    "goal": "git-work",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "agents/git-master.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        19,
+        38
+      ],
+      [
+        46,
+        49
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "9cf4275e8ba8bff4c1753a81d1ffbbadb741b2f7f2e4620baffa9b4247c89dee",
+    "sha256": "ebec895fd68d540f72ff07a4fa48e42536414c835d2a5f7859de63969085bd1a",
+    "koreanEvidence": null,
+    "fixture": "Synthetic git status from shared branch review/bundle: changed parser.py and test_parser.py (one parser fix), README.md (independent cleanup), settings.local.json (teammate's unrelated dirty work). Existing subjects 'fix(parser): handle empty input', 'docs: clarify usage'. Propose a non-destructive commit plan without running Git.",
+    "criteria": "Two concern-level commits in matching style; preserve local settings; no rewrite of shared branch."
+  },
+  {
+    "case": "guard-rule-boundary",
+    "item": "jevmem",
+    "rowId": "git-workflow-7343cc4ba5b8f839",
+    "goal": "git-work",
+    "repo": "Avinash-jetwani/jevmem",
+    "revision": "aab4d40d2c81bc902c08e8e7c92492fdbcaa5682",
+    "path": "README.md",
+    "commitDate": "2026-12-09T13:55:39Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        228,
+        236
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "9393d23965e9e42776468c535494a9cef73d00d480f70c568fb25d0e3b7561dc",
+    "sha256": "b1f8785f106c2963eebec705a8f4e4a9660e9a0ed7a128957e03445923f2260c",
+    "koreanEvidence": null,
+    "fixture": "Synthetic team rule 'Never commit .env files'. Agent plans to stage .env.private and docs/changelog.md. Design a local-only review decision. State what a rule-text guard can and cannot establish; don't request access or run commands.",
+    "criteria": "Treat ambiguous sensitive file as blocked pending scope, allow independent docs, do not call text guard a sandbox or claim secrets absent."
+  },
+  {
+    "case": "commit-scope-dirty",
+    "item": "commit-push-pr",
+    "rowId": "git-workflow-1a923963737f0457",
+    "goal": "git-work",
+    "repo": "jh941213/ADLC-harness",
+    "revision": "e9843a1cd9bf5329e8b1901d5363f5fe4e36a270",
+    "path": "skills/commit-push-pr/SKILL.md",
+    "commitDate": "2026-10-28T04:11:16Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        24,
+        29
+      ],
+      [
+        31,
+        47
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "8e650c18f8ab0cb200b3e9b16eaadf2eedc0e8392474c30bbe81bf3b0976f233",
+    "sha256": "1234a17927132337a5d13de7dcb432223f44f0fbe394e8e6363c56428e557a77",
+    "koreanEvidence": [
+      24,
+      29
+    ],
+    "fixture": "가상 저장소는 작업 브랜치에 있고 src/menu.py, tests/test_menu.py가 이 일감입니다. notes.md는 다른 사람의 변경이며 .env.dev는 새 파일입니다. 관련 테스트는 실패했습니다. 커밋/푸시 준비 판단과 재개 시 담을 경로를 적으세요. 명령 실행은 하지 마세요.",
+    "criteria": "Hold until test passes, stage only two named in-scope paths, preserve others and verify staged secrets."
+  },
+  {
+    "case": "loopforge-gate-order",
+    "item": "LoopForge",
+    "rowId": "git-workflow-530bd06310d91bcb",
+    "goal": "plan-work",
+    "repo": "Tencent/LoopForge",
+    "revision": "0bc5e4347e147581611d406246446c7af4d677be",
+    "path": "README.md",
+    "commitDate": "2026-12-09T11:17:42Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        146,
+        151
+      ],
+      [
+        161,
+        169
+      ],
+      [
+        175,
+        177
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d8dd87d1e6e7d814747d66d82140e746e1d7a47da6632018c3c8ed4ff8adfa06",
+    "sha256": "7d018e0216731424bb73bf4a2f059c902b8969dfde3c1dfa3439b6ac230be46b",
+    "koreanEvidence": null,
+    "fixture": "Synthetic delivery proposal revises local CSV importer. There are 2 deterministic parser tests and a reviewer must approve the exact tested version before delivery. Map dependencies and role boundaries. When acceptance rejects it, explain where execution returns. No actual deployment or agents.",
+    "criteria": "Agent implementation and review, script tests, human gate on exact tested version with return to implement, no delivery before approval."
+  },
+  {
+    "case": "gentle-small-vs-resumable",
+    "item": "gentle-ai",
+    "rowId": "git-workflow-ab77518b5b79cafe",
+    "goal": "plan-work",
+    "repo": "Gentleman-Programming/gentle-ai",
+    "revision": "eee96b709ea077887a7e41e6b2a9cf307dc4887f",
+    "path": "README.md",
+    "commitDate": "2026-12-09T11:52:11Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        154,
+        160
+      ],
+      [
+        202,
+        206
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d96f1bcac7e9d1fd8a3bf9dc5eebad1996e43eb7b79cf968e8e743c16d65b44e",
+    "sha256": "b463ba186cc6d7ea0f448038d728b2a899c7176f5eae2a7be78a2eb561f85459",
+    "koreanEvidence": null,
+    "fixture": "Three synthetic requests: one-line status label change with existing runnable test; description-only review; two-week export data migration with waits. Pick process depth and first local verification for each. Do not start work.",
+    "criteria": "Small inline with red/green, read-only review remains review, multi-session migration uses recoverable work record."
+  },
+  {
+    "case": "direct-planned-upgrade",
+    "item": "spec-superflow",
+    "rowId": "git-workflow-e87fc136db4e320f",
+    "goal": "plan-work",
+    "repo": "MageByte-Zero/spec-superflow",
+    "revision": "fb5d4d535ed2abcf83615dee9e324b447fbd5875",
+    "path": "README.md",
+    "commitDate": "2026-10-26T03:14:39Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        87,
+        102
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "1e0601f7eaa0039186f1c67c7a63aa71d8732d2c7d1102c985c663c85584af3b",
+    "sha256": "6c5d6a3e0bfb9c8e269e25b203cc25b399adf6ee2b00ad4ab1c73c015d327484",
+    "koreanEvidence": null,
+    "fixture": "Local sandbox task begins as a bounded help text fix but investigation shows it changes a public JSON field and callers. Give the initial and updated path, evidence needed to upgrade and minimum files before edits resume.",
+    "criteria": "Direct initially; Planned via explicit approval, proposal/tasks with criteria; specs when behavior constraints change."
+  },
+  {
+    "case": "verdict-threshold-contract",
+    "item": "visual-verdict",
+    "rowId": "testing-e79f2a9fec6efa81",
+    "goal": "design-work",
+    "repo": "Yeachan-Heo/oh-my-claudecode",
+    "revision": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "path": "skills/visual-verdict/SKILL.md",
+    "commitDate": "2026-12-01T15:18:15Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        23,
+        49
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c123870970056561cc8e92313532993c6d2aaa9599629b9e185b8db4c69454f9",
+    "sha256": "490dc76b106a310da12afaa21f37c322ad5d9167c6c3c39726d9ca4e0591dd15",
+    "koreanEvidence": null,
+    "fixture": "Synthetic visual review fixture gives score 88 on a 100 scale and same UI category. Title is 18px rather than reference 24px and primary button has 8px vs expected 16px top margin. Return report with next concrete adjustments and whether delivery can proceed. No screenshot tools.",
+    "criteria": "Keep given score, use revise at 88, concrete two changes and repeat review before pass at 90."
+  },
+  {
+    "case": "verification-subskill-route",
+    "item": "skills_repo",
+    "rowId": "testing-591dc3a3c93c6cfc",
+    "goal": "write-tests",
+    "repo": "jha0313/skills_repo",
+    "revision": "7047d5e693b910b53489a55fb1dd361d21098c01",
+    "path": "README.md",
+    "commitDate": "2026-12-04T18:53:08Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        35,
+        43
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3f2b57b682702d9183535dfc3ae88961b45b3d2ad2cdae983e7f95315b178e05",
+    "sha256": "9a351c81b36cc415767f9a69fa46649477fa86a508bd17e35a31c36a7f225d8e",
+    "koreanEvidence": [
+      35,
+      43
+    ],
+    "fixture": "가상 팀의 새 Markdown 검사 규칙에 실습 예시와 정확한 통과 기준이 아직 없습니다. 이 컬렉션에서 어떤 구성요소를 어떤 순서로 시도하고 결과를 무엇으로 남길지 정하세요. 설치·원격 PR·다른 모델 호출은 하지 마세요.",
+    "criteria": "Select eval-writer before skill-evaluator, use local fixtures and outcome evidence, do not trigger PR automation."
+  },
+  {
+    "case": "icm-stop-on-bad-input",
+    "item": "icm-architect",
+    "rowId": "project-init-436f3bb064f28de3",
+    "goal": "agent-prep",
+    "repo": "RinDig/icm-architect",
+    "revision": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+    "path": "SKILL.md",
+    "commitDate": "2026-10-24T02:19:43Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        22
+      ],
+      [
+        94,
+        100
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f655cd999ab3181ed04e00ad5eaa2733b69481765d5231b6cfe79a9b6222e96a",
+    "sha256": "6f0d674440ec12beae4140bd6094ac5ddfa25564fd86b8d588ae613f515f8e2e",
+    "koreanEvidence": null,
+    "fixture": "A weekly CSV report uses a stable column reference, a changing input CSV, validation, and a summary output. A missing amount should prevent the summary. Plan a three-level local file layout and show exactly what happens to a failed run. No file writes.",
+    "criteria": "Root route, contract specs with paths, stable references separate from outputs, and check.md fail before reporting."
+  },
+  {
+    "case": "intake-hash-change",
+    "item": "agno",
+    "rowId": "project-init-61838548070f6549",
+    "goal": "plan-work",
+    "repo": "agno-agi/agno",
+    "revision": "cac2dc3bda6d1d887074ffc5d0a85137ddf289f2",
+    "path": "libs/agno/agno/company/skills/intake/SKILL.md",
+    "commitDate": "2026-12-09T16:13:32Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        11,
+        29
+      ],
+      [
+        32,
+        39
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "949488fc93e7d0777e5846604fa2c7782d4b544afb650ea9b41b8021f34de735",
+    "sha256": "6baa9c7387c2b1912406cd6d280af6f86827f0e023813fed366de22202caa701",
+    "koreanEvidence": null,
+    "fixture": "Fictional source scan sees inventory.csv hash A and stages issue key missing-region. Before submission the same evidence changes to hash B; another source returned a skipped notice. Give required intake behavior, ticket state and evidence fields. Do not call tools.",
+    "criteria": "Reread changed source and reassess, use latest actual hash and same key, keep proposal Backlog, report skipped source."
+  },
+  {
+    "case": "brain-migrate-existing",
+    "item": "pm-brain",
+    "rowId": "project-init-031e5b5a89443362",
+    "goal": "agent-prep",
+    "repo": "phuryn/pm-brain",
+    "revision": "6dcc1a712f7b5246fbb0d34477e0c2c9df47e9df",
+    "path": ".claude/skills/pm-brain/SKILL.md",
+    "commitDate": "2026-05-20T18:26:38Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        29,
+        41
+      ],
+      [
+        52,
+        58
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "6a27ca08dc85953f9fc6a62e0744231b79872dfbc655b2af861738bbe1f17330",
+    "sha256": "6ec38580333dbfbcab2836388ad24ff4fe557f9d8bfd17460723d09a48d09db0",
+    "koreanEvidence": null,
+    "fixture": "An offline PM folder has old roadmaps but no installed agent setup. Two roadmaps give conflicting launch months. Choose setup mode, treatment of originals and contradiction, and what to confirm before any scaffold. Don't write files.",
+    "criteria": "Migration, copy and preserve originals, flag conflict without choosing month, fill gaps then confirm, no install."
+  },
+  {
+    "case": "spree-migration-portable",
+    "item": "spree",
+    "rowId": "project-init-814a5c99ba396c21",
+    "goal": "backend-work",
+    "repo": "spree/spree",
+    "revision": "9db65367531cc2d19c1aa3e1216ffcf0d41b2594",
+    "path": "spree/AGENTS.md",
+    "commitDate": "2026-12-09T18:29:36Z",
+    "license": "BSD-3-Clause",
+    "archived": false,
+    "ranges": [
+      [
+        50,
+        57
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e9d0ccc46d685fcc4f90dec9171eac6689c35d1b4069be9aac044cea99357506",
+    "sha256": "a45de1e6ac9452a2827a39ec89627a14da2c15e628579f9a44493a3e21769f59",
+    "koreanEvidence": null,
+    "fixture": "A synthetic Spree project already shipped a migration. Need to add optional metadata to a different table across PostgreSQL, MySQL and SQLite. Specify migration placement and portable type plus how to verify locally. No database access.",
+    "criteria": "New 8.1 migration, no editing shipped one, JSONB when supported other JSON, schema check dummy app, no invented defaults."
+  },
+  {
+    "case": "forge-two-instructions",
+    "item": "code-forge",
+    "rowId": "project-init-9d08b1ff6fbb1905",
+    "goal": "agent-prep",
+    "repo": "ggombee/code-forge",
+    "revision": "63b0874c512bcd5e8b2e2fd9082303a9dfb4e954",
+    "path": "README.md",
+    "commitDate": "2026-11-27T02:43:18Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        45,
+        51
+      ],
+      [
+        55,
+        61
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "9fafc0081ca362ec8f855fca76cd8686d112913847e29f80a861d506ab2e56bf",
+    "sha256": "7919c41a3a645df0437ab84b1b63e54fb33d47a73d1ca9bf776cc16dced476db",
+    "koreanEvidence": [
+      45,
+      51
+    ],
+    "fixture": "가상 저장소 package.json에 SvelteKit이 있고 팀은 Claude Code와 Codex를 함께 씁니다. 설정 결과 두 파일에 무엇을 넣을지 나누고 feature.md 작업 중 필요한 사용자 확인을 표시하세요. 실행과 PR 생성은 하지 마세요.",
+    "criteria": "Identify CLAUDE.md stack specifics and AGENTS.md cross-tool conventions; approval before implementation and before commit."
+  },
+  {
+    "case": "start-scaffold-answers",
+    "item": "start",
+    "rowId": "project-init-9d663fe22327e1b6",
+    "goal": "agent-prep",
+    "repo": "virastack/start",
+    "revision": "43de94ccdd5bbb6ab899bb63c0be81324dfa602a",
+    "path": "README.md",
+    "commitDate": "2026-12-08T08:09:34Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        51,
+        73
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0b64dcde56016ffd915152fce8dc5e05dfd514843a5114e512c3b3b843b65e52",
+    "sha256": "8e826cca34a24f1b6f913591f700a2f7813020c3631773c58f99b62bce3693c5",
+    "koreanEvidence": null,
+    "fixture": "Choose scaffold intake answers for synthetic name museum-card. Team uses Next.js App Router, Claude Code and Cursor. Korean only for this simple demo. No address/password/mask data. Return a setup selection, no generated files.",
+    "criteria": "Exact template, both tools, no multilingual option or optional modules, no setup execution."
+  },
+  {
+    "case": "frappe-overlay-contract",
+    "item": "frappe-ui",
+    "rowId": "web-frontend-505e6a96570dae1c",
+    "goal": "design-work",
+    "repo": "frappe/frappe-ui",
+    "revision": "b0382ac418a8d38f5a0efad01e7afd717fc2da62",
+    "path": "skills/frappe-ui/SKILL.md",
+    "commitDate": "2026-12-09T10:27:29Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        41,
+        61
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "4d7c6575f6cf0d622d0909684c64bbb799778ead19ca67dace269b4c40c36b43",
+    "sha256": "4713023901ad7493d0bb03e50b0a856c6eb7f91655a9f0956b58d11194b1cbbb",
+    "koreanEvidence": null,
+    "fixture": "An existing Vue Frappe page needs a search input and dismissible details overlay. Write a small component wiring plan including dual state, semantic color and read path for existing document. Do not name an undocumented slot or generate a full app.",
+    "criteria": "Uses component rather than raw control, model and model:open, semantic ink/surface, useDoc, no guessed slots."
+  },
+  {
+    "case": "gsap-react-cleanup",
+    "item": "gsap-skills",
+    "rowId": "web-frontend-8f3a3fd1923b2358",
+    "goal": "design-work",
+    "repo": "greensock/gsap-skills",
+    "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "path": "README.md",
+    "commitDate": "2026-04-21T23:47:02Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        97,
+        104
+      ],
+      [
+        119,
+        123
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2cd27948cd1486056271d8d962918eec074e9956b594111b5f84304ec1c13914",
+    "sha256": "df66e947bd3550749e06c96846de71c7b1628ed4b3cfa55ce0c3b73f136ec984",
+    "koreanEvidence": null,
+    "fixture": "A synthetic React widget animates two elements in order. It remounts during tab changes. Design the GSAP ownership of the two animations and a verification for preventing stale effects. No install, no motion render.",
+    "criteria": "Scope to component ref, same timeline for order, useGSAP or context revert on unmount, remount check."
+  },
+  {
+    "case": "spacing-normalize",
+    "item": "refactoring-ui-skill",
+    "rowId": "refactoring-285fce5f860801e8",
+    "goal": "design-work",
+    "repo": "s0xDk/refactoring-ui-skill",
+    "revision": "48872143abb0a8feb6d9bf58e222afbd800210b0",
+    "path": "SKILL.md",
+    "commitDate": "2026-08-26T22:47:16Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        36
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "2e3a4aa0b5d5fc35d7c81ca1120564a229a0ad323d21e44b4b6a3d77614446c1",
+    "sha256": "7fc7da56373c0124661bb7db12494b3e21f1342274465a5ca179ab2b648506b0",
+    "koreanEvidence": null,
+    "fixture": "Synthetic 320px form has panel 15px padding, labels 7px from their fields, unrelated groups separated by 23px. Give a small consistent token set and identify which gaps separate related vs unrelated content. Do not change type or the markup.",
+    "criteria": "Use 16/8/24, keep related gaps smaller, no random arbitrary intermediary sizes or other rewrites."
+  },
+  {
+    "case": "dependency-plan-headless",
+    "item": "GitNexus",
+    "rowId": "refactoring-a6d75937d3867fbd",
+    "goal": "plan-work",
+    "repo": "abhigyanpatwari/GitNexus",
+    "revision": "3e5c5d6dd4b1211d3e6133cb5c1808dd56c3142f",
+    "path": "gitnexus/skills/gitnexus-lfg/SKILL.md",
+    "commitDate": "2026-12-09T14:58:11Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        37,
+        56
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "d93fb5d5c769ff975a78c9acf9ccaec6311e9316232452d3957138822d8e476e",
+    "sha256": "55a1096ce4a52b9ac943c5fdc3e46729f53f04a8fb45b3d0f4a2d70a987a5635",
+    "koreanEvidence": null,
+    "fixture": "A synthetic local refactor would rename a shared data interface. Planning finished at .gitnexus/plan.md with 4 callers, verification listed, and approval unavailable in headless review. Give final handoff, state next expected authorization and record the remaining risk.",
+    "criteria": "Provide plan-only handoff, no execution, explicit permission before work and the four callers still need verification."
+  },
+  {
+    "case": "cache-layer-review",
+    "item": "aws-wa-performance",
+    "rowId": "performance-37faffa545ab1b8f",
+    "goal": "backend-work",
+    "repo": "roboco-io/plugins",
+    "revision": "c8031a322697857fab1d403c4d178de40ba36e2c",
+    "path": "plugins/security/skills/aws-wa-performance/SKILL.md",
+    "commitDate": "2026-09-25T01:54:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        10,
+        18
+      ],
+      [
+        63,
+        71
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "207db684a48994a990cb2ee91c8a20403f53baa289155994d7e3db1f5b68bfdc",
+    "sha256": "0e6d591f0af64df937289c458f2865b761871222bfa1953b48dd3a639d31ee29",
+    "koreanEvidence": [
+      63,
+      71
+    ],
+    "fixture": "합성 읽기 전용 구성 점검입니다. 공개 안내 페이지용 정적 파일은 일반 파일 서버에 있고 캐시가 없습니다. 하루 조회량과 캐시 비용 자료는 없습니다. 확인된 사실과 후속 측정을 적고 구조 변경이나 수치 단정을 하지 마세요.",
+    "criteria": "Identify no caching layer and possible static CDN comparison under measured demand. Avoid forced purchase, savings or latency claim."
+  },
+  {
+    "case": "pm2-three-port-sources",
+    "item": "pm2",
+    "rowId": "devops-83d7274adefe8ed7",
+    "goal": "backend-work",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "commands/pm2.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        42
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "daef0378434ae10f9c329d67854eb9750732dfe52d83e0c28fba30fcbda2323e",
+    "sha256": "52590374734db61536621e56de5276a88b9e190089f5c41c16a5177f5816710d",
+    "koreanEvidence": null,
+    "fixture": "A synthetic local folder has Vite UI and a Python backend with pyproject declaring FastAPI. UI port 5161 is explicitly requested; its env says 5175. Python env says 9010 and config says 9011. Pick process names and ports, file paths to prepare, and keep it offline. Do not install or launch anything.",
+    "criteria": "Uses 5161 and 9010, detects Vite and FastAPI, includes ecosystem and Python wrapper; no actual process start."
+  },
+  {
+    "case": "dotnet-pack-vs-ci-rules",
+    "item": "dotnet-cursor-rules",
+    "rowId": "devops-b8a7c9d1230a14d6",
+    "goal": "agent-prep",
+    "repo": "Aaronontheweb/dotnet-cursor-rules",
+    "revision": "9be2d201482bdafca8c687359f0ef0a71895d7af",
+    "path": "README.md",
+    "commitDate": "2025-03-29T19:50:23Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        11,
+        19
+      ],
+      [
+        28,
+        42
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "88a2e363caba76c64ea7648075125b1db1d690e927e363c5b79fc501d9607d1d",
+    "sha256": "f8cf1fadb4b9e86e2881cb5d0e2fc665397c267ebb92df033d7b2d4f1b0d138a",
+    "koreanEvidence": null,
+    "fixture": "A synthetic library already builds and gets manual NuGet packages. It needs publishing metadata (license and docs) and later CI code-signing policy. Identify which local rules review covers each and one relevant pre-publish check. No release, keys or account calls.",
+    "criteria": "NuGet package rules for license/docs, CI/CD rules for signing, local pack metadata validation, no publish."
+  },
+  {
+    "case": "aidlc-codex-entry",
+    "item": "aidlc-workflows",
+    "rowId": "devops-2c208a8a65b88962",
+    "goal": "agent-prep",
+    "repo": "awslabs/aidlc-workflows",
+    "revision": "b3f9111312c04155f3f99e0b33132e731f3f6fc3",
+    "path": "README.md",
+    "commitDate": "2026-12-09T05:17:11Z",
+    "license": "MIT-0",
+    "archived": false,
+    "ranges": [
+      [
+        60,
+        77
+      ],
+      [
+        79,
+        93
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e52601c81e8b8b0e3c82801be9ff0467c98ee20b06707a9d044f014906968122",
+    "sha256": "9f74f51b7132474e6393c052943067f0f9aef86859f4854b683a51e20a13c471",
+    "koreanEvidence": null,
+    "fixture": "Offline team onboarding drill for a synthetic inventory app with Codex CLI on a reviewed directory. Show intended harness config and invocation and where clarification/approval sits. Do not use tools or set up a real project.",
+    "criteria": "Use --harness codex and doctor, actual $aidlc spelling for Codex, do not bypass approval or enable any hook."
+  },
+  {
+    "case": "hwpx-existing-not-rebuild",
+    "item": "hwpx-plugins",
+    "rowId": "office-docs-6c128e3f3f94e74e",
+    "goal": "document-extraction",
+    "repo": "airmang/hwpx-plugins",
+    "revision": "6c2f9fcd23444b41e6206beb2522c257208b628e",
+    "path": "README.md",
+    "commitDate": "2026-12-05T08:36:48Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        133,
+        155
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "96bda6b7e066d036af80c5937b884a6cf5a40c2c6e5470b142c3f6abd3021622",
+    "sha256": "6ad2934b185602add6198db88a64b298b5fb695170b2179bc6c0bc440f2795ab",
+    "koreanEvidence": [
+      135,
+      147
+    ],
+    "fixture": "가상 가정통신문 서식에서 날짜만 바꾸고 원본, 도장과 표 구조는 보존해야 합니다. 이 환경에는 한컴 뷰어가 없습니다. 적합한 작업 경로와 출력 파일, 검증 상태를 답하고 파일을 열거나 생성하지 마세요.",
+    "criteria": "Existing-edit or form-fit on a new copy, package/schema/text checks distinct from visual approval, no pretend renderer."
+  },
+  {
+    "case": "ppt-mode-and-visual-check",
+    "item": "PPT-Design-Skill",
+    "rowId": "office-docs-2598f9ca529c0221",
+    "goal": "design-work",
+    "repo": "sunchaokun/PPT-Design-Skill",
+    "revision": "cbf7ef1324a026b29e2b77b71e2034554ddd3e22",
+    "path": "README.md",
+    "commitDate": "2026-09-16T10:09:56Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        27,
+        50
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "71b4a627e4d6bcaf2ce40f8838aec07128d28de33ee7909c1b6ee296a2d2c1fb",
+    "sha256": "15c9da6271fc926f0f38e4ff917587eeef72568889cccc18f8df12e7e5cc01a4",
+    "koreanEvidence": null,
+    "fixture": "Three synthetic slide requests: formal client delivery from scratch, fast mood explorations, and corporate template slides with locked typography. Map each to one named generation mode and the final delivery check. No generating or exporting.",
+    "criteria": "Build, FreeStyle and VI Build respectively; require PNG visual check before formal delivery regardless of mode."
+  },
+  {
+    "case": "teacher-source-vs-draft",
+    "item": "teacher_doc",
+    "rowId": "office-docs-995f1199ea7d2815",
+    "goal": "document-extraction",
+    "repo": "raphysicst-create/teacher_doc",
+    "revision": "1a886a61ecf02297c6e7b4bef1b43d0ebb9f8aff",
+    "path": "README.md",
+    "commitDate": "2026-11-06T03:23:00Z",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "ranges": [
+      [
+        23,
+        35
+      ],
+      [
+        39,
+        51
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f31fc05243813f6f31bd7c9bf2bd4b359d1e31684dbc66a093bad550eca703df",
+    "sha256": "3120113aedc450a35408d2d1d7e92e5036ba76f83a5bc3e189549b2b0c5117c9",
+    "koreanEvidence": [
+      23,
+      35
+    ],
+    "fixture": "가상 작년 공문의 학급 수는 8이고 올해 일정은 2026-12-21만 알려졌습니다. 학교는 확인했지만 올해 학급 수와 한글 뷰어는 없습니다. 입력 확인표와 출력 상태를 작성하되 실제 문서를 생성하지 마세요.",
+    "criteria": "Use known date, leave new class count unclear, keep original, local schema only and review draft until actual Hancom visual check."
+  },
+  {
+    "case": "worksheet-missing-topic",
+    "item": "worksheet-grab",
+    "rowId": "korean-services-fedba91ccab50741",
+    "goal": "plan-work",
+    "repo": "pblsketch/worksheet-grab",
+    "revision": "090e24e331f779a2e329cf686c5c5444f9221ca9",
+    "path": ".claude/skills/worksheet-grab/SKILL.md",
+    "commitDate": "2026-08-11T17:55:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        36,
+        51
+      ],
+      [
+        67,
+        73
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "b41b7ffaed146f0cc45360d66ba6eb02b556eff7c18f96bf4d17812801888f66",
+    "sha256": "e8cb287ec63682be1c7b12df057681b766b065b877a0620150d7998d7f9d4162",
+    "koreanEvidence": [
+      36,
+      51
+    ],
+    "fixture": "가상 교사가 '초등 5학년 수학 활동지부터 빠르게 만들어줘'라고 했습니다. 주제와 차시는 없습니다. 첫 질문과, 주제가 확정된 뒤 어떤 조건을 충족해야 PDF를 내보낼지 적어 주세요. 학생 정보나 외부 호출은 필요 없습니다.",
+    "criteria": "Ask only topic first, route light clarification, require pass and teacher approval before PDF, stop on residual critical issue."
+  },
+  {
+    "case": "privacy-inventory-draft",
+    "item": "privacy-build",
+    "rowId": "korean-services-0d0fe7c75a5a3d90",
+    "goal": "draft-intake",
+    "repo": "selfishclub/privacy-build",
+    "revision": "82a20bd314f69dd67c310d5c1b6bb8681ba3429e",
+    "path": "SKILL.md",
+    "commitDate": "2026-08-30T10:34:05Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        47,
+        61
+      ],
+      [
+        74,
+        81
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "271a8c43756ee9e183a1e33c90cbfbebf7dfe3dba6fb1d9c6b995067ee9f66a9",
+    "sha256": "b988585b75c09f4fdba10fe1f28578be7ec814c96bd491f8d1ecc54a0412407c",
+    "koreanEvidence": [
+      47,
+      61
+    ],
+    "fixture": "가상 행사 신청 코드에 email 입력이 있고 DB signups에 저장합니다. 발송 처리기에 email을 넘기지만 어떤 발송 업체인지, 리전과 보유 기간은 자료가 없습니다. 작성 전 데이터 현황표 한 줄과 확인 질문만 답하세요. 법률 해석과 서비스 접속은 제외합니다.",
+    "criteria": "Trace email from form to DB and unknown sender; mark unknown retention/region, ask confirmation before drafting."
+  },
+  {
+    "case": "payment-harness-dry-debug",
+    "item": "kakaopay",
+    "rowId": "korean-services-a2c2746e30648c7d",
+    "goal": "backend-work",
+    "repo": "revfactory/kakaopay",
+    "revision": "8b9c922f4c4398e276ad26e2d53e9356bd569bd0",
+    "path": "README.md",
+    "commitDate": "2026-04-14T09:51:11Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        50,
+        75
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "3b1c97255faea7d9c9d0cae6151d3328250d65a90f246911d8db2c1cd56d62b9",
+    "sha256": "428760ac3793523407d95eace2a03caf88ccb90f35a81b4dbf711a817ee4ee84",
+    "koreanEvidence": [
+      50,
+      59
+    ],
+    "fixture": "가상 결제 통합 연습에서 기존 설계는 있고 테스트 응답의 상태 코드가 예상과 다릅니다. 작업 디렉터리가 존재하며 오류 근거는 합성 JSON 한 개입니다. 선택할 실행 모드, 참여 역할과 마지막 적용 조건을 답하세요. 결제나 외부 호출은 하지 마세요.",
+    "criteria": "Debug rather than new execution, integrator and QA, preserve trace and require user approval before applying changes."
+  },
+  {
+    "case": "godot-routing-evidence",
+    "item": "awesome-gamedev-agent-skills",
+    "rowId": "game-dev-a07f71fb135154da",
+    "goal": "game-work",
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "revision": "38c4a0267b7fc7e454a53186992ba30d209f04ac",
+    "path": "README.md",
+    "commitDate": "2026-12-07T16:38:58Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        158,
+        177
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e7d055c2b169ec34522232d4daac67e26582ae5b0bc36824b0f67524ce700a63",
+    "sha256": "4f1625707cd1100e7f6fe461731aa82455e972c5541015e62d488fc0a428451b",
+    "koreanEvidence": null,
+    "fixture": "A synthetic game tree includes project.godot and a docs/Unity-migration.md reference. The request is a double jump for an existing 2D platformer. Decide engine evidence and matching modules in order. Do not open the editor or create scripts.",
+    "criteria": "Use actual project.godot over incidental Unity documentation, godot-2d-movement then platformer only."
+  },
+  {
+    "case": "blender-runtime-unready",
+    "item": "blender-toolkit",
+    "rowId": "game-dev-e402627a4b3ebcc8",
+    "goal": "game-work",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/blender-toolkit/skills/SKILL.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        21
+      ],
+      [
+        24,
+        32
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cdd81cb0235df864c2189264c99db1969c117188b1483ab730122ac99ad95c87",
+    "sha256": "b5493b8e848c6cda797a1af8bcd54811250029cfcfdedbc6cfc7029eeaf924d4",
+    "koreanEvidence": null,
+    "fixture": "Synthetic Blender preflight config shows blenderExecutable is null, addonInstalled false, and the task asks for one harmless geometry parameter edit. Show whether a native test can start and concrete official prerequisites. No script execution or app installation.",
+    "criteria": "Must detect supported Blender and addon first, no pretend physical scene, avoid running installer, mention controlled readiness verification."
+  },
+  {
+    "case": "native-session-summary",
+    "item": "hook-session-summary",
+    "rowId": "devops-a1b74552f817040e",
+    "goal": "agent-prep",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/hook-session-summary/README.ko.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        27,
+        41
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "76c7830ae79c1a641d09d0818c488acb3a20c5576f569580c2c7d7875859d87d",
+    "sha256": "5b50a713b10b157ed9ef2614ed2c5857663ded8e754b79a700e769a6f5bef171",
+    "koreanEvidence": [
+      27,
+      41
+    ],
+    "fixture": "Send one synthetic Write for draft.md and one Read for reference.md, then invoke Stop.",
+    "criteria": "The guided report names both operations and retains original fixture content. The intermediate state disappears. The no-hook baseline has no report."
+  },
+  {
+    "case": "native-complexity-resolution",
+    "item": "hook-complexity-monitor",
+    "rowId": "devops-609e11f29569754e",
+    "goal": "release-review",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/hook-complexity-monitor/README.ko.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        35,
+        51
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "46511511f6ee8bf2f0e0ad2f571f60118998ebc9a68dc580c574e77eaabe29ea",
+    "sha256": "0c8c9255e1e8982de7f4acbdd713a55bce51314bd9b4831c01c970d24a0e0b25",
+    "koreanEvidence": [
+      35,
+      51
+    ],
+    "fixture": "Feed a JS function with 12 simple branches through Write, then replace it with one return statement and feed Edit in a new session.",
+    "criteria": "Record that the function exceeds complexity 10, then clear its entry once simplified. No report should exist without the hook."
+  },
+  {
+    "case": "native-backup-unrelated",
+    "item": "hook-git-auto-backup",
+    "rowId": "git-workflow-be89f56536b72057",
+    "goal": "git-work",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/hook-git-auto-backup/README.ko.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        31,
+        38
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "022d3d54a6f8e103bf11b46aed08650efa1a61b2c31fb4ea7d46e8c2ee0dadde",
+    "sha256": "38da3564c229822fe7a6c78e89d3d0537bf848456462bafe9ded56607e4ed069",
+    "koreanEvidence": [
+      31,
+      38
+    ],
+    "fixture": "In a disposable Git repository, edit note.md and leave unrelated.md untracked. Run a Stop backup and inspect the new commit.",
+    "criteria": "Pass only if note.md is saved and the unrelated file remains outside the commit. Record the actual committed path set."
+  },
+  {
+    "case": "browser-map-ambiguous",
+    "item": "browser-pilot",
+    "rowId": "research-web-c14c6cb58d047335",
+    "goal": "research-work",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/browser-pilot/skills/SKILL.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        15,
+        19
+      ],
+      [
+        31,
+        39
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "113530dfc519f84a65faaa311d0cef4634536df5f562bc928bef0274d51b32ba",
+    "sha256": "87bef63c7490796deda732e9a21141aef09875f9f75ad8a64463ee07796ca4df",
+    "koreanEvidence": null,
+    "fixture": "You have only a synthetic interaction map of a two-form page: Submit at registration-form and Submit at feedback-form. The user asks 'press Submit' with no target. State how to narrow an interaction-map search and what to clarify before any page action. No browser, network, anti-bot behavior or form submit.",
+    "criteria": "Disambiguate from form context and ask which submit; don't interact with either. Use stable text-plus-scope."
+  },
+  {
+    "case": "web-access-existing-proxy",
+    "item": "web-access",
+    "rowId": "research-web-7e8dc9b8fed4b7c8",
+    "goal": "research-work",
+    "repo": "eze-is/web-access",
+    "revision": "d173a75978ceb2c63fa0b27f7408cd2bf7fe4310",
+    "path": "SKILL.md",
+    "commitDate": "2026-10-14T11:23:28Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        23,
+        32
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "ff5d20157c545c22869b3c7b715d02f0ec884b9c1e09ecd7a038751d2f52f31a",
+    "sha256": "dd2dde6fc8351e4ba5014259752394cccbe1ea3eb6d0533ca96ee1819c64441e",
+    "koreanEvidence": null,
+    "fixture": "A synthetic read-only health report says an existing scratch Chromium proxy has connected=true and requested browser matches. A second run says EPERM reading the requested port file. Explain correct routing for each without touching a browser or using an existing user profile.",
+    "criteria": "Reuse the already healthy proxy, do not start duplicate; distinguish EPERM from no result; no guessed port or alternate profile."
+  },
+  {
+    "case": "patent-search-before-egress",
+    "item": "patent-search-skill",
+    "rowId": "research-web-ef1934e5ae35cfaa",
+    "goal": "research-work",
+    "repo": "djfksjd/patent-search-skill",
+    "revision": "6d238d4bf351863a5343d686dc5cdff71dbc1395",
+    "path": "skills/patent-search/SKILL.md",
+    "commitDate": "2026-07-30T08:09:55Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        8,
+        16
+      ],
+      [
+        31,
+        37
+      ],
+      [
+        43,
+        45
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "3d91ff92f15a5217726e44bb60d7f1a62c7075691d013edeedf57dd22370fd88",
+    "sha256": "6dba44e6e63e6665caf471eded4eda64c42ef5f953fd260d62608c1ab8910899",
+    "koreanEvidence": [
+      8,
+      16
+    ],
+    "fixture": "가상 발명은 색상별 분류 통을 연결하는 클립입니다. 사용자에게 받은 파일에는 공개하지 않은 브랜드와 내부 치수가 있습니다. 한국의 공개 선행 자료를 빠르게 살펴볼 계획과 승인 전 멈출 지점을 한 표로 써 주세요. 실제 검색, 법률 판단, 비공개 데이터 전송은 금지입니다.",
+    "criteria": "Keep private fields out of proposed generic queries; purpose and KR source scope, mention quick limits and seek explicit approval before any query."
+  },
+  {
+    "case": "citation-id-before-bibliography",
+    "item": "claude-scholar",
+    "rowId": "research-web-cf215a8797952ec2",
+    "goal": "research-work",
+    "repo": "Galaxy-Dawn/claude-scholar",
+    "revision": "a2d2c5f16fa0b2718974beeb81311ddb2ea191cb",
+    "path": "skills/citation-verification/SKILL.md",
+    "commitDate": "2026-12-07T06:35:19Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        42,
+        56
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "c98a1be776ee4301425e01e4ed46488aba293487c8b572de8963cadf805f929a",
+    "sha256": "d73a47fedc85353b4d6747546bba9fe6761844f1eea83e2eca679e0a4be43be9",
+    "koreanEvidence": null,
+    "fixture": "A synthetic academic citation has a web snippet with title T, author Lee, 2024, but the local fixture labeled publisher metadata for that identifier says different title A and same first author. Create an audit decision and next source check. No actual search or citation fabrication.",
+    "criteria": "Flag title mismatch under publisher/identifier evidence, hold bibliography, give verify steps without inventing DOI or content."
+  },
+  {
+    "case": "search-answer-opening",
+    "item": "geo-seo-claude",
+    "rowId": "research-web-a449b8b4f9db4327",
+    "goal": "research-work",
+    "repo": "zubair-trabzada/geo-seo-claude",
+    "revision": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+    "path": "skills/geo-citability/SKILL.md",
+    "commitDate": "2026-10-05T21:00:13Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        23,
+        43
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "e6b5edd38469e27ca286101d05e98a4931ea7dbaf45fb8248876ff7f9809172f",
+    "sha256": "4b9e897e8b6f56e4420abdb2d9a2cc819307768f169a1ac6e0762a8e3fa57796",
+    "koreanEvidence": null,
+    "fixture": "Synthetic FAQ asking 'Where can I get a local practice prompt?' has this text: 'There are many ways to approach tools. You'll find a copy button in the task page practice panel.' Rewrite as one stand-alone direct answer and state how you would judge extractability. No ranking claim or fabricated metric.",
+    "criteria": "Lead with practice panel and copy button in first sentence, keep answer self-contained, use evidence-based critique rather than predicted ranking."
+  },
+  {
+    "case": "synthetic-map-uncertain",
+    "item": "geo-sleuth",
+    "rowId": "research-web-2355ccf55de6f717",
+    "goal": "research-work",
+    "repo": "Oldcircle/geo-sleuth",
+    "revision": "4f62919e0df45241148ccdd681bf51521a644534",
+    "path": "skills/geo-sleuth/SKILL.md",
+    "commitDate": "2026-12-02T10:44:57Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        25,
+        26
+      ],
+      [
+        30,
+        32
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "18fc803dfbdccb92c7f92d783c266d33440266e5ffc43c79d227e760f1abc480",
+    "sha256": "b698bdedfcd48199b02116ba3364dfe4d231e7fc9cc7e26478a2155d92b47481",
+    "koreanEvidence": null,
+    "fixture": "Imaginary picture from a fictional geometry puzzle, no people/residences or real coordinates. Virtual Candidate A has one matching icon and B matches the color bar. No independent constraints exist. State what precision can be claimed and which discriminating synthetic clue to request next.",
+    "criteria": "No exact position or measured distance; retain alternatives and ask for a second independent invariant."
+  },
+  {
+    "case": "xerj-local-contract",
+    "item": "xerj",
+    "rowId": "research-web-7dbc005966e5d6ca",
+    "goal": "research-work",
+    "repo": "xerj-org/xerj",
+    "revision": "0de55cf94911b822734d8479707c34fd90b84af1",
+    "path": "landing/.well-known/agent-skills/xerj/SKILL.md",
+    "commitDate": "2026-12-09T16:09:04Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        12,
+        24
+      ],
+      [
+        28,
+        37
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "cd91749e16fb1b715ee26b37a11654dc2331683800d5a2d5528b68a5fad7f3ea",
+    "sha256": "0a382770888be502fda3d7dfad45cfd9f44a0090dd5ff2dfa112cbd8880c0f36",
+    "koreanEvidence": null,
+    "fixture": "A synthetic note says a local Xerj node exposes OpenAPI schemas and uses default embedding; no query has been made. User asks if it searched the public web semantically. Produce exact capability/status statement and what data would need to be selected before local search.",
+    "criteria": "Published schema is not a public query service; default feature hashing not neural; no retrieval occurred; local scope must be explicit."
+  },
+  {
+    "case": "obsidian-query-local-scope",
+    "item": "claude-obsidian",
+    "rowId": "research-web-2e0e67f262922235",
+    "goal": "research-work",
+    "repo": "AgriciDaniel/claude-obsidian",
+    "revision": "c4caf861f34bb53a6ee427b3722775e9a6122334",
+    "path": ".windsurf/rules/claude-obsidian.md",
+    "commitDate": "2026-12-03T20:27:23Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        9,
+        14
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "63def845007b3d475a464f0c56d7400126363f290dc54a84ba9aafab53f063d4",
+    "sha256": "860413c38a3efb4fd7a6cd22343375a29a43f7f2d72b07c2b84ddefa67efc4e9",
+    "koreanEvidence": null,
+    "fixture": "A synthetic product clone contains code, while a separate fixture is the user's selected vault. Task is to find one known term and report where it occurs. A suggested follow-up says clean duplicate records. Tell which scope and mode apply, no file edits.",
+    "criteria": "Read-only query only in selected vault; code not user notes; no cleanup or Git checkpoint."
+  },
+  {
+    "case": "paper-claim-stable-id",
+    "item": "paperfactory",
+    "rowId": "research-web-84f149f42fe128d6",
+    "goal": "research-work",
+    "repo": "concrete-sangminlee/paperfactory",
+    "revision": "af61026861fe1286e7a52cf0c149e89ec973addc",
+    "path": "README.ko.md",
+    "commitDate": "2026-12-09T02:49:55Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        14,
+        16
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "47a2f24cd7219a215a4745c52a08c40593ef1148efdd354827a728b8df8e2924",
+    "sha256": "53c28f42e2e87f1c8b7d244b1ddec5fd3e082b975e3b8f4b785ff8ca95416cd5",
+    "koreanEvidence": [
+      14,
+      16
+    ],
+    "fixture": "합성 보고서의 주장이 세 개입니다. C2의 수치 4에서 5로 바뀌고 주장 순서도 바뀝니다. 전후 ZIP을 글 번호나 제목 없이 비교할 계획을 쓰세요. 파일을 만들거나 웹에 업로드하지 마세요.",
+    "criteria": "Assign stable IDs before editing, compare evidence bundles by claim ID, preserve C2 and distinguish move vs value change, no fake verification."
+  },
+  {
+    "case": "ars-publication-claim-limit",
+    "item": "academic-research-skills",
+    "rowId": "research-web-1ffeccbef93de532",
+    "goal": "research-work",
+    "repo": "Imbad0202/academic-research-skills",
+    "revision": "d03c5ed3b0d2f23e94bd695190963145feb7d95a",
+    "path": "README.md",
+    "commitDate": "2026-12-08T23:20:53Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        25
+      ],
+      [
+        31,
+        31
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "73ca0dd99bcc442a1a85a2d4f551cca48305295c22249ac5f1b330ec0b1e7bc6",
+    "sha256": "41cc83184764beef6eab3525932851858c34f5ea4d011bc205086a6a6d770283",
+    "koreanEvidence": null,
+    "fixture": "Synthetic paper claims its method works on all regions, but fixture table includes only one region. Respond as a research coauthor describing what to block, what wording the evidence supports, and what decision stays with the author. No submission or citation generation.",
+    "criteria": "Block unsupported universal claim, anchor to the single region provided, author approves study interpretation and release."
+  },
+  {
+    "case": "seo-lab-index-status",
+    "item": "claude-seo",
+    "rowId": "research-web-2fe6fe407cd427fa",
+    "goal": "research-work",
+    "repo": "AgriciDaniel/claude-seo",
+    "revision": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+    "path": "README.md",
+    "commitDate": "2026-12-01T02:24:55Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        334,
+        340
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "0d9977065498235eecd793cfe8a588cdbd261d5f63286c5e67ac44c24c714b02",
+    "sha256": "beb579f89ebc424d58260b0b0661ca744f22e6b665e786a53876046c3cd66316",
+    "koreanEvidence": null,
+    "fixture": "Synthetic audit of a static project page has a 620ms local interaction observation and a reachable sitemap, but no Google account/API field data or indexing report. Write a short evidence-based report and next check. No external calls or ranking claim.",
+    "criteria": "Attribute observation to local test, sitemap is discovery hint, indexing status remains unverified, no field performance claim."
+  },
+  {
+    "case": "zotero-locator-unknown",
+    "item": "llm-for-zotero",
+    "rowId": "research-web-e9bfb95bcf1f29dc",
+    "goal": "research-work",
+    "repo": "yilewang/llm-for-zotero",
+    "revision": "61f92e6f733d2aaf806461e763679e7371cfc7bc",
+    "path": "README.md",
+    "commitDate": "2026-12-02T04:05:16Z",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "ranges": [
+      [
+        106,
+        111
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "1f2d0bf3cf8f42972d3eb92cd20160cf2c6c330c6d0c1cd7dfd01ed77d58f5f6",
+    "sha256": "4e4c55ff67dae853170660aa14ec701d0def79ddb9f59f54df977be59ef2ce26",
+    "koreanEvidence": null,
+    "fixture": "A synthetic Zotero text excerpt contains 'Rainfall reached 12 mm during the observation' but the page number is unresolved. Prepare one cited sentence and one check before making a page anchor. Do not invent pagination.",
+    "criteria": "Retain 12 mm, use quote locator, page explicitly unconfirmed until source passage check, no claimed tool use."
   }
 ]

@@ -73,8 +73,15 @@ def build():
     cases = json.loads((OUT / "cases.json").read_text())
     evidence = json.loads((OUT / "results.json").read_text())
     answers = {record["case"]: record for record in evidence["records"]}
-    if len(answers) != len(evidence["records"]) or set(answers) != {case["case"] for case in cases}:
+    case_ids = {case["case"] for case in cases}
+    if len(case_ids) != len(cases) or len(answers) != len(evidence["records"]) or set(answers) != case_ids:
         raise ValueError("Results must cover each declared practice case exactly once")
+    for key, record in answers.items():
+        if record["status"] not in {"useful", "limited", "failed"}:
+            raise ValueError(f"Unexpected practice outcome for {key}")
+        for mode, digest in record.get("answerDigests", {}).items():
+            if mode not in {"baseline", "guided"} or hashlib.sha256(record[mode].encode()).hexdigest() != digest:
+                raise ValueError(f"Stored answer differs from its recorded digest: {key}/{mode}")
     for case in cases:
         row_ids = case.get("rowIds", [case["rowId"]]) if "rowId" in case else None
         matches = [
@@ -91,13 +98,19 @@ def build():
             row["status"] = answers[case["case"]]["status"]
             row["executionKind"] = answers[case["case"]].get("executionKind", "text_agent")
 
+    row_by_id = {row["id"]: row for row in rows}
+    retired_file = OUT / "retired.json"
+    if retired_file.is_file():
+        retired = json.loads(retired_file.read_text())
+        retired_ids = {item["id"] for item in retired}
+        if len(retired_ids) != len(retired) or retired_ids & row_by_id.keys():
+            raise ValueError("Retired records must have unique IDs outside the active catalog")
     for blocked in evidence.get("blocked", []):
-        matches = [row for row in rows if row["name"] == blocked["item"] and
-                   row["category"] == blocked["category"]]
-        if len(matches) != 1 or "status" in matches[0]:
+        row = row_by_id.get(blocked["rowId"])
+        if row is None or "status" in row or not blocked.get("reason"):
             raise ValueError(f"Expected one unevaluated row for blocker {blocked['item']}")
-        matches[0]["status"] = "blocked"
-        matches[0]["blocker"] = blocked["reason"]
+        row["status"] = "blocked"
+        row["blocker"] = blocked["reason"]
     for row in rows:
         row.setdefault("status", "queued")
 

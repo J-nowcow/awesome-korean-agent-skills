@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Resolve catalog sources for static review. This command never executes downloaded files."""
 import argparse
+import base64
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -88,15 +89,14 @@ def resolve(row, root):
         result["treeTruncated"] = response.get("truncated", False)
         paths = review_candidates(row, response["tree"], location)
         result["candidates"] = []
-        import base64
         for i, item in enumerate(paths, 1):
             blob = api(f"repos/{canonical}/git/blobs/{item['sha']}")
             raw = base64.b64decode(blob["content"])
             if len(raw) > CAP or b"\x00" in raw:
                 continue
-            text = raw.decode("utf-8")
+            raw.decode("utf-8")
             file = f"source-{i}.txt"
-            (target / file).write_text(text)
+            (target / file).write_bytes(raw)
             result["candidates"].append(
                 {"path": item["path"], "file": file, "sha256": hashlib.sha256(raw).hexdigest()}
             )
@@ -108,15 +108,61 @@ def resolve(row, root):
     return result
 
 
+def add_artifact(row, root, path):
+    parts = path.split("/")
+    if not path or any(not part or part in {".", ".."} for part in parts):
+        raise ValueError("Expected an exact relative repository path")
+    if PurePosixPath(path).suffix.lower() not in TEXT_FILES:
+        raise ValueError("Requested artifact is outside the static text types")
+    record = resolve(row, root)
+    directory = root / row["id"]
+    candidates = record.setdefault("candidates", [])
+    for candidate_index, candidate in enumerate(candidates, 1):
+        if candidate["path"] == path:
+            return candidate_index
+    if not record.get("revision"):
+        raise ValueError("Repository revision was not resolved")
+    repo, revision = record["repo"], record["revision"]
+    endpoint = f"repos/{repo}/contents/{quote(path)}?ref={revision}"
+    item = api(endpoint)
+    if item["type"] != "file" or item["path"] != path or item["size"] > CAP:
+        raise ValueError("Requested artifact is not a bounded text file at the pinned revision")
+    raw = base64.b64decode(item["content"])
+    if len(raw) != item["size"] or b"\x00" in raw:
+        raise ValueError("Artifact bytes differ from public metadata or are binary")
+    raw.decode("utf-8")
+    index = len(candidates) + 1
+    filename = f"source-{index}.txt"
+    (directory / filename).write_bytes(raw)
+    candidates.append({"path": path, "file": filename, "sha256": hashlib.sha256(raw).hexdigest()})
+    record["status"] = "inspect"
+    record.pop("reason", None)
+    (directory / "source.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+    return index
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--item", action="append", default=[])
+    parser.add_argument("--artifact", action="append", default=[], metavar="ROW=PATH")
     parser.add_argument("--offset", type=int, default=0)
     args = parser.parse_args()
     inventory = json.loads((ROOT / "docs/audit/inventory.json").read_text())
     rows = {row["id"]: row for row in inventory["rows"]}
+    if args.artifact:
+        for selection in args.artifact:
+            row_id, separator, path = selection.partition("=")
+            if not separator or row_id not in rows:
+                parser.error("--artifact requires an active row ID and exact path")
+            try:
+                index = add_artifact(rows[row_id], args.out, path)
+            except (ValueError, KeyError, subprocess.TimeoutExpired, OSError) as error:
+                print(json.dumps({"row": row_id, "path": path, "error": str(error)}, ensure_ascii=False))
+            else:
+                print(json.dumps({"row": row_id, "path": path, "candidateIndex": index}, ensure_ascii=False))
+        return
     ids = args.item or inventory["queue"][args.offset:args.offset + args.limit]
     with ThreadPoolExecutor(max_workers=3) as pool:
         for result in pool.map(lambda item_id: resolve(rows[item_id], args.out), ids):

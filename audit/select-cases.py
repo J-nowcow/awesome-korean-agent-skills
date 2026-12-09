@@ -24,6 +24,8 @@ def main():
         if not all(1 <= start <= stop <= len(lines) for start, stop in ranges):
             raise ValueError(f"{case}: excerpt outside the source")
         excerpt = "\n\n".join("\n".join(lines[a-1:b]) for a, b in ranges)
+        if not excerpt or len(excerpt) > 2600:
+            raise ValueError(f"{case}: select a nonempty excerpt of 2600 characters or fewer")
         row_ids = [row, *(aliases[0] if aliases else [])]
         if len(row_ids) != len(set(row_ids)):
             raise ValueError(f"{case}: duplicate covered rows")
