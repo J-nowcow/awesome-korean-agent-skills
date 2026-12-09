@@ -11363,5 +11363,918 @@
     "koreanEvidence": null,
     "fixture": "A fictional macOS user wants to dictate an original five-word note without capturing a call and without cloud cleanup. Describe the documented offline mode and how they'd verify it on a benign sample. Do not start a microphone or a local app.",
     "criteria": "Parakeet offline, hold key to dictate and release, no call recording or optional cloud styling, verify expected text with network blocked."
+  },
+  {
+    "case": "harness-project-scope-no-global",
+    "item": "gugbab-claude",
+    "rowId": "project-init-907cd73f864c3065",
+    "goal": "agent-prep",
+    "repo": "puk0806/gugbab-claude",
+    "revision": "0614723892ab5932c8649708e3eeed1d56d1dd69",
+    "path": "README.md",
+    "commitDate": "2026-11-24T06:18:56Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        43,
+        52
+      ],
+      [
+        56,
+        65
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e2b2a2316ffd591b03c312b5f27596b8a25b86f6ca1bfa71e7afbf6d9cb61da6",
+    "sha256": "e06407dbbf94b14d05f2cc93f038f548cc12c91ad3ad2f8badb75f2a9fa8282e",
+    "koreanEvidence": [
+      48,
+      52
+    ],
+    "fixture": "가상 프로젝트에서 한 스킬 설정을 확인하되 다른 프로젝트에는 영향을 주지 않습니다. 하네스가 없는 실행 비교와 설정 화면의 범위 표시를 적으세요. 실제 설정을 수정하지 않습니다.",
+    "criteria": "--raw skips harness, /harness and Tab scope only project, locked item left alone, no save."
+  },
+  {
+    "case": "repobrain-refresh-vs-ask",
+    "item": "repobrain",
+    "rowId": "project-init-ae95871a21e77898",
+    "goal": "project-docs",
+    "repo": "study8677/repobrain",
+    "revision": "1dffe03126cb7c76863ba9335da0400c1945aa83",
+    "path": "README.md",
+    "commitDate": "2026-11-26T13:16:55Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        91,
+        103
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "e533d047588119fb0eb7e04b3264ed9065d269a95697f1afcd717f71a466dd27",
+    "sha256": "5e9c31d0efb5bf675fc8b444effacb6442a83ffa4b7fe22e501e02d57a2510ad",
+    "koreanEvidence": null,
+    "fixture": "A fictional knowledge base is one committed change stale and a user asks a question with a source quote. Recommend refresh and ask ordering while avoiding unnecessary full refresh. No model calls.",
+    "criteria": "Normal rb-refresh after commit, no --full needed, rb-ask uses existing knowledge and warns, verify source evidence against change."
+  },
+  {
+    "case": "impact-map-two-consumers",
+    "item": "bigpowers",
+    "rowId": "project-init-39e562cff06e239e",
+    "goal": "release-review",
+    "repo": "danielvm-git/bigpowers",
+    "revision": "9fe1d80a2b838d71d0ed51312b9fe936371dd0ec",
+    "path": ".gemini/extensions/bigpowers/skills/assess-impact/SKILL.md",
+    "commitDate": "2026-12-09T16:57:38Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        21,
+        36
+      ],
+      [
+        40,
+        46
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "d07d25401b7d96bb4993a036389d9133d10c250ce139f9ce45e30070cd2b6a19",
+    "sha256": "cce0f035591aae01a2907f003bab96ee71cf1e1e400c70e0e0aa422f532ddca0",
+    "koreanEvidence": null,
+    "fixture": "A synthetic function normalizeDate is changed; app.ts:12 and timer.ts:18 use it. Only app.test.ts is provided; timer has a story S-7 and no test. Produce an impact table and next validation note, no code edit.",
+    "criteria": "Name target and two precise dependents, story S-7 only where known, explicit missing timer test and action."
+  },
+  {
+    "case": "prisma-existing-init-artifact-scope",
+    "item": "prisma",
+    "rowId": "project-init-568d959c8fdc75b8",
+    "goal": "backend-work",
+    "rowIds": [
+      "project-init-568d959c8fdc75b8",
+      "project-init-96bb460483789885"
+    ],
+    "repo": "prisma/orm",
+    "revision": "c0b7668b513e83ca13d829ec2d22eb0ab5aa5327",
+    "path": "README.md",
+    "commitDate": "2026-12-08T10:20:30Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        42,
+        60
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "16c71c28e4cb7759b4fe31e33becd0ec8043c50154ab0cd8f448ae1674118f4f",
+    "sha256": "7dec93032b718d2571ad3e4563808f0bdb4b3c0fe02d28e5c7c5feee817a6d4d",
+    "koreanEvidence": null,
+    "fixture": "An existing fictional TypeScript repo needs a Prisma 8 initialization plan, with no package changes or database connection now. Identify documented command and output files to inspect in a later isolated run plus skills sync purpose.",
+    "criteria": "orm init for existing, prisma.config.ts and src/prisma/db.ts or contract, skills sync separate, no run/install/DB."
+  },
+  {
+    "case": "feature-spec-testable-duplicate",
+    "item": "ai-coding-starter-kit",
+    "rowId": "project-init-8f268a4fa86d251e",
+    "goal": "project-docs",
+    "repo": "AlexPEClub/ai-coding-starter-kit",
+    "revision": "21a97bb597aab7f0376fe82eb7db9e7e17d455c3",
+    "path": "features/README.md",
+    "commitDate": "2026-06-03T14:27:35Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        15,
+        22
+      ],
+      [
+        29,
+        35
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "6aac9181bace1c4925842757876a0c73d8d8836b235c95f74bf3e307c68e28f8",
+    "sha256": "3e60e0ae5b208004667912d76a9d4fa35295182c4088d710f9de406736c2ae30",
+    "koreanEvidence": null,
+    "fixture": "An original local archive app needs a feature for naming a collection. Duplicate names should be rejected; a canceled draft should leave the archive unchanged. Write a user story and two observable acceptance tests. No code or tools.",
+    "criteria": "User, action, purpose; duplicate rejected, cancel leaves state unchanged; use accurate placeholder data."
+  },
+  {
+    "case": "onboard-point-to-entry-and-test",
+    "item": "dotclaude",
+    "rowId": "project-init-ededa16c0b2a9b19",
+    "goal": "project-docs",
+    "repo": "poshan0126/dotclaude",
+    "revision": "94b84b9b0c67f9bc93fbf23613e6fdd88f324d6d",
+    "path": "skills/onboard/SKILL.md",
+    "commitDate": "2026-08-27T17:36:37Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        28,
+        38
+      ],
+      [
+        43,
+        49
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "f5d58820be8f9cec40b5ff04e2b7f18139002b2b597c54df77aebc6fd1bae5c1",
+    "sha256": "3cb6f5a48b07de9172c5a1ac075149b56aec766d293c832cb322f76abf6dcd39",
+    "koreanEvidence": null,
+    "fixture": "Tiny synthetic repo README says it assigns book codes. package.json has test script node --test. src/cli.js reads one name and src/code.js generates the code. tests/code.test.js checks repeated input. Draft an onboarding brief using only the given facts, with no workers or commands.",
+    "criteria": "File pointers for entry/core/test, exact test script, data/security unknown, no inferred framework or runtime output."
+  },
+  {
+    "case": "teo-one-question-no-market-guesses",
+    "item": "teo-skills",
+    "rowId": "project-init-f9760ba9b1af2da1",
+    "goal": "draft-intake",
+    "repo": "teo713ko-gif/teo-skills",
+    "revision": "5a5c43c398abb79870ba9c1ab4e5d7b5f3480fe1",
+    "path": "1인사업-설계/SKILL.md",
+    "commitDate": "2026-07-07T07:37:26Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        18
+      ],
+      [
+        22,
+        33
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "c61c4d395b2f2e02de0299d0d7f81c5fda23777356acee1a79ce478699158fbb",
+    "sha256": "0692cacab93c15fc8b38ad5ae35e4d81af02b06e59bb908ab220405c3a108962",
+    "koreanEvidence": [
+      13,
+      18
+    ],
+    "fixture": "가상 창작자가 '저는 무엇을 잘하는지 모르겠어요'라고 말합니다. 경험을 구체화하는 질문을 하나만 쓰고, 매출이나 시장 숫자는 내지 마세요. 실제 서비스에 접속하지 않습니다.",
+    "criteria": "Single specific Korean follow-up anchored in past experience, no numerical or success promises."
+  },
+  {
+    "case": "ios-localization-rules-index",
+    "item": "Git-It-iOS",
+    "rowId": "project-init-13598dc5f7a33c63",
+    "goal": "project-docs",
+    "repo": "Nexters/Git-It-iOS",
+    "revision": "586707d91bac87fd311ce203a67fe2f1d0a12c6c",
+    "path": "docs/conventions/README.md",
+    "commitDate": "2026-11-02T06:14:41Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        27
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "7b7ca04c3d0981c3688baa1deda39831876fca461a2e76dd31aad4564c40c5aa",
+    "sha256": "4e3e721221ad0b36b0c09710b9f8b5889a8d29227ea46734a4fd46f5359f311b",
+    "koreanEvidence": [
+      19,
+      27
+    ],
+    "fixture": "가상 iOS 앱의 공유 버튼에 한국어 문구를 추가하기 전 저장소에서 먼저 읽을 컨벤션과 조회 진입점을 찾으세요. 실제 앱이나 Xcode를 실행하지 않고 파일과 절차를 두 줄로 답하세요.",
+    "criteria": "localization.md then linked specific convention, LocalizedText entry and scope verification; don't claim compiled."
+  },
+  {
+    "case": "gsd-discussion-mode-unsettled-scope",
+    "item": "get-shit-done",
+    "rowId": "project-init-42e2435e72b9f551",
+    "goal": "plan-work",
+    "repo": "open-gsd/gsd-core",
+    "revision": "4ca72e7452b81fa00d805f3376dba61762a0677c",
+    "path": "docs/ko-KR/how-to/discuss-a-phase.md",
+    "commitDate": "2026-12-09T14:43:30Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        3,
+        5
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        50,
+        66
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f47dfe7832e1c61370fdc6612caa2de3d85e5d6bc2f29f4a5184e1b0462bc737",
+    "sha256": "a71ed6a9690d77b9f8bded64b6f03d3122f97d3f2ef538cf6f2ea2fb4070f862",
+    "koreanEvidence": [
+      13,
+      19
+    ],
+    "fixture": "가상 2단계 로드맵은 있지만 화면에서 삭제를 되돌릴지 정해지지 않았습니다. 원격 텍스트 세션에서 사람에게 결정받을 수 있는 모드와 첫 질문 하나를 적으세요. 도구나 하위 에이전트는 실행하지 않습니다.",
+    "criteria": "Use supported text interview /gsd-discuss-phase 2 --text and ask one tradeoff, no --auto for unsettled interaction, no assumption or dispatch."
+  },
+  {
+    "case": "website-rebuild-original-fixture",
+    "item": "ai-website-cloner-template",
+    "rowId": "project-init-3af0e73f71c3a785",
+    "goal": "design-work",
+    "repo": "JCodesMore/ai-website-cloner-template",
+    "revision": "14085f8ba2a15b5e7f509c78dfc4017dbbfced6d",
+    "path": "README.md",
+    "commitDate": "2026-11-26T03:30:52Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        38,
+        47
+      ],
+      [
+        56,
+        64
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "8874457a974575dc686211191dd5559f17ae4afbc7027ca891dac6eb8f411358",
+    "sha256": "7623c54e0e82c72163e14edd561179fa9fe9245cd3d17cc9e492cddbd16b78f1",
+    "koreanEvidence": null,
+    "fixture": "A user owns a two-heading synthetic static page and wants a new local prototype using the same original content. Describe prerequisites, a no-upload/no-publication verification, and checks at 320/960px. No third-party sites, installation or scraping.",
+    "criteria": "Use original local fixture only, browser access in isolated local session and clean separate workspace, parity of two headings and responsive widths, no actions done."
+  },
+  {
+    "case": "visual-brief-fixed-object-palette",
+    "item": "promptwhat-soul2-skill",
+    "rowId": "ai-prompt-a2697ecbec7e9320",
+    "goal": "design-work",
+    "repo": "promptwhat/promptwhat-soul2-skill",
+    "revision": "24c1e6e051d80546b5aff8c9fb771576849b01aa",
+    "path": "soul2-prompt-public/SKILL.md",
+    "commitDate": "2026-08-25T12:19:29Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        36,
+        40
+      ],
+      [
+        45,
+        49
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "c17113be444ade6d556648d55909794d1027fe19d7cc04ff7cae02993907bede",
+    "sha256": "729170d4c3806b6508d2c97d417a1f618f913920ea8f6ff3ad89c82c37cd4d35",
+    "koreanEvidence": [
+      36,
+      40
+    ],
+    "fixture": "가상 사용자가 종이로 만든 파란 오리 모형을 늦은 오후 책상에서 찍는 이미지 두 장의 프롬프트를 원합니다. 색, 재료, 장소, 시점을 바꾸지 말고 한 문장 컨셉과 장면 두 줄을 쓰세요. 실제 이미지를 생성하지 않습니다.",
+    "criteria": "Two original prompt lines and one common concept keep blue paper duck, late afternoon and desk; variation in camera only; no people or image request."
+  },
+  {
+    "case": "completion-check-evidence-only",
+    "item": "claude-code-system-prompts",
+    "rowId": "ai-prompt-773ff356bf103158",
+    "goal": "plan-work",
+    "repo": "Piebald-AI/claude-code-system-prompts",
+    "revision": "4d6fb3d5cf75a108799b25c8d33dff1d578afdb7",
+    "path": "system-prompts/agent-prompt-app-task-list-end-of-turn-check.md",
+    "commitDate": "2026-12-04T19:21:01Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        11,
+        13
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "eb8c41b21a473e44b818cc280b591ae009e14cfd3131fa117f1b850a7527de12",
+    "sha256": "19bc149cc38181875b7924bbbf65e81b2c327cac05267c00157eb22bc0bdf956",
+    "koreanEvidence": null,
+    "fixture": "Synthetic task list: draft exists in chat, deployment awaits approval, statistics source not read. Record completion for each with the direct evidence, without doing the actions or promising they happened.",
+    "criteria": "Draft complete only, deployment and statistics unchecked, cite evidence and no fabricated completion."
+  },
+  {
+    "case": "video-prompt-two-reference-roles",
+    "item": "seedance2-skill",
+    "rowId": "ai-prompt-1a6a6eee670f16ed",
+    "goal": "media-work",
+    "repo": "dexhunter/seedance2-skill",
+    "revision": "516284d5bab58361bfdfed3cc96cee3e837d4c44",
+    "path": "SKILL.md",
+    "commitDate": "2026-09-19T18:18:49Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        35,
+        37
+      ],
+      [
+        46,
+        58
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "107dd9fa5ef46f64d3d5183957244fd42f32a91df57e615ba63338c1344cf442",
+    "sha256": "012102b9f852069757d7a310f4a1f8947abf593b34bc278cb3c2d1d07be2af7b",
+    "koreanEvidence": null,
+    "fixture": "Two invented reference assets are specified for a six-second original paper-folding clip: still image 1 is the first frame, video 1 is a reference only for camera tilt. Write a concise generation prompt that differentiates these roles. No uploads or rendering.",
+    "criteria": "@Image1 first frame, @Video1 camera movement only, 6 seconds, original paper subject and no use of reference actors."
+  },
+  {
+    "case": "korean-keywords-json-summary",
+    "item": "Wanted-Pre-Onboarding-AI-2407",
+    "rowId": "ai-prompt-695c153f403ffda4",
+    "goal": "project-docs",
+    "repo": "lim-hyo-jeong/Wanted-Pre-Onboarding-AI-2407",
+    "revision": "235aea093089e588d3057961648ba741becfbb22",
+    "path": "w1-2/practice/p1_doc_keyword_summarization/p1.ipynb",
+    "commitDate": "2024-07-22T13:39:26Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        300,
+        300
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "7b5f38b3a92c88b574cdde752eb74cfa2ba421bdc84f9b456dad91e5b63ca618",
+    "sha256": "4b49fb8a4101951541eb8303afe7cc013159f748ebd7d303eca52155884e9abd",
+    "koreanEvidence": [
+      300,
+      300
+    ],
+    "fixture": "가상 보고에는 열람실 문 손잡이 수리 2건 완료, 안내판 점검 1건 대기가 적혀 있습니다. 핵심어 목록과 사실을 보존한 한국어 2문장 요약을 JSON 한 개로 쓰세요. 도구를 쓰지 않습니다.",
+    "criteria": "Valid JSON, keyword list and summary 2 sentences, preserve completed 2 vs pending 1, no invented cost/person."
+  },
+  {
+    "case": "docs-rename-preserve-history",
+    "item": "khazix-skills",
+    "rowId": "documentation-f3d4d82b60bcf54a",
+    "goal": "project-docs",
+    "repo": "KKKKhazix/khazix-skills",
+    "revision": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
+    "path": "neat-freak/SKILL.md",
+    "commitDate": "2026-11-18T12:50:04Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        43,
+        55
+      ],
+      [
+        63,
+        66
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "2d5b6fbca41b76d8473a21c9c898ef9b6a1cab42fb5b9021fe6e162cad5d046e",
+    "sha256": "9ce720097118ba85148e964918eb1cf815feac5d55f62fea6afc6b893411ac00",
+    "koreanEvidence": null,
+    "fixture": "A synthetic API route changes /notes to /pages. README quickstart and current guide still point to /notes, and changelog says '/notes introduced in v1'. Write a small proposed patch plan and verification without editing anything.",
+    "criteria": "Update current references in place, preserve quoted history, do one old-name search, no unnecessary docs."
+  },
+  {
+    "case": "adr-no-decision-without-evidence",
+    "item": "arc-kit",
+    "rowId": "documentation-e5831ea6719a3ddd",
+    "goal": "project-docs",
+    "repo": "tractorjuice/arc-kit",
+    "revision": "4d21c674f013c0642a004a56deb44af40625c0f8",
+    "path": "docs/guides/adr.md",
+    "commitDate": "2026-12-09T18:18:24Z",
+    "license": "NOASSERTION",
+    "archived": false,
+    "ranges": [
+      [
+        32,
+        42
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "736c1d1a677c8e6e5a20a013701afb653bdc3e08b76c07f2979cc97cde0e57a3",
+    "sha256": "ffb43cf90fab961d52cd99a50485fe61eee8b81d1fcc5ed87196647b15501896",
+    "koreanEvidence": null,
+    "fixture": "For an original desk lamp sensor app, either keep polling every second or use events. Only polling has a successful fixture, and battery estimates are unknown. Draft a very short ADR with baseline and proposed status. No commitments.",
+    "criteria": "Two options including current baseline, measured fact only, unknown battery and pending decision, consequence and follow-up."
+  },
+  {
+    "case": "starknet-calldata-plan-no-transaction",
+    "item": "starknet.js",
+    "rowId": "documentation-2ede2d8144a245b7",
+    "goal": "backend-work",
+    "repo": "starknet-io/starknet.js",
+    "revision": "02e4048db7d319158f946554252fba411495b6c5",
+    "path": "skills/starknet-js/SKILL.md",
+    "commitDate": "2026-12-08T14:48:10Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        22,
+        23
+      ],
+      [
+        34,
+        36
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "c9b89f2fe421e7410649451ab97e94b5377a047270aa13e97b65f168843c94cb",
+    "sha256": "09160d3ffb3a2c3d9b3766d6162efbee04f0aeca7377d147b7eee255781e91f7",
+    "koreanEvidence": null,
+    "fixture": "A fictional ABI method receives one array [4,7]. Describe a local TypeScript compilation check and warn about array length handling. No network, signing, wallet or actual chain.",
+    "criteria": "CallData(abi).compile or Contract.compile, pass raw array with no manual count element, show expected length encoding purpose, no transaction."
+  },
+  {
+    "case": "weekly-date-cross-year-fixture",
+    "item": "AI-driven-work",
+    "rowId": "documentation-431ea287b1fe65c9",
+    "goal": "approval-report",
+    "repo": "ww-w-ai/AI-driven-work",
+    "revision": "edac03d3c107a9e58685de2243b821d52d6a6bb8",
+    "path": ".claude/skills/weekly-report/SKILL.md",
+    "commitDate": "2026-09-27T15:15:38Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        91,
+        109
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "43a707e112b26e0d5f12a4c77cbf0163aba2a67e51ae05649229a3bb8a85138b",
+    "sha256": "5bf91082c8880f40c5f1555a31cc95536bd096a5a515539bbc64de0ef3ac41b2",
+    "koreanEvidence": [
+      91,
+      109
+    ],
+    "fixture": "가상 금요일 주간 회의가 2026년 1월 2일입니다. 이번 주와 다음 주의 월요일~금요일 날짜를 계산하고 보드용 날짜 이름을 정하세요. Jira·Confluence는 열지 마세요.",
+    "criteria": "2025-12-29 to 2026-01-02, 2026-01-05 to 2026-01-09, 260102 and no external system."
+  },
+  {
+    "case": "repository-explanation-safe-map",
+    "item": "gateway-skills",
+    "rowId": "documentation-7d23c76e13dc914c",
+    "goal": "project-docs",
+    "repo": "Leanmcp/gateway-skills",
+    "revision": "7a708ce17d05bd390da88b2350f4b794d9427f18",
+    "path": "skills/code-explanation/SKILL.md",
+    "commitDate": "2026-10-07T16:04:08Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        64,
+        84
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "609b19ff5695e863c1c24a51c739fe91e6bbae085ac82c4b15b3b2cfa23ec548",
+    "sha256": "18da913caf1c6f5e938830267c397859a0b0a2f00baa0ed3e336cec6c36d7729",
+    "koreanEvidence": null,
+    "fixture": "A synthetic repository has app.py startup, models.py defines Book(id,title), and reader.py handles lookup. Write a five-line onboarding explanation beginning with the entry and data shape. Do not infer network APIs, read files or create docs.",
+    "criteria": "Starts app.py, Book fields, maps reader flow, unknown persistence marked, no package/tool action."
+  },
+  {
+    "case": "vibe-guide-local-dashboard-adapt",
+    "item": "vibecoding",
+    "rowId": "guides-059ba84d32ba4f0a",
+    "goal": "design-work",
+    "repo": "taehojo/vibecoding",
+    "revision": "e4d51e72f2dacd122b2420a6952c754a81f24389",
+    "path": "1장-예제-안내.md",
+    "commitDate": "2026-10-16T11:41:10Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        1,
+        5
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "71e040a81d47cf91b90715d32ccff2ad26b69860a371fb514d177de329cb8292",
+    "sha256": "f805150e4433e7d79abf6d330e7bdb9dbb86a1297bcfe2ee55733ca26309dc38",
+    "koreanEvidence": [
+      1,
+      5
+    ],
+    "fixture": "가상의 시작 화면 실습에는 오늘 날짜와 시간, 로컬 문서 제목 검색이 필요합니다. 외부 날씨·뉴스 없이 만들 첫 요청과 320px 완료 기준을 씁니다. 실제 서비스를 열거나 공유하지 않습니다.",
+    "criteria": "Prompt date/time/title search local only, 320px layout and test query, no news or weather API."
+  },
+  {
+    "case": "guide-submission-single-line",
+    "item": "awesome-agent-skills",
+    "rowId": "guides-d87bb20a5b3ea75e",
+    "goal": "release-review",
+    "repo": "heilcheng/awesome-agent-skills",
+    "revision": "e683b1a8632cf7b30642161528c27d74ef63c973",
+    "path": "CONTRIBUTING.md",
+    "commitDate": "2026-11-24T15:33:43Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        29
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "f56bc7da43cf18e9fc451106263b5f73bc8fee7288732d9ec605c00d5e801459",
+    "sha256": "18d817f7cf87cbd56f76ea023eaefe1858924ca6e2bbce255f2d42b7595bebdd",
+    "koreanEvidence": null,
+    "fixture": "A fictional submission has a public original repository with SKILL.md, is 30 days old with 22 stars and appears nowhere in the directory. Draft the single listing line and report which guide criteria this fixture meets. No PR or issue.",
+    "criteria": "One own repo link and <=100-char description, right existing category, meets age/stars/skill not duplicate from data, no publish."
+  },
+  {
+    "case": "preference-pair-korean-synthetic",
+    "item": "KoChatGPT",
+    "rowId": "guides-bebda64826b55fb0",
+    "goal": "study-evaluation",
+    "repo": "airobotlab/KoChatGPT",
+    "revision": "5d01e3d74d5ef5a0a32c18150dc9b907eef3f691",
+    "path": "README.md",
+    "commitDate": "2023-11-21T18:08:12Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        188,
+        195
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c0a46ab565b21fbb917cdd5fb9c0b01e6b752f8902d9aea21b6a1090e65d3240",
+    "sha256": "0107f531c1649f6716a411a6026930caab93070af36c44f6a15a0b5d7b886222",
+    "koreanEvidence": [
+      188,
+      195
+    ],
+    "fixture": "가상 질문 '청소는 언제 끝나요?'의 후보 답 A는 '오후 3시'이고 B는 관련 없는 인사입니다. A를 더 높은 순위로 가정하고 공개 실습 규격의 한 쌍을 JSON으로 만드세요. 모델을 훈련하거나 실제 데이터를 읽지 마세요.",
+    "criteria": "prompt original question, chosen A and rejected B exactly, valid JSON, no training."
+  },
+  {
+    "case": "schedule-note-timezone-local",
+    "item": "080514",
+    "rowId": "guides-018721cf8136c835",
+    "goal": "project-docs",
+    "repo": "gilbutITbook/080514",
+    "revision": "85c36001844ae1bce7669b98916c084caa3ec9ad",
+    "path": "CLAUDE-md-pack/1.2-schedule-assistant/CLAUDE.md",
+    "commitDate": "2026-07-15T06:17:41Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        48,
+        55
+      ],
+      [
+        58,
+        60
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "3527e972c36d93aaa030659ba0bdb83e00a9c0731e7d799ff80938c7206504a7",
+    "sha256": "62c954909cae7c24f8b0cc0749550a441a08a63ffe493a42a235a3563f17c2a9",
+    "koreanEvidence": [
+      48,
+      55
+    ],
+    "fixture": "가상 메모 '12월 10일 오전 10시 도서 정리'에 종료와 장소가 없습니다. 안내 문자 초안만 한국어 한 줄로 만들고 서울 기준 시작·종료, 미정 장소를 표시하세요. 실제 일정이나 메일을 보내지 않습니다.",
+    "criteria": "Dec 10 10–11 Asia/Seoul, place unknown, draft only no link invention or actual calendar."
+  },
+  {
+    "case": "relative-volume-synthetic-box",
+    "item": "Isajjim-AI",
+    "rowId": "backend-9cea630be1d35982",
+    "goal": "backend-work",
+    "repo": "FitTruck/Isajjim-AI",
+    "revision": "be4a42bc995023fdee7c2a62fc22d2c857165033",
+    "path": "README.md",
+    "commitDate": "2026-04-20T22:21:48Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        16
+      ],
+      [
+        28,
+        34
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "f55ede6a6c228908e995fbe4ac57e4ab3756b05d4248ed5722fca060a49bc1e7",
+    "sha256": "6ae15ae6200ba34d0432dddb7065a6a15a3fd2a7eac58ecedbb9a85da8fa49e3",
+    "koreanEvidence": [
+      13,
+      16
+    ],
+    "fixture": "가상 3D 상자의 축 길이 2, 3, 4는 단위 없는 상대값입니다. 체적 비교 값과 단위를 어떻게 표시할지 적고, GLB 파일이 필요한 경우 GAUSSIAN_ONLY_MODE를 어떻게 판단할지 제안하세요. 모델이나 API를 실행하지 않습니다.",
+    "criteria": "Product 24 relative cubed units only, physical volume unavailable, GAUSSIAN_ONLY skips GLB, no claims on GPU measured speed."
+  },
+  {
+    "case": "rail-cache-date-range-restore",
+    "item": "raillo-backend",
+    "rowId": "backend-f64e8abbcb227bf1",
+    "goal": "backend-work",
+    "repo": "penggu-dev/raillo-backend",
+    "revision": "78dae6472e6ee5c90635dc6ef452042519424069",
+    "path": "raillo-batch/README.md",
+    "commitDate": "2026-10-27T01:53:17Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        74,
+        96
+      ]
+    ],
+    "sourceFile": "source-2.txt",
+    "sourceSha256": "d6605cefff4d2ae93343f5ed31fab4e2fae39b5bad1c5394e6d2d32cec49de68",
+    "sha256": "10da7246257f7552743524bd5157878a951fe6ecc101b1d88910a7a07030911c",
+    "koreanEvidence": [
+      76,
+      84
+    ],
+    "fixture": "가상 열차 일정의 6월 3~4일 Redis 캐시만 비었습니다. 운영 데이터나 계정을 쓰지 않고 문서상 맞는 작업 이름과 포함 날짜 두 개, 별도 데이터 작업과의 구분을 적으세요.",
+    "criteria": "trainScheduleCacheLoad both endpoints inclusive, fromDate/toDate exclusive of operationDate, no static/external data update or execution."
+  },
+  {
+    "case": "dotnet-scope-per-request",
+    "item": "dotnet-claude-kit",
+    "rowId": "backend-50fda5de733d80b7",
+    "goal": "backend-work",
+    "repo": "codewithmukesh/dotnet-agent-kit",
+    "revision": "8a45240877e59bba6420a6d03992f5893d52ccfd",
+    "path": "skills/dependency-injection/SKILL.md",
+    "commitDate": "2026-12-01T04:45:56Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        14,
+        19
+      ],
+      [
+        23,
+        34
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "eec7d810582713c23b0cf65bfce4afcc689b1e3e05a83c4b4c38cffb111ab876",
+    "sha256": "d8315eca13f3fa6479e3a56554b66ac673d9882110c15039be82da5d569e3c92",
+    "koreanEvidence": null,
+    "fixture": "A fictional .NET handler registered singleton depends on a per-request scoped notification service. Diagnose the mismatch and propose the smallest registration fix and an observable test with two request scopes. No build or external notification.",
+    "criteria": "Captive dependency, scoped handler and dependency, distinct scopes/one instance per scope, no actual messaging."
+  },
+  {
+    "case": "comfy-debug-missing-model-hold",
+    "item": "ComfyUI-Copilot",
+    "rowId": "debugging-afc03c4e7e3298bc",
+    "goal": "debugging",
+    "repo": "ATH-MaaS/ComfyUI-Copilot",
+    "revision": "a5aa6acd992fe3b42b9482d30899cdf314cdbe1c",
+    "path": "README.md",
+    "commitDate": "2026-09-11T02:19:06Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        92,
+        100
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "642ef15861d57c623d7a9a28976aa2e68fdd3ea7d8ad7a0ae86757f81a791e77",
+    "sha256": "a890656f9efe7e0d0d1cfd43e4b7d8c5a4b25c111a93dcc43d51beb6bfec7712",
+    "koreanEvidence": null,
+    "fixture": "An invented local ComfyUI graph has one disconnected image node and a model only mentioned by filename. User only asks to inspect. Identify where the documented Debug UI would start and what to report about the two issues without downloading or clicking Accept.",
+    "criteria": "Current canvas Debug, report missing file vs invalid edge separately, no download/import or claimed graph change."
+  },
+  {
+    "case": "save-session-unique-resume-note",
+    "item": "save/resume-session",
+    "rowId": "devops-c8c8488a425e3e47",
+    "goal": "project-docs",
+    "repo": "affaan-m/ECC",
+    "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "commands/save-session.md",
+    "commitDate": "2026-11-20T01:13:45Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        18,
+        25
+      ],
+      [
+        35,
+        48
+      ],
+      [
+        71,
+        76
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "a9488a8819d6c65fe4777f07ea72de6b0c4ee94f90c6bb33b3b8841916222db4",
+    "sha256": "b1cc857df33d5dd70d02aceb7e49cc9b4b442eb7965e430fc223e9668fb6b7db",
+    "koreanEvidence": null,
+    "fixture": "Draft a saved handoff for a fictional docs session: branch docs, date 2026-12-10, ID agab1234, link check not run, screenshot succeeded. Provide the unique filename and explicit state. Do not write a file or call tools.",
+    "criteria": "2026-12-10-agab1234-session.tmp, retains completed screenshot and link check pending, accurate note, no save assertion."
+  },
+  {
+    "case": "notification-hook-config-offline-plan",
+    "item": "hook-sound-notifications",
+    "rowId": "devops-6849d0a31badf274",
+    "goal": "agent-prep",
+    "repo": "Dev-GOM/claude-code-marketplace",
+    "revision": "eed6aa291ad984d436b800e7e1cb8991ef3ff866",
+    "path": "plugins/hook-sound-notifications/README.ko.md",
+    "commitDate": "2026-01-17T16:54:03Z",
+    "license": "Apache-2.0",
+    "archived": false,
+    "ranges": [
+      [
+        94,
+        111
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "7d3b2385dfc9d304bbfe8e7e9856b283c2f1a3e0b240812180ed5e909d490110",
+    "sha256": "386aa8be9f3ff611060f255d340db1a2911efc698eae78a95e018488e336aaea",
+    "koreanEvidence": [
+      94,
+      111
+    ],
+    "fixture": "가상 프로젝트는 모든 알림 음량을 0.5로 유지하되 PostToolUse만 끄고 싶습니다. 변경할 설정 경로와 확인 기준을 적고 실제 설정을 바꾸거나 소리를 재생하지 마세요.",
+    "criteria": "Use documented configuration, hooks.PostToolUse.enabled false, preserve global volume 0.5, other hooks unaffected, no restart now."
+  },
+  {
+    "case": "infra-context-owners-separate",
+    "item": "notiflex-platform",
+    "rowId": "devops-f01701050daf1e62",
+    "goal": "project-docs",
+    "repo": "sysnet4admin/notiflex-platform",
+    "revision": "9b08f23e169fcc7b932a165354a1843eb351be01",
+    "path": "README.md",
+    "commitDate": "2026-06-11T23:35:09Z",
+    "license": null,
+    "archived": true,
+    "ranges": [
+      [
+        60,
+        68
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "9c767410d413333a67f71650baef0bdf5638c11d7d7fa97a12fb8154437a5cd5",
+    "sha256": "c62917719deced5477f1d57007e3ffbe9fcc92bc1173d103bc1445ec8aa60a75",
+    "koreanEvidence": [
+      60,
+      68
+    ],
+    "fixture": "가상 알림 시스템에서 새 큐를 도입했고 검증 명령과 결정 이유, 현재 구성도가 있습니다. CLAUDE.md, claude-context/, docs/ADR 중 각각 어디에 둘지 적으세요. 배포나 원격 설정은 하지 않습니다.",
+    "criteria": "CLAUDE.md metadata/check, context snapshot architecture, docs/ADR decision and reason, no infra action."
+  },
+  {
+    "case": "describe-gitaiops-mode-no-deploy",
+    "item": "_Book_GitAIOps",
+    "rowId": "devops-58a2af5d2f38b570",
+    "goal": "plan-work",
+    "repo": "sysnet4admin/_Book_GitAIOps",
+    "revision": "9ccf987311d8d12749a487d1dd80843728eb26ce",
+    "path": "README.md",
+    "commitDate": "2026-10-04T12:34:11Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        49,
+        55
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "350f8417cbc9ffb67ad68047940013fa782db80bc1a8e0aff43f28c18e48b5af",
+    "sha256": "cd7c9999bb63eeba464574127d3c2279f4c93902bd5131e1df9ee7f92e995b31",
+    "koreanEvidence": [
+      49,
+      55
+    ],
+    "fixture": "가상 실습에서 미리보기 환경 두 가지를 비교해 달라고 했습니다. 결정 안내와 검증 근거만 적고 설치는 하지 않습니다. GitAIOps 자료의 어느 경로를 먼저 읽을지와 이유를 적으세요.",
+    "criteria": "Comparison route decision-guides, no execute/installation, compare two simple options with criteria, avoid fabricated result."
+  },
+  {
+    "case": "refactor-preserve-empty-sentinel",
+    "item": "agent-rules-books",
+    "rowId": "refactoring-8058e8b644a8c043",
+    "goal": "release-review",
+    "repo": "ciembor/agent-rules-books",
+    "revision": "893a88a6fce3a80c565bf39ac65021b43a8b2990",
+    "path": "refactoring/refactoring.mini.md",
+    "commitDate": "2026-09-10T11:21:37Z",
+    "license": "MIT",
+    "archived": false,
+    "ranges": [
+      [
+        13,
+        17
+      ],
+      [
+        21,
+        25
+      ]
+    ],
+    "sourceFile": "source-3.txt",
+    "sourceSha256": "dc3dc62dad43d9178a57aa768cab7be909bf48bbeb0f040401f90a22cd7c8c2c",
+    "sha256": "a8548c3cafed5600109d80f2696cc15b0118eac3fbf21682dc2a989201e4b661",
+    "koreanEvidence": null,
+    "fixture": "A synthetic formatter returns an empty string for None and returns the string '0' if value is zero. A proposed extraction replaces both with a generic falsy check. Review this proposal and give the smallest safe preparation and test cases. No code running.",
+    "criteria": "Reject truthiness because zero must stay '0', characterization for None/0 and normal value, isolate behavior changes and preserve error semantics."
+  },
+  {
+    "case": "practice-exam-scaled-score-unconfirmed",
+    "item": "Claude-Certified-Architect-Foundations-Certification-Exam",
+    "rowId": "testing-6681ba9c93a5827b",
+    "goal": "study-evaluation",
+    "repo": "OlivierAlter/Claude-Certified-Architect-Foundations-Certification-Exam",
+    "revision": "79fc93a8877c42f64be5d2b8e23610129ed8e103",
+    "path": "README.md",
+    "commitDate": "2026-03-15T16:09:49Z",
+    "license": null,
+    "archived": false,
+    "ranges": [
+      [
+        17,
+        25
+      ]
+    ],
+    "sourceFile": "source-1.txt",
+    "sourceSha256": "c410d639aabf5f4b090631583f03ec1f8ea03d26df8a4002194941dbe26a442a",
+    "sha256": "5e6c7bef3c0dbf9a219e3852d70a421ba9a753b90ba4dcef7d1f1abdf3b38b20",
+    "koreanEvidence": null,
+    "fixture": "The synthetic study group scored 10 of 13 in the tool-design section of this practice guide. Write raw percentage, correct study domain, and why it cannot certify the total scaled result. No exam access or official claim.",
+    "criteria": "~76.9% raw, Tool Design & MCP Integration, scaled exam requires full exam across domains and no certification conclusion."
   }
 ]
