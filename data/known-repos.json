@@ -7189,7 +7189,22 @@
           "category": "content-media"
         }
       ]
+    },
+    {
+      "url": "https://github.com/Motionsites-AI/claude-skill",
+      "last_scanned": "2026-12-11T09:35:53.292Z",
+      "skills": [
+        {
+          "name": "claude-skill",
+          "category": "web-frontend"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/rohitg00/awesome-claude-code-toolkit",
+      "last_scanned": "2026-12-11T09:36:27.045Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-10T08:05:09.527Z"
+  "last_updated": "2026-12-11T09:36:27.045Z"
 }
