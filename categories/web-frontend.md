@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **21개 항목** · 자동 갱신: 2026-12-10
+> 📦 **22개 항목** · 자동 갱신: 2026-12-11
 <!-- CAT_STATS:END -->
 > React, Next.js, Tailwind, UI/UX 디자인
 
@@ -40,6 +40,7 @@
 | threejs-skills | CC | Claude Code를 위한 Three.js 스킬 모음 | 영+한 | [threejs-skills](https://github.com/CloudAI-X/threejs-skills) |
 | unslop | CC/OC | AI 생성 UI를 디자인된 인터페이스로 변환 | 영+한 | [unslop](https://github.com/heydamir/unslop) |
 | unprompted | CC/GC | AI 코딩 에이전트용 웹 디자인 스킬 | 영+한 | [unprompted](https://github.com/mocasus/unprompted) |
+| claude-skill | CC | Claude로 멋진 랜딩 페이지 제작 | 영+한 | [claude-skill](https://github.com/Motionsites-AI/claude-skill) |
 ## 🪝 Hooks
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
