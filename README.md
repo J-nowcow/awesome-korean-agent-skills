@@ -38,7 +38,7 @@
 
 | 카테고리 | 설명 | 항목 수 |
 |----------|------|:-------:|
-| [코드 리뷰](categories/code-review.md) | 코드 품질, 보안, 유지보수성 검토 | 22+ |
+| [코드 리뷰](categories/code-review.md) | 코드 품질, 보안, 유지보수성 검토 | 23+ |
 | [테스트 & TDD](categories/testing.md) | 테스트 주도 개발, E2E, 커버리지 | 11+ |
 | [보안 감사](categories/security.md) | OWASP, AWS Well-Architected, 시크릿 탐지 | 10+ |
 | [프로젝트 초기화](categories/project-init.md) | 프레임워크별 스캐폴딩, 명세·계획 수립 | 24+ |
@@ -165,8 +165,8 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>506+</h2></td>
-<td><h2>1056</h2></td>
+<td><h2>507+</h2></td>
+<td><h2>1057</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -183,9 +183,9 @@ pie showData
     "콘텐츠 & 미디어" : 35
     "Git & 워크플로우" : 27
     "프로젝트 초기화" : 24
+    "코드 리뷰" : 23
     "웹 프론트엔드" : 22
     "가이드 & 튜토리얼" : 22
-    "문서화" : 22
 ```
 
 ### 도구별 호환성 등장 빈도
@@ -195,7 +195,7 @@ pie showData
     title 도구별 행 등장 횟수
     "CC" : 401
     "GC" : 128
-    "CX" : 62
+    "CX" : 63
     "CP" : 27
     "OC" : 62
     "CR" : 9
@@ -230,7 +230,7 @@ pie showData
 <td>⭐ <b>weekly-picks</b><br/><sub>이 주의 스킬</sub></td>
 </tr>
 <tr align="center">
-<td><b>7</b> run · <b>+8</b> 스킬</td>
+<td><b>8</b> run · <b>+9</b> 스킬</td>
 <td><b>7</b> run · <b>-1</b> dead link</td>
 <td><b>14</b> run</td>
 <td><b>1</b> run</td>
@@ -247,7 +247,7 @@ pie showData
 | 2026-12-09 | **1** | **1** | **2** | · |
 | 2026-12-10 | **2** | **1** | **2** | · |
 | 2026-12-11 | **1** | **1** | **2** | · |
-| 2026-12-12 | · | · | · | · |
+| 2026-12-12 | **1** | · | · | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 

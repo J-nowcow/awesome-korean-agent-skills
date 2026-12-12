@@ -7214,7 +7214,17 @@
           "category": "performance"
         }
       ]
+    },
+    {
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "last_scanned": "2026-12-12T08:02:07.960Z",
+      "skills": [
+        {
+          "name": "100x-engineer-skill",
+          "category": "code-review"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-12T07:17:39.625Z"
+  "last_updated": "2026-12-12T08:02:07.960Z"
 }
