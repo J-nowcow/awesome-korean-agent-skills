@@ -7224,7 +7224,32 @@
           "category": "code-review"
         }
       ]
+    },
+    {
+      "url": "https://github.com/lsszz2100/Claude-architect-Certification",
+      "last_scanned": "2026-12-12T10:01:15.449Z",
+      "skills": []
+    },
+    {
+      "url": "https://github.com/lsszz2100/Claude_100",
+      "last_scanned": "2026-12-12T10:01:49.370Z",
+      "skills": [
+        {
+          "name": "Claude_100",
+          "category": "guides"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/oswarld/muse-korea",
+      "last_scanned": "2026-12-12T10:02:23.415Z",
+      "skills": [
+        {
+          "name": "muse-korea",
+          "category": "korean-services"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-12T08:02:07.960Z"
+  "last_updated": "2026-12-12T10:02:23.415Z"
 }

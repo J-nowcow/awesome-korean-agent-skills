@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **22개 항목** · 자동 갱신: 2026-12-12
+> 📦 **23개 항목** · 자동 갱신: 2026-12-12
 <!-- CAT_STATS:END -->
 > 스킬 활용법, Claude Code 가이드, 학습 자료
 
@@ -33,6 +33,7 @@
 | agentic-workflow-playbook | CC | 에이전트 워크플로우 플레이북 및 실습 자료 | 영+한 | [agentic-workflow-playbook](https://github.com/jha0313/agentic-workflow-playbook) |
 | 080514 | CC | 클로드 코드 & 오픈클로 실습 파일 | 한국어 | [080514](https://github.com/gilbutITbook/080514) |
 | The-Complete-FAANG-Preparation | CC/GC | FAANG 면접 준비 로드맵 및 AI 연동 가이드 | 영+한 | [The-Complete-FAANG-Preparation](https://github.com/AkashSingh3031/The-Complete-FAANG-Preparation) |
+| Claude_100 | CC | Claude 기초부터 고급까지 학습 가이드 | 한국어 | [Claude_100](https://github.com/lsszz2100/Claude_100) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
