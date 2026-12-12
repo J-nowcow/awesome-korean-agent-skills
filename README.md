@@ -24,7 +24,7 @@
 
 ## 이 주의 스킬
 
-> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-11
+> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-12
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
@@ -50,7 +50,7 @@
 | [AI & 프롬프트 엔지니어링](categories/ai-prompt.md) | 프롬프트 최적화, 모델 간 협업, 자기 학습 | 9+ |
 | [웹 프론트엔드](categories/web-frontend.md) | React, Next.js, Tailwind, UI/UX | 22+ |
 | [백엔드](categories/backend.md) | NestJS, FastAPI, API 설계, DB | 8+ |
-| [성능 최적화](categories/performance.md) | 프로파일링, 캐싱, 번들 크기 | 5+ |
+| [성능 최적화](categories/performance.md) | 프로파일링, 캐싱, 번들 크기 | 6+ |
 | [게임 개발](categories/game-dev.md) | Unity, Blender, C# | 13+ |
 | [DevOps & 배포](categories/devops.md) | CI/CD, 릴리즈, 모니터링, 세션 관리 | 17+ |
 
@@ -156,7 +156,7 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 
 ## 📊 통계 한눈에
 
-<sub>마지막 갱신: 2026-12-11 · 자동 생성 · 데이터는 [categories/](categories/) 표에서 직접 카운트</sub>
+<sub>마지막 갱신: 2026-12-12 · 자동 생성 · 데이터는 [categories/](categories/) 표에서 직접 카운트</sub>
 
 <table>
 <tr align="center">
@@ -165,8 +165,8 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>505+</h2></td>
-<td><h2>1055</h2></td>
+<td><h2>506+</h2></td>
+<td><h2>1056</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -220,7 +220,7 @@ pie showData
 
 ## 🤖 최근 자동화 활동
 
-<sub>지난 7일 (since 2026-12-04T00:00:00Z UTC) · 자동 생성 · 마지막 갱신 2026-12-11</sub>
+<sub>지난 7일 (since 2026-12-05T00:00:00Z UTC) · 자동 생성 · 마지막 갱신 2026-12-12</sub>
 
 <table>
 <tr align="center">
@@ -230,8 +230,8 @@ pie showData
 <td>⭐ <b>weekly-picks</b><br/><sub>이 주의 스킬</sub></td>
 </tr>
 <tr align="center">
-<td><b>8</b> run · <b>+9</b> 스킬</td>
-<td><b>8</b> run · <b>-1</b> dead link</td>
+<td><b>7</b> run · <b>+8</b> 스킬</td>
+<td><b>7</b> run · <b>-1</b> dead link</td>
 <td><b>14</b> run</td>
 <td><b>1</b> run</td>
 </tr>
@@ -241,13 +241,13 @@ pie showData
 
 | 날짜 | 🔍 신규 | 🔗 정리 | 📊 동기화 | ⭐ 추천 |
 |------|:---:|:---:|:---:|:---:|
-| 2026-12-05 | **1** | **1** | **2** | · |
 | 2026-12-06 | · | **1** | **2** | · |
 | 2026-12-07 | · | **1** | **2** | **1** |
 | 2026-12-08 | **2** | **1** | **2** | · |
 | 2026-12-09 | **1** | **1** | **2** | · |
 | 2026-12-10 | **2** | **1** | **2** | · |
-| 2026-12-11 | **1** | **1** | **1** | · |
+| 2026-12-11 | **1** | **1** | **2** | · |
+| 2026-12-12 | · | · | · | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
