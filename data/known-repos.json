@@ -7204,7 +7204,17 @@
       "url": "https://github.com/rohitg00/awesome-claude-code-toolkit",
       "last_scanned": "2026-12-11T09:36:27.045Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/INK-Q/agy-fast",
+      "last_scanned": "2026-12-12T07:17:39.625Z",
+      "skills": [
+        {
+          "name": "agy-fast",
+          "category": "performance"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-11T09:36:27.045Z"
+  "last_updated": "2026-12-12T07:17:39.625Z"
 }
