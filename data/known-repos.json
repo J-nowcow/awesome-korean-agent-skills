@@ -7259,7 +7259,17 @@
       "url": "https://github.com/hashgraph-online/awesome-ai-plugins",
       "last_scanned": "2026-12-14T05:22:11.888Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/ggplab/claude-playbook",
+      "last_scanned": "2026-12-14T06:04:54.963Z",
+      "skills": [
+        {
+          "name": "claude-playbook",
+          "category": "collections"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-14T05:22:11.888Z"
+  "last_updated": "2026-12-14T06:04:54.963Z"
 }

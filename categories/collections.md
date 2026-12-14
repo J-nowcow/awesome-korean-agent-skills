@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **64개 항목** · 자동 갱신: 2026-12-14
+> 📦 **65개 항목** · 자동 갱신: 2026-12-14
 <!-- CAT_STATS:END -->
 > 여러 분야의 스킬을 한 레포에 모아놓은 컬렉션
 
@@ -66,6 +66,7 @@
 | huashu-skills | CC/GC | 다양한 AI 에이전트 스킬 모음 | 영+한 | [huashu-skills](https://github.com/alchaincyf/huashu-skills) |
 | skills | CC/GC | 디자이너와 엔지니어를 위한 UI 스킬 모음 | 영+한 | [skills](https://github.com/emilkowalski/skills) |
 | skills | CC/GC | 다양한 AI 모델용 에이전트 스킬 모음 | 영+한 | [skills](https://github.com/LeeYudok/skills) |
+| claude-playbook | CC | 클로드 입문부터 자동화까지 스킬 모음 | 한국어 | [claude-playbook](https://github.com/ggplab/claude-playbook) |
 ## 🪝 Hooks
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
