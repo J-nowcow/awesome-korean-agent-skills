@@ -7249,7 +7249,17 @@
           "category": "korean-services"
         }
       ]
+    },
+    {
+      "url": "https://github.com/anthropics/claude-code-playground",
+      "last_scanned": "2026-12-14T05:21:37.892Z",
+      "skills": []
+    },
+    {
+      "url": "https://github.com/hashgraph-online/awesome-ai-plugins",
+      "last_scanned": "2026-12-14T05:22:11.888Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-12T10:02:23.415Z"
+  "last_updated": "2026-12-14T05:22:11.888Z"
 }
