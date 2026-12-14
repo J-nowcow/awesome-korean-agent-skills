@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **24개 항목** · 자동 갱신: 2026-12-14
+> 📦 **25개 항목** · 자동 갱신: 2026-12-14
 <!-- CAT_STATS:END -->
 > 프레임워크별 프로젝트 생성, 명세·계획 수립
 
@@ -37,6 +37,7 @@
 | agents-scaffold | CC/GC | AI 코딩 에이전트 스킬 컬렉션 | 다국어(KO) | [agents-scaffold](https://github.com/LeeYudok/agents-scaffold) |
 | pm-brain | CC | 제품 관리자를 위한 마크다운 기반 세컨드 브레인 | 영+한 | [pm-brain](https://github.com/phuryn/pm-brain) |
 | you-check-i-build | CC | 코딩을 모르는 사람이 말로 설명하면 앱·게임·홈페이지를 끝까지 만들어 주는 스킬 (객관식 질문, 솔직한 4단계 상태판) | 영+한 | [you-check-i-build](https://github.com/dhkqlf123/you-check-i-build) |
+| replica-skill | CC | 어떤 앱이든 복제하는 11가지 Claude 스킬 | 영+한 | [replica-skill](https://github.com/Jakeschincariol/replica-skill) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

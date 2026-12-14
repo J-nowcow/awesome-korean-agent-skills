@@ -7279,7 +7279,22 @@
           "category": "collections"
         }
       ]
+    },
+    {
+      "url": "https://github.com/Jakeschincariol/replica-skill",
+      "last_scanned": "2026-12-14T08:29:54.881Z",
+      "skills": [
+        {
+          "name": "replica-skill",
+          "category": "project-init"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/VoltAgent/claude-code-skills",
+      "last_scanned": "2026-12-14T08:31:55.624Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-14T07:19:32.116Z"
+  "last_updated": "2026-12-14T08:31:55.624Z"
 }
