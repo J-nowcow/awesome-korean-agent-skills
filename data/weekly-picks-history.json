@@ -490,6 +490,32 @@
           "tools": "CC"
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "name": "agy-fast",
+          "repo": "INK-Q/agy-fast",
+          "category": "performance",
+          "type": "⚡",
+          "tools": ""
+        },
+        {
+          "name": "ctf-skills",
+          "repo": "ljagiello/ctf-skills",
+          "category": "security",
+          "type": "🔧",
+          "tools": "CC"
+        },
+        {
+          "name": "Claude-BugHunter-Lite",
+          "repo": "AvalancheTurkey/Claude-BugHunter-Lite",
+          "category": "security",
+          "type": "🔧",
+          "tools": "CC"
+        }
+      ]
     }
   ]
 }

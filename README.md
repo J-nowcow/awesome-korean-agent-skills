@@ -28,9 +28,9 @@
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| 📦 Korea Agent Map | 한국 서비스별 AI 에이전트 할 일 가이드·활용 현황과 한국 MCP·에이전트 스킬 일간 순위 (웹사이트) | 한국 서비스별 AI 에이전트 활용 현황을 파악할 수 있는 유용한 가이드이며, 다양한 에이전트 스킬 순위를 제공하여 실용성이 높습니다. 한국어 지원이 잘 되어 있어 접근성이 좋습니다. | [Korea Agent Map](https://koreaagentmap.com) |
-| 🔧 reverse-engineer-anything | CX | 앱의 기능을 분석하고 추론하는 데 도움을 주는 실용적인 스킬입니다. 한국어 안내가 제공되어 한국 사용자에게 유용하며, 보안 분야의 깊이 있는 분석을 가능하게 합니다. | [REA](https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything) |
-| 🔧 Claude-BugHunter | CC | 버그 헌팅 및 레드팀 작업을 위한 Claude 코드 스킬 번들로, 보안 전문가에게 실질적인 도움을 줄 수 있습니다. 다양한 보안 관련 작업을 지원하는 실용적인 스킬입니다. | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
+| ⚡ agy-fast |  | LLM 응답 속도 및 토큰 사용량 개선은 AI 에이전트의 전반적인 성능 향상에 직접적으로 기여하므로 실용성이 매우 높습니다. 또한, 'performance' 카테고리에서 유일하게 선택되어 다양한 카테고리 균형을 맞춥니다. | [agy-fast](https://github.com/INK-Q/agy-fast) |
+| 🔧 ctf-skills | CC | CTF 챌린지 해결은 특정 분야의 전문성을 요구하는 실용적인 스킬이며, 'security' 카테고리에서 유일하게 선택되어 다른 카테고리와의 균형을 이룹니다. | [ctf-skills](https://github.com/ljagiello/ctf-skills) |
+| 🔧 Claude-BugHunter-Lite | CC | 버그 헌팅 및 레드팀 작업은 보안 분야에서 매우 실용적인 응용 사례를 제공합니다. 'security' 카테고리에서 중복을 피하면서도 실용적인 스킬을 추가로 확보합니다. | [Claude-BugHunter-Lite](https://github.com/AvalancheTurkey/Claude-BugHunter-Lite) |
 
 ---
 
