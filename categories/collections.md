@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **65개 항목** · 자동 갱신: 2026-12-14
+> 📦 **66개 항목** · 자동 갱신: 2026-12-14
 <!-- CAT_STATS:END -->
 > 여러 분야의 스킬을 한 레포에 모아놓은 컬렉션
 
@@ -95,6 +95,7 @@
 
 | trending-claude-skills | CC | AI 코딩 에이전트 스킬 리포지토리 리더보드 | 영+한 | [trending-claude-skills](https://github.com/linny006/trending-claude-skills) |
 
+| freebuff |  | 무제한 무료 AI 코딩 에이전트 | 영+한 | [freebuff](https://github.com/CodebuffAI/freebuff) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
