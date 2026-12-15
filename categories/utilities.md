@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **35개 항목** · 자동 갱신: 2026-12-15
+> 📦 **36개 항목** · 자동 갱신: 2026-12-15
 <!-- CAT_STATS:END -->
 > 룰 변환·관리 도구, 한국어 지원 도구
 
@@ -47,6 +47,7 @@
 | obsidian-skills | CC/GC | Obsidian CLI 및 오픈 포맷 에이전트 스킬 | 영+한 | [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) |
 | parism | CC/GC | AI 에이전트용 쉘 출력 파서 | 영+한 | [parism](https://github.com/JinHo-von-Choi/parism) |
 | skill-scout | CC | 프로젝트에 맞는 스킬·플러그인·MCP를 찾아 원본 검증·비용 안내 후 승인받은 것만 설치하는 스킬 비서 (Claude 앱도 지원) | 한국어 | [skill-scout](https://github.com/5banjang/skill-scout) |
+| starknet.js | CC/GC/CX | Starknet JavaScript 라이브러리 스킬 | 영+한 | [starknet.js](https://github.com/starknet-foundation/starknet.js) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

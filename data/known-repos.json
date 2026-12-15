@@ -7304,7 +7304,27 @@
           "category": "documentation"
         }
       ]
+    },
+    {
+      "url": "https://github.com/helloianneo/ian-xiaohei-illustrations",
+      "last_scanned": "2026-12-15T13:11:33.534Z",
+      "skills": [
+        {
+          "name": "ian-xiaohei-illustrations",
+          "category": "content-media"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/starknet-foundation/starknet.js",
+      "last_scanned": "2026-12-15T13:12:07.827Z",
+      "skills": [
+        {
+          "name": "starknet.js",
+          "category": "utilities"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-15T12:28:19.089Z"
+  "last_updated": "2026-12-15T13:12:07.827Z"
 }
