@@ -7294,7 +7294,17 @@
       "url": "https://github.com/VoltAgent/claude-code-skills",
       "last_scanned": "2026-12-14T08:31:55.624Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/KnowifyLab/Understand-Anything",
+      "last_scanned": "2026-12-15T12:28:19.089Z",
+      "skills": [
+        {
+          "name": "Understand-Anything",
+          "category": "documentation"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-14T08:31:55.624Z"
+  "last_updated": "2026-12-15T12:28:19.089Z"
 }
