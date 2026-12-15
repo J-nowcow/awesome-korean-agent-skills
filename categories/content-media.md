@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **35개 항목** · 자동 갱신: 2026-12-15
+> 📦 **36개 항목** · 자동 갱신: 2026-12-15
 <!-- CAT_STATS:END -->
 > 카드뉴스, 디자인 프롬프트, 이미지 생성, 유튜브 자막
 
@@ -40,6 +40,7 @@
 | claude-animated-shorts | CC | Claude로 애니메이션 단편 제작 스킬 | 영+한 | [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) |
 | autoclip |  | AI 기반 영상 자동 편집 및 클립 생성 | 다국어(KO) | [autoclip](https://github.com/zhouxiaoka/autoclip) |
 | visual-skills | CC | AI 영상/이미지 프롬프트 생성 스킬 | 영+한 | [visual-skills](https://github.com/smixs/visual-skills) |
+| ian-xiaohei-illustrations | CC/GC/OC | 중국어 글에 맞는怪诞한 일러스트 생성 | 영+한 | [ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
