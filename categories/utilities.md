@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **36개 항목** · 자동 갱신: 2026-12-15
+> 📦 **37개 항목** · 자동 갱신: 2026-12-15
 <!-- CAT_STATS:END -->
 > 룰 변환·관리 도구, 한국어 지원 도구
 
@@ -62,6 +62,7 @@
 | coucou | CC/GC | AI 코딩 에이전트 세션 모니터링 도구 | 영+한 | [coucou](https://github.com/Louis-CFM/coucou) |
 | one-skill-to-rule-them-all |  | 모든 스킬을 구축하고 개선하는 메타 스킬 | 영+한 | [one-skill-to-rule-them-all](https://github.com/rebelytics/one-skill-to-rule-them-all) |
 | kimbiseo | CC/OC | PC 제어 및 대화형 AI 비서 | 한국어 | [kimbiseo](https://github.com/sinhs0301-prog/kimbiseo) |
+| gunex |  | 개인 PC에서 LLM으로 업무 자동화 | 영+한 | [gunex](https://github.com/ebsoft-kr/gunex) |
 ## 🪝 Hooks
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

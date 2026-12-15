@@ -7324,7 +7324,17 @@
           "category": "utilities"
         }
       ]
+    },
+    {
+      "url": "https://github.com/ebsoft-kr/gunex",
+      "last_scanned": "2026-12-15T14:34:03.930Z",
+      "skills": [
+        {
+          "name": "gunex",
+          "category": "utilities"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-15T13:12:07.827Z"
+  "last_updated": "2026-12-15T14:34:03.930Z"
 }

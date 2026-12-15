@@ -165,8 +165,8 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>515+</h2></td>
-<td><h2>1069</h2></td>
+<td><h2>516+</h2></td>
+<td><h2>1070</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -178,7 +178,7 @@ pie showData
     title 카테고리별 스킬 수
     "종합 스킬 컬렉션" : 66
     "멀티에이전트" : 50
-    "유틸리티 도구" : 36
+    "유틸리티 도구" : 37
     "콘텐츠 & 미디어" : 36
     "리서치 & 웹" : 35
     "Git & 워크플로우" : 27
@@ -230,7 +230,7 @@ pie showData
 <td>⭐ <b>weekly-picks</b><br/><sub>이 주의 스킬</sub></td>
 </tr>
 <tr align="center">
-<td><b>14</b> run · <b>+14</b> 스킬</td>
+<td><b>15</b> run · <b>+16</b> 스킬</td>
 <td><b>7</b> run · <b>-1</b> dead link</td>
 <td><b>14</b> run</td>
 <td><b>1</b> run</td>
@@ -247,7 +247,7 @@ pie showData
 | 2026-12-12 | **3** | **1** | **2** | · |
 | 2026-12-13 | · | **1** | **2** | · |
 | 2026-12-14 | **4** | **1** | **1** | **1** |
-| 2026-12-15 | **1** | · | **1** | · |
+| 2026-12-15 | **2** | · | **1** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
