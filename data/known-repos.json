@@ -7334,7 +7334,17 @@
           "category": "utilities"
         }
       ]
+    },
+    {
+      "url": "https://github.com/open-kitty/spec-kitty",
+      "last_scanned": "2026-12-16T08:18:48.498Z",
+      "skills": [
+        {
+          "name": "spec-kitty",
+          "category": "git-workflow"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-15T14:34:03.930Z"
+  "last_updated": "2026-12-16T08:18:48.498Z"
 }
