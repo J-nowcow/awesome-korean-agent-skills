@@ -24,6 +24,7 @@
 | privacy-build | CC | 한국 법 기준 개인정보 처리방침 생성 | 한국어 | [privacy-build](https://github.com/selfishclub/privacy-build) |
 | tossinvest-cli | CC/GC | 토스증권 비공식 CLI 및 AI 연동 | 한국어 | [tossinvest-cli](https://github.com/JungHoonGhae/tossinvest-cli) |
 | muse-korea | CC | 한국 서비스 QR 로그인 및 세션 유지 | 한국어 | [muse-korea](https://github.com/oswarld/muse-korea) |
+| korean-romanize | CC/CX/OC | 한글 주소·지명을 국립국어원 로마자 표기로 변환 (무료 API·원격 MCP) | 한국어 | [korean-romanize](https://gist.github.com/GeunwooH/6047fbd1d1c5ff90945aa7ba823567e4) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
