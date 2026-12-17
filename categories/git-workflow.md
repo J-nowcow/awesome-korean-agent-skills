@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **28개 항목** · 자동 갱신: 2026-12-16
+> 📦 **29개 항목** · 자동 갱신: 2026-12-17
 <!-- CAT_STATS:END -->
 > 커밋, PR, 워크트리, 브랜칭 전략
 
@@ -47,6 +47,7 @@
 
 | spec-kitty | CC/GC | AI 코딩 에이전트 워크플로우 CLI | 영+한 | [spec-kitty](https://github.com/Priivacy-ai/spec-kitty) |
 | cursor-rules | CX/CP | Cursor AI 코딩 어시스턴트 규칙 모음 | 영+한 | [cursor-rules](https://github.com/AndreRatzenberger/cursor-rules) |
+| rosetta | CC/GC | AI 코딩 에이전트용 엔지니어링 거버넌스 프레임워크 | 영+한 | [rosetta](https://github.com/griddynamics/rosetta) |
 ## 🪝 Hooks
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
