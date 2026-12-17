@@ -7344,7 +7344,17 @@
           "category": "git-workflow"
         }
       ]
+    },
+    {
+      "url": "https://github.com/griddynamics/rosetta",
+      "last_scanned": "2026-12-17T00:45:22.449Z",
+      "skills": [
+        {
+          "name": "rosetta",
+          "category": "git-workflow"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-16T08:18:48.498Z"
+  "last_updated": "2026-12-17T00:45:22.449Z"
 }
