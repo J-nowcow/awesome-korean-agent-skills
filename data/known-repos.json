@@ -7359,7 +7359,17 @@
       "url": "https://github.com/ersinkoc/phonebox",
       "last_scanned": "2026-12-18T19:21:14.877Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/chrisryugj/kordoc",
+      "last_scanned": "2026-12-18T22:39:30.899Z",
+      "skills": [
+        {
+          "name": "kordoc",
+          "category": "office-docs"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-18T19:21:14.877Z"
+  "last_updated": "2026-12-18T22:39:30.899Z"
 }
