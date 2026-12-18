@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **16개 항목** · 자동 갱신: 2026-12-18
+> 📦 **17개 항목** · 자동 갱신: 2026-12-18
 <!-- CAT_STATS:END -->
 > Word, Excel, PPT, PDF, HWP 처리
 
@@ -34,6 +34,7 @@
 
 
 | PPHTML-BD | CC/GC | PPT 슬라이드에 웹 페이지를 삽입하는 AI 스킬 | 다국어(KO) | [PPHTML-BD](https://github.com/Krocean/PPHTML-BD) |
+| kordoc | CC/GC/CX/CP/OC/CR/WS | 한국 공문서 AI 처리 및 변환 도구 | 영+한 | [kordoc](https://github.com/chrisryugj/kordoc) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
