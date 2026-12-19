@@ -7369,7 +7369,17 @@
           "category": "office-docs"
         }
       ]
+    },
+    {
+      "url": "https://github.com/bubu-brain-com/skills",
+      "last_scanned": "2026-12-19T20:03:13.366Z",
+      "skills": [
+        {
+          "name": "skills",
+          "category": "collections"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-18T22:39:30.899Z"
+  "last_updated": "2026-12-19T20:03:13.367Z"
 }
