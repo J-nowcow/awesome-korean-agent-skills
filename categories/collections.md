@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **66개 항목** · 자동 갱신: 2026-12-19
+> 📦 **67개 항목** · 자동 갱신: 2026-12-19
 <!-- CAT_STATS:END -->
 > 여러 분야의 스킬을 한 레포에 모아놓은 컬렉션
 
@@ -67,6 +67,7 @@
 | skills | CC/GC | 디자이너와 엔지니어를 위한 UI 스킬 모음 | 영+한 | [skills](https://github.com/emilkowalski/skills) |
 | skills | CC/GC | 다양한 AI 모델용 에이전트 스킬 모음 | 영+한 | [skills](https://github.com/LeeYudok/skills) |
 | claude-playbook | CC | 클로드 입문부터 자동화까지 스킬 모음 | 한국어 | [claude-playbook](https://github.com/ggplab/claude-playbook) |
+| skills |  | 에이전트의 메모리, 파일, 저장소 관리 스킬 | 영+한 | [skills](https://github.com/bubu-brain-com/skills) |
 ## 🪝 Hooks
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
