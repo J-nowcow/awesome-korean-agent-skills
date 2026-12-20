@@ -7379,7 +7379,17 @@
           "category": "collections"
         }
       ]
+    },
+    {
+      "url": "https://github.com/frandika06/docs-ai",
+      "last_scanned": "2026-12-20T20:29:40.810Z",
+      "skills": [
+        {
+          "name": "docs-ai",
+          "category": "git-workflow"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-19T20:03:13.367Z"
+  "last_updated": "2026-12-20T20:29:40.810Z"
 }
