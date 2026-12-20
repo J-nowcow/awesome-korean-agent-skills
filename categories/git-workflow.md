@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **29개 항목** · 자동 갱신: 2026-12-20
+> 📦 **30개 항목** · 자동 갱신: 2026-12-20
 <!-- CAT_STATS:END -->
 > 커밋, PR, 워크트리, 브랜칭 전략
 
@@ -20,6 +20,7 @@
 | LoopForge | CC | 코딩 에이전트 워크플로우 자동화 | 영+한 | [LoopForge](https://github.com/Tencent/LoopForge) |
 | jevmem | CC/CX/OC | AI 코드 에이전트의 규칙 및 메모 관리 | 영+한 | [jevmem](https://github.com/Avinash-jetwani/jevmem) |
 | spec-kitty | CC/GC | AI 코딩 에이전트 워크플로우 관리 CLI | 영+한 | [spec-kitty](https://github.com/open-kitty/spec-kitty) |
+| docs-ai | CC/GC | AI 코딩 에이전트 규칙집 | 영+한 | [docs-ai](https://github.com/frandika06/docs-ai) |
 ## 🔧 Skills
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

@@ -100,7 +100,7 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 | [Project Initialization](categories/project-init.md) | Framework scaffolding, spec & plan setup | 25+ |
 | [Debugging & Build Errors](categories/debugging.md) | Root cause analysis, language-specific build resolvers | 11+ |
 | [Documentation](categories/documentation.md) | Technical doc generation, Korean docs, code maps | 23+ |
-| [Git & Workflow](categories/git-workflow.md) | Commits, PRs, worktrees, branching strategies | 29+ |
+| [Git & Workflow](categories/git-workflow.md) | Commits, PRs, worktrees, branching strategies | 30+ |
 | [Refactoring & Code Cleanup](categories/refactoring.md) | Dead code removal, tech debt, simplification | 5+ |
 | [Multi-Agent Orchestration](categories/multi-agent.md) | Parallel & sequential agent coordination automation | 50+ |
 | [AI & Prompt Engineering](categories/ai-prompt.md) | Prompt optimization, cross-model collaboration, self-learning | 9+ |
