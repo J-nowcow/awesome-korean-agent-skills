@@ -23,6 +23,7 @@
 | verification-engine | CC | 서브에이전트 기반 fresh-context 검증 엔진 | 영+한 | [claude-forge](https://github.com/sangrokjung/claude-forge/tree/main/skills/verification-engine) |
 | test-driven-development | CC | TDD 구현 전 테스트 먼저 작성 | 한국어 | [claude-integration](https://github.com/m16khb/claude-integration/tree/main/.claude/skills/test-driven-development) |
 | testing-patterns | CC | Suites 3.x NestJS 테스트 패턴 | 한국어 | [claude-integration](https://github.com/m16khb/claude-integration/tree/main/plugins/code-quality/skills/testing-patterns) |
+| adaptorch-verify | CX | Git 변경과 테스트 결과를 대조해 건너뛴 검사와 수정 전 실행 결과를 구분 | 영+한 | [adaptorch-skills](https://github.com/dmae97/adaptorch-skills/tree/main/skills/adaptorch-verify) |
 
 | Claude-Certified-Architect-Foundations-Certification-Exam | CC | Claude Code 기반 자격증 시험 연습 | 영+한 | [Claude-Certified-Architect-Foundations-Certification-Exam](https://github.com/OlivierAlter/Claude-Certified-Architect-Foundations-Certification-Exam) |
 | gomega | CC | Ginkgo 테스트 프레임워크용 매처 라이브러리 | 영+한 | [gomega](https://github.com/onsi/gomega) |
