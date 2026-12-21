@@ -24,13 +24,13 @@
 
 ## 이 주의 스킬
 
-> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-20
+> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-21
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| ⚡ agy-fast |  | LLM 응답 속도 및 토큰 사용량 개선은 AI 에이전트의 전반적인 성능 향상에 직접적으로 기여하므로 실용성이 매우 높습니다. 또한, 'performance' 카테고리에서 유일하게 선택되어 다양한 카테고리 균형을 맞춥니다. | [agy-fast](https://github.com/INK-Q/agy-fast) |
-| 🔧 ctf-skills | CC | CTF 챌린지 해결은 특정 분야의 전문성을 요구하는 실용적인 스킬이며, 'security' 카테고리에서 유일하게 선택되어 다른 카테고리와의 균형을 이룹니다. | [ctf-skills](https://github.com/ljagiello/ctf-skills) |
-| 🔧 Claude-BugHunter-Lite | CC | 버그 헌팅 및 레드팀 작업은 보안 분야에서 매우 실용적인 응용 사례를 제공합니다. 'security' 카테고리에서 중복을 피하면서도 실용적인 스킬을 추가로 확보합니다. | [Claude-BugHunter-Lite](https://github.com/AvalancheTurkey/Claude-BugHunter-Lite) |
+| 🔧 configure-notifications | CC | 다양한 커뮤니케이션 도구에 대한 알림 설정을 자연어로 할 수 있어 실용성이 높습니다. 한국어 지원이 잘 되는 것으로 보입니다. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/configure-notifications) |
+| 🤖 writer | CC | README, API 문서 등 다양한 종류의 문서를 자동으로 생성해주는 에이전트로, 개발 생산성을 크게 향상시킬 수 있습니다. 한국어 지원이 명시되어 있습니다. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/agents/writer.md) |
+| 🔧 HWP 처리 | CC/CX/OC | 한국에서 많이 사용되는 HWP 파일 처리를 지원하여 실용성이 높습니다. 다양한 도구(CC/CX/OC)를 지원하며 한국어 특화 스킬 모음인 'k-skill'에 포함되어 있습니다. | [k-skill](https://github.com/NomaDamas/k-skill) |
 
 ---
 

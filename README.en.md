@@ -80,13 +80,13 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 
 ## Skill of the Week
 
-> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-12-14
+> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-12-21
 
 | Skill | Tools | Why Recommended? | Link |
 |------|:---:|---------|------|
-| ⚡ agy-fast |  | Improving LLM response speed and token usage is highly practical as it directly contributes to the overall performance of AI agents. It is also the only selection from the 'performance' category, balancing diverse categories. | [agy-fast](https://github.com/INK-Q/agy-fast) |
-| 🔧 ctf-skills | CC | Solving CTF challenges is a practical skill requiring specialized expertise in a specific field, and its unique selection from the 'security' category balances it with other categories. | [ctf-skills](https://github.com/ljagiello/ctf-skills) |
-| 🔧 Claude-BugHunter-Lite | CC | Bug hunting and red teaming offer very practical applications in the security domain. This adds a practical skill without duplicating the 'security' category. | [Claude-BugHunter-Lite](https://github.com/AvalancheTurkey/Claude-BugHunter-Lite) |
+| 🔧 configure-notifications | CC | It is highly practical for setting up notifications for various communication tools using natural language. It appears to have good Korean language support. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/configure-notifications) |
+| 🤖 writer | CC | This agent automatically generates various types of documentation such as READMEs and API docs, significantly improving development productivity. Korean support is specified. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/agents/writer.md) |
+| 🔧 HWP 처리 | CC/CX/OC | It offers high practicality by supporting HWP file processing, which is widely used in Korea. It supports various tools (CC/CX/OC) and is included in the Korean-specific skill collection 'k-skill'. | [k-skill](https://github.com/NomaDamas/k-skill) |
 
 ---
 
