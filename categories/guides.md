@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **23개 항목** · 자동 갱신: 2026-12-22
+> 📦 **24개 항목** · 자동 갱신: 2026-12-22
 <!-- CAT_STATS:END -->
 > 스킬 활용법, Claude Code 가이드, 학습 자료
 
@@ -52,3 +52,5 @@
 | learn |  | AI 학습 시스템 구축 가이드 | 영+한 | [learn](https://github.com/amosblomqvist/learn) |
 
 | awesome-agent-skills | CC/GC | 에이전트 스킬의 궁극적인 가이드 및 리소스 모음 | 영+한 | [awesome-agent-skills](https://github.com/libukai/awesome-agent-skills) |
+
+| harness-lab | CC | AI 에이전트팀 설계 및 운영 실습 자료 | 한국어 | [harness-lab](https://github.com/revfactory/harness-lab) |
