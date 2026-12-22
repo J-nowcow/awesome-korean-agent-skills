@@ -7419,7 +7419,17 @@
           "category": "guides"
         }
       ]
+    },
+    {
+      "url": "https://github.com/FitTruck/Isajjim-SAM3D",
+      "last_scanned": "2026-12-22T23:40:44.596Z",
+      "skills": [
+        {
+          "name": "Isajjim-SAM3D",
+          "category": "backend"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-22T22:41:40.498Z"
+  "last_updated": "2026-12-22T23:40:44.596Z"
 }
