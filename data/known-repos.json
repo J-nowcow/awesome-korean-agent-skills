@@ -7389,7 +7389,27 @@
           "category": "git-workflow"
         }
       ]
+    },
+    {
+      "url": "https://github.com/xingkongliang/skills-manager",
+      "last_scanned": "2026-12-22T20:37:03.172Z",
+      "skills": [
+        {
+          "name": "skills-manager",
+          "category": "utilities"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/zenstory-ai/oh-story",
+      "last_scanned": "2026-12-22T20:37:37.084Z",
+      "skills": [
+        {
+          "name": "oh-story",
+          "category": "korean-writing"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-20T20:29:40.810Z"
+  "last_updated": "2026-12-22T20:37:37.084Z"
 }
