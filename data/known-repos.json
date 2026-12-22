@@ -7409,7 +7409,17 @@
           "category": "korean-writing"
         }
       ]
+    },
+    {
+      "url": "https://github.com/revfactory/harness-lab",
+      "last_scanned": "2026-12-22T22:41:40.498Z",
+      "skills": [
+        {
+          "name": "harness-lab",
+          "category": "guides"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-22T20:37:37.084Z"
+  "last_updated": "2026-12-22T22:41:40.498Z"
 }
