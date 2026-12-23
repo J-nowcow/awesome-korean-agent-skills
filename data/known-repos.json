@@ -7429,7 +7429,22 @@
           "category": "backend"
         }
       ]
+    },
+    {
+      "url": "https://github.com/doorlessai/stickman-video-director",
+      "last_scanned": "2026-12-23T20:17:10.146Z",
+      "skills": [
+        {
+          "name": "stickman-video-director",
+          "category": "content-media"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/sanjeed5/awesome-cursor-rules-mdc",
+      "last_scanned": "2026-12-23T20:17:44.112Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-22T23:40:44.596Z"
+  "last_updated": "2026-12-23T20:17:44.112Z"
 }

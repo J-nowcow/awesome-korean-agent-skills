@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **36개 항목** · 자동 갱신: 2026-12-23
+> 📦 **37개 항목** · 자동 갱신: 2026-12-23
 <!-- CAT_STATS:END -->
 > 카드뉴스, 디자인 프롬프트, 이미지 생성, 유튜브 자막
 
@@ -52,6 +52,7 @@
 | AiToEarn | CC/GC | AI 기반 콘텐츠 제작 및 수익화 플랫폼 | 다국어(KO) | [AiToEarn](https://github.com/yikart/AiToEarn) |
 | huashu-motion | CC | AI 에이전트로 상업용 영상 제작 | 영+한 | [huashu-motion](https://github.com/alchaincyf/huashu-motion) |
 | douyin-downloader | CC/GC | Douyin 동영상 다운로더 및 AI 에이전트 스킬 | 영+한 | [douyin-downloader](https://github.com/jiji262/douyin-downloader) |
+| stickman-video-director | CC/GC | 스크립트를 애니메이션 스틱맨 영상으로 변환 | 영+한 | [stickman-video-director](https://github.com/doorlessai/stickman-video-director) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
