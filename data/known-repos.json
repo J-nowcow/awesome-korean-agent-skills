@@ -7464,7 +7464,12 @@
           "category": "project-init"
         }
       ]
+    },
+    {
+      "url": "https://github.com/toolsdk-ai/toolsdk-mcp-registry",
+      "last_scanned": "2026-12-24T21:01:30.659Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-24T20:21:25.350Z"
+  "last_updated": "2026-12-24T21:01:30.659Z"
 }
