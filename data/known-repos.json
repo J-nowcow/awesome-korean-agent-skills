@@ -7444,7 +7444,27 @@
       "url": "https://github.com/sanjeed5/awesome-cursor-rules-mdc",
       "last_scanned": "2026-12-23T20:17:44.112Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/Chauhanfatih/cursor-project-rules",
+      "last_scanned": "2026-12-24T20:20:51.359Z",
+      "skills": [
+        {
+          "name": "cursor-project-rules",
+          "category": "git-workflow"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/Moreiramarilyn/cursor-rules",
+      "last_scanned": "2026-12-24T20:21:25.350Z",
+      "skills": [
+        {
+          "name": "cursor-rules",
+          "category": "project-init"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-23T20:17:44.112Z"
+  "last_updated": "2026-12-24T20:21:25.350Z"
 }

@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **30개 항목** · 자동 갱신: 2026-12-24
+> 📦 **31개 항목** · 자동 갱신: 2026-12-24
 <!-- CAT_STATS:END -->
 > 커밋, PR, 워크트리, 브랜칭 전략
 
@@ -38,6 +38,7 @@
 | yozm-vibe | GC | Git 커밋 및 PR 리뷰 자동화 | 영+한 | [yozm-vibe](https://github.com/wapj/yozm-vibe) |
 | status-panel | CC | Claude Code 세션 옆 상태 패널 | 영+한 | [status-panel](https://github.com/LizeLing/status-panel) |
 | spec-superflow |  | AI 기반 프로그래밍 워크플로우 플러그인 | 영+한 | [spec-superflow](https://github.com/MageByte-Zero/spec-superflow) |
+| cursor-project-rules | CX | Cursor AI 코딩 규칙 세트 관리 | 영+한 | [cursor-project-rules](https://github.com/Chauhanfatih/cursor-project-rules) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
