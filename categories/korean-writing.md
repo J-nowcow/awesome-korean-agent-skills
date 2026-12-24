@@ -29,6 +29,7 @@
 | suno-lyrics-skill | CC | Suno 작사를 위한 Claude 에이전트 스킬 | 한국어 | [suno-lyrics-skill](https://github.com/previtlab/suno-lyrics-skill) |
 | im-not-ai | CC/GC/CP/OC | AI가 쓴 한글을 사람 글처럼 윤문 | 한국어 | [im-not-ai](https://github.com/epoko77-ai/im-not-ai) |
 | oh-story | CC/GC | 웹소설 작성을 위한 AI 에이전트 스킬 모음 | 영+한 | [oh-story](https://github.com/zenstory-ai/oh-story) |
+| demoire | CC | 말투는 그대로 두고 번역투와 AI 투만 유형별로 진단해 교정 | 한국어 | [demoire](https://github.com/moire-luy/demoire) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
