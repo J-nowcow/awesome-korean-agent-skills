@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **67개 항목** · 자동 갱신: 2026-12-25
+> 📦 **68개 항목** · 자동 갱신: 2026-12-25
 <!-- CAT_STATS:END -->
 > 여러 분야의 스킬을 한 레포에 모아놓은 컬렉션
 
@@ -108,3 +108,5 @@
 | HERO-Anti-OverDefense | CC/GC/CX/CP/OC/WS | AI 코딩 에이전트의 과잉 방어를 막는 규칙 모음 | 영+한 | [HERO-Anti-OverDefense](https://github.com/wanshuiyin/HERO-Anti-OverDefense) |
 
 | virtual-card-usdt-anthropic-enterprise-claude-team-vcc | CC | Anthropic Claude 기업 구매 솔루션 | 영+한 | [virtual-card-usdt-anthropic-enterprise-claude-team-vcc](https://github.com/celiarceron-byte/virtual-card-usdt-anthropic-enterprise-claude-team-vcc) |
+
+| jimureport | CC | AI 기반 리포트 및 BI 도구 | 영+한 | [jimureport](https://github.com/jeecgboot/jimureport) |
