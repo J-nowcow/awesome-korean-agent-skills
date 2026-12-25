@@ -97,6 +97,7 @@
 | trending-claude-skills | CC | AI 코딩 에이전트 스킬 리포지토리 리더보드 | 영+한 | [trending-claude-skills](https://github.com/linny006/trending-claude-skills) |
 
 | freebuff |  | 무제한 무료 AI 코딩 에이전트 | 영+한 | [freebuff](https://github.com/CodebuffAI/freebuff) |
+| health-vietnam | CC/GC/CX/CR/OC | 5개 의학·영양 SKILL.md 스킬, 41종 임상 계산기 및 무인증 Remote MCP (한국어 가이드 포함) | 다국어(KO) | [healthvietnam.com](https://github.com/healthvietnam/healthvietnam.com) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
