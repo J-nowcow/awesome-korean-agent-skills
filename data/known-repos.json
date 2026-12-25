@@ -7469,7 +7469,17 @@
       "url": "https://github.com/toolsdk-ai/toolsdk-mcp-registry",
       "last_scanned": "2026-12-24T21:01:30.659Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/jeecgboot/jimureport",
+      "last_scanned": "2026-12-25T21:07:10.045Z",
+      "skills": [
+        {
+          "name": "jimureport",
+          "category": "collections"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-24T21:01:30.659Z"
+  "last_updated": "2026-12-25T21:07:10.045Z"
 }
