@@ -23,7 +23,8 @@
 | worksheet-grab | CC/GC | AI 기반 활동지 생성 및 편집 도구 | 한국어 | [worksheet-grab](https://github.com/pblsketch/worksheet-grab) |
 | privacy-build | CC | 한국 법 기준 개인정보 처리방침 생성 | 한국어 | [privacy-build](https://github.com/selfishclub/privacy-build) |
 | tossinvest-cli | CC/GC | 토스증권 비공식 CLI 및 AI 연동 | 한국어 | [tossinvest-cli](https://github.com/JungHoonGhae/tossinvest-cli) |
-| muse-korea | CC | 한국 서비스 QR 로그인 및 세션 유지 | 한국어 | [muse-korea](https://github.com/oswarld/muse-korea) |
+| muse-korea | CC | 한국 서비스 QR 로그인 및 세션 유지 | 한국어 | [muse-korea](https://github.com/oswarld/muse-korea)|
+| AI K-Stock Data | MCP | 한국 주식 종가·DART 공시 조회 (가입/API 키 없음, 실시간 아님) | 한국어 | [aikstockdata](https://github.com/na77tech-creator/aikstockdata) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
