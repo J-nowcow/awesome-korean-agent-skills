@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **35개 항목** · 자동 갱신: 2026-12-27
+> 📦 **36개 항목** · 자동 갱신: 2026-12-27
 <!-- CAT_STATS:END -->
 > 웹 검색, 스크래핑, 마크다운 변환
 
@@ -61,6 +61,7 @@
 | gyunggyung |  | LLM 기반 연구 아이디어 탐색 및 관련 연구 초안 생성 에이전트 | 한국어 | [gyunggyung](https://github.com/gyunggyung/gyunggyung) |
 
 | paperfactory | CC | 논문 작성 및 검증을 위한 AI 에이전트 | 영+한 | [paperfactory](https://github.com/concrete-sangminlee/paperfactory) |
+| Jobs_Applier_AI_Agent |  | AI 기반 자동 채용 지원 봇 | 영+한 | [Jobs_Applier_AI_Agent](https://github.com/feder-cr/Jobs_Applier_AI_Agent) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

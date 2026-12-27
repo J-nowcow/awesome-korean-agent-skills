@@ -7479,7 +7479,17 @@
           "category": "collections"
         }
       ]
+    },
+    {
+      "url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent",
+      "last_scanned": "2026-12-27T20:22:29.497Z",
+      "skills": [
+        {
+          "name": "Jobs_Applier_AI_Agent",
+          "category": "research-web"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-25T21:07:10.045Z"
+  "last_updated": "2026-12-27T20:22:29.497Z"
 }
