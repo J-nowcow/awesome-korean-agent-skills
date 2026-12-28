@@ -24,13 +24,13 @@
 
 ## 이 주의 스킬
 
-> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-27
+> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-28
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
-| 🔧 configure-notifications | CC | 다양한 커뮤니케이션 도구에 대한 알림 설정을 자연어로 할 수 있어 실용성이 높습니다. 한국어 지원이 잘 되는 것으로 보입니다. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/configure-notifications) |
-| 🤖 writer | CC | README, API 문서 등 다양한 종류의 문서를 자동으로 생성해주는 에이전트로, 개발 생산성을 크게 향상시킬 수 있습니다. 한국어 지원이 명시되어 있습니다. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/agents/writer.md) |
-| 🔧 HWP 처리 | CC/CX/OC | 한국에서 많이 사용되는 HWP 파일 처리를 지원하여 실용성이 높습니다. 다양한 도구(CC/CX/OC)를 지원하며 한국어 특화 스킬 모음인 'k-skill'에 포함되어 있습니다. | [k-skill](https://github.com/NomaDamas/k-skill) |
+| 🤖 build-error-resolver | CC | 다양한 언어의 빌드 및 TS 오류를 최소한의 변경으로 수정하는 실용적인 디버깅 스킬입니다. 한국어 지원이 잘 되어 있어 국내 개발자에게 유용합니다. | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/blob/main/agents/build-error-resolver.md) |
+| 🔧 draw-diagram | CC | 아키텍처, ERD, AWS 등 다양한 다이어그램을 Draw.io XML 형식으로 생성하는 유용한 문서화 스킬입니다. 실용성이 높고 한국어 지원이 좋습니다. | [roboco-io/plugins](https://github.com/roboco-io/plugins/tree/main/plugins/development/skills/draw-diagram) |
+| 🔧 team-orchestrator | CC | 팀 구성, 작업 분배, 의존성 관리, 결과 집계를 자동화하는 멀티 에이전트 스킬로, 복잡한 프로젝트 관리에 실용적입니다. 한국어 지원이 잘 되어 있습니다. | [claude-forge](https://github.com/sangrokjung/claude-forge/tree/main/skills/team-orchestrator) |
 
 ---
 
