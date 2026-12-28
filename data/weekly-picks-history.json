@@ -25,6 +25,32 @@
           "tools": "CC/CX/OC"
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "items": [
+        {
+          "name": "build-error-resolver",
+          "repo": "affaan-m/everything-claude-code",
+          "category": "debugging",
+          "type": "🤖",
+          "tools": "CC"
+        },
+        {
+          "name": "draw-diagram",
+          "repo": "roboco-io/plugins",
+          "category": "documentation",
+          "type": "🔧",
+          "tools": "CC"
+        },
+        {
+          "name": "team-orchestrator",
+          "repo": "sangrokjung/claude-forge",
+          "category": "multi-agent",
+          "type": "🔧",
+          "tools": "CC"
+        }
+      ]
     }
   ]
 }

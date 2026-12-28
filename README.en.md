@@ -80,13 +80,13 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 
 ## Skill of the Week
 
-> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-12-21
+> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-12-28
 
 | Skill | Tools | Why Recommended? | Link |
 |------|:---:|---------|------|
-| 🔧 configure-notifications | CC | It is highly practical for setting up notifications for various communication tools using natural language. It appears to have good Korean language support. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/configure-notifications) |
-| 🤖 writer | CC | This agent automatically generates various types of documentation such as READMEs and API docs, significantly improving development productivity. Korean support is specified. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/agents/writer.md) |
-| 🔧 HWP 처리 | CC/CX/OC | It offers high practicality by supporting HWP file processing, which is widely used in Korea. It supports various tools (CC/CX/OC) and is included in the Korean-specific skill collection 'k-skill'. | [k-skill](https://github.com/NomaDamas/k-skill) |
+| 🤖 build-error-resolver | CC | A practical debugging skill that fixes build and TS errors in various languages with minimal changes. It has good Korean support, making it useful for domestic developers. | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/blob/main/agents/build-error-resolver.md) |
+| 🔧 draw-diagram | CC | A useful documentation skill that generates various diagrams like architecture, ERD, and AWS in Draw.io XML format. It is highly practical and has good Korean support. | [roboco-io/plugins](https://github.com/roboco-io/plugins/tree/main/plugins/development/skills/draw-diagram) |
+| 🔧 team-orchestrator | CC | A multi-agent skill that automates team formation, task distribution, dependency management, and result aggregation, making it practical for complex project management. It has good Korean support. | [claude-forge](https://github.com/sangrokjung/claude-forge/tree/main/skills/team-orchestrator) |
 
 ---
 
