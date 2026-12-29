@@ -25,6 +25,7 @@
 | Claude-BugHunter | CC | 버그 헌팅 및 레드팀 작업을 위한 Claude 코드 스킬 번들 | 영+한 | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
 | rea |  | 바이너리 및 앱 리버스 엔지니어링 | 다국어(KO) | [rea](https://github.com/morluto/rea) |
 | Claude-BugHunter-Lite | CC | 버그 헌팅 및 레드팀 작업을 위한 Claude Code 스킬 번들 | 영+한 | [Claude-BugHunter-Lite](https://github.com/AvalancheTurkey/Claude-BugHunter-Lite) |
+| remmap-agent-config-audit | CC/CX/CR/CP/GC | remmap CLI로 MCP 서버 설정, 에이전트 스킬, 지침 파일(AGENTS.md, CLAUDE.md 등)을 점검하고 수정안을 제안 ([한국어 README](https://github.com/remmapai/remmap/blob/main/README.ko.md)) | 영+한 | [remmapai/remmap](https://github.com/remmapai/remmap/tree/main/skills/remmap-agent-config-audit) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
