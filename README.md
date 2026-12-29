@@ -21,7 +21,7 @@
 | 카테고리 | 항목 수 |
 |---|---:|
 | [코드 리뷰](categories/code-review.md) | 23+ |
-| [테스트 & TDD](categories/testing.md) | 11+ |
+| [테스트 & TDD](categories/testing.md) | 12+ |
 | [보안 감사](categories/security.md) | 10+ |
 | [디버깅 & 빌드 에러](categories/debugging.md) | 11+ |
 | [프로젝트 초기화](categories/project-init.md) | 26+ |
@@ -40,7 +40,7 @@
 
 | 카테고리 | 항목 수 |
 |---|---:|
-| [글쓰기 & 한국어](categories/korean-writing.md) | 14+ |
+| [글쓰기 & 한국어](categories/korean-writing.md) | 15+ |
 | [오피스 & 문서](categories/office-docs.md) | 17+ |
 | [한국 생활 서비스](categories/korean-services.md) | 14+ |
 | [커뮤니케이션](categories/communication.md) | 3+ |
@@ -93,7 +93,7 @@
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>532+</h2></td>
+<td><h2>535+</h2></td>
 <td><h2>1089</h2></td>
 <td><h2>25</h2></td>
 </tr>
@@ -106,8 +106,8 @@ pie showData
     title 카테고리별 스킬 수
     "종합 스킬 컬렉션" : 68
     "멀티에이전트" : 50
+    "유틸리티 도구" : 39
     "콘텐츠 & 미디어" : 39
-    "유틸리티 도구" : 38
     "리서치 & 웹" : 36
     "Git & 워크플로우" : 31
     "프로젝트 초기화" : 26
@@ -121,9 +121,9 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 420
+    "CC" : 421
     "GC" : 140
-    "CX" : 67
+    "CX" : 69
     "CP" : 28
     "OC" : 64
     "CR" : 10
@@ -160,7 +160,7 @@ pie showData
 <tr align="center">
 <td><b>9</b> run · <b>+11</b> 스킬</td>
 <td><b>7</b> run · <b>-0</b> dead link</td>
-<td><b>14</b> run</td>
+<td><b>15</b> run</td>
 <td><b>1</b> run</td>
 </tr>
 </table>
@@ -175,7 +175,7 @@ pie showData
 | 2026-12-26 | · | **1** | **2** | · |
 | 2026-12-27 | **1** | **1** | **2** | · |
 | 2026-12-28 | · | **1** | **1** | **1** |
-| 2026-12-29 | **1** | · | · | · |
+| 2026-12-29 | **1** | · | **1** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
