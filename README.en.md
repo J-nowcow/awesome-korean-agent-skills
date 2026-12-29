@@ -21,7 +21,7 @@ Category pages use five columns: **이름** (name), **도구** (tools), **설명
 | Category | Entries |
 |---|---:|
 | [Code Review](categories/code-review.md) | 23+ |
-| [Testing & TDD](categories/testing.md) | 11+ |
+| [Testing & TDD](categories/testing.md) | 12+ |
 | [Security Audit](categories/security.md) | 10+ |
 | [Debugging & Build Errors](categories/debugging.md) | 11+ |
 | [Project Initialization](categories/project-init.md) | 26+ |
@@ -40,7 +40,7 @@ Category pages use five columns: **이름** (name), **도구** (tools), **설명
 
 | Category | Entries |
 |---|---:|
-| [Writing & Korean Language](categories/korean-writing.md) | 14+ |
+| [Writing & Korean Language](categories/korean-writing.md) | 15+ |
 | [Office & Documents](categories/office-docs.md) | 17+ |
 | [Korean Life Services](categories/korean-services.md) | 14+ |
 | [Communication](categories/communication.md) | 3+ |
