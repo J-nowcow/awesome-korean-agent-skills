@@ -41,6 +41,8 @@
 | ian-xiaohei-illustrations | CC/GC/OC | 중국어 글에 맞는怪诞한 일러스트 생성 | 영+한 | [ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) |
 | cinetic | CC/GC | 코딩 에이전트를 위한 모션 디자인 스킬 | 영+한 | [cinetic](https://github.com/Leonxlnx/cinetic) |
 | avoid-ai-writing | CC | AI 글쓰기 패턴 감지 및 수정 | 영+한 | [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
+| luroa-ko-drama-shorts-skill | CC/GC/CX/CR | 9:16 숏폼 드라마·애니메이션·유튜브 쇼츠 멀티샷 스토리보드 검증 및 Luroa OpenAPI 3.1/MCP 네이티브 오디오 영상 생성 스킬 | 영+한 | [luroa-ko-drama-shorts-skill](https://github.com/ck1387/luroa-ko-drama-shorts-skill) |
+
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
