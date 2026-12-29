@@ -7489,7 +7489,27 @@
           "category": "research-web"
         }
       ]
+    },
+    {
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "last_scanned": "2026-12-29T00:27:28.546Z",
+      "skills": [
+        {
+          "name": "cinetic",
+          "category": "content-media"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/conorbronsdon/avoid-ai-writing",
+      "last_scanned": "2026-12-29T00:28:02.708Z",
+      "skills": [
+        {
+          "name": "avoid-ai-writing",
+          "category": "content-media"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-27T20:22:29.497Z"
+  "last_updated": "2026-12-29T00:28:02.708Z"
 }
