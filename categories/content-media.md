@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **37개 항목** · 자동 갱신: 2026-12-28
+> 📦 **39개 항목** · 자동 갱신: 2026-12-29
 <!-- CAT_STATS:END -->
 > 카드뉴스, 디자인 프롬프트, 이미지 생성, 유튜브 자막
 
@@ -41,6 +41,8 @@
 | autoclip |  | AI 기반 영상 자동 편집 및 클립 생성 | 다국어(KO) | [autoclip](https://github.com/zhouxiaoka/autoclip) |
 | visual-skills | CC | AI 영상/이미지 프롬프트 생성 스킬 | 영+한 | [visual-skills](https://github.com/smixs/visual-skills) |
 | ian-xiaohei-illustrations | CC/GC/OC | 중국어 글에 맞는怪诞한 일러스트 생성 | 영+한 | [ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) |
+| cinetic | CC/GC | 코딩 에이전트를 위한 모션 디자인 스킬 | 영+한 | [cinetic](https://github.com/Leonxlnx/cinetic) |
+| avoid-ai-writing | CC | AI 글쓰기 패턴 감지 및 수정 | 영+한 | [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
