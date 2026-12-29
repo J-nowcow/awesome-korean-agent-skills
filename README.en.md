@@ -1,86 +1,68 @@
-<p align="center">
-  <img src="docs/mascot.svg" width="200" alt="Awesome Korean Agent Skills Mascot"/>
-</p>
-
 # Awesome Korean Agent Skills
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![CC0](https://img.shields.io/badge/license-CC0-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](contributing.md)
-[![🤖 Agent-Maintained](https://img.shields.io/badge/maintained_by-AI_Agent-blueviolet)](docs/how-it-works.en.md)
+[한국어](README.md) · [Website](https://j-nowcow.github.io/awesome-korean-agent-skills/) · [Contribute](#contributing)
 
-> A curated collection of Korean AI coding agent skills, agents, rules, and hooks — organized **by function**
+Find skills and configuration for working with AI agents in Korean. Browse by task, from reviewing code to proofreading Korean text or looking up local services. The catalog covers tools such as Claude Code, Codex, and Gemini CLI. Alongside skills, which give an agent instructions for a task, it lists agents, commands, rules, and hooks.
 
-> 🤖 **This repo is 100% maintained by AI agents.**
-> Skill discovery, classification, addition, link validation, and weekly picks are all automated.
-> Humans only supervise. [See how it works →](docs/how-it-works.en.md)
+## Find a skill
 
-English | [한국어](README.md)
+- **Review a code change.** See [Code Review](categories/code-review.md) for `code-reviewer` in Claude Code.
+- **Check Korean spelling.** See [Writing & Korean Language](categories/korean-writing.md) for `grammar-checker` in Claude Code, Cursor, or Windsurf.
+- **Look up a KBO score.** See [Korean Life Services](categories/korean-services.md) for `KBO 경기` in Claude Code, Codex, or OpenCode.
 
-Korean-language skills scattered across many repos, gathered **by function** so you can compare them at a glance.
-"I want to automate code reviews" → Go to the relevant category, check the tools and sources, and pick what works for you.
+Category pages use five columns: **이름** (name), **도구** (tools), **설명** (description), **언어** (language), and **레포** (repository). Check the tool and language columns, then follow the repository link to the source and installation instructions. `영+한` marks English skill content with a Korean README.
 
----
+[Browse categories](#categories) · [Install a skill](#installation) · [Skill of the Week](#skill-of-the-week)
 
-## What Are AI Agent Skills?
+## Categories
 
-AI agent skills are **instruction files that teach AI coding assistants new capabilities**. Written in Markdown (`SKILL.md`), they are automatically loaded and used by the AI when needed.
+### Development Skills
 
-**How they work:**
-1. **Discover** — The AI checks available skill names and descriptions from the skill list
-2. **Load** — When a relevant task is detected, it reads the full instructions
-3. **Execute** — Performs the task according to the instructions
+| Category | Entries |
+|---|---:|
+| [Code Review](categories/code-review.md) | 23+ |
+| [Testing & TDD](categories/testing.md) | 11+ |
+| [Security Audit](categories/security.md) | 10+ |
+| [Debugging & Build Errors](categories/debugging.md) | 11+ |
+| [Project Initialization](categories/project-init.md) | 26+ |
+| [Git & Workflow](categories/git-workflow.md) | 31+ |
+| [Refactoring & Code Cleanup](categories/refactoring.md) | 5+ |
+| [Multi-Agent Orchestration](categories/multi-agent.md) | 50+ |
+| [AI & Prompt Engineering](categories/ai-prompt.md) | 9+ |
+| [Web Frontend](categories/web-frontend.md) | 22+ |
+| [Backend](categories/backend.md) | 9+ |
+| [Performance Optimization](categories/performance.md) | 6+ |
+| [Game Development](categories/game-dev.md) | 13+ |
+| [DevOps & Deployment](categories/devops.md) | 17+ |
+| [Documentation](categories/documentation.md) | 23+ |
 
-Beyond skills, there are various other forms, and this list classifies all of them by function:
+### Daily & Productivity Skills
 
-| Icon | Type | Description |
-|:---:|------|------|
-| 🔧 | **Skill** | Task-specific instructions. Auto-loaded when a relevant task is detected |
-| 🤖 | **Agent** | Expert persona. Invoked explicitly by the user |
-| ⚡ | **Command** | Slash command. Executed directly by the user |
-| 🪝 | **Hook** | Event trigger. Runs automatically under specific conditions |
+| Category | Entries |
+|---|---:|
+| [Writing & Korean Language](categories/korean-writing.md) | 14+ |
+| [Office & Documents](categories/office-docs.md) | 17+ |
+| [Korean Life Services](categories/korean-services.md) | 14+ |
+| [Communication](categories/communication.md) | 3+ |
+| [Content & Media](categories/content-media.md) | 39+ |
+| [Research & Web](categories/research-web.md) | 36+ |
 
-> Note: See the Korean guide at [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) for more details.
+### Collections and Guides
 
----
+- [Frameworks](categories/frameworks.md) for setting up agents, skills, and hooks together
+- [Skill Collections](categories/collections.md) for repositories covering several tasks
+- [Guides & Tutorials](categories/guides.md) for tool setup and examples
+- [Utilities](categories/utilities.md) for converting or managing rules
 
-## Tool Compatibility
+## Installation
 
-The `SKILL.md` format is converging as a de facto industry standard. The same skill file can be shared across multiple tools.
-
-| Tool | Code | Config Location | SKILL.md Compatible |
-|------|:---:|-----------|:---:|
-| Claude Code | CC | `.claude/skills/` | O |
-| Gemini CLI | GC | `.gemini/skills/` | O |
-| OpenAI Codex CLI | CX | `~/.codex/skills/` | O |
-| GitHub Copilot | CP | `.github/skills/` | O |
-| OpenCode | OC | `.opencode/skills/` | O |
-| Cursor | CR | `.cursor/rules/` | X (proprietary format) |
-| Windsurf | WS | `.windsurf/rules/` | △ |
-
----
-
-## Source Types
-
-| Source | Meaning |
-|------|------|
-| `Official` | Provided directly by the tool maker |
-| `Partner` | Authorized or collaborative with the tool maker |
-| `Community` | Created by individuals or teams |
-
-## Language Labels
-
-| Label | Meaning |
-|------|------|
-| `Korean` | Skill content is in Korean |
-| `EN+KO` | English-based, with Korean README provided |
-| `Multi(KO)` | Multi-language auto-detection, includes Korean |
-
----
+1. Match the tool code to your setup. `CC` is Claude Code, `CX` is Codex, and `GC` is Gemini CLI. The other codes are `CP` (GitHub Copilot), `OC` (OpenCode), `CR` (Cursor), and `WS` (Windsurf).
+2. Check the language label. `한국어` marks content written in Korean. `다국어(KO)` marks multilingual support that includes Korean. Check the source for English content or separate Korean documentation.
+3. Open the repository link and follow the maintainer’s instructions for that entry and tool. Check the required versions, commands, and requested permissions before installing.
 
 ## Skill of the Week
 
-> Updated weekly. Curated by AI agents based on Korean support, active maintenance, and practicality. Last updated: 2026-12-28
+> Weekly picks consider Korean support, maintenance activity, and practical use. Last updated: 2026-12-28
 
 | Skill | Tools | Why Recommended? | Link |
 |------|:---:|---------|------|
@@ -88,68 +70,12 @@ The `SKILL.md` format is converging as a de facto industry standard. The same sk
 | 🔧 draw-diagram | CC | A useful documentation skill that generates various diagrams like architecture, ERD, and AWS in Draw.io XML format. It is highly practical and has good Korean support. | [roboco-io/plugins](https://github.com/roboco-io/plugins/tree/main/plugins/development/skills/draw-diagram) |
 | 🔧 team-orchestrator | CC | A multi-agent skill that automates team formation, task distribution, dependency management, and result aggregation, making it practical for complex project management. It has good Korean support. | [claude-forge](https://github.com/sangrokjung/claude-forge/tree/main/skills/team-orchestrator) |
 
----
-
-## Development Skills
-
-| Category | Description | Items |
-|----------|------|:-------:|
-| [Code Review](categories/code-review.md) | Code quality, security, maintainability review | 23+ |
-| [Testing & TDD](categories/testing.md) | Test-driven development, E2E, coverage | 11+ |
-| [Security Audit](categories/security.md) | OWASP, AWS Well-Architected, secret detection | 10+ |
-| [Project Initialization](categories/project-init.md) | Framework scaffolding, spec & plan setup | 26+ |
-| [Debugging & Build Errors](categories/debugging.md) | Root cause analysis, language-specific build resolvers | 11+ |
-| [Documentation](categories/documentation.md) | Technical doc generation, Korean docs, code maps | 23+ |
-| [Git & Workflow](categories/git-workflow.md) | Commits, PRs, worktrees, branching strategies | 31+ |
-| [Refactoring & Code Cleanup](categories/refactoring.md) | Dead code removal, tech debt, simplification | 5+ |
-| [Multi-Agent Orchestration](categories/multi-agent.md) | Parallel & sequential agent coordination automation | 50+ |
-| [AI & Prompt Engineering](categories/ai-prompt.md) | Prompt optimization, cross-model collaboration, self-learning | 9+ |
-| [Web Frontend](categories/web-frontend.md) | React, Next.js, Tailwind, UI/UX | 22+ |
-| [Backend](categories/backend.md) | NestJS, FastAPI, API design, DB | 9+ |
-| [Performance Optimization](categories/performance.md) | Profiling, caching, bundle size | 6+ |
-| [Game Development](categories/game-dev.md) | Unity, Blender, C# | 13+ |
-| [DevOps & Deployment](categories/devops.md) | CI/CD, releases, monitoring, session management | 17+ |
-
-## Daily & Productivity Skills
-
-| Category | Description | Items |
-|----------|------|:-------:|
-| [Korean Life Services](categories/korean-services.md) | SRT/KTX, parcel tracking, lotto, KBO, KakaoTalk | 14+ |
-| [Communication](categories/communication.md) | Email & Slack triage, notification settings | 3+ |
-| [Content & Marketing](categories/content-marketing.md) | Card news, design prompts, image generation | 4+ |
-| [Writing & Korean Language](categories/korean-writing.md) | AI style transfer, spell checking, technical docs | 14+ |
-| [Media](categories/media.md) | YouTube subtitles, image processing | 2+ |
-| [Office & Documents](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 17+ |
-| [Research & Web](categories/research-web.md) | Web search, scraping, Markdown conversion | 36+ |
-
-## Comprehensive Repos
-
-| Category | Description |
-|----------|------|
-| [Frameworks (All-in-One)](categories/frameworks.md) | Install once to set up agents, skills, and hooks all at once |
-| [Comprehensive Skill Collections](categories/collections.md) | Skills from multiple domains gathered in a single repo |
-| [Guides & Tutorials](categories/guides.md) | Skill usage guides, Claude Code guides, learning resources |
-| [Utility Tools](categories/utilities.md) | Rule conversion & management tools, Korean language support tools |
-
----
-
-## 🤖 Automation
-
-This repo is automatically maintained by GitHub Actions-based AI agents.
-
-| Workflow | Schedule | Role |
-|---|---|---|
-| skill-scout | Weekly | Discover · classify · add new skills |
-| link-checker | Daily | Detect · remove dead links |
-| weekly-picks | Weekly | Rotate "Skill of the Week" |
-| sync-counts | Daily | Sync item counts · date |
-
-See [here](docs/how-it-works.en.md) for detailed operation principles.
-
----
+[Past picks](data/weekly-picks-history.json)
 
 ## Contributing
 
-Please read [contributing.md](contributing.md). Let's build the Korean AI coding skill ecosystem together!
+Follow the [contribution guide](contributing.md) to submit a skill in a pull request. Use [Issues](https://github.com/J-nowcow/awesome-korean-agent-skills/issues) to suggest a category.
 
-If you discover a new skill, open a PR. For category suggestions, open an Issue.
+## Maintenance and history
+
+[How the automation works](docs/how-it-works.en.md) · [Changelog](CHANGELOG.md) · [Catalog statistics](README.md#-통계-한눈에) · [Trends](docs/trends.md) · [CC0 license](LICENSE)
