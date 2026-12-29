@@ -42,7 +42,7 @@ Category pages use five columns: **이름** (name), **도구** (tools), **설명
 |---|---:|
 | [Writing & Korean Language](categories/korean-writing.md) | 15+ |
 | [Office & Documents](categories/office-docs.md) | 17+ |
-| [Korean Life Services](categories/korean-services.md) | 14+ |
+| [Korean Life Services](categories/korean-services.md) | 17+ |
 | [Communication](categories/communication.md) | 3+ |
 | [Content & Media](categories/content-media.md) | 39+ |
 | [Research & Web](categories/research-web.md) | 36+ |
