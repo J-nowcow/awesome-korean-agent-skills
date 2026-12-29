@@ -35,7 +35,7 @@ jobs:
       - name: Check for changes
         id: changes
         run: |
-          if git diff --quiet; then
+          if git diff --quiet -- README.md README.en.md docs/trends.md ':(glob)categories/*.md'; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -61,7 +61,7 @@ jobs:
           git push origin --delete "$BRANCH" 2>/dev/null || true
 
           git checkout -b "$BRANCH"
-          git add README.md README.en.md docs/trends.md
+          git add -u -- README.md README.en.md docs/trends.md ':(glob)categories/*.md'
           git commit -m "chore: 카테고리 카운트 동기화 + stats/trends 갱신 (${DATE})"
           git push --force-with-lease origin "$BRANCH"
 
