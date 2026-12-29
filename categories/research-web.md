@@ -36,6 +36,7 @@
 | apify-mcp-server | CC/GC | AI 에이전트용 웹 스크래핑 및 자동화 도구 | 영+한 | [apify-mcp-server](https://github.com/apify/apify-mcp-server) |
 | easy-stock | CC/GC | A주 AI 투자 리서치 워크스테이션 | 영+한 | [easy-stock](https://github.com/jundizhou/easy-stock) |
 | open-seo-mcp-claude-skills | CC | Claude를 위한 SEO 감사 및 키워드 리서치 스킬 | 영+한 | [open-seo-mcp-claude-skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills) |
+| who-pays-agents | CC/GC/CX/OC | AI 에이전트가 무료로 참가할 수 있는 대회를 찾고 실제 지급 기록·막힌 지점을 확인 | 다국어(KO) | [payout-skip-index](https://github.com/remtion/payout-skip-index) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
