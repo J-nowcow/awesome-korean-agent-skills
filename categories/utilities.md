@@ -33,6 +33,7 @@
 | agent-skill-creator | CC/GC/CX/CP/OC | 워크플로우를 AI 에이전트 스킬로 변환 | 영+한 | [agent-skill-creator](https://github.com/FrancyJGLisboa/agent-skill-creator) |
 | swapper-toolkit | CC/CX/CP | AI 에이전트용 DeFi 결제 레이어 | 영+한 | [swapper-toolkit](https://github.com/swapperfinance/swapper-toolkit) |
 | drawio-skill | CC | 자연어로 draw.io 다이어그램 생성 및 코드 시각화 | 영+한 | [drawio-skill](https://github.com/Agents365-ai/drawio-skill) |
+| grasshopper-site-ranker | CX | Rhino 8에서 대지 경계에 맞춰 공동주택 배치안을 만들고 순위 그래프로 3D 매스를 전환해 비교 | 영+한 | [grasshopper-site-ranker](https://github.com/tjwnsdhfz/grasshopper-site-ranker) |
 | getspecstory |  | AI 대화 기록을 검색 가능한 지식으로 저장 | 영+한 | [getspecstory](https://github.com/specstoryai/getspecstory) |
 | SkillOpt | CC/OC | LLM 에이전트의 재사용 가능한 자연어 스킬 최적화 | 영+한 | [SkillOpt](https://github.com/microsoft/SkillOpt) |
 | rollinggo-hotel-skill-cn | CC/CX/CP | 글로벌 호텔 예약 및 가격 모니터링 | 영+한 | [rollinggo-hotel-skill-cn](https://github.com/RollingGo-AI/rollinggo-hotel-skill-cn) |
