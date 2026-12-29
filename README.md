@@ -42,7 +42,7 @@
 |---|---:|
 | [글쓰기 & 한국어](categories/korean-writing.md) | 15+ |
 | [오피스 & 문서](categories/office-docs.md) | 17+ |
-| [한국 생활 서비스](categories/korean-services.md) | 14+ |
+| [한국 생활 서비스](categories/korean-services.md) | 17+ |
 | [커뮤니케이션](categories/communication.md) | 3+ |
 | [콘텐츠 & 미디어](categories/content-media.md) | 39+ |
 | [리서치 & 웹](categories/research-web.md) | 36+ |
@@ -93,7 +93,7 @@
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>535+</h2></td>
+<td><h2>538+</h2></td>
 <td><h2>1089</h2></td>
 <td><h2>25</h2></td>
 </tr>
@@ -121,13 +121,13 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 421
-    "GC" : 140
-    "CX" : 69
-    "CP" : 28
+    "CC" : 424
+    "GC" : 141
+    "CX" : 71
+    "CP" : 29
     "OC" : 64
-    "CR" : 10
-    "WS" : 11
+    "CR" : 11
+    "WS" : 12
 ```
 
 ### 언어 분포
@@ -160,7 +160,7 @@ pie showData
 <tr align="center">
 <td><b>9</b> run · <b>+11</b> 스킬</td>
 <td><b>7</b> run · <b>-0</b> dead link</td>
-<td><b>15</b> run</td>
+<td><b>16</b> run</td>
 <td><b>1</b> run</td>
 </tr>
 </table>
@@ -175,7 +175,7 @@ pie showData
 | 2026-12-26 | · | **1** | **2** | · |
 | 2026-12-27 | **1** | **1** | **2** | · |
 | 2026-12-28 | · | **1** | **1** | **1** |
-| 2026-12-29 | **1** | · | **1** | · |
+| 2026-12-29 | **1** | · | **2** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
