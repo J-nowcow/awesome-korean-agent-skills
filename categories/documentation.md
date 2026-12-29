@@ -20,7 +20,6 @@
 |------|------|------|------|------|
 | qa / qa-list / qa-merge (3종) | CC | Q&A 문서 기록·목록·통합 | 한국어 | [roboco-io/plugins](https://github.com/roboco-io/plugins/tree/main/plugins/documentation/skills) |
 | draw-diagram | CC | Draw.io XML 다이어그램 (아키텍처, ERD, AWS) | 한국어 | [roboco-io/plugins](https://github.com/roboco-io/plugins/tree/main/plugins/development/skills/draw-diagram) |
-
 | context-engineering-intro | CC | AI 코딩 도우미를 위한 컨텍스트 엔지니어링 템플릿 | 영+한 | [context-engineering-intro](https://github.com/coleam00/context-engineering-intro) |
 | khazix-skills | CC/GC | AI 에이전트의 문서 및 기억 동기화 도구 | 영+한 | [khazix-skills](https://github.com/KKKKhazix/khazix-skills) |
 | apps-in-toss-skills | CC/OC | Toss 문서 검색 및 프로젝트 검증 스킬 | 영+한 | [apps-in-toss-skills](https://github.com/toss/apps-in-toss-skills) |
@@ -43,7 +42,5 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | update-codemaps / update-docs | CC | 코드 구조 문서 + 소스 기반 문서 동기화 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/tree/main/commands) — update-codemaps.md, update-docs.md |
-
 | example | CC | Claude Code 및 AI 협업 문서화 가이드 | 영+한 | [example](https://github.com/claude-code-expert/example) |
-
 | product-mode | CC/CX/OC | AI 코딩 에이전트의 제품 판단 능력 향상 가이드 | 영+한 | [product-mode](https://github.com/sohaibt/product-mode) |

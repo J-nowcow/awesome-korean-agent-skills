@@ -15,7 +15,6 @@
 | critic | CC | 작업 계획·코드 최종 품질 게이트, 승인/거부 판정 | 영+한 | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/agents/critic.md) |
 | Python/Go/Rust/Java/Kotlin/C++/TS Reviewer (7종) | CC | 언어별 관용 패턴·보안 전문 리뷰 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/tree/main/agents) — python-reviewer.md, go-reviewer.md, rust-reviewer.md, java-reviewer.md, kotlin-reviewer.md, cpp-reviewer.md, typescript-reviewer.md |
 | code-reviewer | CC | 보안, 베스트 프랙티스 전문 리뷰 | 영+한 | [claude-code-marketplace](https://github.com/Dev-GOM/claude-code-marketplace/blob/main/plugins/ai-pair-programming/agents/code-reviewer.md) |
-
 | ponytail | CC/GC | 가장 게으른 시니어 개발자처럼 생각하는 AI 에이전트 | 영+한 | [ponytail](https://github.com/DietrichGebert/ponytail) |
 | oh-my-pi |  | 터미널용 AI 코딩 에이전트 | 영+한 | [oh-my-pi](https://github.com/can1357/oh-my-pi) |
 | openinterpreter |  | 저비용 모델에 최적화된 코딩 에이전트 | 다국어(KO) | [openinterpreter](https://github.com/openinterpreter/openinterpreter) |
@@ -30,19 +29,12 @@
 | review | CC | 현재 브랜치 변경사항 코드 리뷰 | 한국어 | [my-claude-code-asset](https://github.com/jh941213/my-claude-code-asset/tree/main/skills/review) |
 | eval | CC | 기능/품질/독창성/보안 4축 평가 점수 | 한국어 | [my-claude-code-asset](https://github.com/jh941213/my-claude-code-asset/tree/main/skills/eval) |
 | code-review | CC | 보안, 성능, 유지보수성 중심 | 한국어 | [roboco-io/plugins](https://github.com/roboco-io/plugins/tree/main/plugins/development/skills/code-review) |
-
 | caveman | CC | Claude Code 토큰 사용량을 줄이는 동굴인 말투 스킬 | 영+한 | [caveman](https://github.com/JuliusBrussee/caveman) |
-
 | pipecat |  | 코드 리뷰 및 문서 자동화 스킬 | 영+한 | [pipecat](https://github.com/pipecat-ai/pipecat) |
-
 | claude-howto-zh-cn | CC | Claude Code 코드 리뷰 전문가 스킬 | 영+한 | [claude-howto-zh-cn](https://github.com/lhfer/claude-howto-zh-cn) |
-
 | claude-code-book-sample | CC | Claude Code 스킬을 활용한 코드 리뷰 | 영+한 | [claude-code-book-sample](https://github.com/devstefancho/claude-code-book-sample) |
-
 | open-code-review | CC | AI 기반 코드 리뷰 CLI 도구 | 다국어(KO) | [open-code-review](https://github.com/alibaba/open-code-review) |
-
 | mattpocock-skills-zh-CN | CC | Matt Pocock 스킬의 중국어 번역본 | 영+한 | [mattpocock-skills-zh-CN](https://github.com/vinvcn/mattpocock-skills-zh-CN) |
-
 | elephant-goldfish-model | CC/OC | AI 에이전트 기반 소프트웨어 설계 및 검토 스킬 | 영+한 | [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) |
 | 100x-engineer-skill | CX | 프롬프트를 검증된 프로덕션 코드 생성 | 영+한 | [100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) |
 ## 🪝 Hooks
@@ -50,5 +42,4 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | stop-that-shit | CC | AI 코딩 에이전트의 작업 범위 이탈 방지 | 영+한 | [stop-that-shit](https://github.com/lennney/stop-that-shit) |
-
 | gpt-with-taste | CC | GPT 코딩 능력 향상 및 다양한 도구 통합 | 영+한 | [gpt-with-taste](https://github.com/NB-Corp/gpt-with-taste) |

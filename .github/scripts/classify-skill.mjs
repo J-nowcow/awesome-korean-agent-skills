@@ -14,6 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
+import { insertCategoryEntry } from './category-tables.mjs';
 
 // ── Gemini API with retry + model fallback ──────────────────────────────────
 
@@ -232,10 +233,10 @@ ${readme || '(README 없음)'}
 3. **도구 호환성** (해당없음이면 빈 배열, 복수 선택 가능):
    - "CC": Claude Code
    - "GC": Gemini CLI
-   - "CX": Cursor
+   - "CX": Codex CLI
    - "CP": Copilot
-   - "OC": OpenAI Codex
-   - "CR": Cline/Roo
+   - "OC": OpenCode
+   - "CR": Cursor
    - "WS": Windsurf
 
 4. **카테고리** (아래 26개 중 하나, 해당없으면 "none"):
@@ -277,54 +278,14 @@ function repoName(url) {
  * 섹션이 없으면 파일 끝에 생성
  */
 function addEntryToCategory(categoryFile, skillType, entry) {
-  let content = fs.readFileSync(categoryFile, 'utf8');
   const sectionHeader = SKILL_TYPE_HEADERS[skillType];
-
   if (!sectionHeader) {
     console.warn(`  알 수 없는 스킬 타입: ${skillType}`);
     return false;
   }
 
-  const tableHeader = '| 이름 | 도구 | 설명 | 언어 | 레포 |\n|------|------|------|------|------|';
-  const newRow = `| ${entry.name} | ${entry.tools} | ${entry.description} | ${entry.language} | [${entry.repoName}](${entry.url}) |`;
-
-  const sectionIdx = content.indexOf(sectionHeader);
-
-  if (sectionIdx === -1) {
-    // 섹션 없음: 파일 끝에 추가
-    if (!content.endsWith('\n')) content += '\n';
-    content += `\n${sectionHeader}\n\n${tableHeader}\n${newRow}\n`;
-  } else {
-    // 섹션 있음: 해당 섹션의 마지막 테이블 행 뒤에 삽입
-    // 섹션 시작 이후에서 다음 ## 헤더 또는 파일 끝까지 범위 결정
-    const afterSection = content.slice(sectionIdx + sectionHeader.length);
-    const nextSectionMatch = afterSection.match(/\n## /);
-    const sectionEnd = nextSectionMatch
-      ? sectionIdx + sectionHeader.length + nextSectionMatch.index
-      : content.length;
-
-    const sectionContent = content.slice(sectionIdx, sectionEnd);
-
-    // 섹션 내 마지막 테이블 행 찾기 (| 로 시작하는 마지막 줄)
-    const tableRows = [...sectionContent.matchAll(/^(\|.+\|)\s*$/gm)];
-
-    if (tableRows.length === 0) {
-      // 테이블 없음: 섹션 헤더 바로 뒤에 테이블 헤더 + 행 추가
-      const insertAt = sectionIdx + sectionHeader.length;
-      const beforeInsert = content.slice(0, insertAt);
-      const afterInsert = content.slice(insertAt);
-      content = `${beforeInsert}\n\n${tableHeader}\n${newRow}\n${afterInsert}`;
-    } else {
-      // 마지막 테이블 행 바로 뒤에 삽입
-      const lastRow = tableRows[tableRows.length - 1];
-      const insertAt = sectionIdx + lastRow.index + lastRow[0].length;
-      const beforeInsert = content.slice(0, insertAt);
-      const afterInsert = content.slice(insertAt);
-      content = `${beforeInsert}\n${newRow}${afterInsert}`;
-    }
-  }
-
-  fs.writeFileSync(categoryFile, content, 'utf8');
+  const content = fs.readFileSync(categoryFile, 'utf8');
+  fs.writeFileSync(categoryFile, insertCategoryEntry(content, sectionHeader, entry), 'utf8');
   return true;
 }
 

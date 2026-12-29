@@ -18,7 +18,6 @@
 | 로또 확인 | CC/CX/OC | 당첨 번호 조회 | 한국어 | [k-skill](https://github.com/NomaDamas/k-skill) |
 | 택배 조회 | CC/CX/OC | 배송 추적 | 한국어 | [k-skill](https://github.com/NomaDamas/k-skill) |
 | 토스증권 | CC/CX/OC | 토스증권 연동 | 한국어 | [k-skill](https://github.com/NomaDamas/k-skill) |
-
 | ipzitalk | CC | 부동산 입지 분석 및 분양 정보 제공 | 한국어 | [ipzitalk](https://github.com/chatdaeri/ipzitalk) |
 | worksheet-grab | CC/GC | AI 기반 활동지 생성 및 편집 도구 | 한국어 | [worksheet-grab](https://github.com/pblsketch/worksheet-grab) |
 | privacy-build | CC | 한국 법 기준 개인정보 처리방침 생성 | 한국어 | [privacy-build](https://github.com/selfishclub/privacy-build) |
@@ -35,5 +34,4 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | korean-ui | CC | Claude Code 명령어/설정 한국어 번역 플러그인 | 한국어 | [korean-ui](https://github.com/KimSuro5773/korean-ui) |
-
 | CLOVA_Studio_Stock-helper |  | 공시정보 기반 주식투자 챗봇 프로젝트 | 한국어 | [CLOVA_Studio_Stock-helper](https://github.com/Pseudo-Lab/CLOVA_Studio_Stock-helper) |
