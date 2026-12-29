@@ -42,6 +42,7 @@ jobs:
           fi
 
       - name: Create branch, commit, and push
+        id: commit
         if: steps.changes.outputs.changed == 'true'
         run: |
           DATE="$(date +%Y-%m-%d)"
@@ -50,26 +51,34 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # run이 도는 동안 main에 다른 commit이 들어오면 stale workflow가 포함될 수 있어
-          # GITHUB_TOKEN이 거부함 → stash + reset to origin/main + pop으로 회피.
-          git stash push --include-untracked -m "sync-counts work" || true
+          # Regenerate on current main if it advanced during generation.
           git fetch origin main
-          git reset --hard origin/main
-          git stash pop || true
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+            git reset --hard origin/main
+            bash .github/scripts/sync-counts.sh
+            bash .github/scripts/generate-stats.sh
+            bash .github/scripts/generate-trends.sh
+            bash .github/scripts/generate-digest.sh
+          fi
+
+          git add -u -- README.md README.en.md docs/trends.md ':(glob)categories/*.md'
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git checkout -b "$BRANCH"
+          git commit -m "chore: 카테고리 카운트 동기화 + stats/trends 갱신 (${DATE})"
 
           # stale 동명 브랜치 정리 (auto/* throwaway)
           git push origin --delete "$BRANCH" 2>/dev/null || true
-
-          git checkout -b "$BRANCH"
-          git add -u -- README.md README.en.md docs/trends.md ':(glob)categories/*.md'
-          git commit -m "chore: 카테고리 카운트 동기화 + stats/trends 갱신 (${DATE})"
           git push --force-with-lease origin "$BRANCH"
 
           echo "BRANCH=${BRANCH}" >> "$GITHUB_ENV"
           echo "DATE=${DATE}" >> "$GITHUB_ENV"
+          echo "committed=true" >> "$GITHUB_OUTPUT"
 
       - name: Create PR with auto-merge
-        if: steps.changes.outputs.changed == 'true'
+        if: steps.commit.outputs.committed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
