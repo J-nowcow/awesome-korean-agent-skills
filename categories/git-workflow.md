@@ -39,6 +39,7 @@
 | status-panel | CC | Claude Code 세션 옆 상태 패널 | 영+한 | [status-panel](https://github.com/LizeLing/status-panel) |
 | spec-superflow |  | AI 기반 프로그래밍 워크플로우 플러그인 | 영+한 | [spec-superflow](https://github.com/MageByte-Zero/spec-superflow) |
 | cursor-project-rules | CX | Cursor AI 코딩 규칙 세트 관리 | 영+한 | [cursor-project-rules](https://github.com/Chauhanfatih/cursor-project-rules) |
+| commit-lite | CC | 스테이징된 변경으로 Conventional Commits 형식 한국어 커밋 메시지 작성 | 한국어 | [claude-code-korean-starter-free](https://github.com/myangbodanny/claude-code-korean-starter-free/tree/main/skills/commit-lite) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

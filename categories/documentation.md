@@ -38,6 +38,7 @@
 | gateway-skills | CC | AI 코딩 에이전트 로그 시각화 게이트웨이 | 영+한 | [gateway-skills](https://github.com/Leanmcp/gateway-skills) |
 | floorplan | CC/OC | 코드베이스를 시각화하는 AI 기반 도구 | 영+한 | [floorplan](https://github.com/haydenschmitty/floorplan) |
 | Understand-Anything | CC/GC | 코드베이스를 지식 그래프로 변환 | 다국어(KO) | [Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) |
+| explain-ko | CC | 파일·함수를 한 줄 요약→흐름→주의점 순서로 한국어 설명 | 한국어 | [claude-code-korean-starter-free](https://github.com/myangbodanny/claude-code-korean-starter-free/tree/main/skills/explain-ko) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
