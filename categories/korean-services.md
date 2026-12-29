@@ -24,6 +24,7 @@
 | privacy-build | CC | 한국 법 기준 개인정보 처리방침 생성 | 한국어 | [privacy-build](https://github.com/selfishclub/privacy-build) |
 | tossinvest-cli | CC/GC | 토스증권 비공식 CLI 및 AI 연동 | 한국어 | [tossinvest-cli](https://github.com/JungHoonGhae/tossinvest-cli) |
 | muse-korea | CC | 한국 서비스 QR 로그인 및 세션 유지 | 한국어 | [muse-korea](https://github.com/oswarld/muse-korea) |
+| naver-ads-expert | CC/CX/GC | 네이버애즈(네이버 광고) 세팅·반려·미노출을 공식 문서 2,200여 건을 근거로 안내 | 한국어 | [naver-ads-expert](https://github.com/JaceProgramming/naver-ads-expert) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
