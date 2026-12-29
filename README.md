@@ -27,7 +27,7 @@
 | [프로젝트 초기화](categories/project-init.md) | 26+ |
 | [Git & 워크플로우](categories/git-workflow.md) | 31+ |
 | [리팩토링 & 코드 정리](categories/refactoring.md) | 5+ |
-| [멀티에이전트 오케스트레이션](categories/multi-agent.md) | 50+ |
+| [멀티에이전트 오케스트레이션](categories/multi-agent.md) | 51+ |
 | [AI & 프롬프트 엔지니어링](categories/ai-prompt.md) | 9+ |
 | [웹 프론트엔드](categories/web-frontend.md) | 22+ |
 | [백엔드](categories/backend.md) | 9+ |
@@ -93,8 +93,8 @@
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>538+</h2></td>
-<td><h2>1089</h2></td>
+<td><h2>539+</h2></td>
+<td><h2>1090</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -105,7 +105,7 @@
 pie showData
     title 카테고리별 스킬 수
     "종합 스킬 컬렉션" : 68
-    "멀티에이전트" : 50
+    "멀티에이전트" : 51
     "유틸리티 도구" : 39
     "콘텐츠 & 미디어" : 39
     "리서치 & 웹" : 36
@@ -121,8 +121,8 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 424
-    "GC" : 141
+    "CC" : 425
+    "GC" : 142
     "CX" : 71
     "CP" : 29
     "OC" : 64
@@ -160,7 +160,7 @@ pie showData
 <tr align="center">
 <td><b>9</b> run · <b>+11</b> 스킬</td>
 <td><b>8</b> run · <b>-0</b> dead link</td>
-<td><b>17</b> run</td>
+<td><b>18</b> run</td>
 <td><b>1</b> run</td>
 </tr>
 </table>
@@ -175,7 +175,7 @@ pie showData
 | 2026-12-26 | · | **1** | **2** | · |
 | 2026-12-27 | **1** | **1** | **2** | · |
 | 2026-12-28 | · | **1** | **1** | **1** |
-| 2026-12-29 | **1** | **1** | **3** | · |
+| 2026-12-29 | **1** | **1** | **4** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 

@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **50개 항목** · 자동 갱신: 2026-12-29
+> 📦 **51개 항목** · 자동 갱신: 2026-12-29
 <!-- CAT_STATS:END -->
 > 여러 AI 에이전트를 병렬·순차로 조율하는 자동화
 
@@ -65,6 +65,7 @@
 | Codewhale |  | 터미널용 오픈소스 코딩 에이전트 | 다국어(KO) | [Codewhale](https://github.com/codewhale-hq/Codewhale) |
 | agent-village | CC | 클로드 세션들이 사는 RPG 마을 | 한국어 | [agent-village](https://github.com/kangCCCC/agent-village) |
 | RPA-MES |  | AI 기반 RPA 자동화 플랫폼 | 한국어 | [RPA-MES](https://github.com/piglove06/RPA-MES) |
+| LibreChat | CC/GC | 다양한 AI 모델 통합 및 에이전트 기능 제공 | 다국어(KO) | [LibreChat](https://github.com/LibreChat-AI/LibreChat) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
