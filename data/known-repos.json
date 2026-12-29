@@ -7519,7 +7519,17 @@
           "category": "multi-agent"
         }
       ]
+    },
+    {
+      "url": "https://github.com/jha0313/svdev-skills",
+      "last_scanned": "2026-12-29T22:01:12.074Z",
+      "skills": [
+        {
+          "name": "svdev-skills",
+          "category": "collections"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-29T21:39:00.692Z"
+  "last_updated": "2026-12-29T22:01:12.074Z"
 }
