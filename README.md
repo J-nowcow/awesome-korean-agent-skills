@@ -1,162 +1,90 @@
-<p align="center">
-  <img src="docs/mascot.svg" width="200" alt="Awesome Korean Agent Skills Mascot"/>
-</p>
-
 # Awesome Korean Agent Skills
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![CC0](https://img.shields.io/badge/license-CC0-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](contributing.md)
-[![🤖 Agent-Maintained](https://img.shields.io/badge/maintained_by-AI_Agent-blueviolet)](docs/how-it-works.md)
+[English](README.en.md) · [웹사이트](https://j-nowcow.github.io/awesome-korean-agent-skills/) · [기여하기](#기여하기)
 
-> 한국어 AI 코딩 에이전트 스킬 · 에이전트 · 룰 · 훅을 **기능별**로 모은 큐레이션
+한국어로 AI 에이전트를 쓸 때 참고할 스킬과 설정을 모았습니다. Claude Code, Codex, Gemini CLI 등에서 코드 리뷰, 한국어 교정, 국내 서비스 조회에 쓸 항목을 작업별로 찾을 수 있습니다. 스킬은 에이전트가 작업할 때 참고하는 지침입니다. 목록에는 에이전트, 명령, 규칙, 훅도 있습니다.
 
-> 🤖 **이 레포는 100% AI 에이전트가 자동으로 운영합니다.**
-> 스킬 발견 · 분류 · 추가 · 링크 검증 · 주간 추천까지 모두 자동화되어 있습니다.
-> 사람은 감독만 합니다. [어떻게 돌아가는지 보기 →](docs/how-it-works.md)
+## 빠르게 고르기
 
-[English](README.en.md)
+- **코드 변경을 검토하려면** [코드 리뷰](categories/code-review.md)에서 Claude Code용 `code-reviewer`를 찾아보세요.
+- **한국어 맞춤법을 확인하려면** [글쓰기 & 한국어](categories/korean-writing.md)에서 Claude Code, Cursor, Windsurf용 `grammar-checker`를 찾아보세요.
+- **KBO 경기 결과를 보려면** [한국 생활 서비스](categories/korean-services.md)에서 Claude Code, Codex, OpenCode용 `KBO 경기`를 찾아보세요.
 
-여러 레포에 흩어진 한국어 스킬을 **같은 기능끼리** 모아서 한눈에 비교할 수 있습니다.
-"코드 리뷰 자동화하고 싶다" → 해당 카테고리로 가서 도구와 출처를 보고 골라 쓰세요.
+카테고리의 표는 **이름 · 도구 · 설명 · 언어 · 레포** 순서입니다. 쓰는 도구와 필요한 언어를 확인한 뒤 **레포** 링크에서 원문과 설치 안내를 읽으세요. `영+한`은 본문이 영어이고 한국어 README가 있다는 뜻입니다.
 
----
+[카테고리 둘러보기](#카테고리) · [설치 안내](#빠른-설치) · [이 주의 스킬](#이-주의-스킬)
 
-## 이 주의 스킬
+## 카테고리
 
-> 매주 업데이트됩니다. 한국어 지원 · 활발한 유지보수 · 실용성을 기준으로 관리자가 선정합니다. 최근 업데이트: 2026-12-27
+### 개발 스킬
 
-| 스킬 | 도구 | 왜 추천? | 링크 |
-|------|:---:|---------|------|
-| 🔧 configure-notifications | CC | 다양한 커뮤니케이션 도구에 대한 알림 설정을 자연어로 할 수 있어 실용성이 높습니다. 한국어 지원이 잘 되는 것으로 보입니다. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/configure-notifications) |
-| 🤖 writer | CC | README, API 문서 등 다양한 종류의 문서를 자동으로 생성해주는 에이전트로, 개발 생산성을 크게 향상시킬 수 있습니다. 한국어 지원이 명시되어 있습니다. | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/agents/writer.md) |
-| 🔧 HWP 처리 | CC/CX/OC | 한국에서 많이 사용되는 HWP 파일 처리를 지원하여 실용성이 높습니다. 다양한 도구(CC/CX/OC)를 지원하며 한국어 특화 스킬 모음인 'k-skill'에 포함되어 있습니다. | [k-skill](https://github.com/NomaDamas/k-skill) |
+| 카테고리 | 항목 수 |
+|---|---:|
+| [코드 리뷰](categories/code-review.md) | 23+ |
+| [테스트 & TDD](categories/testing.md) | 12+ |
+| [보안 감사](categories/security.md) | 10+ |
+| [디버깅 & 빌드 에러](categories/debugging.md) | 11+ |
+| [프로젝트 초기화](categories/project-init.md) | 26+ |
+| [Git & 워크플로우](categories/git-workflow.md) | 31+ |
+| [리팩토링 & 코드 정리](categories/refactoring.md) | 5+ |
+| [멀티에이전트 오케스트레이션](categories/multi-agent.md) | 51+ |
+| [AI & 프롬프트 엔지니어링](categories/ai-prompt.md) | 9+ |
+| [웹 프론트엔드](categories/web-frontend.md) | 22+ |
+| [백엔드](categories/backend.md) | 9+ |
+| [성능 최적화](categories/performance.md) | 6+ |
+| [게임 개발](categories/game-dev.md) | 13+ |
+| [DevOps & 배포](categories/devops.md) | 17+ |
+| [문서화](categories/documentation.md) | 23+ |
 
----
+### 일상 · 업무 스킬
 
-## 개발 스킬
+| 카테고리 | 항목 수 |
+|---|---:|
+| [글쓰기 & 한국어](categories/korean-writing.md) | 15+ |
+| [오피스 & 문서](categories/office-docs.md) | 17+ |
+| [한국 생활 서비스](categories/korean-services.md) | 17+ |
+| [커뮤니케이션](categories/communication.md) | 3+ |
+| [콘텐츠 & 미디어](categories/content-media.md) | 39+ |
+| [리서치 & 웹](categories/research-web.md) | 36+ |
 
-| 카테고리 | 설명 | 항목 수 |
-|----------|------|:-------:|
-| [코드 리뷰](categories/code-review.md) | 코드 품질, 보안, 유지보수성 검토 | 23+ |
-| [테스트 & TDD](categories/testing.md) | 테스트 주도 개발, E2E, 커버리지 | 11+ |
-| [보안 감사](categories/security.md) | OWASP, AWS Well-Architected, 시크릿 탐지 | 10+ |
-| [프로젝트 초기화](categories/project-init.md) | 프레임워크별 스캐폴딩, 명세·계획 수립 | 26+ |
-| [디버깅 & 빌드 에러](categories/debugging.md) | 루트 원인 분석, 언어별 빌드 리졸버 | 11+ |
-| [문서화](categories/documentation.md) | 기술 문서 생성, 한국어 문서, 코드맵 | 23+ |
-| [Git & 워크플로우](categories/git-workflow.md) | 커밋, PR, 워크트리, 브랜칭 전략 | 31+ |
-| [리팩토링 & 코드 정리](categories/refactoring.md) | 데드 코드 제거, 기술 부채, 간소화 | 5+ |
-| [멀티에이전트 오케스트레이션](categories/multi-agent.md) | 병렬·순차 에이전트 조율 자동화 | 50+ |
-| [AI & 프롬프트 엔지니어링](categories/ai-prompt.md) | 프롬프트 최적화, 모델 간 협업, 자기 학습 | 9+ |
-| [웹 프론트엔드](categories/web-frontend.md) | React, Next.js, Tailwind, UI/UX | 22+ |
-| [백엔드](categories/backend.md) | NestJS, FastAPI, API 설계, DB | 9+ |
-| [성능 최적화](categories/performance.md) | 프로파일링, 캐싱, 번들 크기 | 6+ |
-| [게임 개발](categories/game-dev.md) | Unity, Blender, C# | 13+ |
-| [DevOps & 배포](categories/devops.md) | CI/CD, 릴리즈, 모니터링, 세션 관리 | 17+ |
+### 종합 레포
 
-## 일상 · 업무 스킬
-
-| 카테고리 | 설명 | 항목 수 |
-|----------|------|:-------:|
-| [한국 생활 서비스](categories/korean-services.md) | SRT/KTX, 택배, 로또, KBO, 카카오톡 | 14+ |
-| [커뮤니케이션](categories/communication.md) | 이메일·슬랙 트리아지, 알림 설정 | 3+ |
-| [콘텐츠 & 미디어](categories/content-media.md) | 카드뉴스, 이미지 생성, 유튜브 자막 | 37+ |
-| [글쓰기 & 한국어](categories/korean-writing.md) | AI 문체 변환, 맞춤법 교정, 기술 문서 | 14+ |
-| [오피스 & 문서](categories/office-docs.md) | Word, Excel, PPT, PDF, HWP | 17+ |
-| [리서치 & 웹](categories/research-web.md) | 웹 검색, 스크래핑, 마크다운 변환 | 36+ |
-
-## 종합 레포
-
-| 카테고리 | 설명 |
-|----------|------|
-| [프레임워크 (올인원)](categories/frameworks.md) | 설치하면 에이전트·스킬·훅이 한꺼번에 세팅 |
-| [종합 스킬 컬렉션](categories/collections.md) | 여러 분야의 스킬을 한 레포에 모아놓은 것 |
-| [가이드 & 튜토리얼](categories/guides.md) | 스킬 활용법, Claude Code 가이드, 학습 자료 |
-| [유틸리티 도구](categories/utilities.md) | 룰 변환·관리 도구, 한국어 지원 도구 |
-
----
+- [프레임워크](categories/frameworks.md) · 에이전트, 스킬, 훅을 함께 설정하는 도구
+- [종합 스킬 컬렉션](categories/collections.md) · 여러 작업용 스킬을 모은 저장소
+- [가이드 & 튜토리얼](categories/guides.md) · 도구 설정법과 스킬 활용법
+- [유틸리티 도구](categories/utilities.md) · 규칙을 변환하거나 관리하는 도구
 
 ## 빠른 설치
 
-자주 쓰이는 스킬 컬렉션을 한 줄로 설치할 수 있습니다:
+1. 표의 **도구** 열에서 쓰는 도구를 확인하세요. `CC`는 Claude Code, `CX`는 Codex, `GC`는 Gemini CLI입니다. `CP`는 GitHub Copilot, `OC`는 OpenCode, `CR`은 Cursor, `WS`는 Windsurf입니다.
+2. **언어** 열을 확인하세요. `한국어`는 본문이 한국어라는 뜻이고, `다국어(KO)`는 한국어를 포함한 여러 언어를 지원한다는 뜻입니다. 영어 본문이나 별도 한국어 안내가 필요하면 원문에서 확인하세요.
+3. **레포** 링크를 열고 원본 저장소에서 해당 항목의 설치 안내를 찾으세요. 설치 전에 요구 버전과 실행할 명령, 요청하는 권한을 확인하세요. 도구와 항목 유형에 따라 설치 방법이 다릅니다.
 
-```bash
-# Claude Code — bear2u/my-skills (한국어 스킬 21개)
-git clone https://github.com/bear2u/my-skills.git /tmp/my-skills && cp -r /tmp/my-skills/.claude/skills/* ~/.claude/skills/ && rm -rf /tmp/my-skills
+## 이 주의 스킬
 
-# Claude Code — NomaDamas/k-skill (한국 생활 서비스 15개)
-git clone https://github.com/NomaDamas/k-skill.git /tmp/k-skill && cp -r /tmp/k-skill/skills/* ~/.claude/skills/ && rm -rf /tmp/k-skill
+> 한국어 지원, 유지보수 활동, 실용성을 기준으로 매주 스킬을 고릅니다. 최근 업데이트: 2026-12-30
 
-# Claude Code — oh-my-claudecode (올인원 프레임워크)
-npx oh-my-claudecode@latest init
+| 스킬 | 도구 | 왜 추천? | 링크 |
+|------|:---:|---------|------|
+| 🤖 build-error-resolver | CC | 다양한 언어의 빌드 및 TS 오류를 최소한의 변경으로 수정하는 실용적인 디버깅 스킬입니다. 한국어 지원이 잘 되어 있어 국내 개발자에게 유용합니다. | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/blob/main/agents/build-error-resolver.md) |
+| 🔧 draw-diagram | CC | 아키텍처, ERD, AWS 등 다양한 다이어그램을 Draw.io XML 형식으로 생성하는 유용한 문서화 스킬입니다. 실용성이 높고 한국어 지원이 좋습니다. | [roboco-io/plugins](https://github.com/roboco-io/plugins/tree/main/plugins/development/skills/draw-diagram) |
+| 🔧 team-orchestrator | CC | 팀 구성, 작업 분배, 의존성 관리, 결과 집계를 자동화하는 멀티 에이전트 스킬로, 복잡한 프로젝트 관리에 실용적입니다. 한국어 지원이 잘 되어 있습니다. | [claude-forge](https://github.com/sangrokjung/claude-forge/tree/main/skills/team-orchestrator) |
 
-# Claude Code — claude-forge (올인원 프레임워크)
-npx claude-forge@latest init
+[지난 추천 보기](data/weekly-picks-history.json)
 
-# Gemini CLI — oh-my-gemini-cli
-npx oh-my-gemini-cli@latest init
-```
+## 기여하기
 
-> 각 레포의 설치 방법이 다를 수 있으니, 링크를 클릭해서 공식 설치 가이드를 확인하세요.
+새 스킬은 [기여 가이드](contributing.md)에 따라 PR로 추가할 수 있습니다. 카테고리 제안은 [이슈](https://github.com/J-nowcow/awesome-korean-agent-skills/issues)로 남겨주세요.
 
----
+## 운영과 변경 이력
 
-<details>
-<summary><strong>범례 · 도구 호환성 · 용어 설명</strong> (클릭하여 펼치기)</summary>
-
-### AI 에이전트 스킬이란?
-
-AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 가르치는 지침 파일**입니다. 마크다운(`SKILL.md`)으로 작성하며, AI가 필요할 때 자동으로 불러와서 사용합니다.
-
-**작동 방식:**
-1. **탐색** — AI가 사용 가능한 스킬 목록에서 이름과 설명을 확인
-2. **로드** — 관련 작업을 감지하면 전체 지침을 읽어옴
-3. **실행** — 지침에 따라 작업 수행
-
-스킬 외에도 다양한 형태가 있으며, 이 목록은 이 모든 것을 기능 기준으로 분류합니다:
-
-| 표기 | 유형 | 설명 |
-|:---:|------|------|
-| 🔧 | **Skill** | 특정 작업 지침서. 관련 작업 감지 시 자동 로드 |
-| 🤖 | **Agent** | 전문가 페르소나. 명시적으로 호출하여 사용 |
-| ⚡ | **Command** | 슬래시 명령. 사용자가 직접 실행 |
-| 🪝 | **Hook** | 이벤트 트리거. 특정 조건에서 자동 실행 |
-
-> 참고: [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills)의 한국어 가이드에서 더 자세한 설명을 볼 수 있습니다.
-
-### 도구별 호환성
-
-`SKILL.md` 포맷이 사실상 업계 표준으로 수렴 중입니다. 같은 스킬 파일을 여러 도구에서 공유할 수 있습니다.
-
-| 도구 | 코드 | 설정 위치 | SKILL.md 호환 |
-|------|:---:|-----------|:---:|
-| Claude Code | CC | `.claude/skills/` | O |
-| Gemini CLI | GC | `.gemini/skills/` | O |
-| OpenAI Codex CLI | CX | `~/.codex/skills/` | O |
-| GitHub Copilot | CP | `.github/skills/` | O |
-| OpenCode | OC | `.opencode/skills/` | O |
-| Cursor | CR | `.cursor/rules/` | X (독자 포맷) |
-| Windsurf | WS | `.windsurf/rules/` | △ |
-
-### 언어 표기
-
-| 표기 | 의미 |
-|------|------|
-| `한국어` | 스킬 본문이 한국어 |
-| `영+한` | 영어 기반, 한국어 README 제공 |
-| `다국어(KO)` | 다국어 자동 감지, 한국어 포함 |
-
-공식 스킬에는 `공식` 표기가 붙어 있습니다.
-
-</details>
-
----
+[자동화 방식](docs/how-it-works.md) · [변경 이력](CHANGELOG.md) · [추이](docs/trends.md) · [CC0 라이선스](LICENSE)
 
 <!-- STATS:START — auto-generated by .github/scripts/generate-stats.sh -->
 
 ## 📊 통계 한눈에
 
-<sub>마지막 갱신: 2026-12-27 · 자동 생성 · 데이터는 [categories/](categories/) 표에서 직접 카운트</sub>
+<sub>마지막 갱신: 2026-12-30 · 자동 생성 · 데이터는 [categories/](categories/) 표에서 직접 카운트</sub>
 
 <table>
 <tr align="center">
@@ -165,8 +93,8 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>530+</h2></td>
-<td><h2>1087</h2></td>
+<td><h2>540+</h2></td>
+<td><h2>1092</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -176,10 +104,10 @@ AI 에이전트 스킬은 **AI 코딩 어시스턴트에게 새로운 능력을 
 ```mermaid
 pie showData
     title 카테고리별 스킬 수
-    "종합 스킬 컬렉션" : 68
-    "멀티에이전트" : 50
-    "유틸리티 도구" : 38
-    "콘텐츠 & 미디어" : 37
+    "종합 스킬 컬렉션" : 69
+    "멀티에이전트" : 51
+    "유틸리티 도구" : 39
+    "콘텐츠 & 미디어" : 39
     "리서치 & 웹" : 36
     "Git & 워크플로우" : 31
     "프로젝트 초기화" : 26
@@ -193,13 +121,13 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 418
-    "GC" : 139
-    "CX" : 67
-    "CP" : 28
+    "CC" : 426
+    "GC" : 142
+    "CX" : 71
+    "CP" : 29
     "OC" : 64
-    "CR" : 10
-    "WS" : 11
+    "CR" : 11
+    "WS" : 12
 ```
 
 ### 언어 분포
@@ -220,7 +148,7 @@ pie showData
 
 ## 🤖 최근 자동화 활동
 
-<sub>지난 7일 (since 2026-12-20T00:00:00Z UTC) · 자동 생성 · 마지막 갱신 2026-12-27</sub>
+<sub>지난 7일 (since 2026-12-23T00:00:00Z UTC) · 자동 생성 · 마지막 갱신 2026-12-30</sub>
 
 <table>
 <tr align="center">
@@ -230,8 +158,8 @@ pie showData
 <td>⭐ <b>weekly-picks</b><br/><sub>이 주의 스킬</sub></td>
 </tr>
 <tr align="center">
-<td><b>9</b> run · <b>+10</b> 스킬</td>
-<td><b>8</b> run · <b>-0</b> dead link</td>
+<td><b>9</b> run · <b>+9</b> 스킬</td>
+<td><b>7</b> run · <b>-0</b> dead link</td>
 <td><b>15</b> run</td>
 <td><b>1</b> run</td>
 </tr>
@@ -241,47 +169,14 @@ pie showData
 
 | 날짜 | 🔍 신규 | 🔗 정리 | 📊 동기화 | ⭐ 추천 |
 |------|:---:|:---:|:---:|:---:|
-| 2026-12-21 | · | **1** | **1** | **1** |
-| 2026-12-22 | **3** | **1** | **3** | · |
-| 2026-12-23 | **1** | **1** | **2** | · |
 | 2026-12-24 | **2** | **1** | **2** | · |
 | 2026-12-25 | **1** | **1** | **2** | · |
 | 2026-12-26 | · | **1** | **2** | · |
-| 2026-12-27 | **1** | **1** | **1** | · |
+| 2026-12-27 | **1** | **1** | **2** | · |
+| 2026-12-28 | · | **1** | **1** | **1** |
+| 2026-12-29 | **3** | **1** | **4** | · |
+| 2026-12-30 | **1** | · | · | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
 <!-- DIGEST:END -->
-
----
-
-## 최근 업데이트
-
-| 날짜 | 내용 |
-|------|------|
-| 2026-04-01 | 첫 릴리즈! 26개 카테고리, 400+ 스킬/에이전트 수록 |
-
-> 전체 변경 이력은 [CHANGELOG.md](CHANGELOG.md)를 참고하세요.
-
----
-
-## 🤖 자동화
-
-이 레포는 GitHub Actions 기반 AI 에이전트가 자동으로 운영합니다.
-
-| 워크플로우 | 주기 | 역할 |
-|---|---|---|
-| skill-scout | 주 1회 | 신규 스킬 발견 · 분류 · 추가 |
-| link-checker | 매일 | 죽은 링크 감지 · 제거 |
-| weekly-picks | 주 1회 | "이 주의 스킬" 로테이션 |
-| sync-counts | 매일 | 항목 수 · 날짜 동기화 |
-
-자세한 동작 원리는 [여기](docs/how-it-works.md)에서 확인하세요.
-
----
-
-## 기여하기
-
-[contributing.md](contributing.md)를 읽어주세요. 한국어 AI 코딩 스킬 생태계를 함께 만들어갑시다!
-
-새로운 스킬을 발견하면 PR을, 카테고리 제안은 Issue를 열어주세요.

@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **10개 항목** · 자동 갱신: 2026-12-27
+> 📦 **10개 항목** · 자동 갱신: 2026-12-30
 <!-- CAT_STATS:END -->
 > OWASP, 시크릿 탐지, 위협 모델링, AWS 보안
 
@@ -12,7 +12,6 @@
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
-
 | hexstrike-ai | CC/CP | AI 기반 자동 침투 테스팅 프레임워크 | 영+한 | [hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) |
 ## 🔧 Skills
 
@@ -30,7 +29,6 @@
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
-
 | vibekit | CC/GC | 코딩 에이전트 실행을 위한 안전한 샌드박스 | 영+한 | [vibekit](https://github.com/superagent-ai/vibekit) |
 ## 🪝 Hooks
 

@@ -7489,7 +7489,52 @@
           "category": "research-web"
         }
       ]
+    },
+    {
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "last_scanned": "2026-12-29T00:27:28.546Z",
+      "skills": [
+        {
+          "name": "cinetic",
+          "category": "content-media"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/conorbronsdon/avoid-ai-writing",
+      "last_scanned": "2026-12-29T00:28:02.708Z",
+      "skills": [
+        {
+          "name": "avoid-ai-writing",
+          "category": "content-media"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "last_scanned": "2026-12-29T21:39:00.692Z",
+      "skills": [
+        {
+          "name": "LibreChat",
+          "category": "multi-agent"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/jha0313/svdev-skills",
+      "last_scanned": "2026-12-29T22:01:12.074Z",
+      "skills": [
+        {
+          "name": "svdev-skills",
+          "category": "collections"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/KettuAI/Kettu",
+      "last_scanned": "2026-12-30T00:07:44.154Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-27T20:22:29.497Z"
+  "last_updated": "2026-12-30T00:07:44.155Z"
 }

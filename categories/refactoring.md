@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **5개 항목** · 자동 갱신: 2026-12-27
+> 📦 **5개 항목** · 자동 갱신: 2026-12-30
 <!-- CAT_STATS:END -->
 > 데드 코드 제거, 기술 부채 해소, 코드 간소화
 
@@ -19,12 +19,10 @@
 |------|------|------|------|------|
 | ai-slop-cleaner | CC | AI 생성 불필요 코드를 회귀 안전하게 삭제 | 영+한 | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/ai-slop-cleaner) |
 | techdebt | CC | 중복 코드, console.log, 미사용 import 정리 | 한국어 | [my-claude-code-asset](https://github.com/jh941213/my-claude-code-asset/tree/main/skills/techdebt) |
-
 | GitNexus | CC/GC | 코드 인텔리전스 엔진으로 코드 분석 | 영+한 | [GitNexus](https://github.com/abhigyanpatwari/GitNexus) |
 | refactoring-ui-skill | CC | Refactoring UI 디자인 규칙 Claude Code 스킬 | 영+한 | [refactoring-ui-skill](https://github.com/s0xDk/refactoring-ui-skill) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
-
 | agent-rules-books | CC/GC/CX/OC | 소프트웨어 설계 원칙 기반 AI 코딩 에이전트 규칙 | 영+한 | [agent-rules-books](https://github.com/ciembor/agent-rules-books) |

@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **36개 항목** · 자동 갱신: 2026-12-27
+> 📦 **36개 항목** · 자동 갱신: 2026-12-30
 <!-- CAT_STATS:END -->
 > 웹 검색, 스크래핑, 마크다운 변환
 
@@ -14,7 +14,6 @@
 |------|------|------|------|------|
 | browser-pilot | CC | CDP 브라우저 자동화·스크래핑·폼 작성 | 영+한 | [claude-code-marketplace](https://github.com/Dev-GOM/claude-code-marketplace/tree/main/plugins/browser-pilot/skills) |
 | external-context | CC | 쿼리 분해→병렬 에이전트 외부 문서 수집 | 영+한 | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/external-context) |
-
 | claude-seo | CC | Claude Code를 위한 SEO 분석 스킬 | 영+한 | [claude-seo](https://github.com/AgriciDaniel/claude-seo) |
 | web-access | CC/GC/CX/OC | AI 에이전트의 고급 웹 접근 및 브라우저 자동화 스킬 | 다국어(KO) | [web-access](https://github.com/eze-is/web-access) |
 | claude-scholar | CC | 학술 연구 및 SW 개발 보조 도구 | 다국어(KO) | [claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar) |
@@ -42,24 +41,14 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | learn-coding-agent | CC | Claude Code 아키텍처 연구 및 분석 | 다국어(KO) | [learn-coding-agent](https://github.com/sanbuphy/learn-coding-agent) |
-
 | web-agent |  | 구조화된 웹 리서치를 위한 오픈소스 에이전트 | 영+한 | [web-agent](https://github.com/firecrawl/web-agent) |
-
 | academic-paper-writer |  | CS/AI/ML 논문 작성을 위한 에이전트 | 영+한 | [academic-paper-writer](https://github.com/joshua-zyy/academic-paper-writer) |
-
 | llm-for-zotero | CC | Zotero 라이브러리 기반 연구 에이전트 시스템 | 영+한 | [llm-for-zotero](https://github.com/yilewang/llm-for-zotero) |
-
 | claude-obsidian | CC | Claude 기반 지식 관리 및 자동화 에이전트 | 영+한 | [claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian) |
-
 | structured-skills |  | LLM 기반 에이전트 개발 프레임워크 | 영+한 | [structured-skills](https://github.com/day50-dev/structured-skills) |
-
 | AAWS |  | AI 에이전트 기반 웹 스크래핑 및 자동화 시스템 | 영+한 | [AAWS](https://github.com/hukim1112/AAWS) |
-
-
 | dots | CC/GC | AI 에이전트용 브라우저 | 영+한 | [dots](https://github.com/feder-cr/dots) |
-
 | gyunggyung |  | LLM 기반 연구 아이디어 탐색 및 관련 연구 초안 생성 에이전트 | 한국어 | [gyunggyung](https://github.com/gyunggyung/gyunggyung) |
-
 | paperfactory | CC | 논문 작성 및 검증을 위한 AI 에이전트 | 영+한 | [paperfactory](https://github.com/concrete-sangminlee/paperfactory) |
 | Jobs_Applier_AI_Agent |  | AI 기반 자동 채용 지원 봇 | 영+한 | [Jobs_Applier_AI_Agent](https://github.com/feder-cr/Jobs_Applier_AI_Agent) |
 ## ⚡ Commands

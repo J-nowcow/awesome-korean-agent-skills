@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **22개 항목** · 자동 갱신: 2026-12-27
+> 📦 **22개 항목** · 자동 갱신: 2026-12-30
 <!-- CAT_STATS:END -->
 > React, Next.js, Tailwind, UI/UX 디자인
 
@@ -12,7 +12,6 @@
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
-
 | onlook |  | AI 기반 시각적 웹 프론트엔드 디자인 도구 | 다국어(KO) | [onlook](https://github.com/onlook-dev/onlook) |
 ## 🔧 Skills
 
@@ -22,11 +21,8 @@
 | stitch 시리즈 (4종) | CC | Stitch 분석→디자인→프롬프트→React 변환 | 한국어 | [my-claude-code-asset](https://github.com/jh941213/my-claude-code-asset/tree/main/skills) — stitch-design-md, stitch-enhance-prompt, stitch-loop, stitch-react |
 | cache-components | CC | Next.js Cache Components + PPR 가이드 | 영+한 | [claude-forge](https://github.com/sangrokjung/claude-forge/tree/main/skills/cache-components) |
 | 토스 FE Cursor Rule | CR | 토스 Frontend Fundamentals 600줄 룰 | 한국어 | [Gist](https://gist.github.com/toy-crane/dde6258997519d954063a536fc72d055) |
-
 | ui-ux-pro-max-skill | CC/GC | AI 기반 UI/UX 디자인 지능 제공 | 영+한 | [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
-
 | todo-app | CC | 티켓 기반 칸반 보드 할 일 관리 앱 | 영+한 | [todo-app](https://github.com/claude-code-expert/todo-app) |
-
 | heroui | CC/GC | AI 네이티브 React UI 라이브러리 | 영+한 | [heroui](https://github.com/heroui-inc/heroui) |
 | gsap-skills | CC/CX/CP | GSAP 애니메이션 라이브러리 사용법 학습 | 영+한 | [gsap-skills](https://github.com/greensock/gsap-skills) |
 | taste-skill | CC/GC/CX/OC | AI 생성 UI의 레이아웃, 타이포그래피 개선 | 영+한 | [taste-skill](https://github.com/Leonxlnx/taste-skill) |
