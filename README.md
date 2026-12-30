@@ -25,7 +25,7 @@
 | [보안 감사](categories/security.md) | 10+ |
 | [디버깅 & 빌드 에러](categories/debugging.md) | 11+ |
 | [프로젝트 초기화](categories/project-init.md) | 26+ |
-| [Git & 워크플로우](categories/git-workflow.md) | 31+ |
+| [Git & 워크플로우](categories/git-workflow.md) | 30+ |
 | [리팩토링 & 코드 정리](categories/refactoring.md) | 5+ |
 | [멀티에이전트 오케스트레이션](categories/multi-agent.md) | 51+ |
 | [AI & 프롬프트 엔지니어링](categories/ai-prompt.md) | 9+ |
@@ -93,8 +93,8 @@
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>540+</h2></td>
-<td><h2>1092</h2></td>
+<td><h2>539+</h2></td>
+<td><h2>1091</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -109,7 +109,7 @@ pie showData
     "유틸리티 도구" : 39
     "콘텐츠 & 미디어" : 39
     "리서치 & 웹" : 36
-    "Git & 워크플로우" : 31
+    "Git & 워크플로우" : 30
     "프로젝트 초기화" : 26
     "가이드 & 튜토리얼" : 24
     "문서화" : 23
@@ -123,7 +123,7 @@ pie showData
     title 도구별 행 등장 횟수
     "CC" : 426
     "GC" : 142
-    "CX" : 71
+    "CX" : 70
     "CP" : 29
     "OC" : 64
     "CR" : 11
@@ -158,10 +158,10 @@ pie showData
 <td>⭐ <b>weekly-picks</b><br/><sub>이 주의 스킬</sub></td>
 </tr>
 <tr align="center">
-<td><b>9</b> run · <b>+9</b> 스킬</td>
-<td><b>7</b> run · <b>-0</b> dead link</td>
-<td><b>15</b> run</td>
+<td><b>0</b> run · <b>+0</b> 스킬</td>
+<td><b>0</b> run · <b>-0</b> dead link</td>
 <td><b>1</b> run</td>
+<td><b>0</b> run</td>
 </tr>
 </table>
 
@@ -169,13 +169,13 @@ pie showData
 
 | 날짜 | 🔍 신규 | 🔗 정리 | 📊 동기화 | ⭐ 추천 |
 |------|:---:|:---:|:---:|:---:|
-| 2026-12-24 | **2** | **1** | **2** | · |
-| 2026-12-25 | **1** | **1** | **2** | · |
-| 2026-12-26 | · | **1** | **2** | · |
-| 2026-12-27 | **1** | **1** | **2** | · |
-| 2026-12-28 | · | **1** | **1** | **1** |
-| 2026-12-29 | **3** | **1** | **4** | · |
-| 2026-12-30 | **1** | · | · | · |
+| 2026-12-24 | · | · | · | · |
+| 2026-12-25 | · | · | · | · |
+| 2026-12-26 | · | · | · | · |
+| 2026-12-27 | · | · | · | · |
+| 2026-12-28 | · | · | · | · |
+| 2026-12-29 | · | · | · | · |
+| 2026-12-30 | · | · | **1** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 

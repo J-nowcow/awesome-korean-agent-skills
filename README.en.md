@@ -25,7 +25,7 @@ Category pages use five columns: **이름** (name), **도구** (tools), **설명
 | [Security Audit](categories/security.md) | 10+ |
 | [Debugging & Build Errors](categories/debugging.md) | 11+ |
 | [Project Initialization](categories/project-init.md) | 26+ |
-| [Git & Workflow](categories/git-workflow.md) | 31+ |
+| [Git & Workflow](categories/git-workflow.md) | 30+ |
 | [Refactoring & Code Cleanup](categories/refactoring.md) | 5+ |
 | [Multi-Agent Orchestration](categories/multi-agent.md) | 51+ |
 | [AI & Prompt Engineering](categories/ai-prompt.md) | 9+ |
