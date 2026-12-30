@@ -24,7 +24,7 @@
 | [테스트 & TDD](categories/testing.md) | 12+ |
 | [보안 감사](categories/security.md) | 10+ |
 | [디버깅 & 빌드 에러](categories/debugging.md) | 11+ |
-| [프로젝트 초기화](categories/project-init.md) | 26+ |
+| [프로젝트 초기화](categories/project-init.md) | 27+ |
 | [Git & 워크플로우](categories/git-workflow.md) | 30+ |
 | [리팩토링 & 코드 정리](categories/refactoring.md) | 5+ |
 | [멀티에이전트 오케스트레이션](categories/multi-agent.md) | 51+ |
@@ -93,8 +93,8 @@
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>539+</h2></td>
-<td><h2>1091</h2></td>
+<td><h2>540+</h2></td>
+<td><h2>1092</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -110,7 +110,7 @@ pie showData
     "콘텐츠 & 미디어" : 39
     "리서치 & 웹" : 36
     "Git & 워크플로우" : 30
-    "프로젝트 초기화" : 26
+    "프로젝트 초기화" : 27
     "가이드 & 튜토리얼" : 24
     "문서화" : 23
     "코드 리뷰" : 23
@@ -160,7 +160,7 @@ pie showData
 <tr align="center">
 <td><b>9</b> run · <b>+9</b> 스킬</td>
 <td><b>8</b> run · <b>-1</b> dead link</td>
-<td><b>16</b> run</td>
+<td><b>17</b> run</td>
 <td><b>1</b> run</td>
 </tr>
 </table>
@@ -175,7 +175,7 @@ pie showData
 | 2026-12-27 | **1** | **1** | **2** | · |
 | 2026-12-28 | · | **1** | **1** | **1** |
 | 2026-12-29 | **3** | **1** | **4** | · |
-| 2026-12-30 | **1** | **1** | **1** | · |
+| 2026-12-30 | **1** | **1** | **2** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 

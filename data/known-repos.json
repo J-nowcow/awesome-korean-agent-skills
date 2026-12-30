@@ -7524,7 +7524,17 @@
       "url": "https://github.com/KettuAI/Kettu",
       "last_scanned": "2026-12-30T00:07:44.154Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/thinkrail/thinkrail",
+      "last_scanned": "2026-12-30T23:11:03.168Z",
+      "skills": [
+        {
+          "name": "thinkrail",
+          "category": "project-init"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-30T00:07:44.155Z"
+  "last_updated": "2026-12-30T23:11:03.168Z"
 }

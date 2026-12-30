@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **26개 항목** · 자동 갱신: 2026-12-30
+> 📦 **27개 항목** · 자동 갱신: 2026-12-30
 <!-- CAT_STATS:END -->
 > 프레임워크별 프로젝트 생성, 명세·계획 수립
 
@@ -20,6 +20,7 @@
 | agno | CC | 자율 개선 에이전트 플랫폼 구축 | 영+한 | [agno](https://github.com/agno-agi/agno) |
 | icm-architect | CC/GC | 프로세스를 ICM 워크스페이스로 설계/재구성 | 영+한 | [icm-architect](https://github.com/RinDig/icm-architect) |
 | cursor-rules | CX | AI 코딩 에이전트 규칙 파일 모음 | 영+한 | [cursor-rules](https://github.com/Moreiramarilyn/cursor-rules) |
+| thinkrail |  | AI 기반 IDE, 프로젝트 지식 학습 | 영+한 | [thinkrail](https://github.com/thinkrail/thinkrail) |
 ## 🔧 Skills
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
