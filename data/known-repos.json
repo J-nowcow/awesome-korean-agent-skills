@@ -7534,7 +7534,12 @@
           "category": "project-init"
         }
       ]
+    },
+    {
+      "url": "https://github.com/janestreet/agent_skills",
+      "last_scanned": "2026-12-31T21:07:05.577Z",
+      "skills": []
     }
   ],
-  "last_updated": "2026-12-30T23:11:03.168Z"
+  "last_updated": "2026-12-31T21:07:05.577Z"
 }

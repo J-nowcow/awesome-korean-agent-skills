@@ -94,7 +94,7 @@
 </tr>
 <tr align="center">
 <td><h2>540+</h2></td>
-<td><h2>1092</h2></td>
+<td><h2>1093</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -160,7 +160,7 @@ pie showData
 <tr align="center">
 <td><b>9</b> run · <b>+9</b> 스킬</td>
 <td><b>8</b> run · <b>-1</b> dead link</td>
-<td><b>16</b> run</td>
+<td><b>17</b> run</td>
 <td><b>1</b> run</td>
 </tr>
 </table>
@@ -175,7 +175,7 @@ pie showData
 | 2026-12-28 | · | **1** | **1** | **1** |
 | 2026-12-29 | **3** | **1** | **4** | · |
 | 2026-12-30 | **2** | **1** | **2** | · |
-| 2026-12-31 | · | **1** | **1** | · |
+| 2026-12-31 | · | **1** | **2** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
