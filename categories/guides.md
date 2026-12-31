@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **24개 항목** · 자동 갱신: 2026-12-29
+> 📦 **24개 항목** · 자동 갱신: 2026-12-31
 <!-- CAT_STATS:END -->
 > 스킬 활용법, Claude Code 가이드, 학습 자료
 
@@ -21,11 +21,8 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | andrej-karpathy-skills | CC | Claude Code 개선을 위한 LLM 코딩 함정 가이드 | 영+한 | [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) |
-
 | prepare_frontend_interview | CC | 프론트엔드 면접 준비 핸드북 | 영+한 | [prepare_frontend_interview](https://github.com/junh0328/prepare_frontend_interview) |
-
 | claude-code-tips | CC/GC | Claude Code 활용 팁 모음 | 영+한 | [claude-code-tips](https://github.com/ykdojo/claude-code-tips) |
-
 | vibeclass101 | CC | 클로드 코드 실습 및 명령어 가이드 | 한국어 | [vibeclass101](https://github.com/taehojo/vibeclass101) |
 | KoChatGPT |  | ChatGPT RLHF 학습 한국어 데이터셋 | 한국어 | [KoChatGPT](https://github.com/airobotlab/KoChatGPT) |
 | aiden-resources | CC | Aiden의 친절한 AI 영상 가이드 모음 | 한국어 | [aiden-resources](https://github.com/aiden-44/aiden-resources) |
@@ -39,7 +36,6 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | Codex_King | OC | AI 에이전트와 함께하는 GPT & Codex 기초부터 고급까지 | 한국어 | [Codex_King](https://github.com/lsszz2100/Codex_King) |
-
 | ai_service_engineering | GC | AI 서비스 엔지니어링 VOD 강의 자료 | 영+한 | [ai_service_engineering](https://github.com/CodeCompose7/ai_service_engineering) |
 | python | CC | AI 코딩 에이전트와 함께 파이썬 학습 | 영+한 | [python](https://github.com/flypythoncom/python) |
 | vibe-coding-curriculum | CC/GC | AI 코치와 함께 웹앱 만들기/업무 자동화 | 한국어 | [vibe-coding-curriculum](https://github.com/sunwon12/vibe-coding-curriculum) |
@@ -48,9 +44,6 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | free-ai-courses | CC | 제품 관리자를 위한 Claude Code 활용 가이드 | 영+한 | [free-ai-courses](https://github.com/carlvellotti/free-ai-courses) |
-
 | learn |  | AI 학습 시스템 구축 가이드 | 영+한 | [learn](https://github.com/amosblomqvist/learn) |
-
 | awesome-agent-skills | CC/GC | 에이전트 스킬의 궁극적인 가이드 및 리소스 모음 | 영+한 | [awesome-agent-skills](https://github.com/libukai/awesome-agent-skills) |
-
 | harness-lab | CC | AI 에이전트팀 설계 및 운영 실습 자료 | 한국어 | [harness-lab](https://github.com/revfactory/harness-lab) |

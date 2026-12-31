@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **11개 항목** · 자동 갱신: 2026-12-29
+> 📦 **11개 항목** · 자동 갱신: 2026-12-31
 <!-- CAT_STATS:END -->
 > 루트 원인 분석, 빌드 에러 해결, 언어별 빌드 리졸버
 
@@ -17,14 +17,12 @@
 | build-error-resolver | CC | 빌드/TS 오류 최소 diff로 수정 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/blob/main/agents/build-error-resolver.md) |
 | C++/Go/Java/Kotlin/Rust/PyTorch Build Resolver (6종) | CC | 언어별 빌드 에러 전문 리졸버 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/tree/main/agents) — cpp-build-resolver.md 등 |
 | bug-hunter | CC | 버그 체계적 탐지·분석·수정 | 영+한 | [claude-code-marketplace](https://github.com/Dev-GOM/claude-code-marketplace/blob/main/plugins/ai-pair-programming/agents/bug-hunter.md) |
-
 | ComfyUI-Copilot |  | ComfyUI 워크플로우 자동화 및 지능형 지원 | 영+한 | [ComfyUI-Copilot](https://github.com/ATH-MaaS/ComfyUI-Copilot) |
 ## 🔧 Skills
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | build-fix | CC | TypeScript 빌드 에러 점진적 수정 | 한국어 | [my-claude-code-asset](https://github.com/jh941213/my-claude-code-asset/tree/main/skills/build-fix) |
-
 | ida-pro-mcp | CC/GC | IDA Pro와 언어 모델을 연결하는 리버스 엔지니어링 도우미 | 영+한 | [ida-pro-mcp](https://github.com/mrexodia/ida-pro-mcp) |
 | i-have-adhd | CC/GC | ADHD 친화적인 Claude Code/Gemini CLI 스킬 | 영+한 | [i-have-adhd](https://github.com/ayghri/i-have-adhd) |
 | orca-replay | CC | 실패한 에이전트 실행을 기록하고 오프라인으로 재현해 원인 추적 | 영+한 | [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) |
@@ -37,5 +35,4 @@
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
-
 | deja-vu | CC/CX/OC | 코딩 에이전트 세션 기록 기반 메모리 | 다국어(KO) | [deja-vu](https://github.com/vshulcz/deja-vu) |

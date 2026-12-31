@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **17개 항목** · 자동 갱신: 2026-12-29
+> 📦 **17개 항목** · 자동 갱신: 2026-12-31
 <!-- CAT_STATS:END -->
 > CI/CD, 릴리즈 자동화, 모니터링, 세션 관리
 
@@ -15,7 +15,6 @@
 | ci-cd-patterns | CC | GitHub Actions, 배포 전략 패턴 | 한국어 | [claude-integration](https://github.com/m16khb/claude-integration/tree/main/plugins/full-stack-orchestration/skills/ci-cd-patterns) |
 | auto-release-manager | CC | 모든 프로젝트 버전·릴리즈 자동화 | 영+한 | [claude-code-marketplace](https://github.com/Dev-GOM/claude-code-marketplace/tree/main/plugins/auto-release-manager/skills) |
 | session-wrap | CC | 세션 종료 전 4개 병렬 서브에이전트 정리 | 영+한 | [claude-forge](https://github.com/sangrokjung/claude-forge/tree/main/skills/session-wrap) |
-
 | terrashark | CC/OC | Terraform 코드의 환각 현상을 수정하는 Claude/Codex 스킬 | 영+한 | [terrashark](https://github.com/LukasNiessen/terrashark) |
 ## ⚡ Commands
 
@@ -24,7 +23,6 @@
 | pm2 | CC | PM2 서비스 명령 자동 생성 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/blob/main/commands/pm2.md) |
 | save/resume-session | CC | 세션 상태 저장·복원 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/tree/main/commands) — save-session.md, resume-session.md |
 | harness-audit | CC | 하네스 감사 스코어카드 | 영+한 | [everything-claude-code](https://github.com/affaan-m/everything-claude-code/blob/main/commands/harness-audit.md) |
-
 | dotnet-cursor-rules | CX | .NET 프로젝트를 위한 Cursor AI 규칙 모음 | 영+한 | [dotnet-cursor-rules](https://github.com/Aaronontheweb/dotnet-cursor-rules) |
 | infracost | CC/GC | 클라우드 비용 예측 및 최적화 도구 | 영+한 | [infracost](https://github.com/infracost/infracost) |
 | azure-devops-mcp |  | Azure DevOps 기능을 AI 에이전트에 제공 | 영+한 | [azure-devops-mcp](https://github.com/microsoft/azure-devops-mcp) |
@@ -42,7 +40,5 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | notiflex-platform | CC | AI 에이전트가 구축한 B2B 알림 SaaS 플랫폼 | 영+한 | [notiflex-platform](https://github.com/sysnet4admin/notiflex-platform) |
-
 | _Book_GitAIOps | CC | Claude Code 기반 GitAIOps 인프라 배포 | 한국어 | [_Book_GitAIOps](https://github.com/sysnet4admin/_Book_GitAIOps) |
-
 | aidlc-workflows | CC | AI 코딩 에이전트 워크플로우 규칙 | 영+한 | [aidlc-workflows](https://github.com/awslabs/aidlc-workflows) |

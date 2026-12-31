@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **68개 항목** · 자동 갱신: 2026-12-29
+> 📦 **69개 항목** · 자동 갱신: 2026-12-31
 <!-- CAT_STATS:END -->
 > 여러 분야의 스킬을 한 레포에 모아놓은 컬렉션
 
@@ -22,7 +22,6 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | claude-mem | CC/GC | 세션 간 지속적인 에이전트 메모리 압축 | 다국어(KO) | [claude-mem](https://github.com/thedotmack/claude-mem) |
-
 | awesome-claude-skills | CC/GC | Claude AI 워크플로우를 위한 스킬 모음 | 영+한 | [awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) |
 | agent-skills | CC/GC/CX | AI 코딩 에이전트용 프로덕션 엔지니어링 스킬 | 영+한 | [agent-skills](https://github.com/addyosmani/agent-skills) |
 | open-design | CC/GC/CX/CP/OC | 다양한 AI 에이전트 및 디자인 시스템 컬렉션 | 영+한 | [open-design](https://github.com/nexu-io/open-design) |
@@ -68,6 +67,7 @@
 | skills | CC/GC | 다양한 AI 모델용 에이전트 스킬 모음 | 영+한 | [skills](https://github.com/LeeYudok/skills) |
 | claude-playbook | CC | 클로드 입문부터 자동화까지 스킬 모음 | 한국어 | [claude-playbook](https://github.com/ggplab/claude-playbook) |
 | skills |  | 에이전트의 메모리, 파일, 저장소 관리 스킬 | 영+한 | [skills](https://github.com/bubu-brain-com/skills) |
+| svdev-skills | CC | 개발자를 위한 Claude Code/Codex 스킬 모음 | 영+한 | [svdev-skills](https://github.com/jha0313/svdev-skills) |
 ## 🪝 Hooks
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
@@ -79,34 +79,21 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | nanobot |  | 초경량 개인 AI 에이전트 | 영+한 | [nanobot](https://github.com/HKUDS/nanobot) |
-
 | ECC | CC/GC/CX/CP/OC | 에이전트 작업용 하네스 네이티브 운영체제 | 다국어(KO) | [ECC](https://github.com/affaan-m/ECC) |
-
 | CowAgent |  | 다양한 LLM을 지원하는 AI 에이전트 | 다국어(KO) | [CowAgent](https://github.com/zhayujie/CowAgent) |
-
 | financial-services | CC | 금융 서비스 워크플로우 에이전트 및 스킬 모음 | 영+한 | [financial-services](https://github.com/anthropics/financial-services) |
-
 | ponytail-lite | CC/GC | 에이전트의 과도한 엔지니어링 방지 | 영+한 | [ponytail-lite](https://github.com/ilindaniel/ponytail-lite) |
-
 | CLAUDE.md | CC/GC/CX/CP/OC | 코딩 에이전트 지침 모음 | 영+한 | [CLAUDE.md](https://github.com/jbarbier/CLAUDE.md) |
-
 | nihaixia | CC | 倪海厦中医思维AI 에이전트 스킬 컬렉션 | 다국어(KO) | [nihaixia](https://github.com/jangviktor-web/nihaixia) |
-
 | NGV20260917 | CC | AI 개발 방법론 및 스킬 컬렉션 | 한국어 | [NGV20260917](https://github.com/DongJoonHan/NGV20260917) |
-
 | trending-claude-skills | CC | AI 코딩 에이전트 스킬 리포지토리 리더보드 | 영+한 | [trending-claude-skills](https://github.com/linny006/trending-claude-skills) |
-
 | freebuff |  | 무제한 무료 AI 코딩 에이전트 | 영+한 | [freebuff](https://github.com/CodebuffAI/freebuff) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | pm-claude-skills | CC/GC | 다양한 전문 분야의 AI 스킬 모음 | 영+한 | [pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) |
-
 | zhangxuefeng-skill | CC | 장웨이펑의 실전 사고 프레임워크 | 영+한 | [zhangxuefeng-skill](https://github.com/alchaincyf/zhangxuefeng-skill) |
-
 | HERO-Anti-OverDefense | CC/GC/CX/CP/OC/WS | AI 코딩 에이전트의 과잉 방어를 막는 규칙 모음 | 영+한 | [HERO-Anti-OverDefense](https://github.com/wanshuiyin/HERO-Anti-OverDefense) |
-
 | virtual-card-usdt-anthropic-enterprise-claude-team-vcc | CC | Anthropic Claude 기업 구매 솔루션 | 영+한 | [virtual-card-usdt-anthropic-enterprise-claude-team-vcc](https://github.com/celiarceron-byte/virtual-card-usdt-anthropic-enterprise-claude-team-vcc) |
-
 | jimureport | CC | AI 기반 리포트 및 BI 도구 | 영+한 | [jimureport](https://github.com/jeecgboot/jimureport) |

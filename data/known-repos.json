@@ -7446,16 +7446,6 @@
       "skills": []
     },
     {
-      "url": "https://github.com/Chauhanfatih/cursor-project-rules",
-      "last_scanned": "2026-12-24T20:20:51.359Z",
-      "skills": [
-        {
-          "name": "cursor-project-rules",
-          "category": "git-workflow"
-        }
-      ]
-    },
-    {
       "url": "https://github.com/Moreiramarilyn/cursor-rules",
       "last_scanned": "2026-12-24T20:21:25.350Z",
       "skills": [
@@ -7509,7 +7499,42 @@
           "category": "content-media"
         }
       ]
+    },
+    {
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "last_scanned": "2026-12-29T21:39:00.692Z",
+      "skills": [
+        {
+          "name": "LibreChat",
+          "category": "multi-agent"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/jha0313/svdev-skills",
+      "last_scanned": "2026-12-29T22:01:12.074Z",
+      "skills": [
+        {
+          "name": "svdev-skills",
+          "category": "collections"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/KettuAI/Kettu",
+      "last_scanned": "2026-12-30T00:07:44.154Z",
+      "skills": []
+    },
+    {
+      "url": "https://github.com/thinkrail/thinkrail",
+      "last_scanned": "2026-12-30T23:11:03.168Z",
+      "skills": [
+        {
+          "name": "thinkrail",
+          "category": "project-init"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-29T00:28:02.708Z"
+  "last_updated": "2026-12-30T23:11:03.168Z"
 }

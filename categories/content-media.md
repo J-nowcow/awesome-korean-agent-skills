@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **39개 항목** · 자동 갱신: 2026-12-29
+> 📦 **39개 항목** · 자동 갱신: 2026-12-31
 <!-- CAT_STATS:END -->
 > 카드뉴스, 디자인 프롬프트, 이미지 생성, 유튜브 자막
 
@@ -13,9 +13,7 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | youtube-kr-subtitle | CC | 유튜브 한글 자막 자동 생성 | 한국어 | [claude-skill-youtube-kr-subtitle](https://github.com/Koomook/claude-skill-youtube-kr-subtitle) |
-
 | VideoCaptioner | CC | LLM 기반 영상 자막 생성 및 처리 도구 | 영+한 | [VideoCaptioner](https://github.com/WEIFENG2333/VideoCaptioner) |
-
 | unreal-idol | CC/GC | K팝 드라마 대본 제작 AI 에이전트 스킬 | 영+한 | [unreal-idol](https://github.com/revfactory/unreal-idol) |
 | claude-blog | CC | Claude Code 기반 블로그 작성 및 SEO 최적화 스킬 | 영+한 | [claude-blog](https://github.com/AgriciDaniel/claude-blog) |
 | marketingskills | CC/OC/CX/WS | AI 에이전트용 마케팅 스킬 모음 | 영+한 | [marketingskills](https://github.com/coreyhaines31/marketingskills) |
@@ -48,7 +46,6 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | html-anything | CC/GC | AI 기반 에이전트 HTML 편집기 | 영+한 | [html-anything](https://github.com/nexu-io/html-anything) |
-
 | auto_kairos | CC | AI 기반 영상 제작 자동화 파이프라인 | 영+한 | [auto_kairos](https://github.com/semoji-ai/auto_kairos) |
 | autoTHREADS |  | AI 기반 자동 스레드 게시 및 답장 에이전트 | 영+한 | [autoTHREADS](https://github.com/eisenjimmy/autoTHREADS) |
 | AiToEarn | CC/GC | AI 기반 콘텐츠 제작 및 수익화 플랫폼 | 다국어(KO) | [AiToEarn](https://github.com/yikart/AiToEarn) |
@@ -60,7 +57,5 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | rallylens | GC | 배드민턴 경기 분석 CLI 파이프라인 | 영+한 | [rallylens](https://github.com/YeonSeong-Lee/rallylens) |
-
 | marketing-skills | CC | Claude를 활용한 마케팅 보조 스킬 모음 | 영+한 | [marketing-skills](https://github.com/irinabuht12-oss/marketing-skills) |
-
 | humanize-writing-skill | CC/GC/CX/WS | AI 생성 글을 인간적인 문체로 재작성 | 영+한 | [humanize-writing-skill](https://github.com/lguz/humanize-writing-skill) |

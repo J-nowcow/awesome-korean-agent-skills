@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **26개 항목** · 자동 갱신: 2026-12-29
+> 📦 **27개 항목** · 자동 갱신: 2026-12-31
 <!-- CAT_STATS:END -->
 > 프레임워크별 프로젝트 생성, 명세·계획 수립
 
@@ -12,7 +12,6 @@
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
-
 | gugbab-claude | CC | Claude Code 에이전트, 스킬, 설정 모음 | 영+한 | [gugbab-claude](https://github.com/puk0806/gugbab-claude) |
 | repobrain | CC/GC/CX/CP/OC/CR/WS | 코드베이스에 AI 두뇌를 부여하는 도구 | 영+한 | [repobrain](https://github.com/study8677/repobrain) |
 | bigpowers | CC/GC | AI 에이전트 개발 방법론 및 스킬 컬렉션 | 영+한 | [bigpowers](https://github.com/danielvm-git/bigpowers) |
@@ -21,6 +20,7 @@
 | agno | CC | 자율 개선 에이전트 플랫폼 구축 | 영+한 | [agno](https://github.com/agno-agi/agno) |
 | icm-architect | CC/GC | 프로세스를 ICM 워크스페이스로 설계/재구성 | 영+한 | [icm-architect](https://github.com/RinDig/icm-architect) |
 | cursor-rules | CX | AI 코딩 에이전트 규칙 파일 모음 | 영+한 | [cursor-rules](https://github.com/Moreiramarilyn/cursor-rules) |
+| thinkrail |  | AI 기반 IDE, 프로젝트 지식 학습 | 영+한 | [thinkrail](https://github.com/thinkrail/thinkrail) |
 ## 🔧 Skills
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
@@ -28,7 +28,6 @@
 | fastapi-templates | CC | 프로덕션 수준 FastAPI 프로젝트 | 한국어 | [my-claude-code-asset](https://github.com/jh941213/my-claude-code-asset/tree/main/skills/fastapi-templates) |
 | deep-interview | CC | 소크라테스식 인터뷰 후 자율 실행 | 영+한 | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/deep-interview) |
 | deepinit | CC | 코드베이스에 계층적 AGENTS.md 문서 생성 | 영+한 | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/deepinit) |
-
 | ai-coding-starter-kit | CC | AI 기반 프로젝트 초기 설정 및 기능 개발 | 영+한 | [ai-coding-starter-kit](https://github.com/AlexPEClub/ai-coding-starter-kit) |
 | spree | CC/CX/CP | AI 코딩 에이전트용 Spree 스킬 | 영+한 | [spree](https://github.com/spree/spree) |
 | code-forge | CC | AI 에이전트 스킬/에이전트 조합 및 설정 | 영+한 | [code-forge](https://github.com/ggombee/code-forge) |
@@ -45,9 +44,6 @@
 |------|------|------|------|------|
 | spec-kit (10개 커맨드) | CC | constitution→specify→plan→tasks→implement | 영+한 | [claude-code-marketplace](https://github.com/Dev-GOM/claude-code-marketplace/tree/main/plugins/spec-kit/commands) |
 | $plan / $prd / $execute | GC | 계획·PRD·실행 워크플로 | 영+한 | [oh-my-gemini-cli](https://github.com/Joonghyun-Lee-Frieren/oh-my-gemini-cli) |
-
 | get-shit-done | CC/GC | Claude Code, Gemini CLI 등 AI 개발 시스템 | 다국어(KO) | [get-shit-done](https://github.com/gsd-build/get-shit-done) |
-
 | start |  | 프로젝트 스캐폴딩 및 ViraStack 도구 추가 | 영+한 | [start](https://github.com/virastack/start) |
-
 | ai-website-cloner-template | CC/GC/CX/OC | AI로 웹사이트 클론하는 템플릿 | 영+한 | [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) |

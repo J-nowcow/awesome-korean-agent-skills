@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **50개 항목** · 자동 갱신: 2026-12-29
+> 📦 **51개 항목** · 자동 갱신: 2026-12-31
 <!-- CAT_STATS:END -->
 > 여러 AI 에이전트를 병렬·순차로 조율하는 자동화
 
@@ -17,7 +17,6 @@
 | ralph | CC | 완료 조건까지 자기 참조 루프 반복 | 영+한 | [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode/tree/main/skills/ralph) |
 | team-orchestrator | CC | 팀 구성, 작업 분배, 의존성 관리, 결과 집계 | 영+한 | [claude-forge](https://github.com/sangrokjung/claude-forge/tree/main/skills/team-orchestrator) |
 | subagent-driven-development | CC | 독립 작업마다 fresh 서브에이전트 디스패치 | 한국어 | [claude-integration](https://github.com/m16khb/claude-integration/tree/main/.claude/skills/subagent-driven-development) |
-
 | wedding-letter | CC | Claude Code 기반 한국 모바일 청첩장 자동 제작 | 한국어 | [wedding-letter](https://github.com/revfactory/wedding-letter) |
 | third-brain-v5-skills | CC/GC | Claude, Gemini 등 AI 코딩 에이전트 스킬 모음 | 영+한 | [third-brain-v5-skills](https://github.com/Mark393295827/third-brain-v5-skills) |
 | team-bigfive | CC | 팀워크 빅파이브 기반 에이전트 팀 협업 하네스 | 영+한 | [team-bigfive](https://github.com/tobyilee/team-bigfive) |
@@ -29,7 +28,6 @@
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
-
 | hermes-agent |  | 스스로 학습하고 발전하는 AI 에이전트 | 다국어(KO) | [hermes-agent](https://github.com/NousResearch/hermes-agent) |
 | ruflo | CC/OC | Claude 기반 에이전트 오케스트레이션 플랫폼 | 영+한 | [ruflo](https://github.com/ruvnet/ruflo) |
 | career-ops | CC/GC | AI 기반 다중 에이전트 채용 시스템 | 다국어(KO) | [career-ops](https://github.com/santifer/career-ops) |
@@ -67,6 +65,7 @@
 | Codewhale |  | 터미널용 오픈소스 코딩 에이전트 | 다국어(KO) | [Codewhale](https://github.com/codewhale-hq/Codewhale) |
 | agent-village | CC | 클로드 세션들이 사는 RPG 마을 | 한국어 | [agent-village](https://github.com/kangCCCC/agent-village) |
 | RPA-MES |  | AI 기반 RPA 자동화 플랫폼 | 한국어 | [RPA-MES](https://github.com/piglove06/RPA-MES) |
+| LibreChat | CC/GC | 다양한 AI 모델 통합 및 에이전트 기능 제공 | 다국어(KO) | [LibreChat](https://github.com/LibreChat-AI/LibreChat) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

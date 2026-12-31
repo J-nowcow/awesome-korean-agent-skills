@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **38개 항목** · 자동 갱신: 2026-12-29
+> 📦 **39개 항목** · 자동 갱신: 2026-12-31
 <!-- CAT_STATS:END -->
 > 룰 변환·관리 도구, 한국어 지원 도구
 
@@ -19,7 +19,6 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | next-ai-draw-io |  | AI로 다이어그램을 생성하고 수정하는 도구 | 영+한 | [next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) |
-
 | meridian | CC | Claude Code SDK를 다양한 도구와 연동 | 영+한 | [meridian](https://github.com/rynfar/meridian) |
 | TranslatePanel | CC/GC | 화면 어디서든 LLM 번역 기능을 제공하는 툴 | 영+한 | [TranslatePanel](https://github.com/hyuunnn/TranslatePanel) |
 | Kill-Claude_Code-Zombies | CC | 클로드 코드 좀비 프로세스 정리 도구 | 영+한 | [Kill-Claude_Code-Zombies](https://github.com/sodam-ai/Kill-Claude_Code-Zombies) |
@@ -32,9 +31,9 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | agent-skill-creator | CC/GC/CX/CP/OC | 워크플로우를 AI 에이전트 스킬로 변환 | 영+한 | [agent-skill-creator](https://github.com/FrancyJGLisboa/agent-skill-creator) |
-
 | swapper-toolkit | CC/CX/CP | AI 에이전트용 DeFi 결제 레이어 | 영+한 | [swapper-toolkit](https://github.com/swapperfinance/swapper-toolkit) |
 | drawio-skill | CC | 자연어로 draw.io 다이어그램 생성 및 코드 시각화 | 영+한 | [drawio-skill](https://github.com/Agents365-ai/drawio-skill) |
+| grasshopper-site-ranker | CX | Rhino 8에서 대지 경계에 맞춰 공동주택 배치안을 만들고 순위 그래프로 3D 매스를 전환해 비교 | 영+한 | [grasshopper-site-ranker](https://github.com/tjwnsdhfz/grasshopper-site-ranker) |
 | getspecstory |  | AI 대화 기록을 검색 가능한 지식으로 저장 | 영+한 | [getspecstory](https://github.com/specstoryai/getspecstory) |
 | SkillOpt | CC/OC | LLM 에이전트의 재사용 가능한 자연어 스킬 최적화 | 영+한 | [SkillOpt](https://github.com/microsoft/SkillOpt) |
 | rollinggo-hotel-skill-cn | CC/CX/CP | 글로벌 호텔 예약 및 가격 모니터링 | 영+한 | [rollinggo-hotel-skill-cn](https://github.com/RollingGo-AI/rollinggo-hotel-skill-cn) |
@@ -54,9 +53,7 @@
 | 이름 | 도구 | 설명 | 언어 | 레포 |
 |------|------|------|------|------|
 | opencode |  | 오픈소스 AI 코딩 에이전트 | 다국어(KO) | [opencode](https://github.com/anomalyco/opencode) |
-
 | long |  | Elixir 기반 LLM 에이전트 런타임 | 영+한 | [long](https://github.com/mjason/long) |
-
 | kimi-cli |  | 터미널 기반 AI 개발 에이전트 | 영+한 | [kimi-cli](https://github.com/MoonshotAI/kimi-cli) |
 | prime-agent |  | 코딩 및 자율 작업용 RLM 에이전트 | 영+한 | [prime-agent](https://github.com/PrimeIntellect-ai/prime-agent) |
 | Fuxi |  | 터미널 기반 AI 코딩 에이전트 | 영+한 | [Fuxi](https://github.com/fuxicodex/Fuxi) |
