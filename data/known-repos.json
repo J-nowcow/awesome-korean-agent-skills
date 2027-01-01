@@ -7529,7 +7529,17 @@
       "url": "https://github.com/janestreet/agent_skills",
       "last_scanned": "2026-12-31T21:07:05.577Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/poteto/brainmaxxing",
+      "last_scanned": "2027-01-01T21:30:43.496Z",
+      "skills": [
+        {
+          "name": "brainmaxxing",
+          "category": "collections"
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-31T21:07:05.577Z"
+  "last_updated": "2027-01-01T21:30:43.497Z"
 }

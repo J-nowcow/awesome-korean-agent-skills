@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **69개 항목** · 자동 갱신: 2027-01-01
+> 📦 **70개 항목** · 자동 갱신: 2027-01-01
 <!-- CAT_STATS:END -->
 > 여러 분야의 스킬을 한 레포에 모아놓은 컬렉션
 
@@ -68,6 +68,7 @@
 | claude-playbook | CC | 클로드 입문부터 자동화까지 스킬 모음 | 한국어 | [claude-playbook](https://github.com/ggplab/claude-playbook) |
 | skills |  | 에이전트의 메모리, 파일, 저장소 관리 스킬 | 영+한 | [skills](https://github.com/bubu-brain-com/skills) |
 | svdev-skills | CC | 개발자를 위한 Claude Code/Codex 스킬 모음 | 영+한 | [svdev-skills](https://github.com/jha0313/svdev-skills) |
+| brainmaxxing | CC | Claude Code를 위한 지속적인 메모 및 스킬 향상 도구 | 영+한 | [brainmaxxing](https://github.com/poteto/brainmaxxing) |
 ## 🪝 Hooks
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
