@@ -93,8 +93,8 @@
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>539+</h2></td>
-<td><h2>1092</h2></td>
+<td><h2>540+</h2></td>
+<td><h2>1093</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -104,7 +104,7 @@
 ```mermaid
 pie showData
     title 카테고리별 스킬 수
-    "종합 스킬 컬렉션" : 69
+    "종합 스킬 컬렉션" : 70
     "멀티에이전트" : 51
     "유틸리티 도구" : 39
     "콘텐츠 & 미디어" : 38
@@ -121,7 +121,7 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 425
+    "CC" : 426
     "GC" : 142
     "CX" : 70
     "CP" : 29
@@ -160,7 +160,7 @@ pie showData
 <tr align="center">
 <td><b>8</b> run · <b>+7</b> 스킬</td>
 <td><b>8</b> run · <b>-2</b> dead link</td>
-<td><b>16</b> run</td>
+<td><b>17</b> run</td>
 <td><b>1</b> run</td>
 </tr>
 </table>
@@ -175,7 +175,7 @@ pie showData
 | 2026-12-29 | **3** | **1** | **4** | · |
 | 2026-12-30 | **2** | **1** | **2** | · |
 | 2026-12-31 | **1** | **1** | **2** | · |
-| 2027-01-01 | · | **1** | **1** | · |
+| 2027-01-01 | · | **1** | **2** | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 
