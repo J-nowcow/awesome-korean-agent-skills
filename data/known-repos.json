@@ -7554,7 +7554,27 @@
       "url": "https://github.com/yutan0565/yutan0565",
       "last_scanned": "2027-01-01T22:34:59.699Z",
       "skills": []
+    },
+    {
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "last_scanned": "2027-01-02T00:29:51.977Z",
+      "skills": [
+        {
+          "name": "agent-sprite-forge",
+          "category": "game-dev"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/babysor/UniThroat",
+      "last_scanned": "2027-01-02T00:30:25.311Z",
+      "skills": [
+        {
+          "name": "UniThroat",
+          "category": "content-media"
+        }
+      ]
     }
   ],
-  "last_updated": "2027-01-01T22:34:59.699Z"
+  "last_updated": "2027-01-02T00:30:25.311Z"
 }

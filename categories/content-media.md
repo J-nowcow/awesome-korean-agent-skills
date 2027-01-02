@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **39개 항목** · 자동 갱신: 2027-01-01
+> 📦 **40개 항목** · 자동 갱신: 2027-01-02
 <!-- CAT_STATS:END -->
 > 카드뉴스, 디자인 프롬프트, 이미지 생성, 유튜브 자막
 
@@ -41,6 +41,7 @@
 | ian-xiaohei-illustrations | CC/GC/OC | 중국어 글에 맞는怪诞한 일러스트 생성 | 영+한 | [ian-xiaohei-illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) |
 | cinetic | CC/GC | 코딩 에이전트를 위한 모션 디자인 스킬 | 영+한 | [cinetic](https://github.com/Leonxlnx/cinetic) |
 | avoid-ai-writing | CC | AI 글쓰기 패턴 감지 및 수정 | 영+한 | [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
+| UniThroat |  | 0.7초 음성으로 동물의 목소리를 복제합니다. | 영+한 | [UniThroat](https://github.com/babysor/UniThroat) |
 ## 🤖 Agents
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |
