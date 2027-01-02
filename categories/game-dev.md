@@ -4,7 +4,7 @@
 
 
 <!-- CAT_STATS:START -->
-> 📦 **13개 항목** · 자동 갱신: 2027-01-01
+> 📦 **14개 항목** · 자동 갱신: 2027-01-02
 <!-- CAT_STATS:END -->
 > Unity, Blender, C# 스크립팅
 
@@ -27,6 +27,7 @@
 | blender-skills | CC/CX/OC | 블렌더 아티스트를 위한 94가지 전문 스킬 컬렉션 | 영+한 | [blender-skills](https://github.com/arjun988/blender-skills) |
 | godogen | CC/GC/OC | Claude/Gemini 게임 개발 스킬 컬렉션 | 영+한 | [godogen](https://github.com/htdt/godogen) |
 | blender-skills | CC/GC/CX/CP/OC | 블렌더 3D 파이프라인 AI 에이전트 스킬 | 영+한 | [blender-skills](https://github.com/EL4CTEO/blender-skills) |
+| agent-sprite-forge | CC/GC | AI 기반 2D 게임 에셋 생성 스킬 | 다국어(KO) | [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) |
 ## ⚡ Commands
 
 | 이름 | 도구 | 설명 | 언어 | 레포 |

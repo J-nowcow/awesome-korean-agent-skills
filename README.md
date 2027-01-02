@@ -32,7 +32,7 @@
 | [웹 프론트엔드](categories/web-frontend.md) | 22+ |
 | [백엔드](categories/backend.md) | 9+ |
 | [성능 최적화](categories/performance.md) | 6+ |
-| [게임 개발](categories/game-dev.md) | 13+ |
+| [게임 개발](categories/game-dev.md) | 14+ |
 | [DevOps & 배포](categories/devops.md) | 17+ |
 | [문서화](categories/documentation.md) | 23+ |
 
@@ -44,7 +44,7 @@
 | [오피스 & 문서](categories/office-docs.md) | 17+ |
 | [한국 생활 서비스](categories/korean-services.md) | 17+ |
 | [커뮤니케이션](categories/communication.md) | 3+ |
-| [콘텐츠 & 미디어](categories/content-media.md) | 39+ |
+| [콘텐츠 & 미디어](categories/content-media.md) | 40+ |
 | [리서치 & 웹](categories/research-web.md) | 36+ |
 
 ### 종합 레포
@@ -62,7 +62,7 @@
 
 ## 이 주의 스킬
 
-> 한국어 지원, 유지보수 활동, 실용성을 기준으로 매주 스킬을 고릅니다. 최근 업데이트: 2027-01-01
+> 한국어 지원, 유지보수 활동, 실용성을 기준으로 매주 스킬을 고릅니다. 최근 업데이트: 2027-01-02
 
 | 스킬 | 도구 | 왜 추천? | 링크 |
 |------|:---:|---------|------|
@@ -84,7 +84,7 @@
 
 ## 📊 통계 한눈에
 
-<sub>마지막 갱신: 2027-01-01 · 자동 생성 · 데이터는 [categories/](categories/) 표에서 직접 카운트</sub>
+<sub>마지막 갱신: 2027-01-02 · 자동 생성 · 데이터는 [categories/](categories/) 표에서 직접 카운트</sub>
 
 <table>
 <tr align="center">
@@ -93,8 +93,8 @@
 <td>🏷️ <b>활성 카테고리</b><br/><sub>categories/*.md</sub></td>
 </tr>
 <tr align="center">
-<td><h2>541+</h2></td>
-<td><h2>1095</h2></td>
+<td><h2>543+</h2></td>
+<td><h2>1097</h2></td>
 <td><h2>25</h2></td>
 </tr>
 </table>
@@ -106,8 +106,8 @@ pie showData
     title 카테고리별 스킬 수
     "종합 스킬 컬렉션" : 70
     "멀티에이전트" : 51
+    "콘텐츠 & 미디어" : 40
     "유틸리티 도구" : 39
-    "콘텐츠 & 미디어" : 39
     "리서치 & 웹" : 36
     "Git & 워크플로우" : 30
     "프로젝트 초기화" : 27
@@ -121,8 +121,8 @@ pie showData
 ```mermaid
 pie showData
     title 도구별 행 등장 횟수
-    "CC" : 427
-    "GC" : 142
+    "CC" : 428
+    "GC" : 143
     "CX" : 70
     "CP" : 29
     "OC" : 64
@@ -148,7 +148,7 @@ pie showData
 
 ## 🤖 최근 자동화 활동
 
-<sub>지난 7일 (since 2026-12-25T00:00:00Z UTC) · 자동 생성 · 마지막 갱신 2027-01-01</sub>
+<sub>지난 7일 (since 2026-12-26T00:00:00Z UTC) · 자동 생성 · 마지막 갱신 2027-01-02</sub>
 
 <table>
 <tr align="center">
@@ -159,8 +159,8 @@ pie showData
 </tr>
 <tr align="center">
 <td><b>9</b> run · <b>+8</b> 스킬</td>
-<td><b>8</b> run · <b>-2</b> dead link</td>
-<td><b>17</b> run</td>
+<td><b>7</b> run · <b>-2</b> dead link</td>
+<td><b>15</b> run</td>
 <td><b>1</b> run</td>
 </tr>
 </table>
@@ -169,13 +169,13 @@ pie showData
 
 | 날짜 | 🔍 신규 | 🔗 정리 | 📊 동기화 | ⭐ 추천 |
 |------|:---:|:---:|:---:|:---:|
-| 2026-12-26 | · | **1** | **2** | · |
 | 2026-12-27 | **1** | **1** | **2** | · |
 | 2026-12-28 | · | **1** | **1** | **1** |
 | 2026-12-29 | **3** | **1** | **4** | · |
 | 2026-12-30 | **2** | **1** | **2** | · |
 | 2026-12-31 | **1** | **1** | **2** | · |
-| 2027-01-01 | **1** | **1** | **2** | · |
+| 2027-01-01 | **2** | **1** | **2** | · |
+| 2027-01-02 | · | · | · | · |
 
 <sub>전체 PR 이력: [Actions](https://github.com/J-nowcow/awesome-korean-agent-skills/actions)</sub>
 

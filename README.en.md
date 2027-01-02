@@ -32,7 +32,7 @@ Category pages use five columns: **이름** (name), **도구** (tools), **설명
 | [Web Frontend](categories/web-frontend.md) | 22+ |
 | [Backend](categories/backend.md) | 9+ |
 | [Performance Optimization](categories/performance.md) | 6+ |
-| [Game Development](categories/game-dev.md) | 13+ |
+| [Game Development](categories/game-dev.md) | 14+ |
 | [DevOps & Deployment](categories/devops.md) | 17+ |
 | [Documentation](categories/documentation.md) | 23+ |
 
@@ -44,7 +44,7 @@ Category pages use five columns: **이름** (name), **도구** (tools), **설명
 | [Office & Documents](categories/office-docs.md) | 17+ |
 | [Korean Life Services](categories/korean-services.md) | 17+ |
 | [Communication](categories/communication.md) | 3+ |
-| [Content & Media](categories/content-media.md) | 39+ |
+| [Content & Media](categories/content-media.md) | 40+ |
 | [Research & Web](categories/research-web.md) | 36+ |
 
 ### Collections and Guides
